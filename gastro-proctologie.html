@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM Sémiologie proctologique</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c1f24;--mut:#5d6570;--bd:#d9dde3;--ok:#1b7a3d;--okb:#e3f4e9;--ko:#b3261e;--kob:#fbe7e5;--mi:#b26a00;--mib:#fff3dc;--ac:#1a56c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1d2026;--tx:#e8eaee;--mut:#a0a7b2;--bd:#343943;--ok:#6fd28f;--okb:#183524;--ko:#ff8a80;--kob:#3a1c1a;--mi:#ffc266;--mib:#3a2d12;--ac:#7aa8ff}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1d2026;--tx:#e8eaee;--mut:#a0a7b2;--bd:#343943;--ok:#6fd28f;--okb:#183524;--ko:#ff8a80;--kob:#3a1c1a;--mi:#ffc266;--mib:#3a2d12;--ac:#7aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:1px solid var(--bd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q{font-weight:600;margin:0 0 10px}
+.n{color:var(--ac)}
+.opt{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer;align-items:flex-start}
+.opt input{margin-top:5px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.ko{background:var(--kob);border-color:var(--ko)}
+.opt.mi{background:var(--mib);border-color:var(--mi)}
+.ex{display:none;font-size:.9rem;color:var(--mut);margin:4px 0 0 28px}
+.opt.done .ex{display:block}
+.opt.done{cursor:default}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.s{background:transparent;color:var(--ac)}
+.res{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM difficiles — Sémiologie proctologique</h1>
+<p style="color:var(--mut);margin:0">Une ou plusieurs réponses justes par question (A à E). Validez pour voir la correction détaillée.</p>
+<div class="bar"><span id="score">Score : 0 / 30</span><button class="s" onclick="location.reload()">Recommencer</button></div>
+<div id="qs"></div>
+</main>
+<script>
+var Q=[
+{t:"Anatomie du canal anal et du rectum : propositions exactes ?",a:"ACD",o:[
+"Le canal anal mesure environ 3–5 cm entre le rectum et la marge anale.||Vrai.",
+"Le sphincter interne est un muscle strié volontaire.||Faux : muscle lisse, involontaire.",
+"Le sphincter externe est un muscle strié volontaire.||Vrai.",
+"La ligne pectinée est un repère anatomique et sémiologique important.||Vrai.",
+"Le plexus hémorroïdaire est innervé par le nerf sciatique.||Faux : nerf pudendal."]},
+{t:"Organisation anatomique de la région ano-rectale :",a:"ABC",o:[
+"L’ampoule rectale est un réservoir de passage.||Vrai.",
+"Le canal anal est une zone de transition avec la ligne pectinée et les glandes d’Hermann et d’Hesfosses.||Vrai.",
+"La région est très vascularisée (plexus hémorroïdaires interne et externe) et très innervée (nerf pudendal).||Vrai.",
+"Le rectum est la partie initiale du tube digestif.||Faux : partie terminale.",
+"Le sphincter interne est sous contrôle volontaire.||Faux : involontaire (muscle lisse)."]},
+{t:"Introduction et principes généraux de la proctologie :",a:"ABCE",o:[
+"L’examen proctologique explore le périnée, l’anus et éventuellement le rectum.||Vrai.",
+"Le diagnostic clinique repose sur l’interrogatoire et l’examen physique.||Vrai.",
+"Les pathologies les plus fréquentes : hémorroïdes, suppuration anale, fissure anale.||Vrai.",
+"Un traitement symptomatique d’un prurit peut être prescrit sans examen.||Faux : jamais de traitement symptomatique sans examen physique.",
+"La proctologie étudie les maladies de l’anus et du rectum.||Vrai."]},
+{t:"Interrogatoire devant une rectorragie : éléments à préciser ?",a:"ABCD",o:[
+"Ancienneté et fréquence.||Vrai.",
+"Rapport avec la selle.||Vrai.",
+"Abondance du saignement.||Vrai.",
+"Amaigrissement et signes d’accompagnement (faux besoins, ténesme, épreintes, glaires, pus, douleurs).||Vrai : orientent vers une cause tumorale ou inflammatoire.",
+"Le groupe sanguin du patient.||Faux : non pertinent à l’interrogatoire sémiologique."]},
+{t:"Syndrome rectal : définitions exactes ?",a:"ABCE",o:[
+"Ténesme : tension douloureuse anale avec sensation de corps étranger rectal et envie constante d’aller à la selle.||Vrai.",
+"Épreintes : douleur abdominale type colique avec contraction douloureuse du rectum.||Vrai.",
+"Faux besoins : envie impérieuse n’aboutissant pas à la défécation ou seulement à une évacuation afécale.||Vrai.",
+"Le syndrome rectal est pathognomonique de la fissure anale.||Faux : la fissure donne une douleur rythmée par la selle.",
+"On le retrouve dans les IST anorectales (ténesme, épreintes, glairosanglantes).||Vrai."]},
+{t:"Douleur anale : associations sémiologiques exactes ?",a:"ABCD",o:[
+"Déclenchée par la selle : douleur fissuraire.||Vrai.",
+"Permanente, indépendante de la selle : thrombose aiguë, abcès, cancer.||Vrai.",
+"Exacerbée en position assise, calmée debout ou à la marche : syndrome du canal d’Alcock.||Vrai.",
+"Crampes paroxystiques nocturnes : proctalgie fugace.||Vrai.",
+"Douleur pulsatile et insomniante : évoque une fissure anale.||Faux : évoque un abcès."]},
+{t:"Prurit anal et écoulements :",a:"ABCD",o:[
+"Le prurit est une sensation conduisant à un besoin impérieux de grattage.||Vrai.",
+"Causes dermatologiques : eczéma, psoriasis.||Vrai.",
+"Causes proctologiques : suppuration, ulcération, parasitose.||Vrai.",
+"Environ 50 % des prurits restent « essentiels ». Un écoulement purulent peut venir d’un sinus pilonidal, d’une maladie de Verneuil, d’une fistule, d’une fissure infectée ou d’une maladie de Crohn.||Vrai.",
+"Le prurit anal est toujours d’origine proctologique.||Faux : cause dermatologique ou essentiel possibles."]},
+{t:"Formations tumorales anales à rechercher à l’interrogatoire :",a:"ABCD",o:[
+"Thrombose hémorroïdaire externe.||Vrai.",
+"Formations papillomateuses.||Vrai.",
+"Tuméfaction d’un abcès.||Vrai.",
+"Tumeurs malignes.||Vrai.",
+"La fissure anale, qui est une tuméfaction.||Faux : c’est une ulcération (déchirure)."]},
+{t:"Positions et préparation de l’examen :",a:"ABCE",o:[
+"Décubitus latéral gauche : genoux fléchis sur les cuisses, tenus par les mains du patient, cuisses fléchies sur le tronc.||Vrai.",
+"Genu-pectoral : tronc sur les genoux, poitrine sur la table, tête et épaules sur la table.||Vrai.",
+"L’examen se fait le plus souvent en position genu-pectorale.||Vrai.",
+"La position gynécologique est obligatoire.||Faux.",
+"Rassurer le malade, bon éclairage, doigtier, lubrifiant, matériel.||Vrai."]},
+{t:"Étapes de l’examen proctologique (5 étapes) :",a:"ABCD",o:[
+"Inspection ano-périnéale : tuméfaction, orifice fistuleux, écoulement.||Vrai.",
+"Déplissement des plis radiés de la marge anale.||Vrai.",
+"Toucher ano-rectal.||Vrai.",
+"Anuscopie : état du réseau hémorroïdaire interne et de la muqueuse anale (puis rectoscopie pour le rectum).||Vrai.",
+"Coloscopie totale systématique.||Faux : ne fait pas partie des 5 étapes."]},
+{t:"Toucher ano-rectal :",a:"ABCE",o:[
+"Mise en confiance, bonne lubrification du doigtier, douceur.||Vrai.",
+"Il apprécie la tonicité sphinctérienne.||Vrai.",
+"Il se décrit en 3 temps : lésion pariétale, intramurale, extrinsèque.||Vrai.",
+"Lésion extrinsèque : exemple l’abcès.||Faux : prostate, utérus (l’abcès est intramural).",
+"Lésion pariétale : exemple une tumeur.||Vrai."]},
+{t:"Examens complémentaires visuels et échographiques :",a:"ABCD",o:[
+"Anuscopie : muqueuse du canal anal et du bas rectum.||Vrai.",
+"Rectoscopie : rectum jusqu’à la charnière recto-sigmoïdienne.||Vrai.",
+"Recto-sigmoïdoscopie au tube souple : rectum et sigmoïde, biopsies possibles.||Vrai.",
+"Écho-endoscopie (sonde endoanale) : paroi rectale, appareil sphinctérien, organes de voisinage.||Vrai.",
+"L’anuscopie permet d’explorer le sigmoïde.||Faux."]},
+{t:"Manométrie et IRM pelvienne :",a:"ABCD",o:[
+"Manométrie : mesure du tonus sphinctérien basal.||Vrai.",
+"Elle est utile en cas d’incontinence anale.||Vrai.",
+"IRM : recherche et caractérise les fistules anales et leur trajet.||Vrai.",
+"IRM : bilan d’extension du cancer du rectum.||Vrai.",
+"L’IRM ne distingue pas sphincter interne et externe.||Faux : elle les différencie bien."]},
+{t:"Maladie hémorroïdaire : manifestations cliniques :",a:"ABCD",o:[
+"Les hémorroïdes sont un complexe vasculaire.||Vrai.",
+"Hémorroïdes internes : rectorragie et prolapsus.||Vrai.",
+"Hémorroïdes externes : thrombose (petite tuméfaction de la marge anale).||Vrai.",
+"La thrombose peut évoluer vers la nécrose avec énucléation du thrombus et marisque.||Vrai.",
+"Le diagnostic repose d’abord sur l’imagerie.||Faux : interrogatoire et examen proctologique."]},
+{t:"Classification des hémorroïdes internes :",a:"BCD",o:[
+"Stade I : prolapsus spontanément réductible.||Faux : stade I = non procidentes, congestives.",
+"Stade II : prolabées à l’effort, spontanément réductibles.||Vrai.",
+"Stade III : prolabées à l’effort, réintroduction manuelle.||Vrai.",
+"Stade IV : prolabées en permanence, non réductibles.||Vrai.",
+"Elle s’applique aux hémorroïdes externes.||Faux : hémorroïdes internes."]},
+{t:"Fissure anale : clinique :",a:"ABCD",o:[
+"Déchirure de l’épithélium et du derme de la partie distale du canal anal.||Vrai.",
+"Deuxième motif de consultation après la maladie hémorroïdaire.||Vrai.",
+"Douleur type brûlure ou déchirure.||Vrai.",
+"Douleur rythmée en 3 temps : défécatoire, accalmie, reprise.||Vrai.",
+"Contexte de diarrhée plus fréquent que la constipation.||Faux : constipation > diarrhée."]},
+{t:"Fissure anale : aspect et siège :",a:"ABCD",o:[
+"Ulcération en forme de raquette (tête externe, manche dans le canal anal).||Vrai.",
+"Siège postérieur dans environ 75 % des cas.||Vrai.",
+"Siège antérieur dans environ 16 % (post-partum).||Vrai.",
+"Rectorragie possible, prurit inconstant (+/-).||Vrai.",
+"La localisation antérieure est la plus fréquente.||Faux : postérieure."]},
+{t:"Abcès anal :",a:"ABCD",o:[
+"Infection d’une glande s’ouvrant à la partie moyenne du canal anal.||Vrai.",
+"Douleur permanente, insomniante, parfois pulsatile.||Vrai.",
+"Tuméfaction inflammatoire de la marge anale.||Vrai.",
+"Rupture spontanée possible avec issue de pus +/- sang et soulagement.||Vrai.",
+"Forme chronique = abcès ; forme aiguë = fistule.||Faux : aiguë = abcès, chronique = fistule."]},
+{t:"Suppurations ano-périnéales et traumatismes ano-rectaux :",a:"ABCD",o:[
+"Forme aiguë : abcès ; forme chronique : fistule anale.||Vrai.",
+"Complication grave : gangrène de Fournier.||Vrai.",
+"Risque immédiat d’un traumatisme : perforation.||Vrai.",
+"Risques à moyen et long terme : infection, incontinence anale.||Vrai.",
+"L’examen d’un traumatisme est toujours normal.||Faux : fissuration, béance anale, hématomes."]},
+{t:"Traumatismes sexuels et IST anorectales :",a:"BCDE",o:[
+"Le chancre syphilitique est multiple, douloureux, sans adénopathie.||Faux : unique, induré, avec adénopathie inguinale indolore homolatérale.",
+"Traumatisme sexuel : lésion due à la pénétration (fissuration, béance, hématomes).||Vrai.",
+"Germes : Chlamydia trachomatis, Treponema pallidum, HSV2.||Vrai.",
+"Chancre : ulcération contagieuse unique indurée de la marge anale avec adénopathie inguinale indolore.||Vrai.",
+"Clinique : ténesme, épreintes, constipation, émissions glairosanglantes.||Vrai."]},
+{t:"Cancer de l’anus et conclusion du cours :",a:"ABCD",o:[
+"Le cancer de l’anus présenté est un carcinome épidermoïde.||Vrai.",
+"Ne pas méconnaître un cancer recto-colique devant un saignement.||Vrai.",
+"Pas de traitement sans diagnostic.||Vrai.",
+"Le toucher rectal est un examen essentiel dans de nombreuses situations.||Vrai : l’examen repose sur un interrogatoire précis et un examen méthodique.",
+"C’est un adénocarcinome.||Faux : carcinome épidermoïde."]},
+{t:"Objectifs et plan du cours :",a:"ABCD",o:[
+"Décrire les différents signes fonctionnels en proctologie.||Vrai : objectif 1.",
+"Réaliser l’interrogatoire et décrire les étapes de l’examen proctologique.||Vrai : objectif 2.",
+"Décrire les principales lésions proctologiques.||Vrai : objectif 3.",
+"Plan : introduction, rappel anatomique, examen, exploration, principales lésions, conclusion.||Vrai.",
+"Décrire les techniques chirurgicales de l’hémorroïdectomie.||Faux : non prévu dans les objectifs."]},
+{t:"Signes fonctionnels : sémiologie rectale versus anale :",a:"ABCD",o:[
+"La rectorragie figure dans la sémiologie rectale et anale.||Vrai.",
+"Proctalgie et prurit anal relèvent de la sémiologie anale.||Vrai.",
+"Suintements et tuméfaction anale relèvent de la sémiologie anale.||Vrai.",
+"Les troubles de la défécation relèvent de la sémiologie rectale.||Vrai.",
+"Le ténesme, les épreintes et les faux besoins relèvent de la sémiologie anale.||Faux : syndrome rectal."]},
+{t:"Schéma du canal anal (coupe frontale) :",a:"ABC",o:[
+"Le ligament de Parks y figure.||Vrai.",
+"Le faisceau sous-cutané appartient au sphincter externe.||Vrai.",
+"La couche longitudinale complexe y figure.||Vrai.",
+"Le sphincter interne est un muscle strié.||Faux : muscle lisse.",
+"Le faisceau sous-cutané appartient au sphincter interne.||Faux : sphincter externe."]},
+{t:"Repères du canal anal et du rectum :",a:"ABC",o:[
+"La ligne ano-rectale marque la jonction entre rectum et canal anal.||Vrai.",
+"Les colonnes de Morgagni et la ligne pectinée sont des repères du canal anal.||Vrai.",
+"Le canal anal mesure 3–5 cm.||Vrai.",
+"La ligne pectinée sépare l’ampoule rectale du plancher pelvien.||Faux : repère du canal anal, zone de transition.",
+"Le rectum est situé sous le canal anal.||Faux : au-dessus."]},
+{t:"Classification des examens complémentaires :",a:"ABC",o:[
+"Visuels : anuscopie, rectoscopie.||Vrai.",
+"Fonctionnel : manométrie.||Vrai.",
+"Imagerie : écho endo-anale ou endo-rectale, IRM, écho-endoscopie.||Vrai.",
+"La manométrie est un examen d’imagerie.||Faux : examen fonctionnel.",
+"L’IRM est un examen fonctionnel.||Faux : imagerie."]},
+{t:"Cas clinique : femme de 30 ans, constipée, douleur anale en brûlure déclenchée par la selle, accalmie puis reprise de la douleur, rectorragie minime.",a:"ABCD",o:[
+"Diagnostic le plus probable : fissure anale.||Vrai.",
+"La douleur en 3 temps (défécatoire, accalmie, reprise) est typique.||Vrai.",
+"Le siège le plus fréquent est postérieur (environ 75 %).||Vrai.",
+"Le siège antérieur (environ 16 %) s’observe notamment en post-partum.||Vrai.",
+"Le diagnostic nécessite d’abord une IRM pelvienne.||Faux : interrogatoire et examen proctologique."]},
+{t:"Cas clinique : douleur anale permanente, insomniante, pulsatile avec tuméfaction inflammatoire de la marge anale.",a:"ABCD",o:[
+"Évoque un abcès anal.||Vrai : infection d’une glande du canal anal.",
+"Tuméfaction inflammatoire de la marge anale.||Vrai.",
+"Une rupture spontanée avec pus +/- sang peut soulager le malade.||Vrai.",
+"L’évolution chronique est la fistule anale ; une complication grave est la gangrène de Fournier.||Vrai.",
+"Prescrire un antalgique seul sans examen.||Faux : jamais de traitement symptomatique sans examen physique."]},
+{t:"Cas clinique : ténesme, épreintes, émissions glairosanglantes et ulcération unique indurée de la marge anale avec adénopathie inguinale indolore homolatérale.",a:"ABC",o:[
+"Évoque un chancre (syphilis).||Vrai.",
+"Germes possibles : Chlamydia trachomatis, Treponema pallidum, HSV2.||Vrai.",
+"L’ulcération est contagieuse.||Vrai.",
+"L’adénopathie est typiquement douloureuse et bilatérale.||Faux : indolore et homolatérale.",
+"Ces signes évoquent une fissure anale simple.||Faux."]},
+{t:"Cas clinique : rectorragies, hémorroïdes prolabées à l’effort nécessitant une réintroduction manuelle.",a:"ACDE",o:[
+"Stade III.||Vrai.",
+"Stade II.||Faux : stade II = spontanément réductibles.",
+"Il s’agit d’hémorroïdes internes.||Vrai.",
+"Ce n’est pas un stade IV, car le prolapsus n’est pas permanent et irréductible.||Vrai.",
+"Le diagnostic repose sur l’interrogatoire et l’examen proctologique.||Vrai."]}
+];
+var L="ABCDE",pts=0,done=0,box=document.getElementById("qs");
+Q.forEach(function(q,i){
+var c=document.createElement("div");c.className="card";
+var h="<p class=\"q\"><span class=\"n\">Q"+(i+1)+".</span> "+q.t+"</p>";
+q.o.forEach(function(o,j){var p=o.split("||");
+h+="<label class=\"opt\" id=\"o"+i+j+"\"><input type=\"checkbox\" id=\"c"+i+j+"\"><span><b>"+L[j]+".</b> "+p[0]+"<span class=\"ex\">"+(q.a.indexOf(L[j])>-1?"✔ ":"✘ ")+p[1]+"</span></span></label>";});
+h+="<button id=\"b"+i+"\">Valider</button><div class=\"res\" id=\"r"+i+"\"></div>";
+c.innerHTML=h;box.appendChild(c);
+c.querySelector("button").onclick=function(){
+var good=true;
+for(var j=0;j<5;j++){var s=document.getElementById("c"+i+j),el=document.getElementById("o"+i+j),t=q.a.indexOf(L[j])>-1;
+s.disabled=true;el.classList.add("done");
+if(t&&s.checked)el.classList.add("ok");else if(t){el.classList.add("mi");good=false}else if(s.checked){el.classList.add("ko");good=false}}
+this.style.display="none";done++;if(good)pts++;
+document.getElementById("r"+i).textContent=good?"✔ Réponse complète et exacte (+1)":"✘ Bonne réponse : "+q.a.split("").join(", ");
+document.getElementById("score").textContent="Score : "+pts+" / "+Q.length+" ("+done+" faites)";};
+});
+</script>
+</body>
+</html>

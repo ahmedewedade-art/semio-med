@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM Interrogatoire et examen clinique en HGE</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c1f24;--mut:#5d6570;--bd:#d9dde3;--ok:#1b7a3d;--okb:#e3f4e9;--ko:#b3261e;--kob:#fbe7e5;--mi:#b26a00;--mib:#fff3dc;--ac:#1a56c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1d2026;--tx:#e8eaee;--mut:#a0a7b2;--bd:#343943;--ok:#6fd28f;--okb:#183524;--ko:#ff8a80;--kob:#3a1c1a;--mi:#ffc266;--mib:#3a2d12;--ac:#7aa8ff}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1d2026;--tx:#e8eaee;--mut:#a0a7b2;--bd:#343943;--ok:#6fd28f;--okb:#183524;--ko:#ff8a80;--kob:#3a1c1a;--mi:#ffc266;--mib:#3a2d12;--ac:#7aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:1px solid var(--bd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q{font-weight:600;margin:0 0 10px}
+.n{color:var(--ac)}
+.opt{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer;align-items:flex-start}
+.opt input{margin-top:5px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.ko{background:var(--kob);border-color:var(--ko)}
+.opt.mi{background:var(--mib);border-color:var(--mi)}
+.ex{display:none;font-size:.9rem;color:var(--mut);margin-top:4px}
+.opt.done .ex{display:block}
+.opt.done{cursor:default}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.s{background:transparent;color:var(--ac)}
+.res{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM difficiles — Interrogatoire et examen clinique en HGE</h1>
+<p style="color:var(--mut);margin:0">Une ou plusieurs réponses justes par question (A à E). Validez pour voir la correction détaillée.</p>
+<div class="bar"><span id="score">Score : 0 / 30</span><button class="s" onclick="location.reload()">Recommencer</button></div>
+<div id="qs"></div>
+</main>
+<script>
+var Q=[
+{t:"Objectifs et interrogatoire (généralités) :",a:"ABCD",o:[
+"L’âge et l’origine géographique sont recherchés.||Vrai.",
+"Antécédents personnels : médicaux, chirurgicaux, toxiques.||Vrai.",
+"Antécédents familiaux : cas similaire.||Vrai.",
+"Signes généraux : fièvre, asthénie, anorexie, amaigrissement.||Vrai.",
+"Le cours porte sur l’endoscopie digestive.||Faux : diagnostiquer les signes cliniques en gastroentérologie et savoir évoquer des diagnostics."]},
+{t:"Analyse sémiologique d’une douleur abdominale :",a:"ABCD",o:[
+"Début : aigu, subaigu ou chronique.||Vrai.",
+"Types : brûlure, crampe, torsion, pesanteur, coup de poignard, colique.||Vrai.",
+"Siège : neuf quadrants.||Vrai.",
+"Irradiation : ascendante (rétrosternale, bras, mâchoire), postérieure (transfixiante), latérale, descendante.||Vrai.",
+"Les signes associés et les facteurs calmants ou déclenchants ne sont pas recherchés.||Faux : position, gaz, éructation, médicament ; aliment, effort, stress."]},
+{t:"Douleur épigastrique : gastrite et ulcère gastro-duodénal (UGD) :",a:"ABCD",o:[
+"Gastrite : brûlure épigastrique post-prandiale, irradiation rétrosternale.||Vrai.",
+"UGD : crampe ou torsion, sans irradiation, paroxystique.||Vrai.",
+"UGD : post-prandial tardif (1 à 4 h), déclenché par les AINS.||Vrai.",
+"UGD : calmé par l’alimentation et les IPP, aggravé par le jeûne.||Vrai.",
+"Gastrite : calmée par l’alimentation et aggravée par le jeûne.||Faux : c’est l’UGD."]},
+{t:"Douleur d’origine colique et biliaire :",a:"ABCD",o:[
+"Colique : crampe ou tension, irradiation descendante, troubles du transit, gargouillis, ballonnement.||Vrai.",
+"Colique : soulagée par l’émission de selles et de gaz.||Vrai.",
+"Biliaire : hypochondre droit ou épigastre, pesanteur, irradiation vers l’omoplate et l’épaule droite.||Vrai.",
+"Biliaire : inhibe la respiration profonde (1/2 des cas), crises de 2 à 4 h.||Vrai.",
+"Biliaire : irradiation descendante, soulagée par l’émission de gaz.||Faux."]},
+{t:"Douleur pancréatique :",a:"ABCD",o:[
+"Douleur solaire très intense.||Vrai.",
+"Transfixiante ou en hémi-ceinture.||Vrai.",
+"Calmée par les antalgiques et la position en chien de fusil.||Vrai.",
+"Accompagnée de vomissements.||Vrai.",
+"Aggravée par le chien de fusil, sans vomissements.||Faux."]},
+{t:"Vomissement : définition et physiopathologie :",a:"ABCD",o:[
+"Rejet brutal par la bouche du contenu gastrique (contraction du diaphragme et des muscles abdominaux).||Vrai.",
+"Nausée : sensation désagréable d’envie de vomir (gorge ou épigastre).||Vrai.",
+"À différencier de la régurgitation et du mérycisme.||Vrai.",
+"Afférence : pneumogastrique, glosso-pharyngien ; efférence : phrénique, nerfs moteurs abdominaux, X (ouverture du cardia).||Vrai.",
+"Le centre du vomissement est dans le cortex frontal.||Faux : plancher du 4e ventricule (bulbe) avec zone chémoréceptrice."]},
+{t:"Vomissements : caractères et horaire :",a:"ABCD",o:[
+"Début aigu ou chronique, récidivant ; spontanés ou provoqués.||Vrai.",
+"Vomissements faciles en jet, sans effort : origine neurologique.||Vrai.",
+"Le matin à jeun : femmes enceintes, éthyliques.||Vrai.",
+"Post-prandiaux précoces : causes fonctionnelles.||Vrai.",
+"Post-prandiaux tardifs : cause psychogène.||Faux : obstruction gastroduodénale (psychogène : au cours des repas)."]},
+{t:"Vomissements : contenu :",a:"ACDE",o:[
+"Alimentaires, partiellement digérés, nauséabonds : vomissements de stase.||Vrai.",
+"Fécaloïdes : sténose pylorique.||Faux : occlusion intestinale.",
+"Liquide clair et acide avec brûlure œsophagienne : gastrite.||Vrai.",
+"Bilieux jaune-verdâtre, goût amer : reflux de bile dans l’estomac puis l’œsophage.||Vrai.",
+"Vomissements hémorragiques : hématémèses.||Vrai."]},
+{t:"Vomissements : signes associés, diagnostic et causes aiguës abdominales :",a:"ABCD",o:[
+"Douleurs abdominales, diarrhée, arrêt des matières et des gaz.||Vrai.",
+"Myalgies, syndrome grippal, vertiges, céphalées, photophobie.||Vrai.",
+"Troubles de conscience, fièvre, signes généraux.||Vrai.",
+"Urgences abdomino-pelviennes : occlusion, appendicite, cholécystite aiguë, péritonite, pancréatite ; les plus fréquentes : gastrite et gastro-entérite aiguës.||Vrai.",
+"Le diagnostic repose uniquement sur l’examen digestif.||Faux : contexte, évolution, contenu, horaire, anamnèse, examen complet (digestif, ORL, neurologique)."]},
+{t:"Vomissements aigus d’origine extra-abdominale :",a:"ABCD",o:[
+"Neurologiques : HTIC, méningite, migraine.||Vrai.",
+"Infarctus myocardique.||Vrai.",
+"Acidocétose diabétique, insuffisance corticosurrénalienne aiguë.||Vrai.",
+"Grossesse, ORL, mal des transports, médicaments.||Vrai.",
+"Hypothyroïdie chronique.||Faux : non cité."]},
+{t:"Vomissements chroniques : sténoses partielles digestives :",a:"ABCD",o:[
+"Obstruction digestive haute.||Vrai.",
+"Clapotage à jeun.||Vrai.",
+"Syndrome de sténose du pylore : vomissements post-prandiaux tardifs.||Vrai.",
+"Causes : ulcère duodénal sténosant, cancer gastrique, compression extrinsèque (ADP, tumeur, organe voisin).||Vrai.",
+"Vomissements post-prandiaux précoces avec diarrhée.||Faux."]},
+{t:"Vomissements chroniques : motricité, psychogènes, grossesse :",a:"ABCE",o:[
+"Gastroparésie diabétique (neuropathie).||Vrai.",
+"Gastrectomies partielles.||Vrai.",
+"Pseudo-obstruction intestinale (myopathie).||Vrai.",
+"Psychogènes : état nutritionnel toujours altéré.||Faux : état nutritionnel correct (vomissements post-prandiaux ou en milieu de repas, partiels) ; boulimie possible.",
+"Grossesse, notamment au 1er trimestre.||Vrai."]},
+{t:"Diarrhée : définition et durée :",a:"ACDE",o:[
+"Fréquence > 3 selles/jour.||Vrai.",
+"Poids > 100 g/jour.||Faux : > 300 g/jour.",
+"Consistance liquide ou semi-liquide.||Vrai.",
+"À différencier : incontinence anale, fausse diarrhée des constipés, syndrome rectal (émission afécale).||Vrai.",
+"Aiguë < 2 semaines ; prolongée 2 à 4 semaines ; chronique > 1 mois.||Vrai."]},
+{t:"Diarrhée : caractères et diarrhée aiguë :",a:"ABCE",o:[
+"Aspect : liquidienne, glaireuse, sanguine, aliments non digérés.||Vrai.",
+"Horaire : matinale, nocturne, post-prandiale, cédant ou non au jeûne.||Vrai.",
+"Syndrome rectal : ténesme, épreinte, faux besoin.||Vrai.",
+"Diarrhée aiguë : début progressif, sans facteur déclenchant.||Faux : début brutal avec facteur déclenchant alimentaire, infectieux, médicamenteux ou toxique.",
+"Risque de déshydratation surtout chez le vieillard et le nourrisson.||Vrai."]},
+{t:"Étiologies des diarrhées aiguës :",a:"ABCD",o:[
+"Hydro-électrolytique virale : rotavirus.||Vrai.",
+"Giardiose, intoxication alimentaire, E. coli entérotoxinogène.||Vrai.",
+"Glairo-sanglante (entéro-invasive) : Shigella, E. coli, amibes.||Vrai.",
+"MICI, C. difficile post-antibiotiques, ischémie.||Vrai.",
+"Le rotavirus donne une diarrhée glairo-sanglante.||Faux : hydro-électrolytique."]},
+{t:"Diarrhée chronique motrice et osmotique :",a:"ABC",o:[
+"Motrice : accélération du transit, selle « réveille-matin », impériosité, lientérie.||Vrai.",
+"Osmotique : effet osmotique de molécules peu ou pas absorbées.||Vrai.",
+"Osmotique : horaire dicté par les repas, cesse au jeûne.||Vrai.",
+"Motrice : retentissement important sur l’état général.||Faux : pas de retentissement.",
+"Osmotique : selles nocturnes persistant au jeûne.||Faux."]},
+{t:"Diarrhée chronique : malabsorption, sécrétoire, volumogénique :",a:"ACDE",o:[
+"Malabsorption : selles abondantes, bouseuses, graisseuses ; cesse au jeûne ; signes carentiels.||Vrai.",
+"Sécrétoire : cesse lors du jeûne.||Faux : persiste au jeûne ; liquide, très abondante, possibles selles nocturnes.",
+"Volumogénique : très rare.||Vrai.",
+"Volumogénique : hypersécrétion gastrique majeure.||Vrai.",
+"Peut ressembler à une diarrhée motrice ou de malabsorption.||Vrai."]},
+{t:"Constipation : définition et mécanismes :",a:"ABCD",o:[
+"< 3 évacuations par semaine.||Vrai.",
+"Et/ou perception de défécation difficile (dyschésie).||Vrai.",
+"Progression lente : obstacle, sténose, inertie colique.||Vrai.",
+"Dyschésie : asynchronisme abdomino-périnéal, hypertonie sphinctérienne, hyposensibilité rectale.||Vrai.",
+"Hypersensibilité rectale.||Faux : hyposensibilité."]},
+{t:"Constipation : anamnèse et caractères :",a:"ABCE",o:[
+"Grossesse, alitement, voyage : constipation occasionnelle.||Vrai.",
+"Hypothyroïdie, maladie de Parkinson.||Vrai.",
+"Cancer avec carcinose péritonéale ; opiacés, anticholinergiques, certains antidépresseurs.||Vrai.",
+"Une alimentation riche en fibres favorise la constipation.||Faux : alimentation pauvre en fibres.",
+"Dyschésie : défécation difficile, prolongée, en plusieurs fois, manœuvres digitales ; sang, mucus, pus, faux besoins.||Vrai."]},
+{t:"Constipation : signes associés et étiologies :",a:"ABCD",o:[
+"Ballonnement, borborygmes, gaz en excès, douleurs abdominales.||Vrai.",
+"Fièvre, fatigue, anorexie, perte de poids.||Vrai.",
+"Organiques : cancer du côlon et du rectum, anisme, fissure anale.||Vrai.",
+"Fonctionnelles : erreur diététique, colopathie fonctionnelle, hypothyroïdie.||Vrai.",
+"Le sang dans les évacuations afécales est rassurant.||Faux : à rechercher systématiquement."]},
+{t:"Dysphagie, odynophagie, pyrosis, régurgitation :",a:"ABCD",o:[
+"Dysphagie : gêne ou accrochage lors de la déglutition du bol alimentaire.||Vrai.",
+"Solides, semi-liquides, liquides ou totale ; brutale ou progressive ; paroxystique ou continue.||Vrai.",
+"Odynophagie : déglutition douloureuse.||Vrai.",
+"Pyrosis : douleur rétrosternale ascendante en brûlure, souvent post-prandiale.||Vrai.",
+"Régurgitation : remontées acides avec efforts de vomissement.||Faux : sans effort."]},
+{t:"Hématémèse, méléna, rectorragie, ictère :",a:"ABCD",o:[
+"Hématémèse : sang rouge extériorisé lors du vomissement.||Vrai.",
+"Méléna : selles noirâtres fétides (sang digéré).||Vrai.",
+"Rectorragie : sang rouge par l’anus.||Vrai.",
+"Ictère : coloration jaunâtre à la lumière du jour ; cholestatique : urines foncées, selles décolorées.||Vrai.",
+"Méléna : émission de sang rouge par l’anus.||Faux : rectorragie."]},
+{t:"Conditions de l’examen abdominal :",a:"ACDE",o:[
+"Patient en sous-vêtements.||Vrai.",
+"Décubitus dorsal sur plan dur, jambes tendues.||Faux : plan semi-dur, jambes et cuisses semi-fléchies.",
+"Jambes et cuisses semi-fléchies.||Vrai.",
+"Pieds en appui, tête à plat ou sur oreiller, bras le long du tronc.||Vrai.",
+"Décontraction musculaire complète.||Vrai."]},
+{t:"Inspection et palpation :",a:"ABCD",o:[
+"Inspection : forme du ventre, cicatrice, circulation veineuse collatérale, ombilic, respiration abdominale, voussure.||Vrai.",
+"Palpation superficielle puis profonde.||Vrai.",
+"Neuf cadrans, orifices herniaires, fosse lombaire.||Vrai.",
+"Recherche : sensibilité, défense, contracture, masse, adénopathies, HM, SM, vésicule, hernies.||Vrai.",
+"On débute par la zone la plus douloureuse.||Faux : loin du point douloureux."]},
+{t:"Percussion :",a:"BCDE",o:[
+"L’abdomen normal est mat.||Faux : tympanique.",
+"Matité : ascite, masse, globe vésical.||Vrai.",
+"Flèche hépatique sur la ligne médio-claviculaire.||Vrai.",
+"Foie : régularité (nodulaire ou homogène), sensibilité, consistance molle, ferme, dure ou pierreuse.||Vrai.",
+"Bord inférieur mousse ou tranchant ; mobilité à l’inspiration.||Vrai."]},
+{t:"Auscultation abdominale :",a:"ABC",o:[
+"Bruits hydro-aériques intermittents.||Vrai.",
+"Silence auscultatoire : occlusion.||Vrai.",
+"Souffle systolique : sténose ou anévrysme de l’aorte ou de ses branches.||Vrai.",
+"Souffle systolique : signe d’ascite.||Faux.",
+"Bruits hydro-aériques continus : normaux.||Faux : intermittents."]},
+{t:"Toucher rectal :",a:"ABCD",o:[
+"Position génu-pectorale ou décubitus latéral gauche.||Vrai.",
+"Expliquer au patient, gant lubrifié.||Vrai.",
+"Explorer : douleur provoquée, masse, tonus des sphincters interne et externe.||Vrai.",
+"Au retrait, inspecter le doigtier : sang, glaire, pus.||Vrai.",
+"Inutile si l’abdomen est normal.||Faux : « le doigt qui voit »."]},
+{t:"Plan et conclusion :",a:"ABCD",o:[
+"Diagnostic étiologique évoqué sur le contexte, l’anamnèse et l’examen clinique.||Vrai.",
+"Examens complémentaires selon les hypothèses diagnostiques.||Vrai.",
+"Interrogatoire : signes généraux, puis fonctionnels (douleur, vomissements, diarrhée, constipation, autres signes).||Vrai.",
+"Puis examen physique abdominal.||Vrai.",
+"Examens complémentaires systématiques avant l’examen clinique.||Faux."]},
+{t:"Cas : douleur épigastrique en crampe, 2 h après les repas, déclenchée par les AINS, calmée par l’alimentation :",a:"ABC",o:[
+"Évoque un UGD.||Vrai.",
+"Soulagée par l’alimentation et les IPP.||Vrai.",
+"Aggravée par le jeûne.||Vrai.",
+"Irradiation rétrosternale systématique.||Faux : sans irradiation.",
+"Évoque une colique biliaire.||Faux."]},
+{t:"Cas : vomissements alimentaires, nauséabonds, post-prandiaux tardifs, clapotage à jeun :",a:"ABCD",o:[
+"Syndrome de sténose du pylore.||Vrai.",
+"Vomissements de stase.||Vrai.",
+"Causes : ulcère duodénal sténosant, cancer gastrique.||Vrai.",
+"Compression extrinsèque (ADP, tumeur, organe voisin) possible.||Vrai.",
+"Vomissements psychogènes.||Faux : état nutritionnel correct, en milieu de repas."]}
+];
+var L="ABCDE",pts=0,done=0,box=document.getElementById("qs");
+Q.forEach(function(q,i){
+var c=document.createElement("div");c.className="card";
+var h="<p class=\"q\"><span class=\"n\">Q"+(i+1)+".</span> "+q.t+"</p>";
+q.o.forEach(function(o,j){var p=o.split("||");
+h+="<label class=\"opt\" id=\"o"+i+j+"\"><input type=\"checkbox\" id=\"c"+i+j+"\"><span><b>"+L[j]+".</b> "+p[0]+"<span class=\"ex\">"+(q.a.indexOf(L[j])>-1?"✔ ":"✘ ")+p[1]+"</span></span></label>";});
+h+="<button>Valider</button><div class=\"res\" id=\"r"+i+"\"></div>";
+c.innerHTML=h;box.appendChild(c);
+c.querySelector("button").onclick=function(){
+var good=true;
+for(var j=0;j<5;j++){var s=document.getElementById("c"+i+j),el=document.getElementById("o"+i+j),t=q.a.indexOf(L[j])>-1;
+s.disabled=true;el.classList.add("done");
+if(t&&s.checked)el.classList.add("ok");else if(t){el.classList.add("mi");good=false}else if(s.checked){el.classList.add("ko");good=false}}
+this.style.display="none";done++;if(good)pts++;
+document.getElementById("r"+i).textContent=good?"✔ Réponse complète et exacte (+1)":"✘ Bonne réponse : "+q.a.split("").join(", ");
+document.getElementById("score").textContent="Score : "+pts+" / "+Q.length+" ("+done+" faites)";};
+});
+</script>
+</body>
+</html>
