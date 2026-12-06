@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Syndrome méningé</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#17221d;--mu:#5b6b63;--ln:#d5ded9;--ac:#0d6b57;--ok:#157a43;--okb:#e1f4e8;--ko:#b3261e;--kob:#fbe4e2}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#18231f;--tx:#e7efeb;--mu:#98a9a0;--ln:#2d3d36;--ac:#4fc3a4;--ok:#5fd68c;--okb:#16352437;--ko:#ff8a80;--kob:#3d1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:system-ui,sans-serif}
+header b{font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.pg{font:600 13px system-ui,sans-serif;color:var(--ac);margin:22px 0 6px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.q h3{margin:0 0 10px;font-size:17px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer}
+.o input{margin-top:5px;accent-color:var(--ac)}
+.o .l{font:700 14px system-ui,sans-serif;min-width:18px}
+.o small{display:none;margin-top:3px;font:13px/1.4 system-ui,sans-serif;color:var(--mu)}
+.q.done .o small{display:block}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.ko{background:var(--kob);border-color:var(--ko)}
+button{font:600 14px system-ui,sans-serif;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.r{margin-left:10px;font:700 14px system-ui,sans-serif}
+.r.ok{color:var(--ok)}.r.ko{color:var(--ko)}
+#fin{text-align:center;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><b>Syndrome méningé – QCM difficile</b><span id="sc">Score : 0 / 0</span></header>
+<main id="m"></main>
+<script>
+// Format : q(page, énoncé, [[option, justification] x5], "bonnes réponses")
+const D=[];const q=(p,t,o,a)=>D.push({p,t,o,a});
+
+q("1","Définition du syndrome méningé :",[
+["Ensemble de symptômes et de signes.","Vrai : définition du cours."],
+["Traduit une irritation des enveloppes méningées du système nerveux central.","Vrai."],
+["Concerne l'encéphale et la moelle épinière.","Vrai : les méninges recouvrent les deux."],
+["Traduit une atteinte exclusive du parenchyme cérébral.","Faux : ce sont les enveloppes qui sont irritées."],
+["C'est un syndrome purement biologique.","Faux : symptômes et signes cliniques d'abord."]],"ABC");
+q("2","Intérêt du syndrome méningé :",[
+["Gravité : il engage le pronostic vital.","Vrai."],
+["Il engage le pronostic fonctionnel.","Vrai."],
+["Il retentit sur la qualité de vie.","Vrai."],
+["C'est une urgence diagnostique et thérapeutique.","Vrai."],
+["L'urgence est seulement thérapeutique, le diagnostic peut être différé.","Faux : urgence diagnostique ET thérapeutique."]],"ABCD");
+q("3","Rappel anatomique : les méninges :",[
+["Dure-mère = pachyméninge.","Vrai."],
+["Arachnoïde, avec l'espace sous-arachnoïdien contenant le LCR.","Vrai."],
+["Pie-mère = leptoméninge.","Vrai."],
+["Pie-mère = pachyméninge.","Faux : la pachyméninge est la dure-mère."],
+["Le LCR se constitue dans les plexus choroïdes situés dans les ventricules.","Vrai."]],"ABCE");
+q("4","Schéma en coupe frontale (légende a à e') :",[
+["a : dure-mère.","Vrai."],
+["b : faux du cerveau, séparant les deux hémisphères cérébraux.","Vrai."],
+["c : tente du cervelet.","Vrai : séparation cerveau/cervelet."],
+["e et e' : hémisphères cérébraux.","Faux : e et e' sont les hémisphères cérébelleux (d et d' = cérébraux)."],
+["d et d' : hémisphères cérébelleux.","Faux : ce sont les hémisphères cérébraux."]],"ABC");
+q("4-5","Schéma de coupe des enveloppes (voûte, dure-mère, arachnoïde, ESA, pie-mère, cerveau) :",[
+["La dure-mère est l'enveloppe externe, au contact de la voûte du crâne.","Vrai : « outer layer lining skull »."],
+["L'espace sous-arachnoïdien est situé entre l'arachnoïde et la pie-mère.","Vrai."],
+["L'espace sous-arachnoïdien est situé entre la dure-mère et l'arachnoïde.","Faux."],
+["La pie-mère recouvre directement le cerveau.","Vrai."],
+["La dure-mère est la couche la plus interne.","Faux : c'est la pie-mère."]],"ABD");
+q("5","Détails du schéma 3D des méninges :",[
+["L'espace sous-arachnoïdien est rempli de LCR.","Vrai."],
+["L'arachnoïde contient des vaisseaux (artères) dans le schéma.","Vrai."],
+["Les villosités arachnoïdiennes se projettent vers les sinus veineux.","Vrai : site de résorption du LCR."],
+["La dure-mère est au contact direct du cortex.","Faux : arachnoïde, ESA et pie-mère s'interposent."],
+["Les couches de dehors en dedans : peau, périoste, os, dure-mère, arachnoïde, pie-mère.","Vrai : schéma de droite."]],"ABCE");
+q("6","Méninges au niveau médullaire :",[
+["De dehors en dedans : dure-mère, arachnoïde, pie-mère.","Vrai."],
+["La pie-mère est au contact de la moelle.","Vrai."],
+["La moelle épinière se termine vers L1.","Vrai : voir schéma de la PL."],
+["La moelle épinière descend jusqu'à S1.","Faux : fin de la moelle vers L1."],
+["La dure-mère médullaire est l'enveloppe la plus interne.","Faux."]],"ABC");
+q("7","Dynamique du LCR : sécrétion :",[
+["Sécrétion par les plexus choroïdes.","Vrai."],
+["Débit constant, variable selon l'âge.","Vrai."],
+["Nourrisson 6 ml/h, enfant 15 ml/h, adulte 20 ml/h.","Vrai."],
+["Nourrisson 20 ml/h, adulte 6 ml/h.","Faux : valeurs inversées."],
+["Résorption par les villosités sous-arachnoïdiennes de Pacchioni.","Vrai."]],"ABCE");
+q("7","Dynamique du LCR : circulation et résorption :",[
+["Circulation par les trous et l'espace sous-arachnoïdien (ESA).","Vrai."],
+["Résorption par les granulations arachnoïdiennes vers le sinus sagittal supérieur.","Vrai."],
+["Résorption au niveau des plexus choroïdes.","Faux : ils sécrètent."],
+["Le LCR passe des ventricules latéraux au IIIe puis au IVe ventricule.","Vrai : schéma."],
+["Le débit de sécrétion dépend des repas.","Faux : débit constant."]],"ABD");
+q("8","Fonctions du LCR :",[
+["Protection du SNC contre les micro-chocs.","Vrai."],
+["Stockage et transport : neurotransmetteurs, hormones, nutriments, anticorps.","Vrai."],
+["Excrétion : évacuation (pseudo-lymphe).","Vrai."],
+["Barrières hémato-encéphalique et encéphalo-méningée.","Vrai."],
+["Simple remplissage sans rôle de transport.","Faux."]],"ABCD");
+q("9","Signes fonctionnels : céphalées :",[
+["Permanentes avec paroxysmes.","Vrai."],
+["Diffuses ou en casque, irradiant vers le cou et le rachis.","Vrai."],
+["Brutales, violentes : évoquent une hémorragie méningée.","Vrai : annotation du cours."],
+["Soulagées par les mouvements de la tête.","Faux : déclenchées et exagérées par ces mouvements."],
+["Peuvent être isolées.","Vrai."]],"ABCE");
+q("9-10","Autres signes fonctionnels :",[
+["Photophobie et phonophobie.","Vrai."],
+["Hyperesthésie diffuse.","Vrai."],
+["Constipation inconstante et tardive.","Vrai."],
+["Constipation précoce et constante.","Faux."],
+["Hypoesthésie diffuse.","Faux : hyperesthésie."]],"ABC");
+q("10","Vomissements du syndrome méningé :",[
+["Inconstants.","Vrai."],
+["Faciles, sans nausée, sans effort, en jet.","Vrai."],
+["Liés aux repas.","Faux : sans rapport avec les repas."],
+["Provoqués par les changements de position.","Vrai."],
+["Calment les céphalées.","Vrai."]],"ABDE");
+q("11","Attitude en chien de fusil :",[
+["Tête dans l'oreiller et en hyperflexion.","Vrai."],
+["Patient tourné contre la lumière.","Vrai : photophobie."],
+["Décubitus dorsal, jambes étendues.","Faux."],
+["Patient tourné vers la lumière.","Faux."],
+["C'est un signe physique.","Vrai : II-2."]],"ABE");
+q("12","Raideur de la nuque :",[
+["Signe constant, précoce.","Vrai."],
+["Recherchée par flexion passive de la tête sur le thorax.","Vrai."],
+["Contraction douloureuse des muscles cervicaux postérieurs.","Vrai."],
+["Recherchée par extension passive de la tête.","Faux : flexion."],
+["Signe tardif et inconstant.","Faux."]],"ABC");
+q("12","Signe de Brudzinski :",[
+["Apparaît lors des tentatives d'antéflexion de la tête.","Vrai."],
+["Flexion involontaire des membres inférieurs.","Vrai."],
+["Flexion de la nuque provoquant flexion des hanches et genoux.","Vrai : figure."],
+["Extension involontaire des membres inférieurs.","Faux."],
+["Recherché en soulevant la jambe tendue.","Faux : c'est la manœuvre de Kernig."]],"ABC");
+q("13","Signe de Kernig :",[
+["Recherché en pliant les cuisses sur le bassin, jambes étendues.","Vrai."],
+["Une douleur s'oppose à l'extension et oblige à fléchir cuisses et jambes.","Vrai."],
+["Peut se rechercher en faisant asseoir le patient : flexion des jambes et cuisses.","Vrai."],
+["Se recherche par antéflexion de la tête.","Faux : Brudzinski."],
+["Se recherche par flexion passive de la nuque.","Faux."]],"ABC");
+q("14","Autres signes pouvant être associés (important) :",[
+["Fièvre.","Vrai."],
+["ROT vifs et signe de Babinski dus à l'irritation méningée.","Vrai."],
+["Signes de localisation : déficit moteur, hémiplégie, tétraplégie.","Vrai."],
+["Crises convulsives, troubles de la conscience, purpura extensif.","Vrai."],
+["Signes végétatifs : tachycardie, polypnée.","Faux : bradycardie, bradypnée."]],"ABCD");
+q("15","Ponction lombaire (PL) : contre-indications :",[
+["Infection locale au point de ponction.","Vrai."],
+["HIC (hypertension intracrânienne).","Vrai."],
+["Trouble de l'hémostase.","Vrai."],
+["Hypoglycémie.","Faux : non citée."],
+["Fièvre.","Faux : non une contre-indication."]],"ABC");
+q("15","Avant la PL :",[
+["Faire un fond d'œil (FO).","Vrai."],
+["Imagerie si signe de localisation.","Vrai."],
+["Scanner ou IRM cérébral ou FO pour se protéger.","Vrai : annotation du cours."],
+["PL immédiate même devant une HIC.","Faux."],
+["Le FO est inutile.","Faux."]],"ABC");
+q("15-17","Technique de la PL :",[
+["Espaces S1-L5, L5-L4 ou L4-L3.","Vrai : annotation."],
+["La moelle se termine vers L1, d'où la ponction plus bas.","Vrai : schéma."],
+["Ponction thoracique haute.","Faux."],
+["L'aiguille permet un prélèvement de LCR (ou injection de médicament).","Vrai : schéma p.16."],
+["Ponction en L1-L2 car la moelle s'arrête à L5.","Faux : elle s'arrête vers L1."]],"ABD");
+q("18","LCR : orientation étiologique :",[
+["Aspect : clair, trouble ou purulent, hémorragique.","Vrai."],
+["Un LCR trouble ou purulent évoque une bactérie.","Vrai."],
+["Un LCR clair exclut toute méningite.","Faux : virale, tuberculeuse etc. sont à LCR clair."],
+["Composition : cellules et chimie (glucose, protéines, chlorures).","Vrai."],
+["Agents pathogènes : bactéries, virus, parasites, cellules malignes.","Vrai."]],"ABDE");
+q("19","LCR hémorragique (rouge ou xanthochromique) :",[
+["Installation brutale.","Vrai."],
+["Après ou au cours d'un effort.","Vrai."],
+["Céphalées d'emblée très intenses.","Vrai."],
+["Cause traumatique ou rupture d'une malformation : hémorragie méningée.","Vrai."],
+["Installation progressive sur plusieurs jours.","Faux."]],"ABCD");
+q("20","LCR purulent ou trouble :",[
+["Hypercytorachie à prédominance de polynucléaires.","Vrai."],
+["Hyperprotéinorachie.","Vrai."],
+["< 5 éléments : normal.","Vrai : annotation."],
+["5 à 10 : suspect ; > 10 : pathologique.","Vrai."],
+["Prédominance de lymphocytes.","Faux."]],"ABCD");
+q("20","Méningites bactériennes (LCR purulent) :",[
+["Méningocoque (épidémique).","Vrai."],
+["Pneumocoque (complique les infections ORL).","Vrai."],
+["Haemophilus influenzae chez le sujet âgé.","Faux : chez l'enfant."],
+["Nosocomiales : bacilles Gram négatif, staphylocoque.","Vrai."],
+["Nosocomiales : surtout méningocoque.","Faux."]],"ABD");
+q("21","LCR clair : méningites virales et bactériennes :",[
+["Virale : herpès simplex, entérovirus.","Vrai."],
+["Virale : lymphocytaire, hyperprotéinorachie, glycorachie normale.","Vrai."],
+["Listeria : sujets fragiles (enfants et sujets âgés).","Vrai."],
+["Purulente au début ou décapitée : formule panachée.","Vrai."],
+["Virale : hypoglycorachie marquée.","Faux : glycorachie normale."]],"ABCD");
+q("21","Méningites tuberculeuse et syphilitique :",[
+["Tuberculeuse : lymphocytaire, hypoglycorachie.","Vrai."],
+["Syphilitique : lymphocytaire, glycorachie normale.","Vrai."],
+["Tuberculeuse : glycorachie normale.","Faux."],
+["Syphilitique : hypoglycorachie.","Faux."],
+["Les deux donnent un LCR clair.","Vrai."]],"ABE");
+q("22","Méningites parasitaire, mycosique, carcinomateuse :",[
+["Parasitaire : éosinophilie du LCR.","Vrai."],
+["Mycosique : terrain immunodéprimé.","Vrai."],
+["Carcinomateuse : cellules néoplasiques à la cytopathologie du LCR.","Vrai."],
+["Carcinomateuse : LCR purulent à polynucléaires.","Faux : LCR clair."],
+["Parasitaire : polynucléose neutrophile.","Faux : éosinophilie."]],"ABC");
+q("23","Conclusion :",[
+["Fréquence +++.","Vrai."],
+["Urgence diagnostique et thérapeutique.","Vrai."],
+["Facile à diagnostiquer.","Vrai."],
+["Associé à d'autres pathologies ; pronostic vital souvent mis en jeu.","Vrai."],
+["Prise en charge monodisciplinaire.","Faux : pluridisciplinaire."]],"ABCD");
+
+const L="ABCDE",m=document.getElementById("m");let pts=0,n=0,last="";
+D.forEach((d,i)=>{
+ if(d.p!==last){m.insertAdjacentHTML("beforeend",`<div class="pg">Page ${d.p} du cours</div>`);last=d.p}
+ const c=document.createElement("div");c.className="q";
+ c.innerHTML=`<h3>Q${i+1}. ${d.t}</h3>`+d.o.map((o,k)=>`<label class="o"><input type="checkbox" value="${L[k]}"><span class="l">${L[k]}</span><span>${o[0]}<small></small></span></label>`).join("")+`<button>Valider</button><span class="r"></span>`;
+ c.querySelector("button").onclick=e=>{
+  const bt=e.target,bx=[...c.querySelectorAll("input")];
+  bx.forEach((x,k)=>{const good=d.a.includes(L[k]),lb=x.closest(".o");x.disabled=true;
+   lb.classList.add(good?"ok":(x.checked?"ko":"x"));
+   lb.querySelector("small").textContent=(good?"✔ Vrai – ":"✘ Faux – ")+d.o[k][1].replace(/^(Vrai|Faux)\s*:?\s*/,"")});
+  const sel=bx.filter(x=>x.checked).map(x=>x.value).join(""),r=sel===d.a;
+  c.classList.add("done");bt.disabled=true;n++;if(r)pts++;
+  const s=c.querySelector(".r");s.textContent=r?"Correct":"Réponse : "+d.a;s.className="r "+(r?"ok":"ko");
+  document.getElementById("sc").textContent=`Score : ${pts} / ${n}`;
+  if(n===D.length)document.getElementById("fin").hidden=false;
+ };
+ m.appendChild(c);
+});
+m.insertAdjacentHTML("beforeend",`<div id="fin" hidden><button class="g" onclick="location.reload()">Recommencer</button></div>`);
+</script>
+</body>
+</html>

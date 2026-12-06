@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM – Syndrome pyramidal</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--fg:#1b1f24;--card:#fff;--bd:#d6dae0;--ok:#1a7f45;--okb:#e3f5ea;--ko:#b3261e;--kob:#fde8e6;--ac:#2f5fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--fg:#e8eaee;--card:#1e2229;--bd:#3a404a;--ok:#5fd58f;--okb:#17301f;--ko:#ff8a80;--kob:#3a1c1a;--ac:#8fb0ff}}
+:root[data-theme="dark"]{--bg:#14171c;--fg:#e8eaee;--card:#1e2229;--bd:#3a404a;--ok:#5fd58f;--okb:#17301f;--ko:#ff8a80;--kob:#3a1c1a;--ac:#8fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px;max-width:760px;margin:auto}
+h1{font-size:1.25rem;margin:8px 0}
+.sub{opacity:.75;font-size:.9rem;margin-bottom:10px}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;font-weight:600;z-index:5;border-bottom:1px solid var(--bd)}
+h2{font-size:1rem;color:var(--ac);margin:20px 0 6px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer}
+label.ok{background:var(--okb);border-color:var(--ok)}
+label.ko{background:var(--kob);border-color:var(--ko)}
+label.miss{border:2px dashed var(--ok)}
+input{margin-top:4px}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:9px 16px;font-size:1rem;margin-top:6px}
+button:disabled{opacity:.4}
+.ex{display:none;margin-top:8px;padding:8px;border-left:4px solid var(--ac);font-size:.92rem}
+.res{font-weight:700;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>QCM de sémiologie : syndrome pyramidal</h1>
+<div class="sub">Difficulté élevée · plusieurs réponses justes possibles (A à E) · une question est comptée juste si toutes les bonnes réponses, et elles seules, sont cochées.</div>
+<div id="bar">Score : <span id="sc">0</span> / <span id="tot">0</span></div>
+<div id="app"></div>
+<button onclick="location.reload()" style="margin:16px 0">Recommencer</button>
+<script>
+const Q=[
+{p:2,q:"Concernant la définition du syndrome pyramidal :",o:["Il regroupe les faisceaux cortico-spinal et cortico-nucléaire","Il ne résulte que d’une interruption totale du faisceau","Il résulte d’une irritation, d’une souffrance ou d’une interruption partielle ou totale du faisceau","Il ne concerne que la voie cortico-spinale","Il associe symptômes et signes secondaires à l’atteinte du faisceau pyramidal"],a:"ACE",e:"A✔ le faisceau pyramidal = Fx CS et/ou CN. B✘ l’interruption peut être partielle ou totale. C✔ définition du cours. D✘ le CN est inclus. E✔ ensemble des symptômes et signes."},
+{p:3,q:"Intérêts du syndrome pyramidal :",o:["Très fréquent en pratique neurologique","Rare, réservé à la neurologie spécialisée","Grande variété de formes cliniques","Forme clinique unique et stéréotypée","Propre à la neurologie pédiatrique"],a:"AC",e:"A✔ et C✔ : très fréquent et formes cliniques variées. B✘, D✘, E✘ contraires au cours."},
+{p:5,q:"Origine du faisceau pyramidal :",o:["Lobe frontal 60 %, lobe pariétal 40 %","Aire 4 : cellules de Betz, couche V de la circonvolution frontale ascendante, ≈ 30 % des fibres","Aire 6 : cortex prémoteur, ≈ 30 % des fibres","Aire 3 appartient au cortex pariétal associatif","Aires 1, 2, 5 et 7 : cortex pariétal associatif"],a:"ABCE",e:"A✔ B✔ C✔ E✔ conformes au cours. D✘ l’aire 3 est le cortex pariétal primaire (les aires 1, 2, 5, 7 sont associatives)."},
+{p:6,q:"Trajet : cortex, centre ovale et capsule interne :",o:["Au centre ovale, le faisceau est disposé en éventail frontal","Dans la capsule interne, les fibres se regroupent","Le Fx CN est en dehors du Fx CS dans la capsule interne","Le Fx CN occupe le genou et le Fx CS le bras postérieur","Le Fx CS occupe le genou de la capsule interne"],a:"ABD",e:"A✔ B✔ D✔. C✘ le CN est en dedans du CS. E✘ le genou est occupé par le CN."},
+{p:7,q:"Trajet dans le tronc cérébral :",o:["Mésencéphale : Fx CS dans les 3/5 moyens du pédoncule cérébral","Mésencéphale : Fx CN dans le 1/5 médial du pédoncule","Protubérance : Fx CS en position dorsale","Protubérance : Fx CS ventral, dissocié par les noyaux du pont et leurs fibres","Protubérance : le Fx CN abandonne des fibres aux noyaux somato-moteurs des nerfs V, VI et VII"],a:"ABDE",e:"A✔ B✔ D✔ E✔. C✘ le CS est ventral dans la protubérance."},
+{p:8,q:"Trajet dans le bulbe :",o:["Le Fx CS soulève en descendant le relief paramédian de la pyramide","Il se divise à sa partie inférieure en deux faisceaux très inégaux","Le Fx CS latéral est croisé et représente 4/5 des fibres","Le Fx CS ventral est direct et représente 4/5 des fibres","Le Fx CN s’épuise dans les noyaux somato-moteurs des nerfs IX, X, XI et XII"],a:"ABCE",e:"A✔ B✔ C✔ E✔. D✘ le ventral (direct) ne représente que 1/5."},
+{p:9,q:"Trajet dans la moelle épinière :",o:["Les fibres du Fx CS ventral décussent au niveau métamérique","Le Fx CS latéral est organisé selon une somatotopie","Le Fx CS ventral décusse au niveau bulbaire","De dedans en dehors : fibres sacrées, lombaires, thoraciques puis cervicales","Le Fx CS latéral est le faisceau croisé"],a:"ABE",e:"A✔ B✔ E✔. C✘ c’est le latéral qui décusse au bulbe ; le ventral décusse au niveau métamérique. D✘ de dedans en dehors : cervical, thoracique, lombaire, sacré."},
+{p:10,q:"Terminaison du faisceau pyramidal :",o:["Fx CN : noyaux des nerfs crâniens somato-moteurs ipsi- et controlatéraux","Fx CS : α-motoneurones de la corne antérieure","Fx CS : neurones de la corne postérieure","Fx CN : uniquement controlatéral","Les noyaux crâniens ciblés sont somato-moteurs"],a:"ABE",e:"A✔ B✔ E✔. C✘ corne antérieure. D✘ innervation bilatérale (ipsi- et controlatérale)."},
+{p:12,q:"Force musculaire et cotation :",o:["Le déficit est surtout apparent dans les activités volontaires","Dissociation automatico-volontaire : atténuation lors du sourire spontané","Cotation 2 : mouvement possible contre la pesanteur","Cotation 3 : mouvement possible contre l’action de la pesanteur","Cotation 1 : contraction faible, insuffisante pour entraîner un déplacement"],a:"ABDE",e:"A✔ B✔ D✔ E✔. C✘ cotation 2 = mouvement possible seulement si la pesanteur est compensée."},
+{p:12,q:"Le syndrome pyramidal associe :",o:["Troubles de la commande motrice","Modifications du tonus","Anomalies des réflexes","Troubles sensitifs obligatoires","Amyotrophie précoce constante"],a:"ABC",e:"A✔ B✔ C✔ triade du cours. D✘ E✘ non inclus."},
+{p:13,q:"Manœuvres de sensibilisation :",o:["Barré : décubitus ventral, jambes fléchies à la verticale, chute progressive","Mingazzini : décubitus dorsal, cuisses à angle droit sur le bassin","Barré : réalisée en décubitus dorsal","Signe de la main creuse : écartement des doigts","Asymétrie à l’ouverture de la bouche"],a:"ABDE",e:"A✔ B✔ D✔ E✔. C✘ Barré se fait en décubitus ventral (DV), Mingazzini en DD."},
+{p:14,q:"Syncinésies :",o:["Mouvements automatiques souvent inconscients lors de mouvements volontaires","Coordination : mouvements automatiques du territoire parésié lors d’un mouvement volontaire du même côté","Globales : contraction d’un hémicorps reproduisant l’attitude hypertonique lors d’un mouvement de l’hémicorps sain","Imitation : contraction involontaire du côté hémiplégique reproduisant un mouvement du côté sain","Imitation : le côté sain reproduit le mouvement du côté hémiplégique"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ sens inversé : c’est le côté hémiplégique qui imite le côté sain."},
+{p:15,q:"Hypertonie spastique :",o:["La résistance augmente avec la vitesse de mobilisation et le membre revient à sa position initiale","Elle prédomine sur les muscles antigravitaires","Au MS : abducteurs et rotateurs externes de l’épaule","Au MI : extenseurs et adducteurs de la cuisse, extenseurs de la jambe, extenseurs et abducteurs du pied","Au MS : avant-bras et poignet fléchis, doigts en griffe sur le pouce"],a:"ABDE",e:"A✔ B✔ D✔ E✔. C✘ MS : adducteurs et rotateurs internes de l’épaule, fléchisseurs, pronateurs."},
+{p:15,q:"Attitude et marche du patient spastique (MI) :",o:["Marche fauchante","Frottement du bord externe et de la pointe du pied","Pied en varus équin","Orteils fléchis, membre en extension","Pied en valgus talus"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ le pied est en varus équin, pas en valgus talus."},
+{p:16,q:"Réflexes tendineux :",o:["Hoffman : pression rapide et forte sur la dernière phalange du médius entraînant une flexion des doigts","Hoffman : extension du gros orteil","Polycinétisme : plusieurs réponses pour une seule stimulation","Clonus : secousses sous tension constante, inépuisable (achilléen, rotulien)","Réflexe médioplantaire : percussion de la voûte du pied entraînant la flexion des orteils"],a:"ACDE",e:"A✔ C✔ D✔ E✔ (diffusion, polycinétisme, clonus, émergence). B✘ l’extension du gros orteil relève du Babinski."},
+{p:17,q:"Réflexes cutanés :",o:["Abolition des réflexes abdominaux et crémastérien","Babinski : extension lente et majestueuse du gros orteil","Souvent associé à un écartement des orteils en éventail","Tension ébauchée du fascia lata lors de la recherche du RCP","Babinski : flexion plantaire du gros orteil"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ le Babinski est une extension (flexion = réponse normale)."},
+{p:18,q:"Équivalents du Babinski et réflexes de défense :",o:["Oppenheim : percussion de la face interne de la jambe, extension du gros orteil","Gordon : pincement du tendon d’Achille, extension du gros orteil","Gordon : percussion de la face interne de la jambe","Oppenheim et Gordon sont des équivalents du signe de Babinski","Triple flexion : signe de gravité"],a:"ABDE",e:"A✔ B✔ D✔ E✔. C✘ confusion entre les deux signes."},
+{p:20,q:"Atteinte corticale, centre ovale et capsule interne :",o:["Atteinte corticale/centre ovale unilatérale : hémiplégie controlatérale non proportionnelle","Paraplégie si atteinte des deux lobules paracentraux","Capsule interne : hémiplégie totale et proportionnelle","Capsule interne : la face est épargnée","Atteinte corticale : hémiplégie homolatérale"],a:"ABC",e:"A✔ B✔ C✔. D✘ MS, MI et face atteints de façon équivalente. E✘ controlatérale."},
+{p:21,q:"Atteinte du tronc cérébral :",o:["Hémiplégie alterne : syndrome pyramidal controlatéral + paralysie périphérique d’un nerf crânien homolatérale","Weber (pédoncule) : hémiplégie croisée avec participation faciale et atteinte directe du III","Millard-Gubler (protubérance) : hémiplégie croisée respectant la face, paralysie faciale directe périphérique","Weber siège dans la protubérance","Wallenberg (bulbe) : hémi-hypoesthésie, anesthésie du territoire du V controlatéral"],a:"ABCE",e:"A✔ B✔ C✔ E✔ (selon le cours). D✘ Weber = pédoncule cérébral, Millard-Gubler = protubérance."},
+{p:22,q:"Vue antérieure du tronc cérébral :",o:["La décussation des pyramides est visible à la jonction bulbo-médullaire, près des racines ventrales de C1","L’olive est située en dehors de la pyramide","Le nerf oculomoteur (III) émerge à proximité du pédoncule cérébral","Le nerf abducens (VI) émerge au niveau du sillon bulbo-protubérantiel","Le nerf trochléaire (IV) émerge à la face ventrale du pont"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ le IV est le seul nerf crânien à émerger à la face dorsale du tronc cérébral."},
+{p:23,q:"Atteinte de la moelle épinière :",o:["Brown-Séquard : atteinte unilatérale","Atteinte directe de la mobilité volontaire et de la sensibilité tactile épicritique et profonde","Atteinte croisée de la sensibilité protopathique, thermique et douloureuse","Atteinte bilatérale : paraplégie ou tétraplégie selon le niveau, avec troubles sphinctériens souvent associés","Troubles thermo-algiques homolatéraux à la lésion"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ les troubles thermo-algiques sont controlatéraux (voie spinothalamique croisée)."},
+{p:24,q:"Conclusion :",o:["L’identification est aisée si le déficit est massif","Une parfaite maîtrise de la sémiologie est nécessaire","Il faut identifier les formes frustes et topographiques","L’objectif est de bien orienter les investigations (imagerie) et d’assurer une prise en charge précoce","La sémiologie est inutile pour les formes frustes"],a:"ABCD",e:"A✔ B✔ C✔ D✔. E✘ au contraire, elle est indispensable pour les formes frustes."}
+];
+const L="ABCDE";let score=0,done=0;
+document.getElementById("tot").textContent=Q.length;
+const app=document.getElementById("app");let lastP=0;
+Q.forEach((x,i)=>{
+ if(x.p!==lastP){const h=document.createElement("h2");h.textContent="Page "+x.p;app.appendChild(h);lastP=x.p}
+ const d=document.createElement("div");d.className="q";
+ d.innerHTML="<p>"+(i+1)+". "+x.q+"</p>"+x.o.map((t,j)=>'<label><input type="checkbox" value="'+L[j]+'"><span><b>'+L[j]+".</b> "+t+"</span></label>").join("")+'<button>Valider</button><div class="res"></div><div class="ex"></div>';
+ const b=d.querySelector("button");
+ b.onclick=()=>{
+  const ls=[...d.querySelectorAll("label")];
+  const sel=ls.filter(l=>l.firstChild.checked).map(l=>l.firstChild.value).join("");
+  ls.forEach(l=>{const v=l.firstChild.value,c=x.a.includes(v),s=l.firstChild.checked;l.firstChild.disabled=true;
+   if(s&&c)l.classList.add("ok");else if(s&&!c)l.classList.add("ko");else if(c)l.classList.add("miss")});
+  const good=sel===x.a;if(good)score++;done++;
+  d.querySelector(".res").textContent=good?"✔ Correct":"✘ Réponses attendues : "+x.a.split("").join(", ");
+  d.querySelector(".res").style.color=good?"var(--ok)":"var(--ko)";
+  const e=d.querySelector(".ex");e.textContent=x.e;e.style.display="block";b.disabled=true;
+  document.getElementById("sc").textContent=score;
+ };
+ app.appendChild(d);
+});
+</script>
+</body>
+</html>

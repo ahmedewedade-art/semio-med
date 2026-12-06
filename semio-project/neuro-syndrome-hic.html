@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Syndrome d'hypertension intracrânienne</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#17221d;--mu:#5b6b63;--ln:#d5ded9;--ac:#0d6b57;--ok:#157a43;--okb:#e1f4e8;--ko:#b3261e;--kob:#fbe4e2}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#18231f;--tx:#e7efeb;--mu:#98a9a0;--ln:#2d3d36;--ac:#4fc3a4;--ok:#5fd68c;--okb:#16352437;--ko:#ff8a80;--kob:#3d1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:system-ui,sans-serif}
+header b{font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.pg{font:600 13px system-ui,sans-serif;color:var(--ac);margin:22px 0 6px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.q h3{margin:0 0 10px;font-size:17px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer}
+.o input{margin-top:5px;accent-color:var(--ac)}
+.o .l{font:700 14px system-ui,sans-serif;min-width:18px}
+.o small{display:none;margin-top:3px;font:13px/1.4 system-ui,sans-serif;color:var(--mu)}
+.q.done .o small{display:block}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.ko{background:var(--kob);border-color:var(--ko)}
+button{font:600 14px system-ui,sans-serif;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.r{margin-left:10px;font:700 14px system-ui,sans-serif}
+.r.ok{color:var(--ok)}.r.ko{color:var(--ko)}
+#fin{text-align:center;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><b>Syndrome d'hypertension intracrânienne – QCM difficile</b><span id="sc">Score : 0 / 0</span></header>
+<main id="m"></main>
+<script>
+// Format : q(page, énoncé, [[option, justification] x5], "bonnes réponses")
+const D=[];const q=(p,t,o,a)=>D.push({p,t,o,a});
+
+q("2","Définition de l'HIC :",[
+["C'est un syndrome clinique.","Vrai."],
+["Augmentation durable de la PIC au-dessus de 15 mmHg.","Vrai."],
+["La PIC se mesure par un capteur intraventriculaire ou extradural.","Vrai."],
+["Toute élévation brève de la PIC > 15 mmHg suffit à définir l'HIC.","Faux : l'augmentation doit être durable."],
+["C'est une urgence thérapeutique.","Vrai."]],"ABCE");
+q("2","Valeurs normales de la PIC :",[
+["Adulte et grand enfant : 5-15 mmHg.","Vrai."],
+["Équivalent : 60-120 mmH2O.","Vrai."],
+["Enfant : 3-7 mmHg.","Vrai."],
+["Nourrisson : 2,4-4,2 mmHg.","Vrai."],
+["Adulte : 15-25 mmHg.","Faux : au-delà de 15 mmHg = HIC."]],"ABCD");
+q("3","Le contenant (crâne) :",[
+["Rigide et inextensible chez l'adulte.","Vrai."],
+["Os reliés par des sutures.","Vrai."],
+["Ouvert chez l'enfant jusqu'à 18 mois.","Vrai."],
+["Le trou occipital communique avec la colonne vertébrale.","Vrai."],
+["Ouvert chez l'enfant jusqu'à 18 ans.","Faux : 18 mois."]],"ABCD");
+q("3","Crâne du nouveau-né (schéma) :",[
+["Fontanelle antérieure à la jonction des sutures coronale, sagittale et métopique.","Vrai : schéma."],
+["Fontanelle postérieure près de la suture lambdoïde.","Vrai."],
+["La suture métopique est médiane, à l'avant.","Vrai."],
+["La suture lambdoïde sépare les os frontaux.","Faux : elle est postérieure."],
+["La suture sagittale est transversale, entre frontal et pariétaux.","Faux : c'est la coronale ; la sagittale est médiane."]],"ABC");
+q("4","Os du crâne et coupe coronale :",[
+["Deux couches compactes : table externe et table interne.","Vrai."],
+["Elles entourent le diploé.","Vrai."],
+["La boîte crânienne est inextensible chez l'adulte.","Vrai."],
+["Le sinus sagittal supérieur est logé dans la dure-mère, de part et d'autre de la faux.","Vrai : schéma."],
+["Le diploé est une couche compacte externe.","Faux : il est entouré par les couches compactes."]],"ABCD");
+q("4-6","Villosités arachnoïdiennes et enveloppes :",[
+["Les villosités arachnoïdiennes font saillie dans le sinus sagittal supérieur.","Vrai."],
+["De dehors en dedans : dure-mère, arachnoïde, espace sous-arachnoïdien, pie-mère.","Vrai."],
+["Des artères cheminent dans l'espace sous-arachnoïdien.","Vrai : schéma."],
+["La pie-mère est l'enveloppe la plus externe.","Faux."],
+["La substance blanche est superficielle par rapport au cortex.","Faux : le cortex est superficiel."]],"ABC");
+q("5","Faux du cerveau, tente du cervelet :",[
+["La tente du cervelet sépare l'étage sus-tentoriel de la fosse postérieure.","Vrai."],
+["La faux du cerveau est médiane, entre les hémisphères.","Vrai."],
+["Le trou occipital est situé à la base du crâne.","Vrai."],
+["La tente du cervelet sépare les deux hémisphères cérébraux.","Faux : c'est la faux."],
+["La faux du cerveau sépare cerveau et cervelet.","Faux : c'est la tente."]],"ABC");
+q("7","Le contenu :",[
+["Hémisphères cérébraux.","Vrai."],
+["Tronc cérébral et cervelet.","Vrai."],
+["LCR.","Vrai."],
+["Vaisseaux.","Vrai."],
+["Dure-mère et table interne.","Faux : ce sont des éléments du contenant."]],"ABCD");
+q("8","Liquide cérébro-spinal (LCS) : formation et volumes :",[
+["Plexus choroïdes = invaginations vasculaires de la pie-mère.","Vrai."],
+["Ventricules latéraux : 30 ml.","Vrai."],
+["Passage par les trous de Monro puis l'aqueduc de Sylvius.","Vrai."],
+["IIIe et IVe ventricules : 5 ml, via les trous de Magendie et de Luschka.","Vrai."],
+["ESA spinaux : 25 ml ; ESA péricérébraux : 75 ml.","Faux : péricérébraux et citernes 25 ml ; spinaux 75 ml."]],"ABCD");
+q("8","Volumes du LCS :",[
+["ESA péricérébraux et citernes : 25 ml.","Vrai."],
+["ESA spinaux : 75 ml.","Vrai."],
+["Ventricule latéral : 5 ml.","Faux : 30 ml."],
+["Les plexus choroïdes sont des invaginations de la dure-mère.","Faux : de la pie-mère."],
+["III et IV : 5 ml.","Vrai."]],"ABE");
+q("9","Renouvellement et résorption du LCS :",[
+["Renouvellement : 24 ml/heure.","Vrai."],
+["Soit 500 ml/jour.","Vrai."],
+["Soit 1 turn-over par jour.","Faux : 3 turn-over par jour."],
+["Résorption par les granulations de Pacchioni vers le sinus longitudinal supérieur.","Vrai."],
+["Le canal de l'épendyme prolonge le IVe ventricule.","Vrai : schéma."]],"ABDE");
+q("10","Vascularisation de l'encéphale :",[
+["Système carotidien.","Vrai."],
+["Système vertébro-basilaire.","Vrai."],
+["Hexagone de Willis.","Vrai."],
+["Artères cérébrales antérieure, moyenne et postérieure.","Vrai."],
+["Système jugulaire artériel.","Faux."]],"ABCD");
+q("11","Sinus veineux de l'encéphale :",[
+["Sinus longitudinal supérieur.","Vrai."],
+["Sinus longitudinal inférieur.","Vrai."],
+["Sinus latéraux, droit et caverneux.","Vrai."],
+["Les veines cérébrales se drainent vers sinus transverse, sigmoïde puis veine jugulaire interne.","Vrai : schéma."],
+["Le sinus caverneux est un synonyme du sinus longitudinal.","Faux."]],"ABCD");
+q("12","Loi de Monro-Kellie :",[
+["Volume cérébral 88 % + LCR 9 % + sang 3 % = constante.","Vrai."],
+["Toute augmentation d'un compartiment doit être compensée.","Vrai."],
+["Augmentation du parenchyme, du LCR ou du sang peut conduire à l'HIC.","Vrai."],
+["Le sang représente 12 % du volume.","Faux : 3 %."],
+["Le LCR est le compartiment majoritaire.","Faux : le parenchyme (88 %)."]],"ABC");
+q("13","Mécanismes compensateurs :",[
+["Modification du volume de LCR ou du volume sanguin veineux.","Vrai."],
+["Étirement du fourreau dural.","Vrai."],
+["Déformation du cerveau.","Vrai."],
+["Augmentation du volume osseux crânien.","Faux : le crâne est inextensible."],
+["Facteurs prépondérants : vitesse et volume du processus causal.","Vrai."]],"ABCE");
+q("13","HIC compensée et décompensée :",[
+["Toute augmentation met en jeu l'homéostasie.","Vrai."],
+["HIC compensée : les mécanismes compensateurs sont efficaces.","Vrai."],
+["La modification de la RVC fait partie des mécanismes compensateurs.","Vrai."],
+["Après épuisement des compensations : HIC décompensée.","Vrai."],
+["Un processus lent est aussi mal toléré qu'un processus rapide.","Faux : la vitesse est déterminante."]],"ABCD");
+q("14","Œdème cytotoxique :",[
+["Œdème intracellulaire.","Vrai."],
+["Lié à une ischémie avec production de radicaux libres.","Vrai."],
+["Désorganisation des flux ioniques et des pompes Na/K dépendantes.","Vrai."],
+["Anoxie diffuse ou localisée.","Vrai."],
+["Dû à une extravasation de protéines vers l'espace extracellulaire.","Faux : c'est l'œdème vasogénique."]],"ABCD");
+q("14","Œdème vasogénique :",[
+["Interstitiel ou extracellulaire.","Vrai."],
+["Extravasation d'eau et de protéines.","Vrai."],
+["Tumeurs : perméabilité capillaire liée aux facteurs de croissance angiogénique (VEGF).","Vrai."],
+["Méningites purulentes, hématome, traumatisme.","Vrai."],
+["Il est lié à une pompe Na/K défaillante intracellulaire.","Faux : œdème cytotoxique."]],"ABCD");
+q("15-16","Augmentation du LCR et du secteur sanguin :",[
+["LCR : excès de production.","Vrai."],
+["LCR : défaut de résorption.","Vrai."],
+["LCR : obstacle à l'écoulement.","Vrai."],
+["Sang : vasodilatation artérielle par perte de l'autorégulation.","Vrai."],
+["Sang : vasoconstriction artérielle réactionnelle.","Faux."]],"ABCD");
+q("15-16","Autres mécanismes :",[
+["Obstacle au retour veineux augmente le secteur sanguin.","Vrai."],
+["Excès de résorption du LCS donne une HIC.","Faux : c'est un défaut de résorption."],
+["Défaut de production du LCS donne une HIC.","Faux : excès."],
+["Trois mécanismes expliquent l'augmentation du LCR.","Vrai."],
+["Deux mécanismes expliquent l'augmentation du secteur sanguin.","Vrai."]],"ADE");
+q("18","Céphalées de l'HIC :",[
+["Signe constant et plus précoce.","Vrai."],
+["Localisation variable : occipitale, sus-orbitaire, diffuse.","Vrai."],
+["Broiement, éclatement du crâne, par crises de plusieurs heures sur fond douloureux.","Vrai."],
+["Matinales ou seconde moitié de la nuit.","Vrai."],
+["Calmées par la toux et les efforts.","Faux : aggravées."]],"ABCD");
+q("18","Céphalées : facteurs et évolution :",[
+["Aggravées par toux, efforts, rotation de la tête.","Vrai."],
+["Rebelles aux antalgiques usuels.","Vrai."],
+["Fréquence, durée et intensité progressivement croissantes.","Vrai."],
+["Inconstantes et tardives.","Faux : constantes et précoces."],
+["Soulagées par les antalgiques usuels.","Faux."]],"ABC");
+q("19","Vomissements de l'HIC :",[
+["Inconstants.","Vrai."],
+["Sans nausée préalable, « en fusée », en jet sans effort.","Vrai."],
+["Souvent lors d'un changement de position de la tête.","Vrai."],
+["Au paroxysme des céphalées, qu'ils peuvent calmer.","Vrai."],
+["Toujours précédés de nausées.","Faux."]],"ABCD");
+q("19","Nausées :",[
+["Non liées aux mouvements de la tête.","Vrai."],
+["Non liées aux troubles abdominaux ni à l'intensité des céphalées.","Vrai."],
+["Traduisent un malaise général.","Vrai."],
+["Peuvent remplacer les vomissements.","Vrai."],
+["Liées à un trouble digestif.","Faux."]],"ABCD");
+q("20","Troubles oculaires :",[
+["Diplopie : la plus fréquente, par compression du III ou du VI.","Vrai."],
+["Troubles pupillaires : stase pupillaire asymétrique.","Vrai."],
+["Leur absence n'exclut pas une HIC.","Vrai."],
+["Baisse d'acuité visuelle fréquente et précoce.","Faux : rare et tardive."],
+["Épisodes d'éclipse visuelle : menace de cécité définitive.","Vrai."]],"ABCE");
+q("21","Troubles de la marche et du comportement :",[
+["Marche hésitante, incertaine, lente.","Vrai."],
+["Démarche chancelante, à petits pas.","Vrai."],
+["Troubles de mémoire, d'attention, de concentration.","Vrai."],
+["Difficulté à planifier une tâche, état confusionnel, changement des habitudes.","Vrai."],
+["Démarche spastique fauchante.","Faux."]],"ABCD");
+q("22","HIC décompensée :",[
+["Liée aux déplacements de structures encéphaliques : engagements.","Vrai."],
+["Troubles de la vigilance (obnubilation, coma).","Vrai."],
+["Réactions motrices.","Vrai."],
+["Troubles neurovégétatifs.","Vrai."],
+["Signes de l'HIC compensée uniquement.","Faux."]],"ABCD");
+q("23","Types d'engagements cérébraux (coupe coronale) :",[
+["Sous la faux (gyrus cingulaire).","Vrai."],
+["Central (diencéphale).","Vrai."],
+["Temporal (uncus et hippocampe).","Vrai."],
+["Occipital (amygdale cérébelleuse).","Vrai."],
+["Frontal (lobe orbitaire).","Faux : non décrit dans le cours."]],"ABCD");
+q("24","Engagement temporal (uncus) :",[
+["Mydriase homolatérale aréactive.","Vrai."],
+["Hypertonie de décérébration.","Vrai."],
+["Hydrocéphalie.","Vrai."],
+["Coma.","Vrai."],
+["Crises toniques postérieures.","Faux : engagement cérébelleux."]],"ABCD");
+q("24","Autres engagements :",[
+["Sous-falcoriel : trouble de la vigilance et hémiplégie controlatérale.","Vrai."],
+["Central : disparition des réflexes du tronc.","Vrai."],
+["Central : coma, mydriase unilatérale aréactive, apnées au stade bulbaire.","Vrai."],
+["Cérébelleux : crises toniques postérieures, raideur de nuque, vomissements, troubles du rythme cardiaque et respiratoire.","Vrai."],
+["Sous-falcoriel : mydriase homolatérale aréactive et décérébration.","Faux : signes de l'engagement temporal."]],"ABCD");
+q("25-26","Fond d'œil :",[
+["Au début : stase papillaire (dilatation des veines du nerf optique).","Vrai."],
+["Stade plus avancé : œdème papillaire.","Vrai."],
+["Formes très évoluées : saillie et/ou hémorragies papillaires.","Vrai."],
+["Un fond d'œil normal exclut l'HIC.","Faux : il ne l'exclut pas."],
+["L'œdème papillaire peut conduire à l'atrophie optique et à la cécité.","Vrai."]],"ABCE");
+q("27","Examens complémentaires :",[
+["TDM et IRM : taille des ventricules.","Vrai."],
+["Fréquemment, la lésion causale.","Vrai."],
+["Précisent l'effet de masse et l'œdème.","Vrai."],
+["PL recommandée en première intention.","Faux : formellement contre-indiquée."],
+["La PL est contre-indiquée car elle favorise les engagements.","Vrai."]],"ABCE");
+q("28","Syndrome de Foster Kennedy :",[
+["Atrophie optique du côté de la lésion.","Vrai."],
+["Œdème papillaire du côté opposé.","Vrai."],
+["Dû à la diminution du retour veineux et à la souffrance du nerf optique.","Vrai."],
+["Œdème papillaire du même côté que la lésion.","Faux : côté opposé."],
+["Atrophie optique du côté opposé à la lésion.","Faux."]],"ABC");
+q("29","Conséquences métaboliques et réflexe de Cushing :",[
+["Disproportion entre apport d'O2 et besoins, par baisse du DSC.","Vrai."],
+["Cette disproportion entraîne des crises d'épilepsie.","Vrai."],
+["Ischémie du mésencéphale puis décharge catécholaminergique.","Vrai."],
+["Réflexe de Cushing : HTA, bradycardie, bradypnée.","Vrai."],
+["Réflexe de Cushing : hypotension et tachycardie.","Faux."]],"ABCD");
+q("30","Engagements et circulation cérébrale :",[
+["Provoqués par les gradients de pression dans l'EDCR.","Vrai."],
+["La hernie cérébrale comprime les structures de proximité.","Vrai."],
+["PPC = PAM − PIC.","Vrai."],
+["PPC = PAM + PIC.","Faux."],
+["Quand PA = PIC, la PPC s'effondre : mort cérébrale.","Vrai."]],"ABCE");
+q("31","Étiologies de l'HIC :",[
+["Tumeurs intracrâniennes.","Vrai."],
+["Causes vasculaires.","Vrai."],
+["Infections cérébrales et méningées.","Vrai."],
+["Troubles de la circulation-résorption du LCS.","Vrai."],
+["Myopathies.","Faux : non citées."]],"ABCD");
+q("31","Autres étiologies :",[
+["Traumatismes crâniens.","Vrai."],
+["Hypertension intracrânienne bénigne.","Vrai."],
+["Hypotension intracrânienne.","Faux."],
+["Neuropathies périphériques.","Faux."],
+["Hydrocéphalie par obstacle (trouble circulation du LCS).","Vrai."]],"ABE");
+q("32","Conclusion :",[
+["L'HIC est tolérée tant que les mécanismes compensateurs fonctionnent.","Vrai."],
+["La décompensation expose à l'engagement et met en jeu le pronostic vital.","Vrai."],
+["L'examen clinique est peu évocateur, contrairement à l'imagerie.","Vrai."],
+["L'examen clinique est très évocateur et l'imagerie inutile.","Faux."],
+["L'HIC est toujours bruyante d'emblée.","Faux."]],"ABC");
+
+const L="ABCDE",m=document.getElementById("m");let pts=0,n=0,last="";
+D.forEach((d,i)=>{
+ if(d.p!==last){m.insertAdjacentHTML("beforeend",`<div class="pg">Page ${d.p} du cours</div>`);last=d.p}
+ const c=document.createElement("div");c.className="q";
+ c.innerHTML=`<h3>Q${i+1}. ${d.t}</h3>`+d.o.map((o,k)=>`<label class="o"><input type="checkbox" value="${L[k]}"><span class="l">${L[k]}</span><span>${o[0]}<small></small></span></label>`).join("")+`<button>Valider</button><span class="r"></span>`;
+ c.querySelector("button").onclick=e=>{
+  const bt=e.target,bx=[...c.querySelectorAll("input")];
+  bx.forEach((x,k)=>{const good=d.a.includes(L[k]),lb=x.closest(".o");x.disabled=true;
+   lb.classList.add(good?"ok":(x.checked?"ko":"x"));
+   lb.querySelector("small").textContent=(good?"✔ Vrai – ":"✘ Faux – ")+d.o[k][1].replace(/^(Vrai|Faux)\s*:?\s*/,"")});
+  const sel=bx.filter(x=>x.checked).map(x=>x.value).join(""),r=sel===d.a;
+  c.classList.add("done");bt.disabled=true;n++;if(r)pts++;
+  const s=c.querySelector(".r");s.textContent=r?"Correct":"Réponse : "+d.a;s.className="r "+(r?"ok":"ko");
+  document.getElementById("sc").textContent=`Score : ${pts} / ${n}`;
+  if(n===D.length)document.getElementById("fin").hidden=false;
+ };
+ m.appendChild(c);
+});
+m.insertAdjacentHTML("beforeend",`<div id="fin" hidden><button class="g" onclick="location.reload()">Recommencer</button></div>`);
+</script>
+</body>
+</html>
