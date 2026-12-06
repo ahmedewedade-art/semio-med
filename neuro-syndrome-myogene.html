@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Syndrome myogène</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#17221d;--mu:#5b6b63;--ln:#d5ded9;--ac:#0d6b57;--ok:#157a43;--okb:#e1f4e8;--ko:#b3261e;--kob:#fbe4e2}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#18231f;--tx:#e7efeb;--mu:#98a9a0;--ln:#2d3d36;--ac:#4fc3a4;--ok:#5fd68c;--okb:#16352437;--ko:#ff8a80;--kob:#3d1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:system-ui,sans-serif}
+header b{font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.pg{font:600 13px system-ui,sans-serif;color:var(--ac);margin:22px 0 6px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.q h3{margin:0 0 10px;font-size:17px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer}
+.o input{margin-top:5px;accent-color:var(--ac)}
+.o .l{font:700 14px system-ui,sans-serif;min-width:18px}
+.o small{display:none;margin-top:3px;font:13px/1.4 system-ui,sans-serif;color:var(--mu)}
+.q.done .o small{display:block}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.ko{background:var(--kob);border-color:var(--ko)}
+button{font:600 14px system-ui,sans-serif;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.r{margin-left:10px;font:700 14px system-ui,sans-serif}
+.r.ok{color:var(--ok)}.r.ko{color:var(--ko)}
+#fin{text-align:center;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><b>Syndrome myogène – QCM difficile</b><span id="sc">Score : 0 / 0</span></header>
+<main id="m"></main>
+<script>
+// Format : q(page, énoncé, [[option, justification] x5], "bonnes réponses")
+const D=[];const q=(p,t,o,a)=>D.push({p,t,o,a});
+
+q("2-3","Concernant le syndrome myogène (définition, intérêt, objectifs) :",[
+["Il regroupe les manifestations d'une atteinte primitive ou secondaire non neurogène de la fibre musculaire.","Vrai : c'est la définition du cours."],
+["Il traduit une atteinte exclusive du motoneurone périphérique.","Faux : l'atteinte du motoneurone est neurogène, pas myogène."],
+["Il doit être évoqué devant une faiblesse progressive des membres, surtout proximale.","Vrai : c'est l'intérêt pratique du syndrome."],
+["Il se présente typiquement par un déficit distal d'installation brutale.","Faux : le déficit est progressif et surtout proximal."],
+["La définition exclut les atteintes musculaires secondaires.","Faux : l'atteinte peut être primitive OU secondaire."]],"AC");
+
+q("4","À propos de la diminution de la force musculaire :",[
+["C'est un signe révélateur plus ou moins tardif.","Vrai : elle apparaît souvent tardivement."],
+["Elle est toujours distale.","Faux : elle est proximale ou globale."],
+["Elle est proximale ou globale.","Vrai."],
+["Un déficit distal, rare, évoque la maladie de Steinert.","Vrai : annotation du cours (rarement distale = Steinert)."],
+["Elle est constamment le premier signe, précoce et isolé.","Faux : le signe révélateur est plus ou moins tardif."]],"ACD");
+
+q("4","Au niveau de la face, sont évocateurs :",[
+["Un visage peu expressif avec effacement des rides.","Vrai : faciès myopathique."],
+["Un déficit des orbiculaires des paupières, bon signe de début.","Vrai."],
+["Une ophtalmoplégie globale associée à un ptosis : myopathie oculaire.","Vrai."],
+["Un visage hypermimique avec rides accentuées.","Faux : il y a effacement des rides."],
+["Un ptosis isolé unilatéral, pathognomonique de la maladie de Duchenne.","Faux : aucun lien décrit ; ptosis + ophtalmoplégie évoquent la myopathie oculaire."]],"ABC");
+
+q("5","Concernant les ceintures scapulaire et pelvienne :",[
+["Chute du moignon de l'épaule et décollement des omoplates : ceinture scapulo-humérale.","Vrai."],
+["Ceinture pelvienne : hyperlordose avec bascule en arrière du bassin.","Faux : la bascule du bassin est en AVANT, thorax rejeté en arrière."],
+["Marche lente et dandinante, avec inclinaison du corps vers le membre d'appui.","Vrai : démarche myopathique."],
+["Signe du relever : appui des mains sur les genoux pour se relever.","Vrai."],
+["La marche myopathique est un steppage à pas élevés.","Faux : le steppage est de type neurogène ; ici la marche est dandinante."]],"ACD");
+
+q("6","À propos des douleurs dans le syndrome myogène :",[
+["Les crampes sont des douleurs paroxystiques touchant un ou plusieurs muscles.","Vrai."],
+["Les crampes peuvent être spontanées ou survenir à l'effort.","Vrai."],
+["Les autres myalgies ont des mécanismes variés : inflammatoires, métaboliques ou vasculaires.","Vrai."],
+["Une myalgie ne peut jamais résulter d'une lésion nerveuse ou articulaire concomitante.","Faux : elle peut être due à une lésion concomitante de ces structures."],
+["Les crampes sont par définition des douleurs permanentes, jamais paroxystiques.","Faux : elles sont paroxystiques."]],"ABC");
+
+q("7","Concernant les modifications du volume musculaire :",[
+["Habituellement : amyotrophie, surtout des muscles déficitaires.","Vrai."],
+["L'amyotrophie peut être masquée par une adipose sous-cutanée, d'où l'intérêt de la palpation.","Vrai."],
+["L'hypertrophie est fréquente et correspond à une vraie hypertrophie des fibres.","Faux : elle est rare et il s'agit d'une pseudo-hypertrophie."],
+["La pseudo-hypertrophie est due à une accumulation de tissus graisseux et conjonctifs interstitiels.","Vrai."],
+["Atrophie et hypertrophie peuvent coexister chez un même patient (maladie de Duchenne).","Vrai."]],"ABDE");
+
+q("8","Concernant les anomalies de la contraction musculaire :",[
+["La myotonie est une difficulté à la décontraction musculaire.","Vrai."],
+["Elle caractérise la maladie de Steinert (dystrophie myotonique).","Vrai."],
+["La paramyotonie est une myotonie déclenchée par le froid ou l'hyperkaliémie.","Vrai."],
+["La pseudomyotonie (lenteur de contraction et décontraction) se voit surtout dans l'hyperthyroïdie.","Faux : surtout dans l'HYPOthyroïdie."],
+["La myotonie est une difficulté à initier la contraction.","Faux : c'est la décontraction qui est lente."]],"ABC");
+
+q("9","À propos du réflexe idiomusculaire :",[
+["La percussion directe d'un muscle normal provoque une contraction en masse suivie d'une décontraction rapide.","Vrai."],
+["Son abolition est très importante pour affirmer le caractère myogène d'un déficit.","Vrai."],
+["Il est conservé dans le syndrome myogène.","Faux : il est aboli."],
+["Il est conservé dans les syndromes neurogène périphérique et pyramidal.","Vrai : point clé du diagnostic différentiel."],
+["C'est un réflexe ostéotendineux dépendant de l'arc réflexe médullaire.","Faux : c'est une réponse directe du muscle à la percussion."]],"ABD");
+
+q("9","Concernant les signes négatifs du syndrome myogène :",[
+["Ils confirment l'intégrité du système nerveux central et périphérique.","Vrai."],
+["Les ROT sont conservés tant que les muscles gardent une possibilité fonctionnelle.","Vrai."],
+["Il n'y a pas de signes sensitifs.","Vrai."],
+["Il n'y a pas de signes pyramidaux.","Vrai."],
+["Les fasciculations sont attendues et constantes.","Faux : elles caractérisent l'atteinte neurogène."]],"ABCD");
+
+q("10","Électromyogramme (EMG) : tracé et potentiels d'unités motrices (PUM) :",[
+["Il affirme le caractère myogène de l'atteinte et sa topographie.","Vrai."],
+["Le tracé est trop riche en PUM par rapport à l'effort fourni.","Vrai."],
+["Les PUM sont polyphasiques (4 phases ou plus).","Vrai."],
+["Les PUM sont de longue durée (> 10 ms) et de grande amplitude (> 5 mV).","Faux : brève durée < 3 ms, petite amplitude < 1 mV."],
+["Le tracé est pauvre en unités motrices.","Faux : c'est le tracé du syndrome neurogène."]],"ABC");
+
+q("10-11","EMG, vitesses de conduction et biopsie :",[
+["Les VCM et VCS sont normales dans le syndrome myogène.","Vrai."],
+["Les VCM sont ralenties.","Faux : elles sont normales."],
+["L'EMG oriente le diagnostic étiologique.","Vrai."],
+["Un tracé pauvre en PUM oriente vers une atteinte neurogène.","Vrai : voir diagnostic différentiel."],
+["La biopsie doit être faite sur un muscle déjà exploré par l'aiguille d'EMG.","Faux : on évite un muscle récemment piqué."]],"ACD");
+
+q("11","Examens biologiques :",[
+["On observe une augmentation des enzymes sériques d'origine musculaire.","Vrai."],
+["Sont concernées : CPK, LDH, aldolases, transaminases.","Vrai."],
+["La CPK est l'enzyme la plus spécifique.","Vrai."],
+["Les variations de la CPK ont un intérêt diagnostique et évolutif.","Vrai."],
+["Une diminution de la CPK traduit toujours une aggravation.","Faux : variation à interpréter (amélioration ou aggravation)."]],"ABCD");
+
+q("11","Biopsie musculaire :",[
+["Elle se fait sur un muscle déficitaire mais pas trop atrophique.","Vrai."],
+["Le muscle ne doit pas avoir été exploré récemment par une aiguille d'EMG.","Vrai."],
+["Le muscle le plus atrophique est choisi car le plus informatif.","Faux : trop atrophique = lésions non spécifiques."],
+["Elle affirme la nature myopathique et la distribution topographique de l'atteinte.","Vrai."],
+["Elle se pratique sur un muscle strictement normal.","Faux : le muscle doit être déficitaire."]],"ABD");
+
+q("12","Syndrome neurogène périphérique (diagnostic différentiel) :",[
+["Le réflexe idiomusculaire est conservé.","Vrai."],
+["Le déficit moteur est distal.","Vrai."],
+["Les ROT sont diminués ou abolis.","Vrai."],
+["Fasciculations et troubles sensitifs peuvent être présents.","Vrai."],
+["Les enzymes musculaires sont élevées et le tracé EMG est riche.","Faux : enzymes normales, tracé pauvre en unités motrices."]],"ABCD");
+
+q("13","Syndrome pyramidal (diagnostic différentiel) :",[
+["Le réflexe idiomusculaire est conservé.","Vrai."],
+["Il existe une amyotrophie marquée.","Faux : pas d'amyotrophie."],
+["Les ROT sont vifs, exagérés.","Vrai."],
+["Les enzymes musculaires sont normales.","Vrai."],
+["Le tracé EMG est riche, en rapport avec l'effort fourni.","Vrai."]],"ACDE");
+
+q("14","Étiologies : myopathies et maladies inflammatoires :",[
+["Duchenne, Becker et Steinert sont des myopathies/dystrophies musculaires.","Vrai."],
+["Dermatomyosite, polymyosite et sarcoïdose sont des maladies musculaires inflammatoires.","Vrai."],
+["La sarcoïdose est une cause toxique.","Faux : elle est classée parmi les maladies inflammatoires."],
+["La maladie de Steinert est la dystrophie myotonique.","Vrai."],
+["La maladie de Duchenne peut associer atrophie et pseudo-hypertrophie.","Vrai."]],"ABDE");
+
+q("14","Étiologies : causes endocriniennes et toxiques :",[
+["Hypothyroïdie et hyperthyroïdie sont des causes endocriniennes.","Vrai."],
+["Insuffisance surrénalienne et hypercorticisme sont des causes endocriniennes.","Vrai."],
+["Chloroquine et corticoïdes sont des causes toxiques.","Vrai."],
+["Les corticoïdes sont exclus des causes car ils sont thérapeutiques.","Faux : ils figurent parmi les causes toxiques."],
+["La polymyosite est une maladie endocrinienne.","Faux : c'est une maladie musculaire inflammatoire."]],"ABC");
+
+const L="ABCDE",m=document.getElementById("m");let pts=0,n=0,last="";
+D.forEach((d,i)=>{
+ if(d.p!==last){m.insertAdjacentHTML("beforeend",`<div class="pg">Page ${d.p} du cours</div>`);last=d.p}
+ const c=document.createElement("div");c.className="q";
+ c.innerHTML=`<h3>Q${i+1}. ${d.t}</h3>`+d.o.map((o,k)=>`<label class="o"><input type="checkbox" value="${L[k]}"><span class="l">${L[k]}</span><span>${o[0]}<small></small></span></label>`).join("")+`<button>Valider</button><span class="r"></span>`;
+ c.querySelector("button").onclick=e=>{
+  const bt=e.target,bx=[...c.querySelectorAll("input")];
+  bx.forEach((x,k)=>{const good=d.a.includes(L[k]),lb=x.closest(".o");x.disabled=true;
+   lb.classList.add(good?"ok":(x.checked?"ko":"x"));
+   lb.querySelector("small").textContent=(good?"✔ Vrai – ":"✘ Faux – ")+d.o[k][1].replace(/^(Vrai|Faux)\s*:?\s*/,"")});
+  const sel=bx.filter(x=>x.checked).map(x=>x.value).join(""),r=sel===d.a;
+  c.classList.add("done");bt.disabled=true;n++;if(r)pts++;
+  const s=c.querySelector(".r");s.textContent=r?"Correct":"Réponse : "+d.a;s.className="r "+(r?"ok":"ko");
+  document.getElementById("sc").textContent=`Score : ${pts} / ${n}`;
+  if(n===D.length)document.getElementById("fin").hidden=false;
+ };
+ m.appendChild(c);
+});
+m.insertAdjacentHTML("beforeend",`<div id="fin" hidden><button class="g" onclick="location.reload()">Recommencer</button></div>`);
+</script>
+</body>
+</html>

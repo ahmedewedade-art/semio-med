@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM difficile – Syndrome extrapyramidal</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2a2a;--mut:#5d6b6b;--line:#d5dcda;--acc:#1f5f5b;--ok:#1b7a43;--okb:#e3f4ea;--ko:#b3261e;--kob:#fbe7e5;--mis:#9a6a00;--misb:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#121717;--card:#1a2222;--ink:#e6eeee;--mut:#9fb0b0;--line:#2e3b3b;--acc:#6fc2bb;--ok:#6fd49b;--okb:#17301f;--ko:#ff8a80;--kob:#3a1c1a;--mis:#f2c25b;--misb:#3a2f12}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.6em 0 .2em}
+.sub{color:var(--mut);margin:0 0 12px;font-size:.95rem}
+#bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5;font-family:system-ui,sans-serif;font-size:.9rem}
+button{font:inherit;font-family:system-ui,sans-serif;cursor:pointer;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);padding:8px 14px}
+button.sec{background:transparent;color:var(--acc)}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--mis);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+.pg{font:600 .8rem system-ui,sans-serif;color:var(--acc)}
+.st{margin:.3em 0 .7em;font-weight:bold}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin:6px 0;font-family:inherit}
+.opt b{min-width:1.4em;color:var(--acc)}
+.opt.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.ko{background:var(--kob);border-color:var(--ko)}
+.opt.mis{background:var(--misb);border-color:var(--mis)}
+.tag{margin-left:auto;font:600 .75rem system-ui,sans-serif;white-space:nowrap}
+.ex{margin-top:10px;padding:10px;border-left:4px solid var(--acc);background:var(--bg);font-size:.95rem}
+.res{font:600 .9rem system-ui,sans-serif;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Syndrome extrapyramidal : QCM de haut niveau</h1>
+<p class="sub">Chaque question propose cinq items (A à E) ; une ou plusieurs réponses sont exactes. Tout le cours (diapositives 1 à 43) est couvert. Une question n’est comptée juste que si la sélection est exactement la bonne.</p>
+<div id="bar"><span id="score">Score : 0 / 0</span><span><button class="sec" id="all">Tout corriger</button> <button class="sec" id="rst">Recommencer</button></span></div>
+<div id="list"></div>
+</main>
+<script>
+var L="ABCDE",D=[];
+function Q(p,s,o,a,e){D.push({p:p,s:s,o:o,a:a,e:e})}
+
+Q("Diapos 1–4 · Définition",
+"À propos du syndrome extrapyramidal :",
+["Il regroupe les signes résultant d’un dysfonctionnement du système extrapyramidal","Il comprend le syndrome parkinsonien et les mouvements involontaires","Il associe obligatoirement un déficit moteur et un syndrome pyramidal","Le syndrome parkinsonien en est la forme la plus fréquente","La perte de la voie nigro-striée explique à elle seule tous les syndromes extrapyramidaux"],
+"ABD","C faux : il n’y a ni déficit moteur ni syndrome pyramidal. E faux : la perte nigro-striée définit le syndrome parkinsonien, pas les mouvements involontaires (chorée, ballisme, dystonie…).");
+
+Q("Diapos 5–6 · Définition et intérêt",
+"Concernant le syndrome parkinsonien :",
+["Il traduit la perte progressive de la voie dopaminergique nigro-striée","C’est la 2e cause de handicap moteur chez le sujet âgé","Environ 20 % des parkinsoniens développent une démence","C’est une affection rare du sujet jeune","Il relève d’une perte de la voie dopaminergique méso-corticale"],
+"ABC","D faux : fréquente, surtout chez le sujet âgé. E faux : la voie touchée est nigro-striée.");
+
+Q("Diapos 7–8 · Noyaux gris centraux",
+"Parmi ces propositions anatomiques, lesquelles sont exactes ?",
+["Le noyau lenticulaire = putamen + globus pallidus","Le néostriatum = noyau caudé + putamen","Le corps strié = paléostriatum + néostriatum","Le noyau sous-thalamique est une structure mésencéphalique","Le locus niger est une structure diencéphalique"],
+"ABC","D faux : le NST est diencéphalique. E faux : le locus niger (substance noire) est mésencéphalique.");
+
+Q("Diapos 9–10 · Anatomie",
+"Quelles associations sont correctes ?",
+["Striatum = putamen + noyau caudé","Paléostriatum = pallidum (GPi et GPe)","Archéostriatum = amygdale","Le noyau caudé fait partie du noyau lenticulaire","Le globus pallidus fait partie du néostriatum"],
+"ABC","D faux : le noyau lenticulaire = putamen + pallidum, le caudé en est exclu. E faux : le pallidum est le paléostriatum.");
+
+Q("Diapos 11 · Locus niger",
+"À propos du locus niger :",
+["Il sépare le mésencéphale en pied et tegmentum","Sa partie compacte (LNc) est dopaminergique et pigmentée","Sa partie réticulée (LNr) est GABAergique, comme le GPi","La LNr est dopaminergique","La LNc est glutamatergique"],
+"ABC","D et E faux : LNc = dopamine ; LNr = GABA.");
+
+Q("Diapos 12–13 · NST et vue d’ensemble",
+"À propos du noyau sous-thalamique (corps de Luys) :",
+["Il est situé dans le diencéphale","Il se trouve entre le thalamus et le locus niger","Il est glutamatergique, donc excitateur","Il est GABAergique inhibiteur","Le thalamus fait partie du noyau lenticulaire"],
+"ABC","D faux : glutamate = excitateur. E faux : le noyau lenticulaire = putamen + GPi + GPe.");
+
+Q("Diapos 14 · Neuromédiateurs",
+"Quels neuromédiateurs sont corrects ?",
+["Striatum : inhibe ses cibles par le GABA","SN réticulée : GABA","SN compacte : dopamine","Noyau sous-thalamique : glutamate","SN compacte : glutamate"],
+"ABCD","E faux : la SNc libère de la dopamine.");
+
+Q("Diapos 15 · Boucle cortico-striato-thalamo-corticale",
+"Dans cette boucle :",
+["Le striatum est la porte d’entrée des noyaux gris centraux","Les afférences cortico-striées sont excitatrices (glutamate)","Les efférences striatales sont inhibitrices (GABA)","Elles se projettent sur le GPi et la SNr","Les afférences cortico-striées sont GABAergiques"],
+"ABCD","E faux : les afférences corticales utilisent le glutamate.");
+
+Q("Diapos 16 · Voies directe et indirecte",
+"D’après le schéma d’Albin (1989) :",
+["La voie directe va du striatum au GPi/SNr, par GABA (effet −)","La voie indirecte passe par le GPe puis le NST","Le NST excite (+) le GPi/SNr par le glutamate","La SNc envoie de la dopamine vers le striatum","La voie directe stimule le GPi/SNr"],
+"ABCD","E faux : la voie directe inhibe le GPi/SNr, ce qui désinhibe le thalamus.");
+
+Q("Diapos 17–19 · Neuropathologie",
+"Lesquelles sont exactes dans la maladie de Parkinson ?",
+["Perte des neurones dopaminergiques de la substance noire","Présence de corps et neurites de Lewy","Le déficit en dopamine produit les signes moteurs (bradykinésie, hypertonie)","Dépigmentation macroscopique de la substance noire","Les signes moteurs apparaissent sans perte neuronale"],
+"ABCD","E faux : lésion et perte neuronale → dysfonction → signes cliniques.");
+
+Q("Diapos 20–21 · Sémiologie",
+"Le syndrome parkinsonien comprend :",
+["Un tremblement de repos","Une hypertonie","Une akinésie","Un diagnostic reposant principalement sur l’imagerie","Un syndrome pyramidal systématique"],
+"ABC","D faux : le diagnostic est clinique. E faux : l’absence de syndrome pyramidal est la règle.");
+
+Q("Diapos 22–23 · Tremblement de repos",
+"Le tremblement parkinsonien :",
+["Est lent et régulier, 4 à 6 cycles/s","Disparaît lors des mouvements volontaires et du sommeil","Est aggravé par les émotions et le calcul mental","Prédomine aux extrémités (« rouler une cigarette », mouvement de pédale)","Touche volontiers le cou et la tête"],
+"ABCD","E faux : il respecte le cou et la tête ; il peut toucher la bouche et le menton.");
+
+Q("Diapos 24 · Akinésie",
+"Dans l’akinésie parkinsonienne :",
+["Les gestes volontaires sont lents et rares (bradykinésie)","Le démarrage se fait avec retard","La marche se fait à petits pas","Le ballant des bras est perdu","La marche est à grands pas avec élargissement du polygone"],
+"ABCD","E faux : petits pas, pas d’élargissement du polygone décrit.");
+
+Q("Diapos 25 · Écriture et parole",
+"Quels troubles sont typiques ?",
+["Micrographie, surtout en fin de phrase","Dysarthrie monotone avec voix faible","Macrographie","Voix explosive et scandée","La micrographie traduit la bradykinésie"],
+"ABE","C faux : micrographie. D faux : la voix est faible et monotone. (Voix scandée = cérébelleux.)");
+
+Q("Diapos 26 · Hypertonie",
+"L’hypertonie extrapyramidale :",
+["Est de type plastique","Cède par à-coups (roue dentée)","S’accompagne du signe de Froment","Intéresse tous les groupes musculaires","Persiste pendant le sommeil"],
+"ABCD","E faux : elle disparaît pendant le sommeil. (Hypertonie élastique = pyramidale.)");
+
+Q("Diapos 27 · Posture",
+"La posture parkinsonienne comporte :",
+["Tête en antéflexion","Tronc penché en avant","Bras en abduction","Avant-bras en demi-flexion","Hyperextension du tronc"],
+"ABD","C faux : bras collés au corps. E faux : le tronc est fléchi.");
+
+Q("Diapos 28 · Amimie",
+"Concernant le faciès :",
+["Faciès figé (amimie)","Rareté des mouvements faciaux","Paupière supérieure rétractée","Hypermimie","Déformations des mains fréquentes"],
+"ABCE","D faux : c’est l’amimie.");
+
+Q("Diapos 29 · Signes végétatifs",
+"Parmi les signes inconstants :",
+["Hypersialorrhée","Hypersudation","Hypotension orthostatique","Hypertension orthostatique","Xérostomie constante"],
+"ABC","D et E faux : hypotension orthostatique et hypersialorrhée.");
+
+Q("Diapos 30 · Autres signes",
+"Quelles propositions sont exactes ?",
+["Réflexe naso-palpébral inépuisable","Pollakiurie nocturne","Diarrhée profuse","Réflexe naso-palpébral épuisable","Dépression, démence, hallucinations possibles"],
+"ABE","C faux : constipation. D faux : il est inépuisable.");
+
+Q("Diapos 31 · Signes négatifs",
+"Quels éléments sont des signes négatifs du syndrome parkinsonien ?",
+["Absence de déficit sensitivo-moteur","Signe de Babinski fréquent","Syndrome cérébelleux associé","Troubles oculomoteurs précoces","Une ophtalmoplégie verticale oriente vers un autre diagnostic (PSP)"],
+"AE","B, C, D faux : pas de syndrome pyramidal, cérébelleux ni trouble oculomoteur ; leur présence évoque un parkinsonisme atypique.");
+
+Q("Diapos 32 · Maladie de Parkinson",
+"Dans la maladie de Parkinson :",
+["Le diagnostic est essentiellement clinique","Elle est sensible à la L-DOPA","Elle est résistante à la L-DOPA","La Dopa-sensibilité aide à la distinguer des syndromes atypiques","C’est la forme la moins fréquente de syndrome parkinsonien"],
+"ABD","C faux. E faux : c’est la forme principale.");
+
+Q("Diapos 33 · Neuroleptiques",
+"Le syndrome parkinsonien aux neuroleptiques :",
+["Est symétrique","Peut s’associer à des dyskinésies ou une dystonie","Est Dopa-sensible","Nécessite l’arrêt des neuroleptiques","Est typiquement unilatéral et asymétrique"],
+"ABD","C faux : non Dopa-sensible. E faux : il est symétrique.");
+
+Q("Diapos 34 · Affections neurodégénératives",
+"Quelles associations sont correctes ?",
+["Atrophie multisystématisée : signes pyramidaux, cérébelleux, parkinsoniens","PSP : rigidité axiale, ophtalmoplégie de la verticalité","Dégénérescence cortico-basale : signes parkinsoniens + dystonie","PSP : ophtalmoplégie horizontale isolée","Démence à corps de Lewy : syndrome parkinsonien précoce et état confusionnel chronique"],
+"ABCE","D faux : la PSP touche la verticalité.");
+
+Q("Diapos 35 · Maladie de Wilson (1)",
+"Dans la maladie de Wilson :",
+["Il s’agit d’une intoxication au cuivre, avant 45 ans","L’anneau de Kayser-Fleischer (cornée) s’examine à la lampe à fente","L’anneau de Kayser-Fleischer siège dans le cristallin","Le syndrome parkinsonien est marqué par l’akinésie","Le début typique se situe après 60 ans"],
+"ABD","C faux : il siège dans la cornée, témoin de l’accumulation de cuivre. E faux : début avant 45 ans.");
+
+Q("Diapos 35 · Maladie de Wilson (2)",
+"Autres atteintes de la maladie de Wilson :",
+["Tremblement d’attitude ou d’action","Mouvements choréiques ou dystoniques","Hépatite aiguë ou cirrhose","Pas de trouble psychiatrique","Tremblement de repos isolé exclusif"],
+"ABC","D faux : troubles psychiatriques présents. E faux : le tremblement est d’attitude/action.");
+
+Q("Diapos 36 · Parkinsonisme vasculaire",
+"Dans l’état multi-lacunaire :",
+["Facteurs de risque cardiovasculaire","Antécédents d’AVC","Prédominance aux membres supérieurs","Éléments pseudo-bulbaires","IRM : séquelles d’AVC, leucopathie, lacunes"],
+"ABDE","C faux : prédomine aux membres inférieurs.");
+
+Q("Diapos 37 · Tremblements",
+"À propos des tremblements :",
+["Ce sont des oscillations rythmiques involontaires","Le tremblement de repos évoque Parkinson","Le tremblement d’attitude apparaît lors du maintien volontaire d’une posture","Le tremblement intentionnel est cérébelleux","Le tremblement intentionnel évoque Parkinson"],
+"ABCD","E faux.");
+
+Q("Diapos 38 · Tableau (1)",
+"Tremblement parkinsonien vs essentiel :",
+["Le tremblement essentiel est rapide (6–8 Hz)","Il est familial (autosomique dominant) dans plus de 50 % des cas","Il s’accompagne d’un réflexe naso-palpébral vif","Il peut toucher le cou et la voix (voix chevrotante)","Le tremblement parkinsonien est bilatéral symétrique d’emblée"],
+"ABD","C faux : réflexe normal dans l’essentiel, vif dans Parkinson. E faux : unilatéral et asymétrique au début.");
+
+Q("Diapos 38 · Tableau (2)",
+"Facteurs et signes associés :",
+["Parkinson : amélioré par le sommeil et le mouvement volontaire","Parkinson : aggravé par fatigue et effort intellectuel","Cérébelleux : tonus augmenté","Cérébelleux : maximal au début et à la fin du mouvement","Cérébelleux : amélioré par les benzodiazépines et bêtabloquants"],
+"ABDE","C faux : hypotonie, hypermétrie, asynergie.");
+
+Q("Diapos 39 · Myoclonies",
+"Une myoclonie est :",
+["Une contraction musculaire brève et involontaire","Un déplacement d’un segment de muscle","Une contraction prolongée avec posture anormale","Un mouvement irrégulier de courte durée du striatum","Un mouvement rotatoire de grande amplitude"],
+"AB","C = dystonie ; D = chorée ; E = hémiballisme.");
+
+Q("Diapos 40 · Dystonies",
+"À propos des dystonies :",
+["Contraction musculaire prolongée","Prise de posture anormale","Torticolis spasmodique : dystonie du cou","Crampe des écrivains : dystonie du cou","Contractions musculaires brèves"],
+"ABC","D faux : dystonie de la main. E = myoclonies.");
+
+Q("Diapos 41 · Chorée",
+"La chorée est faite de mouvements :",
+["Brusques","Rythmiques et stéréotypés","De courte durée","Avec atteinte du striatum","Avec atteinte du noyau sous-thalamique"],
+"ACD","B faux : irréguliers. E = hémiballisme.");
+
+Q("Diapos 42 · Hémiballisme",
+"L’hémiballisme :",
+["Est brusque, proximal, rapide","Est de grande amplitude, rotatoire","Résulte d’une atteinte vasculaire du noyau sous-thalamique","Résulte d’une atteinte du striatum","Est distal et de faible amplitude"],
+"ABC","D faux. E faux : il est proximal et ample.");
+
+Q("Diapos 43 · Conclusion",
+"Concernant le syndrome parkinsonien :",
+["Affection du sujet âgé","Fréquente et grave, avec handicap important","Diagnostic essentiellement paraclinique","Diagnostic essentiellement clinique","Complications éventuelles"],
+"ABDE","C faux : le diagnostic est clinique.");
+
+Q("Cas clinique (synthèse)",
+"Homme de 68 ans : tremblement de la main droite de 5 cycles/s au repos, disparaissant au mouvement, lenteur, micrographie, roue dentée, bonne réponse à la L-DOPA. Lesquelles sont exactes ?",
+["Maladie de Parkinson probable","Le signe de Froment est attendu","Le tremblement disparaît pendant le sommeil","Un syndrome pyramidal est attendu","Un tremblement intentionnel cérébelleux est probable"],
+"ABC","D faux : absence de syndrome pyramidal. E faux : tremblement de repos de 4–6 Hz.");
+
+Q("Cas clinique (synthèse)",
+"Patiente sous neuroleptiques : syndrome parkinsonien symétrique avec dyskinésies, sans réponse à la L-DOPA. Que retenir ?",
+["Syndrome parkinsonien induit par neuroleptiques","Non Dopa-sensible","Arrêt des neuroleptiques nécessaire","Maladie de Wilson d’emblée certaine","Évoque une atrophie multisystématisée avant tout"],
+"ABC","D et E faux : le contexte médicamenteux et la symétrie orientent vers les neuroleptiques.");
+
+var list=document.getElementById("list"),done={};
+function render(){
+ var h="";
+ D.forEach(function(q,i){
+  h+='<section class="q" id="q'+i+'"><div class="pg">Q'+(i+1)+' · '+q.p+'</div><div class="st">'+q.s+'</div>';
+  q.o.forEach(function(t,j){h+='<button class="opt" data-q="'+i+'" data-o="'+j+'" aria-pressed="false"><b>'+L[j]+'</b><span>'+t+'</span><span class="tag"></span></button>'});
+  h+='<button data-c="'+i+'">Corriger</button><div class="res"></div><div class="ex" hidden></div></section>';
+ });
+ list.innerHTML=h;
+}
+function sel(i){var r="";document.querySelectorAll('#q'+i+' .opt.sel').forEach(function(b){r+=L[b.dataset.o]});return r}
+function check(i){
+ var q=D[i],s=sel(i),box=document.getElementById("q"+i);
+ box.querySelectorAll(".opt").forEach(function(b){
+  var l=L[b.dataset.o],c=q.a.indexOf(l)>-1,p=s.indexOf(l)>-1,t=b.querySelector(".tag");
+  b.classList.remove("ok","ko","mis");
+  if(c&&p){b.classList.add("ok");t.textContent="Vrai · coché"}
+  else if(c){b.classList.add("mis");t.textContent="Vrai · oublié"}
+  else if(p){b.classList.add("ko");t.textContent="Faux · coché"}
+  else t.textContent="Faux";
+ });
+ var good=s===q.a;done[i]=good;
+ box.querySelector(".res").textContent=good?"Réponse exacte ("+q.a.split("").join(", ")+")":"Réponse attendue : "+q.a.split("").join(", ");
+ var e=box.querySelector(".ex");e.hidden=false;e.textContent="Justification : "+q.e;
+ upd();
+}
+function upd(){var n=0,t=0;for(var k in done){t++;if(done[k])n++}document.getElementById("score").textContent="Score : "+n+" / "+t+" corrigées (sur "+D.length+")"}
+list.addEventListener("click",function(ev){
+ var b=ev.target.closest("button");if(!b)return;
+ if(b.classList.contains("opt")){if(done[b.dataset.q]!==undefined)return;b.classList.toggle("sel");b.setAttribute("aria-pressed",b.classList.contains("sel"))}
+ else if(b.dataset.c!==undefined)check(+b.dataset.c);
+});
+document.getElementById("all").onclick=function(){D.forEach(function(_,i){if(done[i]===undefined)check(i)})};
+document.getElementById("rst").onclick=function(){done={};render();upd();window.scrollTo(0,0)};
+render();upd();
+</script>
+</body>
+</html>
