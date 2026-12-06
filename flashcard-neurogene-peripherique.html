@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcards – Syndrome neurogène périphérique</title>
+<style>
+:root{--bg:#eef3f1;--c:#fff;--t:#23332f;--m:#6b7f79;--a:#3f8f7b;--b:#d5e2dd;--w:#c0563f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#141c1a;--c:#1f2a27;--t:#e4eeea;--m:#8fa59e;--a:#5bb8a1;--b:#2f403b;--w:#e07a63}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.w{max-width:760px;margin:auto;padding:14px}h1{font-size:1.4rem;margin:.3em 0}
+button,select,input{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px 14px}
+button{cursor:pointer}button.p{background:var(--a);color:#fff;border-color:var(--a)}button.on{border-color:var(--w);color:var(--w)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.ch{text-align:left}.ch small{display:block;color:var(--m)}
+.bar{height:8px;background:var(--b);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--a);width:0;transition:width .3s}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:90px}
+.sc{perspective:1200px;margin:12px 0}.cd{position:relative;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.cd.f{transform:rotateY(180deg)}.fc{position:absolute;inset:0;background:var(--c);border:1px solid var(--b);border-radius:18px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;overflow:auto;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.bk{transform:rotateY(180deg);border-color:var(--a)}.mt{font-size:.78rem;color:var(--m);position:absolute;top:10px;left:16px;right:16px}
+.tx{font-size:1.15rem;white-space:pre-line;margin-top:18px}.lb{color:var(--a);font-weight:700;font-size:.8rem}
+.hd{display:none}.ct{text-align:center;color:var(--m)}
+</style></head><body><div class="w">
+<div id="home">
+<h1>Syndrome neurogène périphérique</h1>
+<div class="ct" style="text-align:left">Pr MOULAYE Abderrahmane – Cours DCEM1</div>
+<p><b>23</b> pages · <b id="nt"></b> flashcards · progression : <b id="pp"></b></p>
+<div class="bar"><i id="pb"></i></div>
+<div class="row"><button class="p" onclick="go(-1)">Tout réviser</button><button id="hb" onclick="goHard()"></button><button onclick="if(confirm('Réinitialiser la progression ?')){st={seen:[],hard:[]};sv();home()}">Réinitialiser</button></div>
+<h3>Chapitres</h3><div class="g" id="chs"></div></div>
+<div id="study" class="hd">
+<div class="row"><button onclick="home()">⌂ Accueil</button><select id="fs" onchange="flt()"></select><select id="fp" onchange="flt()"></select></div>
+<div class="row"><input id="q" placeholder="Rechercher une carte…" oninput="flt()" style="flex:3"><button onclick="shuf()">🔀 Mélanger</button></div>
+<div class="ct" id="cn"></div><div class="bar"><i id="sb"></i></div>
+<div class="sc"><div class="cd" id="cd" onclick="flip()"><div class="fc"><div class="mt" id="m1"></div><div class="tx" id="qt"></div></div><div class="fc bk"><div class="mt" id="m2"></div><div class="lb">RÉPONSE</div><div class="tx" id="at"></div></div></div></div>
+<div class="row"><button onclick="mv(-1)">◀ Précédent</button><button class="p" onclick="flip()" id="fb">Afficher la réponse</button><button onclick="mv(1)">Suivant ▶</button></div>
+<div class="row"><button id="hd2" onclick="hard()">☆ Marquer difficile</button><button id="ho" onclick="ho=!ho;flt()">Cartes difficiles seulement</button></div>
+</div></div>
+<script>
+var S=["Introduction","Rappel anatomique","Signes cliniques","Signes paracliniques","Diagnostic différentiel","Diagnostic topographique","Diagnostic étiologique"];
+var D=[
+[1,0,"Quel est le sujet de ce cours (Pr MOULAYE Abderrahmane, DCEM1) ?","Le syndrome neurogène périphérique (SNP)."],
+[2,0,"Définir le syndrome neurogène périphérique.","Ensemble de manifestations cliniques, biologiques, électriques et histologiques résultant d’une atteinte du neurone périphérique."],
+[2,0,"Quel est l’intérêt de savoir reconnaître un SNP ?","Le reconnaître devant un déficit moteur, surtout s’il est distal et associé à des troubles de la sensibilité."],
+[3,0,"Citer les objectifs du cours sur le SNP.","1) Décrire les signes cliniques du SNP\n2) Donner les examens complémentaires conformant le diagnostic\n3) Donner le diagnostic différentiel\n4) Décrire le syndrome de Guillain-Barré\n5) Citer les étiologies du SNP"],
+[4,1,"De quoi est constitué le système nerveux périphérique ?","De fibres nerveuses : motrices, sensitives et végétatives."],
+[4,1,"Où se situe l’origine des fibres nerveuses motrices ?","Dans la corne antérieure de la moelle."],
+[4,1,"Où se situe l’origine des fibres nerveuses sensitives ?","Dans le ganglion rachidien."],
+[4,1,"Où se situe l’origine des fibres nerveuses végétatives ?","Dans les ganglions de la chaîne sympathique et parasympathique."],
+[4,1,"De quoi est constituée la fibre nerveuse ?","D’un axone, de myéline, de cellules de Schwann et de tissu de soutien (vaisseaux et tissu conjonctif)."],
+[4,1,"Quels sont les types de lésions élémentaires des fibres nerveuses ?","Myéliniques, axonales ou myélino-axonales."],
+[5,1,"Schéma de la fibre nerveuse et ses gaines : que représente la lettre A ?","L’axone."],
+[5,1,"Schéma de la fibre nerveuse et ses gaines : que représente la lettre B ?","La gaine de myéline."],
+[5,1,"Schéma de la fibre nerveuse et ses gaines : que représente la lettre C ?","La gaine de Schwann."],
+[5,1,"Schéma de la fibre nerveuse et ses gaines : que représente la lettre D ?","L’étranglement de Ranvier."],
+[6,2,"Définir le déficit moteur.","Diminution de la force segmentaire."],
+[6,2,"Quelle échelle quantifie le déficit moteur ?","La cotation musculaire de 0 à 5."],
+[6,2,"Cotation musculaire : que signifie 0 ?","Pas de contraction."],
+[6,2,"Cotation musculaire : que signifie 1 ?","Contraction faible sans déplacement."],
+[6,2,"Cotation musculaire : que signifie 2 ?","Déplacement faible si la pesanteur est éliminée."],
+[6,2,"Cotation musculaire : que signifie 3 ?","Déplacement possible contre la pesanteur."],
+[6,2,"Cotation musculaire : que signifie 4 ?","Déplacement possible contre la résistance."],
+[6,2,"Cotation musculaire : que signifie 5 ?","Force normale."],
+[7,2,"Quelles formes topographiques peut prendre le déficit moteur du SNP ?","Paraplégie ou paraparésie, tétraplégie ou tétraparésie, à prédominance distale."],
+[7,2,"Vrai ou faux : le déficit moteur du SNP est à prédominance proximale.","Faux : il est à prédominance distale."],
+[7,2,"Définir l’hypotonie et son résultat clinique dans le SNP.","Diminution du tonus musculaire, entraînant une paralysie flasque."],
+[7,2,"Quelle est la cause de l’amyotrophie dans le SNP ?","La dénervation."],
+[7,2,"De quoi dépend l’intensité de l’amyotrophie ?","Du degré de l’atteinte nerveuse périphérique (nombre de fibres détruites)."],
+[7,2,"Comparer l’amyotrophie des atteintes démyélinisantes et axonales.","Modérée dans les atteintes démyélinisantes ; importante dans les atteintes axonales."],
+[8,2,"Que sont les crampes ?","Des contractures douloureuses."],
+[8,2,"Que sont les fasciculations ? Où les voit-on ?","Contractions musculaires parcellaires bien visibles à la surface du muscle, à jour frisant."],
+[8,2,"Quelle est la valeur sémiologique des fasciculations ?","Elles ont une grande valeur sémiologique."],
+[8,2,"Comment surviennent les fasciculations ?","Soit spontanément, soit provoquées par la percussion ou l’exposition au froid."],
+[8,2,"Que devient l’état des réflexes ostéotendineux (ROT) dans le SNP ?","Diminués (hypo-réflexie ostéo-tendineuse) ou abolis (aréflexie ostéo-tendineuse)."],
+[9,2,"Quand apparaissent les signes sensitifs subjectifs ?","Ils sont souvent les premiers à apparaître."],
+[9,2,"Quelle est l’origine des signes sensitifs subjectifs ?","Radiculaire ou tronculaire (trajet d’une racine ou d’un tronc nerveux)."],
+[9,2,"Définir les paresthésies et citer leurs formes.","Fourmillements, picotements, brûlures, engourdissements, décharges électriques."],
+[9,2,"Définir les dysesthésies.","Sensations anormales déclenchées par le tact."],
+[9,2,"Citer les signes sensitifs subjectifs.","Paresthésies, dysesthésies, douleurs."],
+[10,2,"Que sont les signes sensitifs objectifs dans le SNP ?","Discrets ou absents."],
+[10,2,"Quelles modalités de la sensibilité superficielle peuvent être atteintes ?","Tactile, thermique, algique."],
+[10,2,"Quelles anomalies de la sensibilité profonde peut-on trouver ?","Altération du sens vibratoire, du sens de position des membres, ataxie."],
+[10,2,"Citer les troubles vasomoteurs du SNP.","Œdème, cyanose."],
+[10,2,"Citer les troubles trophiques du SNP.","Peau sèche, squameuse et atrophique."],
+[10,2,"Citer les troubles des phanères du SNP.","Chutes de poils, ongles cassants."],
+[10,2,"Quels autres signes neurovégétatifs peut-on observer ?","Hypotension artérielle, impuissance, incontinence urinaire."],
+[11,3,"EMG de détection au repos : que trouve-t-on dans le SNP ?","Une activité électrique spontanée (potentiels de fibrillation)."],
+[11,3,"EMG de détection lors de la contraction : que trouve-t-on ?","Un appauvrissement du tracé en potentiels d’unités motrices (tracé pauvre)."],
+[11,3,"Quelle indication topographique l’EMG apporte-t-il ?","Atteinte radiculaire, tronculaire ou diffuse."],
+[11,3,"Que confirme l’EMG concernant le syndrome myogène ?","L’absence de signes myogènes (richesse exagérée des tracés pour un faible effort de contraction)."],
+[12,3,"VCN dans les neuropathies démyélinisantes ?","Ralentissement diffus des vitesses de conduction nerveuses motrices (VCM) et sensitives (VCS)."],
+[12,3,"VCN dans les neuropathies axonales ?","VCN normales mais baisse de l’amplitude de la réponse motrice et sensitive."],
+[12,3,"Quel examen permet l’étude du LCR et quel résultat peut-on avoir ?","Ponction lombaire ; LCR normal ou hyper-protéinorrachie."],
+[12,3,"Définir la dissociation albumino-cytologique et sa signification.","Hyper-protéinorrachie sans augmentation des cellules ; en faveur d’une atteinte inflammatoire."],
+[13,3,"Que permet la biopsie neuromusculaire ?","Elle confirme le diagnostic et le caractère de la neuropathie."],
+[13,3,"Quelles lésions la biopsie neuromusculaire peut-elle montrer ?","Démyélinisation segmentaire ou dégénérescence axonale."],
+[14,4,"Citer les déficits moteurs possibles du syndrome pyramidal.","Monoplégie, hémiplégie, paraplégie, tétraplégie."],
+[14,4,"Syndrome pyramidal : fasciculations et amyotrophie ?","Pas de fasciculations, pas d’amyotrophie."],
+[14,4,"Syndrome pyramidal : état des ROT ?","Réflexes ostéotendineux vifs, exagérés."],
+[14,4,"Syndrome pyramidal : aspect de l’EMG ?","Richesse du tracé en rapport avec l’effort fourni."],
+[15,4,"Syndrome myogène : topographie du déficit moteur ?","Proximal."],
+[15,4,"Syndrome myogène : fasciculations, amyotrophie ?","Pas de fasciculations ; présence d’une amyotrophie."],
+[15,4,"Syndrome myogène : ROT et troubles sensitifs ?","ROT normaux ; pas de troubles sensitifs."],
+[15,4,"Syndrome myogène : biologie ?","Enzymes musculaires élevées (CPK, LDH)."],
+[15,4,"Syndrome myogène : aspect de l’EMG ?","Tracé trop riche par rapport à l’effort."],
+[16,5,"Donner un exemple de syndrome monoradiculaire.","La sciatique L5 ou S1."],
+[16,5,"Quel est le signe majeur d’un syndrome monoradiculaire ?","La douleur."],
+[16,5,"Quel est le trajet de la douleur radiculaire ?","Part du rachis et irradie vers le territoire de la racine nerveuse."],
+[16,5,"Quels sont les facteurs déclenchant la douleur radiculaire ?","Manœuvres augmentant la pression du LCR (toux, éternuement) et celles étirant la racine (signe de Lasègue)."],
+[17,5,"Donner un exemple de syndrome polyradiculaire et définir la queue de cheval.","Syndrome de la queue de cheval : ensemble des racines lombaires et sacrées de L2 à S5."],
+[17,5,"Signes cliniques du syndrome de la queue de cheval ?","Douleurs polyradiculaires, paraplégie flasque, anesthésie en selle, ROT abolis, troubles sphinctériens."],
+[17,5,"Définir un syndrome tronculaire.","Atteinte isolée d’un tronc nerveux."],
+[17,5,"Signe majeur du syndrome tronculaire ?","Déficit moteur de topographie systématisée dans le territoire du nerf intéressé."],
+[17,5,"Amyotrophie dans le syndrome tronculaire ?","En rapport avec le degré de la dénervation."],
+[18,5,"Déficit sensitif et troubles sensitifs subjectifs dans le syndrome tronculaire ?","Déficit sensitif touchant toutes les modalités ; souvent paresthésies dans le territoire du nerf, rarement douleurs."],
+[18,5,"Citer les principales atteintes tronculaires.","Nerf médian au canal carpien ; nerf cubital au coude ; nerf radial dans la gouttière humérale ; nerf sciatique poplité externe (SPE) au col du péroné."],
+[19,5,"Définir les polyneuropathies (polynévrites).","Neuropathies sensitivomotrices distales symétriques."],
+[19,5,"Troubles sensitifs des polyneuropathies ?","Au début : douleurs, crampes, paresthésies. Plus tard : déficit sensitif en gants et en chaussettes touchant toutes les modalités."],
+[19,5,"Autres signes des polyneuropathies ?","Déficit moteur, amyotrophie, ROT abolis, troubles trophiques et vasomoteurs."],
+[20,5,"Définir les mononeuropathies multiples (multinévrites).","Neuropathies sensitivomotrices distales asymétriques : atteintes successives de plusieurs troncs nerveux, réparties de façon non systématisée."],
+[20,5,"Définir les polyradiculonévrites.","Atteinte globale des fibres nerveuses, au niveau des racines et des extrémités distales (atteinte proximo-distale)."],
+[20,5,"Quelle est la forme aiguë des polyradiculonévrites ?","Le syndrome de Guillain-Barré."],
+[20,5,"Décrire la présentation du syndrome de Guillain-Barré.","Déficit sensitivomoteur des 4 membres en quelques jours, proximal et distal, d’installation ascendante, précédé d’un syndrome grippal."],
+[21,5,"Extension aux nerfs crâniens dans le Guillain-Barré ?","Paralysie faciale bilatérale, atteinte des muscles oculomoteurs, atteinte de la déglutition, atteinte des muscles respiratoires."],
+[21,5,"Quel signe est un facteur de pronostic vital immédiat dans le Guillain-Barré ?","L’atteinte des muscles respiratoires (surveillance rigoureuse)."],
+[21,5,"ROT et LCR dans le Guillain-Barré ?","Tous les ROT abolis ; LCR : dissociation albumino-cytologique."],
+[21,5,"Évolution du Guillain-Barré ?","Récupération rapide dans la majorité des cas (80 %) ; complications dans 20 % des cas."],
+[21,5,"Définir la forme chronique des polyradiculonévrites.","Même symptomatologie avec une évolution plus longue."],
+[22,6,"Neuropathie liée à une carence en vitamine B1 : cause ?","L’alcool."],
+[22,6,"Neuropathie liée à une carence en vitamine B6 : cause ?","L’isoniazide (INH)."],
+[22,6,"Neuropathie liée à une carence en vitamine B12 : cause ?","L’anémie de Biermer."],
+[22,6,"Citer les étiologies de neuropathies métaboliques et gravidiques.","Neuropathie diabétique (diabète) ; neuropathie gravidique ou gravido-carentielle (grossesse)."],
+[22,6,"Citer des causes toxiques de SNP.","Métaux lourds (plomb, arsenic) ; médicaments (cisplatine, phénytoïne)."],
+[23,6,"Citer les maladies systémiques responsables de SNP.","Péri-artérite noueuse (PAN), polyarthrite rhumatoïde (PR), lupus érythémateux disséminé (LED), sarcoïdose."],
+[23,6,"Quelle maladie héréditaire est une étiologie du SNP ?","La maladie de Charcot-Marie-Tooth."]
+];
+var st={seen:[],hard:[]},ho=false,L=[],i=0,$=function(x){return document.getElementById(x)};
+try{st=JSON.parse(localStorage.getItem("snp")||"")||st}catch(e){}
+function sv(){try{localStorage.setItem("snp",JSON.stringify(st))}catch(e){}}
+function home(){$("study").className="hd";$("home").className="";var p=Math.round(st.seen.length/D.length*100);
+$("nt").textContent=D.length;$("pp").textContent=p+" %";$("pb").style.width=p+"%";$("hb").textContent="★ Cartes difficiles ("+st.hard.length+")";
+$("chs").innerHTML=S.map(function(s,k){var n=0,v=0;D.forEach(function(c,j){if(c[1]==k){n++;if(st.seen.indexOf(j)>=0)v++}});return '<button class="ch" onclick="go('+k+')">'+s+'<small>'+n+' cartes · '+v+' vues</small></button>'}).join("")}
+function go(k){ho=false;$("home").className="hd";$("study").className="";
+$("fs").innerHTML='<option value="-1">Tous les chapitres</option>'+S.map(function(s,j){return '<option value="'+j+'">'+s+'</option>'}).join("");
+var o='<option value="0">Toutes les pages</option>';for(var p=1;p<=23;p++)o+='<option value="'+p+'">Page '+p+'</option>';$("fp").innerHTML=o;
+$("fs").value=k;$("q").value="";$("fp").value=0;flt()}
+function goHard(){go(-1);ho=true;flt()}
+function flt(){var s=+$("fs").value,p=+$("fp").value,q=$("q").value.toLowerCase();
+L=[];D.forEach(function(c,j){if((s<0||c[1]==s)&&(!p||c[0]==p)&&(!ho||st.hard.indexOf(j)>=0)&&(!q||(c[2]+" "+c[3]).toLowerCase().indexOf(q)>=0))L.push(j)});
+$("ho").className=ho?"on":"";i=0;show()}
+function show(){$("cd").className="cd";$("fb").textContent="Afficher la réponse";
+if(!L.length){$("cn").textContent="Aucune carte";$("qt").textContent="Aucune carte ne correspond.";$("at").textContent="";$("m1").textContent=$("m2").textContent="";$("sb").style.width=0;return}
+var c=D[L[i]],m="Page "+c[0]+" · "+S[c[1]];$("m1").textContent=$("m2").textContent=m;$("qt").textContent=c[2];$("at").textContent=c[3];
+$("cn").textContent="Carte "+(i+1)+" / "+L.length;$("sb").style.width=((i+1)/L.length*100)+"%";
+$("hd2").textContent=st.hard.indexOf(L[i])>=0?"★ Difficile (retirer)":"☆ Marquer difficile"}
+function flip(){if(!L.length)return;var f=$("cd").className.indexOf("f")<0;$("cd").className=f?"cd f":"cd";$("fb").textContent=f?"Masquer la réponse":"Afficher la réponse";
+if(f&&st.seen.indexOf(L[i])<0){st.seen.push(L[i]);sv()}}
+function mv(d){if(!L.length)return;i=(i+d+L.length)%L.length;show()}
+function shuf(){for(var a=L.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=L[a];L[a]=L[b];L[b]=t}i=0;show()}
+function hard(){if(!L.length)return;var k=st.hard.indexOf(L[i]);if(k>=0)st.hard.splice(k,1);else st.hard.push(L[i]);sv();$("hd2").textContent=st.hard.indexOf(L[i])>=0?"★ Difficile (retirer)":"☆ Marquer difficile"}
+home();
+</script></body></html>
