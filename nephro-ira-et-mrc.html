@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM difficile – IRA et MRC</title>
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#1b2433;--b:#d5dbe8;--ok:#1f9d55;--ko:#d64545;--mi:#e0a100;--ac:#2f5fc4}
+@media(prefers-color-scheme:dark){:root{--bg:#12161f;--c:#1c2230;--t:#e8ecf5;--b:#33405a;--ac:#7ea2ff}}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding:12px;max-width:760px;margin:auto}
+h1{font-size:1.2rem;text-align:center}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:5}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:.9rem}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin:12px 0}
+.pg{font-size:.75rem;color:var(--ac);font-weight:700}
+.q{font-weight:600;margin:6px 0}
+label{display:block;padding:8px;border:1px solid var(--b);border-radius:8px;margin:6px 0;font-size:.92rem}
+label.ok{border-color:var(--ok);background:rgba(31,157,85,.15)}
+label.ko{border-color:var(--ko);background:rgba(214,69,69,.15)}
+label.mi{border-color:var(--mi);background:rgba(224,161,0,.18)}
+.ex{display:none;font-size:.85rem;margin-top:8px;padding:8px;border-left:3px solid var(--ac)}
+.res{font-weight:700;margin-top:6px}
+</style></head><body>
+<h1>QCM de niveau difficile – Sémiologie IRA / MRC (DCEM1)</h1>
+<p style="font-size:.85rem;text-align:center">Chaque question : 5 propositions (A–E), une ou plusieurs réponses exactes. Point accordé si la combinaison est exacte.</p>
+<div class="bar"><b id="sc">Score : 0 / 0</b><span><button onclick="valAll()">Tout valider</button> <button onclick="location.reload()">Recommencer</button></span></div>
+<div id="app"></div>
+<script>
+const Q=[
+{p:"2-3",q:"Objectifs et plan : parmi les compétences attendues à l'issue du module, lesquelles figurent explicitement ?",o:["Définir l'IRA et la MRC","Reconnaître les signes cliniques et biologiques de l'IRA et ses signes de gravité","Orienter une IRA : fonctionnelle, organique ou obstructive","Décrire les techniques d'hémodialyse et de greffe rénale","Décrire le syndrome urémique et les signes biologiques de l'IRC"],a:"ABCE",e:"A, B, C, E figurent dans les objectifs. D est faux : le traitement de suppléance n'est pas un objectif de ce module de sémiologie."},
+{p:"4",q:"Rappels : quelles fonctions du rein sont ENDOCRINES ?",o:["Production d'érythropoïétine","Sécrétion de rénine","Activation de la vitamine D (calcitriol)","Épuration de l'urée et de la créatinine","Équilibre du potassium"],a:"ABC",e:"EPO (globules rouges), rénine (PA), calcitriol (calcium/os) sont endocrines. D et E sont des fonctions exocrines, comme l'équilibre hydrosodé, acido-basique et phosphocalcique."},
+{p:"5",q:"Du rôle au signe : quelles associations sont exactes ?",o:["Défaut d'élimination du potassium → hyperkaliémie","Défaut de production d'EPO → anémie","Défaut d'activation de la vitamine D → hypercalcémie","Défaut d'élimination des acides → acidose métabolique (bicarbonates bas)","Défaut d'élimination de l'eau et du sel → œdèmes, HTA, OAP"],a:"ABDE",e:"C est faux : le défaut d'activation de la vitamine D et la rétention de phosphore donnent hypocalcémie et hyperphosphatémie."},
+{p:"5",q:"À propos des fonctions atteintes :",o:["L'IRA touche surtout les fonctions exocrines","L'IRC touche aussi les fonctions endocrines","Une anémie par déficit en EPO est un signe précoce typique d'IRA isolée","Une hyperkaliémie traduit un défaut de la fonction exocrine","L'IRC n'altère que les fonctions exocrines"],a:"ABD",e:"L'IRA touche surtout les fonctions exocrines ; l'IRC aussi les endocrines (EPO, vit. D), d'où l'anémie, absente en IRA pure (C faux). E est faux."},
+{p:"6-7",q:"Définition de l'IRA :",o:["Baisse brutale du DFG en heures à jours","Synonyme actuel : lésion rénale aiguë (AKI)","Par définition irréversible","Potentiellement réversible si la cause est traitée rapidement","Ne peut être retenue qu'en cas d'oligurie"],a:"ABD",e:"L'IRA est un syndrome potentiellement réversible. C est faux, et E aussi : la diurèse peut être conservée."},
+{p:"8",q:"Critères KDIGO 2012 : l'IRA est retenue devant AU MOINS UN critère parmi :",o:["Hausse de créatinine ≥ 26,5 µmol/L en 48 h","Créatinine ≥ 1,5 fois la valeur de base en 7 jours","Diurèse < 0,5 mL/kg/h pendant plus de 6 h","26,5 µmol/L équivaut à 3 mg/L","Les trois critères doivent être réunis simultanément"],a:"ABCD",e:"26,5 µmol/L = 0,3 mg/dL = 3 mg/L. E est faux : un seul critère suffit."},
+{p:"9",q:"Stades KDIGO : quelles propositions sont exactes ?",o:["Créatinine × 2 à 2,9 la valeur de base = stade 2","Créatinine ≥ 354 µmol/L (40 mg/L) = stade 3","Début de dialyse = stade 3","Anurie ≥ 12 h = stade 3","Diurèse < 0,5 mL/kg/h pendant 6 à 12 h = stade 2"],a:"ABCD",e:"E est faux : 6–12 h = stade 1 ; stade 2 = ≥ 12 h. On retient le stade le plus élevé atteint par l'un des deux critères."},
+{p:"10",q:"Diurèse au cours de l'IRA :",o:["Oligurie : < 500 mL/24 h","Anurie : < 100 mL/24 h","Une diurèse conservée élimine le diagnostic d'IRA","Diurèse conservée fréquente dans la NTA toxique et la néphrite interstitielle","Une anurie brutale doit faire rechercher un obstacle (globe vésical)"],a:"ABDE",e:"C est faux : une diurèse conservée n'élimine pas une IRA. Diurèse normale environ 1–1,5 L/24 h."},
+{p:"11",q:"Signes cliniques de l'IRA :",o:["Souvent peu spécifiques, liés à la cause et aux complications","Polypnée possible en cas d'acidose","Hypotension ou HTA possibles","Troubles du rythme par hyperkaliémie","Signes neurologiques exclusivement présents dans l'IRC"],a:"ABCD",e:"Somnolence, agitation, confusion, coma peuvent survenir en IRA : E est faux."},
+{p:"12",q:"Signes cutanés d'orientation :",o:["Livedo reticularis : emboles de cholestérol, choc","Purpura infiltré : vascularite","Purpura rhumatoïde et cryoglobulinémie sont des causes de purpura vasculaire","Livedo : marbrures violacées en mailles","Le livedo oriente vers une obstruction prostatique"],a:"ABCD",e:"E est faux : le livedo oriente vers emboles de cholestérol ou choc."},
+{p:"13",q:"Signes de gravité de l'IRA imposant l'urgence (souvent épuration extrarénale) :",o:["Hyperkaliémie > 6 mmol/L ou signes ECG","OAP résistant aux diurétiques","Acidose métabolique sévère : pH < 7,15","Encéphalopathie ou péricardite urémiques","Hyponatrémie isolée asymptomatique à 133 mmol/L"],a:"ABCD",e:"Ondes T pointues, QRS larges, troubles du rythme = signes ECG. E n'est pas un critère de gravité listé."},
+{p:"14",q:"Biologie sanguine de l'IRA :",o:["Créatinine et urée élevées","Hyperkaliémie et acidose métabolique fréquentes","Hyponatrémie possible si surcharge en eau","Calcémie normale ou basse, hyperphosphatémie","Anémie arégénérative constante"],a:"ABCD",e:"L'hémoglobine est habituellement normale (sauf hémorragie, hémolyse, MAT) : E faux."},
+{p:"15",q:"Analyse des urines dans l'IRA :",o:["Sédiment normal (« inactif ») : IRA fonctionnelle ou NTA","Hématies et cylindres hématiques : atteinte glomérulaire","Leucocytes et cylindres leucocytaires : atteinte interstitielle","Protéinurie > 1–2 g/24 h : atteinte glomérulaire","Protéinurie massive habituelle dans la NTA"],a:"ABCD",e:"Dans la NTA la protéinurie est absente ou faible (< 1 g/24 h) : E faux."},
+{p:"16",q:"Échographie rénale devant une IRA :",o:["À faire en urgence","Recherche un obstacle (dilatation des cavités, globe vésical, lithiase)","Vérifie la taille des reins","Hydronéphrose = dilatation des cavités","Des reins de taille normale avec bonne différenciation corticomédullaire orientent vers une IRC évoluée"],a:"ABCD",e:"E est faux : cet aspect est en faveur d'une IRA."},
+{p:"17",q:"Les 3 grands mécanismes de l'IRA :",o:["Fonctionnelle : rein sain mais mal perfusé","IEC et AINS peuvent la provoquer","Organique : lésion du rein (tubules, interstitium, glomérules, vaisseaux)","Obstructive : prostate, lithiase, tumeur pelvienne","Une tumeur pelvienne donne une IRA fonctionnelle"],a:"ABCD",e:"E est faux : obstacle à l'écoulement des urines = IRA obstructive."},
+{p:"18",q:"IRA fonctionnelle (vs organique/NTA) :",o:["Na urinaire < 20 mmol/L","FENa < 1 %","Urée urinaire/urée plasmatique > 10","Osmolalité urinaire > 500 mOsm/kg","Ces indices restent fiables sous diurétiques"],a:"ABCD",e:"Le rein sain retient Na et eau. En NTA : Na > 40, FENa > 2 %, U/P urée < 5, osm < 350. Indices non interprétables sous diurétiques (E faux)."},
+{p:"19",q:"Causes d'IRA fonctionnelle :",o:["Hémorragie, pertes digestives, brûlures","Cirrhose décompensée","Syndrome néphrotique (albumine < 30 g/L)","Anticalcineurines, IEC/ARA2, AINS","Pénicillines (néphrite immuno-allergique)"],a:"ABCD",e:"E est une cause interstitielle (organique)."},
+{p:"20",q:"Causes d'IRA organique :",o:["NTA : cause la plus fréquente","Toxiques : produits de contraste iodés, aminosides, myoglobine, hémoglobine","Interstitielle : pénicillines, AINS, IPP, pyélonéphrite","GN rapidement progressive : urgence","Thrombose des artères rénales : IRA obstructive"],a:"ABCD",e:"E est faux : atteinte vasculaire donc organique (comme HTA maligne, MAT, emboles de cholestérol)."},
+{p:"21",q:"IRA obstructive :",o:["Hypertrophie ou cancer de la prostate chez l'homme âgé","Lithiases bilatérales ou sur rein unique","Tumeurs pelviennes (vessie, col utérin), fibrose rétropéritonéale","Signes d'appel : globe vésical, troubles mictionnels, colique néphrétique, anurie brutale","L'échographie normale confirme le diagnostic"],a:"ABCD",e:"L'échographie confirme la dilatation des cavités : E faux."},
+{p:"22-23",q:"Définition de la MRC :",o:["Anomalie rénale ou DFG < 60 mL/min/1,73 m² pendant plus de 3 mois","Marqueurs : albuminurie, hématurie, anomalie morphologique ou histologique","L'IRC est la baisse progressive et irréversible du DFG","L'IRC touche fonctions exocrines et endocrines","MRC et IRC sont strictement synonymes"],a:"ABCD",e:"L'IRC est la forme de MRC avec baisse du DFG (E faux)."},
+{p:"24",q:"Classification KDIGO de la MRC :",o:["G3a : 45–59","G3b : 30–44","G4 : 15–29","G5 : < 15 (insuffisance rénale terminale)","A2 correspond à un RAC > 30 mg/mmol"],a:"ABCD",e:"A1 < 3 ; A2 3–30 ; A3 > 30 mg/mmol (E faux). G1 ≥ 90, G2 60–89 avec marqueur d'atteinte rénale."},
+{p:"25",q:"Révélation de l'IRC :",o:["Longtemps silencieuse","Signes souvent seulement aux stades 4–5","Découverte fortuite : créatinine élevée, protéinurie à la bandelette","Dépistage des sujets à risque : diabète, HTA, antécédents familiaux","Toujours révélée par un syndrome urémique précoce"],a:"ABCD",e:"E faux : elle est silencieuse longtemps."},
+{p:"26",q:"Syndrome urémique – signes généraux et neurologiques :",o:["Haleine urémique (odeur d'ammoniac)","Flapping tremor (astérixis)","Syndrome des jambes sans repos","Crampes, neuropathie périphérique","Somnolence nocturne et insomnie diurne"],a:"ABCD",e:"E inversé : insomnie nocturne et somnolence diurne."},
+{p:"27",q:"Syndrome urémique – autres signes :",o:["HTA très fréquente","Péricardite : douleur thoracique, frottement","Nycturie, polyurie puis oligurie","Thrombopathie : saignements ; aménorrhée, troubles de l'érection","Hypotension orthostatique constante"],a:"ABCD",e:"E n'est pas décrit : l'HTA est typique."},
+{p:"28",q:"Frottement péricardique :",o:["« Crissement de cuir neuf », rugueux, superficiel","Persiste en apnée (distingue du frottement pleural)","Variable dans le temps et selon la position","Irradie vers l'aisselle","Péricardite urémique : indication de dialyse en urgence (risque de tamponnade)"],a:"ABCE",e:"Il est sans irradiation (D faux), systolique, diastolique ou systolo-diastolique."},
+{p:"29",q:"Signes cutanés de l'IRC :",o:["Prurit souvent intense, xérose, ongles cassants","Teint pâle jaune-paille, hyperpigmentation","Ecchymoses par thrombopathie","Givre urémique : cristaux d'urée de la sueur, stade terminal","Le givre urémique est un signe précoce de MRC"],a:"ABCD",e:"E faux : stade terminal."},
+{p:"30",q:"Biologie de l'IRC :",o:["Anémie normochrome normocytaire arégénérative (déficit en EPO)","Hypocalcémie, hyperphosphatémie, PTH élevée","Hyperkaliémie > 5,5 mmol/L","Acidose métabolique (HCO₃⁻ < 22 mmol/L)","Hypernatrémie et hypo-uricémie"],a:"ABCD",e:"Hyponatrémie, hyperuricémie et dyslipidémie sont notées : E faux."},
+{p:"31",q:"Échographie dans l'IRC :",o:["Typiquement reins < 10 cm, hyperéchogènes, mal différenciés","Taille conservée ou augmentée dans le diabète","Polykystose rénale : reins volumineux","Amylose, VIH : taille normale ou augmentée","Les reins sont toujours petits en IRC"],a:"ABCD",e:"L'obstacle (hydronéphrose) fait aussi exception : E faux."},
+{p:"32",q:"Histologie de l'IRC :",o:["Biopsie rarement utile au stade évolué","Glomérules scléreux « en pain à cacheter »","Fibrose interstitielle et atrophie tubulaire","Lésions artériolaires (hyalinose)","Lésions spécifiques de l'étiologie toujours visibles"],a:"ABCD",e:"Les lésions sont non spécifiques : E faux."},
+{p:"33",q:"Étiologies de la MRC (orientation) :",o:["Néphropathie diabétique : 1re cause, diabète ancien, rétinopathie, albuminurie","Néphroangiosclérose : HTA ancienne, HVG","Sténose de l'artère rénale : HTA résistante, asymétrie des reins","Polykystose (PKRAD) : antécédents familiaux, gros reins kystiques","Pyélonéphrite chronique : protéinurie massive néphrotique"],a:"ABCD",e:"Tubulo-interstitielles : leucocyturie aseptique, protéinurie faible, reins bosselés (E faux)."},
+{p:"33",q:"Suite des étiologies :",o:["GN primitives : IgA, HSF, GEM","GN secondaires : lupus, VHB, VHC, VIH","Protéinurie > 1 g/j, hématurie, œdèmes, HTA orientent vers une GN","Obstructives : prostate, lithiases, malformations ; hydronéphrose","Alport est une cause tubulo-interstitielle"],a:"ABCD",e:"Alport est héréditaire (E faux)."},
+{p:"34",q:"IRA ou IRC ?",o:["Le meilleur argument : une créatinine antérieure","Petits reins (< 10 cm) : IRC","Anémie normochrome arégénérative : IRC","Hypocalcémie et hyperphosphatémie : IRC","Bonne tolérance clinique : IRA"],a:"ABCD",e:"E faux : installation lente = bonne tolérance = IRC. Attention aux exceptions (reins de taille conservée)."},
+{p:"35",q:"Points clés :",o:["IRA définie par créatinine et/ou diurèse (KDIGO)","Anurie : chercher un obstacle","IRA fonctionnelle : Na urinaire < 20, FENa < 1 %","MRC : anomalie rénale et/ou DFG < 60 pendant plus de 3 mois","Une diurèse conservée permet d'écarter l'IRA"],a:"ABCD",e:"E faux."},
+{p:"36-37",q:"« Trois gestes simples pour sauver deux reins » :",o:["Créatinine","Bandelette urinaire","Échographie","Biopsie rénale systématique","Scanner injecté en première intention"],a:"ABC",e:"D et E ne font pas partie des trois gestes. Dépister tôt : la MRC reste longtemps silencieuse."}
+];
+const L="ABCDE";let done=0,pts=0;
+const app=document.getElementById('app');
+Q.forEach((x,i)=>{
+ const c=document.createElement('div');c.className='card';c.id='q'+i;
+ c.innerHTML=`<div class="pg">Page ${x.p} · Q${i+1}</div><div class="q">${x.q}</div>`+
+ x.o.map((t,j)=>`<label><input type="checkbox" value="${L[j]}"> <b>${L[j]}.</b> ${t}</label>`).join('')+
+ `<button onclick="val(${i})">Valider</button><div class="res"></div><div class="ex"><b>Réponse : ${x.a.split('').join(', ')}</b><br>${x.e}</div>`;
+ app.appendChild(c);
+});
+function val(i){
+ const c=document.getElementById('q'+i);if(c.dataset.d)return;c.dataset.d=1;
+ const x=Q[i];let sel="";
+ c.querySelectorAll('label').forEach((l,j)=>{
+  const k=l.querySelector('input'),r=x.a.includes(L[j]);
+  if(k.checked)sel+=L[j];
+  l.classList.add(k.checked?(r?'ok':'ko'):(r?'mi':'x'));k.disabled=true;
+ });
+ const g=sel===x.a;done++;if(g)pts++;
+ c.querySelector('.res').textContent=g?'✔ Exact':'✘ Inexact';
+ c.querySelector('.ex').style.display='block';
+ document.getElementById('sc').textContent=`Score : ${pts} / ${done}`;
+}
+function valAll(){Q.forEach((_,i)=>val(i))}
+</script></body></html>
