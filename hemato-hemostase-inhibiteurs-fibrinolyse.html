@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QCM Hémostase – Inhibiteurs et fibrinolyse</title>
+<meta name="claude:search" content="Quiz de 30 QCM difficiles en français sur l’hémostase : antithrombine, protéines C et S, TFPI, fibrinolyse, PAI-1, TAFI. Cinq propositions A à E par question, correction détaillée et score final. Ressemble à une fiche d’entraînement d’hématologie.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--fg:#1f1f1c;--card:#fff;--bd:#d9d8d2;--ok:#1d7a46;--okb:#e3f3ea;--ko:#b3261e;--kob:#fbe7e5;--ac:#3b5bdb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--fg:#ececea;--card:#222226;--bd:#3a3a40;--ok:#6fd49a;--okb:#16301f;--ko:#ff8a80;--kob:#3a1c1a;--ac:#8fa5ff}}
+:root[data-theme="dark"]{--bg:#17171a;--fg:#ececea;--card:#222226;--bd:#3a3a40;--ok:#6fd49a;--okb:#16301f;--ko:#ff8a80;--kob:#3a1c1a;--ac:#8fa5ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:.2em 0}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.q{font-weight:600;margin:0 0 10px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+.o input{margin-top:4px;width:18px;height:18px;flex:none}
+.o b{flex:none;width:1.2em}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.ko{background:var(--kob);border-color:var(--ko)}
+.o.miss{border-style:dashed;border-color:var(--ok)}
+button{font:inherit;font-weight:600;padding:11px 18px;border-radius:8px;border:0;background:var(--ac);color:#fff;margin-top:12px;cursor:pointer}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.cor{margin-top:10px;padding:10px;border-radius:8px;background:var(--bg);font-size:.93rem}
+.nav{display:flex;gap:10px}
+.sc{font-size:1.6rem;font-weight:700;margin:.3em 0}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM Hémostase – Niveau difficile</h1>
+<div id="info" class="bar" aria-hidden="true"><i id="pb"></i></div>
+<div id="app"></div>
+</main>
+<script>
+var Q=[
+["À propos de l’antithrombine :",["C’est une serpine","Elle est synthétisée principalement par le foie","Elle inhibe principalement IIa et Xa","Elle inhibe aussi le complexe facteur tissulaire–VIIa","Sa synthèse dépend de la vitamine K"],"ABC","Elle inhibe aussi IXa, XIa, XIIa. Le complexe FT–VIIa est la cible du TFPI. L’antithrombine n’est pas vitamine K dépendante (contrairement aux protéines C et S)."],
+["À propos des héparines et du fondaparinux :",["L’HNF potentialise l’antithrombine (IIa et Xa)","L’HBPM inhibe Xa plus que IIa","Le fondaparinux potentialise l’antithrombine sur Xa de façon sélective","Le fondaparinux inhibe directement la thrombine","L’HBPM agit indépendamment de l’antithrombine"],"ABC","Tous ces médicaments passent par l’antithrombine. Le fondaparinux est un anti-Xa indirect sélectif."],
+["Déficit constitutionnel en antithrombine :",["Type I : activité et antigène diminués","Type II : activité diminuée, antigène habituellement normal","Il expose à une thrombophilie veineuse","Type I : antigène normal","Type II : antigène effondré"],"ABC","Type I = déficit quantitatif ; type II = déficit qualitatif (antigène habituellement normal)."],
+["Causes de déficit acquis en antithrombine :",["Insuffisance hépatique","Syndrome néphrotique","Consommation lors d’une CIVD","Héparinothérapie","Traitement par antivitamines K"],"ABCD","Les AVK abaissent les facteurs vitamine K dépendants (II, VII, IX, X, protéines C et S), pas l’antithrombine, qui n’en dépend pas."],
+["Exploration de l’antithrombine :",["Méthode fonctionnelle chromogénique","Elle mesure l’activité résiduelle de Xa ou IIa","Valeurs usuelles souvent autour de 80–120 %","Le dosage antigénique complète le bilan si l’activité est réduite","Aucun médicament n’interfère avec le dosage"],"ABCD","Il faut contrôler le contexte aigu et les interférences médicamenteuses, et confirmer à distance."],
+["À propos de la protéine C :",["Elle est vitamine K dépendante","Elle circule sous forme inactive","Elle est activée par le complexe thrombine–thrombomoduline","Ses cibles sont IIa et Xa","Son cofacteur est la protéine S libre"],"ABCE","La protéine C activée cible Va et VIIIa, pas IIa ni Xa."],
+["À propos de la protéine S :",["Elle est vitamine K dépendante","Sa fraction libre est cofacteur de la protéine C activée","La grossesse diminue notamment la protéine S libre","Elle active elle-même la protéine C","Sa synthèse est indépendante du foie"],"ABC","La protéine S n’active pas la protéine C : elle est cofacteur de la protéine C activée."],
+["La thrombomoduline :",["Est portée par l’endothélium","Modifie la fonction de la thrombine, qui devient anticoagulante","Permet l’activation du TAFI par la thrombine","Inhibe directement Xa","Permet l’activation de la protéine C par la thrombine"],"ABCE","Le complexe thrombine–thrombomoduline active la protéine C et le TAFI. Il n’inhibe pas Xa."],
+["Déficits en protéine C ou S :",["Thromboses veineuses profondes et embolies pulmonaires","Les formes bialléliques sévères donnent un purpura fulminans néonatal","Les antivitamines K diminuent leur activité","L’insuffisance hépatique peut les diminuer","Ils provoquent exclusivement des thromboses artérielles"],"ABCD","Le phénotype est surtout veineux."],
+["Facteur V Leiden :",["Il entraîne une résistance à la protéine C activée","Le facteur Va persiste plus longtemps","Le facteur V est partiellement résistant au clivage","C’est un déficit en protéine C","Il diminue la génération de thrombine"],"ABC","La persistance de Va favorise la génération de thrombine."],
+["Inhibiteur de la voie du facteur tissulaire (TFPI) :",["Il inhibe le facteur Xa","Il inhibe le complexe facteur tissulaire–VIIa","Il limite l’initiation de la coagulation","Son dosage fait partie du bilan courant","Sa cible principale est la thrombine"],"ABC","Son dosage n’est pas du bilan courant."],
+["Associations inhibiteur – cible correctes :",["Antithrombine – IIa et Xa","Protéines C et S – Va et VIIIa","TFPI – Xa et complexe FT–VIIa","Protéines C et S – IXa","Antithrombine – Va"],"ABC","Les protéines C/S freinent l’amplification (Va, VIIIa) ; le TFPI freine l’initiation."],
+["Acteurs de la fibrinolyse :",["Le tPA active surtout le plasminogène sur la fibrine","L’urokinase active aussi le plasminogène","La plasmine est le précurseur inactif du plasminogène","Les D-dimères sont des fragments de fibrine réticulée","La plasmine dégrade la fibrine"],"ABDE","C’est l’inverse : le plasminogène est le précurseur inactif de la plasmine."],
+["D-dimères :",["Ils proviennent de fibrine réticulée","La réticulation fait intervenir le facteur XIIIa","Ils proviennent de la dégradation du fibrinogène seul","Ils témoignent d’une formation puis d’une dégradation de fibrine","Leur élévation est spécifique de la thrombose"],"ABD","Pas de D-dimères sans fibrine réticulée, mais leur élévation n’est pas spécifique (chirurgie, cancer, grossesse, infection…)."],
+["Séquence fibrinogène → D-dimères :",["La thrombine transforme le fibrinogène en fibrine","Le facteur XIIIa stabilise la fibrine","La plasmine dégrade la fibrine réticulée","La plasmine transforme directement le fibrinogène en D-dimères","Le facteur XIIIa dégrade la fibrine"],"ABC","La plasmine produit les D-dimères à partir de la fibrine réticulée."],
+["Alpha-2-antiplasmine :",["Principal inhibiteur de la plasmine libre","Incorporée à la fibrine par le facteur XIII activé","Son déficit expose à des saignements retardés","Son déficit peut s’accompagner de tests classiques normaux","Elle inhibe le tPA"],"ABCD","Elle inhibe la plasmine, pas le tPA (rôle du PAI-1)."],
+["PAI-1 :",["Produit notamment par l’endothélium et les adipocytes","Présent dans les plaquettes","Inhibe le tPA et l’urokinase","Un déficit sévère donne une tendance hémorragique","Un excès d’activité entraîne une hyperfibrinolyse"],"ABCD","Un excès de PAI-1 entraîne une hypofibrinolyse."],
+["TAFI (inhibiteur de la fibrinolyse activable par la thrombine) :",["Proenzyme principalement hépatique","Activé notamment par le complexe thrombine–thrombomoduline","Retire des lysines terminales de la fibrine partiellement dégradée","Réduit la fixation du plasminogène","Augmente la fibrinolyse"],"ABCD","Il freine la fibrinolyse."],
+["Inhibiteurs de la fibrinolyse – associations correctes :",["Alpha-2-antiplasmine – plasmine","PAI-1 – tPA et urokinase","TAFI activé – lysines de la fibrine","Alpha-2-macroglobuline – plasmine (inhibition secondaire)","PAI-1 – plasmine directement"],"ABCD","Le PAI-1 agit sur les activateurs, pas sur la plasmine."],
+["Équilibre hémostatique :",["Thrombose si la formation de fibrine domine","Hémorragie si la formation est insuffisante","Hémorragie si la lyse est excessive","L’anticoagulation naturelle limite la génération de thrombine","La fibrinolyse est une dissolution non contrôlée"],"ABCD","La fibrinolyse est une dissolution contrôlée de la fibrine."],
+["Femme enceinte de 20 SA, TVP, protéine S libre à 38 % :",["La grossesse diminue la protéine S libre","Le diagnostic de déficit constitutionnel ne peut être affirmé sur ce seul dosage","Une confirmation à distance est pertinente","Ce dosage affirme à lui seul un déficit constitutionnel","Une protéine S basse traduit un déficit en inhibiteur de la fibrinolyse"],"ABC","Le contexte physiologique ou acquis doit être exclu avant de conclure."],
+["Patient sous héparine, antithrombine à 60 % :",["L’héparinothérapie peut diminuer l’antithrombine","Le dosage est chromogénique","Il faut tenir compte du contexte aigu et des interférences","On conclut à un déficit constitutionnel de type I","Une confirmation à distance est utile"],"ABCE","Le résultat obtenu sous héparine en contexte aigu ne permet pas de conclure à un déficit constitutionnel."],
+["Insuffisance hépatique :",["Antithrombine diminuée","Protéine C diminuée","Protéine S diminuée","Apparition d’un facteur V Leiden","PAI-1 produit exclusivement par le foie"],"ABC","Le facteur V Leiden est une mutation constitutionnelle. Le PAI-1 vient surtout de l’endothélium et des adipocytes."],
+["Le tPA :",["Active le plasminogène surtout au contact de la fibrine","La fibrine favorise l’activation locale du plasminogène","Il inhibe la plasmine","Il est inhibé par le PAI-1","Il est inhibé par l’alpha-2-antiplasmine"],"ABD","Le tPA est inhibé par le PAI-1 ; l’alpha-2-antiplasmine inhibe la plasmine."],
+["Inhibiteurs pathologiques de la coagulation :",["Des anticorps spécifiques d’un facteur existent (anti-VIII par ex.)","L’anticoagulant lupique en fait partie","L’anticoagulant lupique est surtout hémorragique","L’anticoagulant lupique allonge certains tests in vitro tout en prédisposant à la thrombose","Un anti-VIII expose à un risque hémorragique"],"ABDE","Paradoxe de l’anticoagulant lupique : test allongé in vitro, risque thrombotique."],
+["Mécanisme de l’antithrombine :",["Elle forme un complexe stable avec IIa ou Xa","L’héparine accélère fortement son action","L’effet final est moins de thrombine et de fibrine","L’héparine est indispensable à toute action de l’antithrombine","Elle inhibe le facteur XIIIa"],"ABC","L’antithrombine agit seule, mais lentement ; l’héparine l’accélère."],
+["Vitamine K :",["La protéine C en dépend","La protéine S en dépend","L’antithrombine en dépend","Une carence diminue protéines C et S","Les AVK peuvent créer un déséquilibre pro-thrombotique initial"],"ABDE","La protéine C a une demi-vie courte et chute avant les facteurs procoagulants."],
+["Rôles de la thrombine :",["Convertit le fibrinogène en fibrine","Active le facteur XIII","Avec la thrombomoduline, active la protéine C","Avec la thrombomoduline, active le TAFI","Sans thrombomoduline, inhibe la protéine C"],"ABCD","La thrombine est pro- ou anticoagulante selon qu’elle est liée ou non à la thrombomoduline."],
+["Fibrine, plasmine et inhibiteurs :",["La fibrine favorise l’activation locale du plasminogène","L’alpha-2-antiplasmine incorporée protège le caillot","Le TAFI activé réduit la lyse","Un excès de PAI-1 favorise l’hypofibrinolyse","La plasmine libre échappe à l’alpha-2-antiplasmine"],"ABCD","La plasmine libre est neutralisée par l’alpha-2-antiplasmine."],
+["Déficit en antithrombine de type II :",["Activité diminuée","Antigène habituellement normal","Un dosage antigénique seul peut le manquer","Le dosage chromogénique permet de le détecter","Il résulte d’une synthèse hépatique diminuée"],"ABCD","Type II = anomalie qualitative de la molécule, non quantitative."]
+];
+var i=0,sc=0,done=false,res=[],app=document.getElementById('app'),pb=document.getElementById('pb'),L="ABCDE";
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function show(){
+ app.textContent='';pb.style.width=(i/Q.length*100)+'%';
+ if(i>=Q.length){
+  var c=el('div','card');c.appendChild(el('p','q','Terminé'));
+  c.appendChild(el('div','sc',sc+' / '+Q.length+' réponses exactes'));
+  c.appendChild(el('p','', 'Une question est comptée juste uniquement si toutes les propositions justes (et aucune fausse) sont cochées.'));
+  var b=el('button','','Recommencer');b.onclick=function(){i=0;sc=0;show()};c.appendChild(b);app.appendChild(c);return}
+ var q=Q[i],c=el('div','card');done=false;
+ c.appendChild(el('p','', 'Question '+(i+1)+' / '+Q.length));
+ c.appendChild(el('p','q',q[0]));
+ var rows=[];
+ for(var k=0;k<5;k++){(function(k){
+  var lab=el('label','o'),cb=el('input');cb.type='checkbox';
+  lab.appendChild(cb);lab.appendChild(el('b','',L[k]));lab.appendChild(el('span','',q[1][k]));
+  c.appendChild(lab);rows.push([lab,cb])})(k)}
+ var box=el('div'),btn=el('button','','Valider');
+ btn.onclick=function(){
+  if(!done){
+   done=true;var ok=true;
+   rows.forEach(function(r,k){
+    var good=q[2].indexOf(L[k])>-1,sel=r[1].checked;r[1].disabled=true;
+    if(sel&&good)r[0].classList.add('ok');
+    else if(sel&&!good){r[0].classList.add('ko');ok=false}
+    else if(!sel&&good){r[0].classList.add('miss');ok=false}});
+   if(ok)sc++;
+   var d=el('div','cor');d.appendChild(el('b','',(ok?'Juste. ':'Faux. ')+'Réponse : '+q[2].split('').join(', ')+'. '));
+   d.appendChild(el('span','',q[3]));box.appendChild(d);
+   btn.textContent=i<Q.length-1?'Question suivante':'Voir le score'}
+  else{i++;show();window.scrollTo(0,0)}};
+ c.appendChild(box);c.appendChild(btn);app.appendChild(c)}
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – La coagulation plasmatique</title>
+<style>
+:root{--bg:#f6f3f1;--card:#fff;--ink:#231a1c;--mute:#6b5f62;--line:#e0d6d4;--red:#9b1c31;--ok:#1e7a4c;--okbg:#e4f3ea;--ko:#b3261e;--kobg:#fbe7e5;--sel:#f3dfe2}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1416;--card:#251d20;--ink:#f1e8ea;--mute:#b3a4a8;--line:#3d3135;--red:#e0566d;--ok:#6fd1a0;--okbg:#17332a;--ko:#ff8a80;--kobg:#3a1d1b;--sel:#43252b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+header{padding:28px 18px 10px;max-width:760px;margin:auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;color:var(--mute);font-family:system-ui,sans-serif;font-size:.9rem}
+#bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 18px;z-index:5;font-family:system-ui,sans-serif;font-size:.9rem}
+#bar div{max-width:760px;margin:auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#prog{height:4px;background:var(--line);max-width:760px;margin:8px auto 0;border-radius:2px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+main{max-width:760px;margin:auto;padding:12px 18px 60px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.q h2{font-size:1.02rem;margin:0 0 4px;line-height:1.4}
+.q small{display:block;color:var(--mute);font-family:system-ui,sans-serif;margin-bottom:10px}
+label{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;font-size:.97rem}
+label:has(input:checked){background:var(--sel);border-color:var(--red)}
+label b{min-width:1.3em;color:var(--red)}
+input{accent-color:var(--red);margin-top:5px}
+label.good{background:var(--okbg);border-color:var(--ok)}
+label.bad{background:var(--kobg);border-color:var(--ko)}
+label.miss{border-style:dashed;border-color:var(--ok)}
+button{font:600 .95rem system-ui,sans-serif;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.alt{background:transparent;color:var(--red);border:1px solid var(--red)}
+.exp{display:none;margin-top:12px;padding:12px;border-left:4px solid var(--red);background:var(--bg);font-size:.93rem}
+.exp strong{font-family:system-ui,sans-serif}
+.res{font-family:system-ui,sans-serif;font-weight:700;margin-bottom:6px}
+#final{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:20px}
+#final h2{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+<h1>La coagulation plasmatique</h1>
+<p>35 QCM difficiles · 5 propositions (A à E) · une ou plusieurs réponses exactes · correction justifiée</p>
+</header>
+<div id="bar"><div><span id="done">0 / 35 validées</span><span id="score">Score : 0</span></div><div id="prog"><i></i></div></div>
+<main id="quiz"></main>
+<main><div id="final"></div></main>
+
+<script>
+/* Chaque question : [énoncé, [A,B,C,D,E], "lettres exactes", "correction justifiée"] */
+const Q=[
+["Parmi les cellules suivantes, lesquelles peuvent exprimer le facteur tissulaire (FT) ?",
+["Les cellules endothéliales saines au repos","Les fibroblastes de la capsule entourant les organes","Les cellules du système nerveux central","Les cellules placentaires","Les hépatocytes"],"BCD",
+"B, C, D vrais : le FT est exprimé par les cellules des couches externes de la peau, les fibroblastes des capsules d'organes, le SNC, le placenta et les cellules endothéliales LÉSÉES. A faux : l'endothélium sain n'est pas en contact avec le FT (c'est ce qui évite l'activation permanente). E faux : le foie synthétise les facteurs, il n'est pas cité comme source de FT."],
+["Parmi les protéines suivantes, lesquelles nécessitent la vitamine K pour leur synthèse hépatique complète ?",
+["Facteur II","Facteur V","Facteur VIII","Facteur IX","Protéine S"],"ADE",
+"A, D, E vrais : II, VII, IX, X (activateurs) et les inhibiteurs protéine C et protéine S sont vitamine K-dépendants. B et C faux : V et VIII sont des cofacteurs non vitamine K-dépendants."],
+["Quels facteurs sont des COFACTEURS accélérateurs d'activité enzymatique ?",
+["Facteur V","Facteur VII","Facteur VIII","Facteur IX","Facteur XIII"],"AC",
+"A et C vrais : V (cofacteur de Xa) et VIII (cofacteur de IXa). B et D faux : VII et IX sont des précurseurs de sérine protéases. E faux : XIII est un précurseur d'enzyme à activité transglutaminase."],
+["À propos de la vitamine K :",
+["Les 2/3 sont apportés par l'alimentation","Le 1/3 restant est synthétisé par la flore intestinale saprophyte","Elle est absorbée au niveau de l'estomac","Son absorption nécessite des sels biliaires","Son absorption est indépendante de la bile"],"ABD",
+"A, B, D vrais : 2/3 alimentaires, 1/3 flore, absorption dans l'intestin grêle en présence de sels biliaires. C faux : grêle, pas estomac. E faux : sans sels biliaires (ictère par rétention), l'absorption chute."],
+["Parmi les situations suivantes, lesquelles sont des causes de carence en vitamine K ?",
+["Résection du grêle","Ictère par rétention","Antibiothérapie prolongée","Hémophilie A","Nouveau-né"],"ABCE",
+"A (défaut d'absorption), B (pas de sels biliaires), C (destruction de la flore, baisse de synthèse endogène), E (défaut d'apport/stock faible) vrais. D faux : l'hémophilie A est un déficit génétique en FVIII, sans rapport avec la vitamine K."],
+["Concernant le rôle de la vitamine K dans l'hépatocyte :",
+["Elle agit au stade précoce, avant la traduction ribosomale","Elle doit être réduite pour être active","Elle intervient dans la gamma-carboxylation des acides glutamiques","Les résidus Gla permettent la liaison aux phospholipides anioniques via le calcium","La forme quinone est la forme active"],"BCD",
+"B, C, D vrais. A faux : intervention au stade terminal POST-ribosomal. E faux : la quinone est la forme inactive ; la forme réduite est la forme active (cycle de la vitamine K)."],
+["À propos des domaines Gla :",
+["Ils permettent la fixation des zymogènes aux phospholipides par un pont calcique","Ils regroupent enzymes, cofacteurs et substrats à la surface des phospholipides","Ils ralentissent la cinétique des réactions pour éviter l'emballement","Les facteurs non carboxylés restent pleinement fonctionnels","Ils permettent une accélération des cinétiques enzymatiques (protéolyse limitée)"],"ABE",
+"A, B, E vrais (la concentration locale accélère les réactions). C faux : ils ACCÉLÈRENT. D faux : sans carboxylation (carence en vit K ou AVK), la liaison calcique est impossible, donc l'activation et l'activité enzymatique sont abolies."],
+["Le complexe FT/VIIa active préférentiellement :",
+["Le facteur X fixé aux phospholipides","Le facteur IX fixé aux phospholipides","Le facteur VIII","Le facteur V","Le facteur XI"],"AB",
+"A et B vrais : FT/VIIa active X (→ Xa) et aussi IX (→ IXa). C et D faux : VIII et V sont activés par les traces de thrombine. E faux : XI est activé par la thrombine."],
+["Quels éléments constituent le complexe PROTHROMBINASE ?",
+["Facteur Xa","Facteur Va","Facteur IXa","Facteur VIIIa","Phospholipides et calcium"],"ABE",
+"Prothrombinase = Xa + cofacteur Va sur phospholipides anioniques avec Ca++ ; elle active la prothrombine en thrombine. C et D appartiennent à la dixase."],
+["À propos de la DIXASE :",
+["Elle comprend le facteur IXa","Elle comprend le facteur VIIIa comme cofacteur","Elle active le facteur X","Elle active directement la prothrombine","Elle contient le facteur tissulaire"],"ABC",
+"A, B, C vrais : IXa + VIIIa + PL + Ca++ activent X, renforçant le complexe FT/VIIa. D faux : c'est le rôle de la prothrombinase. E faux : le FT appartient au complexe FT/VIIa."],
+["Parmi ces éléments, lesquels sont activés par la thrombine ?",
+["Facteur XI","Facteur XIII","Protéine C","Facteur VII","Facteur IX"],"ABC",
+"A, B, C vrais (la thrombine active aussi V, VIII et les plaquettes). D faux : VII est activé au contact du FT. E faux : IX est activé par FT/VIIa et par XIa, pas directement par la thrombine."],
+["À propos de la voie des facteurs contacts :",
+["Elle fait intervenir XII, kininogène de haut poids moléculaire et prékallicréine","C'est la voie prédominante d'activation in vivo","Un déficit en facteur XII entraîne un syndrome hémorragique sévère","C'est une voie d'amplification","Elle est explorée in vitro par le TCA"],"ADE",
+"A, D, E vrais. B faux : la voie prédominante est FT/VIIa. C faux : un déficit de cette voie ne fait pas saigner (déficit en XII non hémorragique). Le TCA utilise un activateur des facteurs contacts (kaolin, silice)."],
+["À propos de la fibrinoformation :",
+["Le fibrinogène est un dimère symétrique de six chaînes","La thrombine détache les fibrinopeptides A et B","Les monomères de fibrine polymérisent spontanément","Le réseau de polymères initial est stable","Le fibrinogène a une concentration usuelle de 2 à 4 g/L"],"ABCE",
+"A, B, C, E vrais. D faux : le réseau initial est instable ; il est stabilisé par des liaisons covalentes créées par le FXIIIa."],
+["Concernant le facteur XIII :",
+["C'est une sérine protéase","C'est un précurseur d'enzyme à activité transglutaminase","Il est activé par la thrombine","Il stabilise le réseau de fibrine par des liaisons covalentes","Il est exploré par le temps de thrombine"],"BCD",
+"B, C, D vrais. A faux : les facteurs II, VII, IX, X, XI, XII sont des sérine protéases. E faux : le TT explore la fibrinoformation À L'EXCEPTION du FXIII (aussi non exploré par TQ et TCA)."],
+["Conditions correctes du prélèvement pour l'hémostase :",
+["Garrot peu serré, enlevé dès que le sang coule","Prélèvement possible sur un cathéter","Le premier tube prélevé ne doit pas servir à l'hémostase","Anticoagulant : citrate de sodium, 1 volume pour 9 volumes de sang","Délai prélèvement–analyse ≤ 3 heures"],"ACDE",
+"A, C, D, E vrais. B faux : ponction franche directement à l'aiguille, sans seringue ni cathéter (risque d'activation ou de contamination par un anticoagulant)."],
+["Le temps de Quick (TQ) mesure le temps de coagulation à 37 °C d'un plasma citraté pauvre en plaquettes après addition de :",
+["Facteur tissulaire (thromboplastine)","Calcium","Céphaline","Kaolin","Thrombine"],"AB",
+"TQ = thromboplastine calcique (FT + Ca++). C et D (céphaline, activateur des facteurs contacts) sont les réactifs du TCA. E est le réactif du temps de thrombine."],
+["Le TQ explore globalement l'activité des facteurs :",
+["VII","X","V","II","IX"],"ABCD",
+"Le TQ explore VII, X, V et II (voie du FT). IX (comme VIII, XI, XII) est exploré par le TCA, pas par le TQ."],
+["Le TQ n'explore PAS :",
+["Le facteur XIII","Les plaquettes","Le facteur VIII","Le facteur VII","Le facteur V"],"ABC",
+"Le TQ n'explore pas les plaquettes ni XIII, XII, XI, IX, VIII. D et E faux : VII et V sont explorés."],
+["À propos du TQ et de son interprétation :",
+["Il est sensible aux AVK","Il est sensible à l'héparine aux doses thérapeutiques","L'INR sert à la surveillance des AVK","Les valeurs normales sont de 70 à 100 %","Il est pathologique si le rapport patient/témoin est supérieur à 1,2"],"ACD",
+"A, C, D vrais. B faux : le réactif contient un inhibiteur de l'héparine. E faux : le rapport > 1,2 est le critère du TCA ; le TQ s'exprime en secondes, % ou INR."],
+["À propos du TCA :",
+["Il explore XII, XI, IX, VIII, X, V et II","Il explore le facteur VII","Il utilise un activateur des facteurs contacts (kaolin, silice)","Il est sensible à l'héparine non fractionnée","Il explore les plaquettes"],"ACD",
+"A, C, D vrais (le TCA surveille l'héparine non fractionnée). B et E faux : le TCA n'explore ni VII ni les plaquettes."],
+["Un patient présente un TCA de 42 s (témoin 32 s), un TQ à 90 % et un TT normal. Que retenez-vous ?",
+["Le TCA est allongé","Il s'agit d'un déficit isolé en facteur VII","Il faut doser séparément XII, XI, IX et VIII","Il faut rechercher un anticoagulant circulant","Un déficit en facteur II est le plus probable"],"ACD",
+"Rapport = 42/32 = 1,31 > 1,2 : TCA allongé (A). Allongement isolé du TCA : dosage des XII, XI, IX, VIII et recherche d'un ACC (C, D). B faux : un déficit en VII allonge le TQ, pas le TCA. E faux : un déficit en II allongerait aussi le TQ."],
+["Le temps de thrombine (TT) :",
+["Explore la fibrinoformation sauf le FXIII","S'allonge si le fibrinogène est bas ou élevé","Est sensible à l'héparine et à l'hirudine","Est insensible aux dysfibrinogénémies","Doit être réalisé si TQ et TCA sont simultanément allongés"],"ABCE",
+"A, B, C, E vrais. D faux : le TT est sensible aux anomalies qualitatives du fibrinogène (dysfibrinogénémies)."],
+["Le TT témoin est de 18 s. Quels temps du patient sont pathologiques (critère : témoin + 6 s) ?",
+["20 s","22 s","25 s","30 s","17 s"],"CD",
+"Seuil = 18 + 6 = 24 s. 25 s et 30 s dépassent le seuil (C, D). 20 s, 22 s et 17 s sont en deçà (ou raccourci) : non pathologiques."],
+["Dans un déficit isolé en facteur VII :",
+["Le TQ est allongé","Le TCA est allongé","Le TT est allongé","Le TCA est normal","Le TT est normal"],"ADE",
+"Le VII n'est exploré que par le TQ : TQ allongé, TCA et TT normaux (A, D, E)."],
+["Devant un allongement ISOLÉ du TCA :",
+["On dose séparément XII, XI, IX et VIII","Les valeurs usuelles de ces facteurs sont de 50 à 150 %","Un déficit en XII est habituellement hémorragique","On recherche un anticoagulant circulant (ACC)","On dose en priorité II, V et X"],"ABD",
+"A, B, D vrais. C faux : les déficits en XII ne sont pas hémorragiques. E faux : le dosage de II, V, X concerne l'allongement associé TQ + TCA."],
+["À propos des anticoagulants circulants (ACC) :",
+["Ce sont des anticorps","Un ACC anti-phospholipides (antiprothrombinase) expose à un risque hémorragique","Un ACC anti-phospholipides majore le risque thrombotique","Un ACC dirigé contre le facteur VIII est associé à un risque hémorragique","L'antiprothrombinase allonge le TCA in vitro"],"ACDE",
+"A, C, D, E vrais : l'antiprothrombinase gêne la formation des complexes phospholipides-facteurs in vitro (TCA allongé) sans risque hémorragique, avec un risque thrombotique. B faux."],
+["Circonstances de survenue d'une antiprothrombinase :",
+["Infections à répétition chez le jeune enfant","Lupus et autres maladies auto-immunes","Syndrome primaire des antiphospholipides","Sujet de plus de 70 ans sans cause sous-jacente","Hémophilie A"],"ABCD",
+"A à D vrais (de même que certains médicaments : quinine, chlorpromazine). E faux : l'hémophilie A est un déficit en FVIII, sans lien avec un anticorps anti-phospholipides."],
+["En cas d'allongement associé du TQ et du TCA :",
+["Éliminer un traitement par AVK","Doser les facteurs II, V et X","Doser le fibrinogène","Doser uniquement le facteur VII","Doser uniquement le facteur VIII"],"ABC",
+"Un allongement du TQ et du TCA oriente vers la voie commune (II, V, X, fibrinogène) ou un AVK. D et E faux : VII n'allonge que le TQ, VIII que le TCA."],
+["Interprétation du fibrinogène dans un TQ + TCA allongés :",
+["Fibrinogène bas avec facteurs II, V, X normaux : hypo- ou dysfibrinogénémie","Fibrinogène bas avec II, V, X abaissés : hépatopathie sévère","Fibrinogène bas avec II, V, X abaissés : CIVD","La CIVD s'accompagne le plus souvent d'une thrombopénie","Fibrinogène bas avec II, V, X abaissés : déficit isolé en VII"],"ABCD",
+"A à D vrais. E faux : un déficit isolé en VII n'abaisse ni le fibrinogène ni II, V, X. L'atteinte conjointe de plusieurs facteurs oriente vers l'insuffisance hépatocellulaire ou la consommation (CIVD)."],
+["Sémiologie des maladies de la coagulation :",
+["Les hémorragies touchent les tissus profonds","Il existe un purpura","Les hémarthroses doivent faire évoquer une hémophilie","Les saignements sont souvent provoqués par des traumatismes minimes localisés","Les saignements sont surtout cutanéo-muqueux et diffus"],"ACD",
+"A, C, D vrais. B faux : pas de purpura (signe d'une atteinte plaquettaire ou vasculaire). E faux : les saignements sont profonds et localisés."],
+["Un garçon de 6 ans présente des hémarthroses ; les antécédents familiaux notent des saignements chez des garçons uniquement. Le TCA est allongé, le TQ est normal. Que retenez-vous ?",
+["Une hémophilie A (déficit en FVIII) est possible","Une hémophilie B (déficit en FIX) est possible","Un déficit en facteur VII est l'hypothèse principale","Ce profil TQ normal / TCA allongé est cohérent","Un TCA normal serait attendu"],"ABD",
+"Hémarthroses + garçons uniquement orientent vers l'hémophilie A (VIII) ou B (IX), explorés par le TCA et non par le TQ (A, B, D). C faux : VII allonge le TQ. E faux : le TCA est allongé."],
+["Distinction entre pathologies congénitales et acquises :",
+["La forme congénitale est rare, précoce, avec antécédents familiaux","La forme acquise est plus fréquente et se manifeste à l'âge adulte","Dans la forme acquise, une étiologie sous-jacente est généralement retrouvée","La forme congénitale est la plus fréquente","L'interrogatoire n'a pas d'intérêt pour orienter le bilan"],"ABC",
+"A, B, C vrais. D faux : l'acquis est plus fréquent. E faux : l'interrogatoire (chronologie, antécédents familiaux) et l'examen clinique orientent la prescription du bilan."],
+["Pour la formation des complexes enzymatiques de la coagulation, sont nécessaires :",
+["Des phospholipides anioniques","Du calcium","Des domaines Gla (résidus gamma-carboxylés)","De la vitamine K réduite lors de la synthèse hépatique","Le facteur XII"],"ABCD",
+"A à D vrais : la cascade est localisée à la surface des cellules endothéliales lésées et des plaquettes activées, via PL + Ca++ + Gla (carboxylation dépendante de la vitamine K réduite). E faux : le XII n'est pas nécessaire (voie des contacts sans intérêt in vivo)."],
+["À propos de la boucle d'amplification de la thrombine :",
+["Le facteur XIa active le facteur IX","Le facteur XIa active le facteur VII","Le facteur V est activé en Va, cofacteur du Xa","Le facteur VIII est activé en VIIIa, cofacteur du IXa","Le facteur VIIIa est le cofacteur du Xa"],"ACD",
+"A, C, D vrais : la thrombine active XI, V et VIII ; XIa active IX. B faux : XIa n'active pas VII. E faux : le cofacteur du Xa est Va, celui du IXa est VIIIa."],
+["À propos de la fibrinolyse :",
+["Elle dissout progressivement la fibrine","Elle agit au niveau de la brèche vasculaire","Elle consolide le caillot de fibrine","Elle génère la thrombine","Elle active les plaquettes"],"AB",
+"A, B vrais : la fibrinolyse entraîne la dissolution progressive de la fibrine au niveau de la brèche vasculaire. C, D, E correspondent à la coagulation (XIII, cascade, thrombine)."]
+];
+
+const L="ABCDE",box=document.getElementById("quiz");let score=0,validated=0;
+Q.forEach((q,i)=>{
+  const nb=q[2].length,d=document.createElement("section");d.className="q";
+  d.innerHTML=`<h2>${i+1}. ${q[0]}</h2><small>Cochez toutes les propositions exactes.</small>`+
+  q[1].map((t,k)=>`<label><input type="checkbox" value="${L[k]}"><b>${L[k]}</b><span>${t}</span></label>`).join("")+
+  `<button type="button">Valider</button><div class="exp"></div>`;
+  d.querySelector("button").onclick=()=>{
+    const labs=[...d.querySelectorAll("label")],picked=labs.filter(l=>l.querySelector("input").checked).map(l=>l.querySelector("input").value).join("");
+    const ok=picked===q[2];
+    labs.forEach(l=>{const c=l.querySelector("input"),good=q[2].includes(c.value);c.disabled=true;
+      if(c.checked&&good)l.classList.add("good");else if(c.checked)l.classList.add("bad");else if(good)l.classList.add("miss");});
+    const e=d.querySelector(".exp");e.style.display="block";
+    e.innerHTML=`<div class="res" style="color:${ok?'var(--ok)':'var(--ko)'}">${ok?'Réponse exacte':'Réponse inexacte'} · bonne(s) réponse(s) : ${q[2].split("").join(", ")}</div><strong>Correction :</strong> ${q[3]}`;
+    d.querySelector("button").remove();validated++;if(ok)score++;update();
+  };
+  box.appendChild(d);
+});
+function update(){
+  document.getElementById("done").textContent=validated+" / 35 validées";
+  document.getElementById("score").textContent="Score : "+score+" / "+validated;
+  document.querySelector("#prog i").style.width=(validated/35*100)+"%";
+  if(validated===35){const f=document.getElementById("final");f.style.display="block";
+    f.innerHTML=`<h2>Résultat final : ${score} / 35</h2><p>${score>=28?"Excellente maîtrise du cours.":score>=20?"Bonne base, revoyez les points manqués.":"Reprenez le cours, notamment les explorations (TQ, TCA, TT) et les complexes enzymatiques."}</p><button class="alt" type="button" onclick="location.reload()">Recommencer</button>`;
+    f.scrollIntoView({behavior:"smooth"});}
+}
+</script>
+</body>
+</html>
