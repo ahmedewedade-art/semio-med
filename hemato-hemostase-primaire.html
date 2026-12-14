@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QCM Hémostase primaire – 35 questions</title>
+<meta name="claude:search" content="Quiz de 35 QCM difficiles sur l’hémostase primaire (plaquettes, facteur von Willebrand, thrombopathies, thrombopénies). Chaque question a 5 propositions A à E et une correction justifiée. Style de fiche de révision médecine.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f3;--fg:#1f2328;--card:#fff;--bd:#d9d6cf;--ok:#1a7f4b;--okbg:#e3f4ea;--ko:#b3261e;--kobg:#fbe7e5;--ac:#3b4cca;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8e6e1;--card:#1f2228;--bd:#383c44;--ok:#6fd49b;--okbg:#17322437;--ko:#ff8a80;--kobg:#3a1c1a;--ac:#8c9bff}}
+:root[data-theme="dark"]{--bg:#15171b;--fg:#e8e6e1;--card:#1f2228;--bd:#383c44;--ok:#6fd49b;--okbg:#173224;--ko:#ff8a80;--kobg:#3a1c1a;--ac:#8c9bff}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px 14px 80px}
+h1{font-size:1.3rem;margin:8px 0 2px}
+.sub{color:var(--fg);opacity:.7;font-size:.9rem;margin-bottom:12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);font-weight:600}
+button.reset{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:.85rem}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q h2{font-size:1rem;margin:0 0 10px}
+.n{color:var(--ac)}
+.o{display:flex;gap:8px;width:100%;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;margin:6px 0;font:inherit;cursor:pointer}
+.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okbg)}
+.o.ko{border-color:var(--ko);background:var(--kobg)}
+.o:disabled{cursor:default;color:var(--fg)}
+.ex{display:none;margin-top:10px;padding:10px;border-left:3px solid var(--ac);background:var(--bg);font-size:.92rem}
+.ex.show{display:block}
+#fin{display:none;text-align:center;font-size:1.1rem;padding:18px;border:2px solid var(--ac);border-radius:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM – Hémostase primaire</h1>
+<div class="sub">35 questions difficiles · 5 propositions (A à E) · une seule réponse exacte · correction justifiée</div>
+<div class="bar"><span id="sc">Score : 0 / 0</span><button class="reset" onclick="init()">Recommencer</button></div>
+<div id="list"></div>
+<div id="fin"></div>
+</main>
+<script>
+const Q=[
+["Dans un vaisseau à fort cisaillement, quelle interaction assure la capture initiale des plaquettes ?",["Fibrinogène – αIIbβ3","VWF immobilisé – GPIbα","Collagène – GPVI","ADP – P2Y₁₂","Thrombine – PAR"],1,"Le flux étire les multimères de VWF fixés au collagène, qui se lient à GPIbα et ralentissent les plaquettes. GPVI (signal d’activation) et α2β1 (ancrage ferme) interviennent ensuite ; αIIbβ3/fibrinogène concernent l’agrégation."],
+["Quel est le rôle de la glycoprotéine VI (GPVI) ?",["Lier les multimères de VWF","Lier le fibrinogène","Hydrolyser l’ADP","Reconnaître le collagène et déclencher un signal d’activation","Fixer le facteur VIII"],3,"GPVI est le récepteur de signalisation du collagène. La liaison au VWF dépend de GPIb-IX-V et la liaison au fibrinogène d’αIIbβ3."],
+["Quelle structure permet à une molécule de fibrinogène de relier deux plaquettes activées ?",["GPIb-IX-V","GPVI","P2Y₁","αIIbβ3 (GPIIb/IIIa)","α2β1"],3,"Après changement de conformation, αIIbβ3 fixe le fibrinogène : c’est le pont d’agrégation. Son déficit est la thrombasthénie de Glanzmann."],
+["Quel est le mécanisme d’action de l’aspirine sur les plaquettes ?",["Blocage de P2Y₁₂","Inhibition de COX-1 avec baisse du thromboxane A₂","Blocage d’αIIbβ3","Inhibition de la thrombine","Hydrolyse de l’ADP"],1,"L’aspirine inhibe COX-1, donc la synthèse de thromboxane A₂, médiateur de recrutement plaquettaire et de vasoconstriction. Le blocage de P2Y₁₂ est celui du clopidogrel."],
+["Quelle cible est bloquée par le clopidogrel ?",["COX-1","GPIb","P2Y₁₂","PAR","CD39"],2,"P2Y₁₂ est un récepteur de l’ADP qui amplifie et prolonge la réponse plaquettaire ; le clopidogrel le bloque."],
+["Quel élément endothélial limite le recrutement plaquettaire en hydrolysant l’ADP extracellulaire ?",["NO","PGI₂","Endothéline","Corps de Weibel-Palade","CD39"],4,"CD39 hydrolyse l’ADP. NO et PGI₂ freinent l’activation par voie chimique ; l’endothéline est vasoconstrictrice ; les corps de Weibel-Palade stockent le VWF."],
+["Quel contenu est typique des granules alpha ?",["ADP","Sérotonine","ATP","Calcium","VWF, fibrinogène et P-sélectine membranaire"],4,"ADP, ATP, calcium et sérotonine sont dans les granules denses. Les granules alpha contiennent VWF, fibrinogène, facteurs de croissance ; leur membrane apporte la P-sélectine à la surface après activation."],
+["Quel profil évoque une thrombasthénie de Glanzmann ?",["Plaquettes géantes, numération basse, ristocétine abolie","Numération normale, agrégation très diminuée avec la plupart des agonistes, ristocétine conservée","Numération normale, agrégation normale, ristocétine abolie","Numération basse, ristocétine augmentée","Numération normale, VWF:Ag effondré"],1,"Le déficit d’αIIbβ3 altère l’agrégation, mais l’agglutination à la ristocétine (VWF–GPIb) est conservée et la numération est généralement normale."],
+["Quel tableau évoque un syndrome de Bernard–Soulier ?",["Déficit d’αIIbβ3 avec numération normale","Déficit en VWF avec facteur VIII effondré","Défaut de GPIb-IX-V, plaquettes géantes, numération souvent basse, ristocétine très diminuée","Défaut de COX-1 isolé","Anomalie du fibrinogène seul"],2,"Le complexe GPIb-IX-V est le récepteur du VWF : son défaut abolit la capture plaquettaire et l’agglutination à la ristocétine ; les plaquettes sont géantes."],
+["Pourquoi le temps de saignement n’est-il plus recommandé en routine ?",["Il n’explore que la coagulation plasmatique","Il est peu reproductible et sa valeur prédictive est insuffisante","Il est trop coûteux","Il ne dépend pas des plaquettes","Il est remplacé par le TP"],1,"C’est un ancien test cutané peu reproductible, à valeur prédictive insuffisante."],
+["Épistaxis répétées et règles abondantes depuis l’adolescence, plaquettes 240 G/L, TP et TCA normaux. Quelle conclusion est correcte ?",["Un trouble hémorragique est exclu","Une maladie de von Willebrand est exclue","Une hémophilie est quasi certaine","Une maladie de von Willebrand ou une thrombopathie reste possible : bilan VWF indiqué","Le dosage du fibrinogène suffit"],3,"TP et TCA normaux restent compatibles avec une thrombopathie ou un von Willebrand (le TCA reste normal si le facteur VIII est préservé). Il faut VWF:Ag, activité plaquettaire du VWF et facteur VIII."],
+["Un rapport VWF activité plaquettaire / VWF:Ag inférieur à 0,70 oriente vers :",["Type 1","Type 3","Types 2A, 2B ou 2M","Type 2N uniquement","Hémophilie A"],2,"Un rapport abaissé traduit un défaut qualitatif d’interaction avec GPIb (2A, 2B, 2M). Le type 1 donne une baisse proportionnelle ; le 2N touche la liaison au facteur VIII."],
+["VWF:Ag = 0,40 UI/mL et activité plaquettaire = 0,24 UI/mL. Quelle interprétation ?",["Rapport 1,67, type 1","Rapport 0,60 (< 0,70) : orientation vers un type 2 (A, B ou M)","Rapport 0,60 : type 3","Rapport 0,96 : type 1","Non interprétable sans temps de saignement"],1,"0,24 / 0,40 = 0,60, inférieur à 0,70. Le sous-typage relève du laboratoire spécialisé."],
+["Quel type de maladie de von Willebrand réduit la liaison du VWF au facteur VIII ?",["2A","2B","2M","2N","1"],3,"Le type 2N altère la liaison au facteur VIII (non protégé, il baisse). 2A : perte des grands multimères ; 2B : affinité accrue pour GPIb ; 2M : interaction plaquettaire altérée à multimères préservés."],
+["Quel type est caractérisé par une affinité accrue du VWF pour GPIb ?",["2A","2B","2M","2N","3"],1,"Le type 2B est un gain d’affinité pour GPIb. Les autres types 2 correspondent à des pertes de fonction."],
+["Quelle anomalie caractérise le type 2A ?",["Perte des grands multimères","VWF quasi absent","Altération de la liaison au facteur VIII avec multimères normaux","Excès de grands multimères","Déficit en fibrinogène"],0,"Le type 2A entraîne une perte des grands multimères. Dans le 2M, les multimères sont préservés mais l’interaction avec les plaquettes est altérée."],
+["Quelle association est la plus cohérente avec un type 3 ?",["VWF et facteur VIII normaux","VWF quasi absent, facteur VIII souvent très bas, phénotype hémorragique plus sévère","VWF élevé, facteur VIII bas","Déficit partiel proportionnel de l’antigène et de l’activité","Perte isolée des grands multimères"],1,"Le type 3 est un déficit quasi total ; le VWF protégeant le facteur VIII, celui-ci est très bas, ce qui peut donner des saignements profonds."],
+["Pourquoi un déficit important en VWF peut-il s’accompagner d’un allongement du TCA ?",["Il active la fibrinolyse","Le VWF transporte et protège le facteur VIII, dont le taux baisse","Il consomme le fibrinogène","Il inhibe la thrombine","Il diminue la numération plaquettaire"],1,"Dans le plasma, le VWF protège le facteur VIII. Si le facteur VIII reste suffisant, le TCA reste normal."],
+["Un bilan VWF est limite chez une patiente stressée ou enceinte. Quelle attitude ?",["Conclure à l’absence de maladie","Poser le diagnostic de type 3","Répéter à l’état basal : le VWF augmente avec stress, inflammation et grossesse","Réaliser un temps de saignement","Faire un PFA seul"],2,"Ces situations élèvent le VWF et peuvent masquer un déficit léger ; un contrôle à l’état basal est nécessaire si le résultat est limite ou discordant."],
+["Numération à 12 G/L sans saignement chez un patient asymptomatique. Première démarche ?",["Transfusion plaquettaire immédiate","Corticoïdes d’emblée","Frottis à la recherche d’amas, contrôle sur citrate si besoin","Dosage du facteur VIII","Myélogramme en urgence"],2,"Des amas dans un tube EDTA abaissent artificiellement la numération (pseudo-thrombopénie). On vérifie au frottis et on contrôle sur citrate selon le protocole du laboratoire."],
+["Thrombopénie avec schizocytes et hémolyse : que faire ?",["Y voir un artefact","Évaluation urgente (microangiopathie thrombotique ou CIVD)","Conclure à une thrombopathie héréditaire bénigne","Évoquer une séquestration splénique isolée","Attendre un contrôle à distance"],1,"Les schizocytes (fragments d’hématies) avec hémolyse suggèrent une consommation plaquettaire par microangiopathie ou CIVD, justifiant une évaluation urgente."],
+["Quelle affirmation sur l’analyseur de fonction plaquettaire (PFA) est exacte ?",["Il n’est pas influencé par l’anémie","Un résultat normal exclut tout trouble","Anémie, thrombopénie et antiagrégants peuvent le modifier ; un résultat normal peut manquer un trouble léger","Il mesure le TP","Il explore uniquement αIIbβ3"],2,"Il mesure un temps d’occlusion sous flux, avec sensibilité imparfaite et facteurs de confusion."],
+["En cytométrie en flux, αIIbβ3 est étudié notamment par :",["CD42","CD41 et CD61","CD39","CD9 seul","CD34"],1,"CD41 et CD61 correspondent à αIIbβ3 ; CD42 explore le complexe GPIb-IX."],
+["Que sait-on de la thrombopoïétine ?",["Elle est surtout rénale","Elle est principalement hépatique et stimule la production plaquettaire par les mégacaryocytes","Elle est sécrétée par les plaquettes","Elle inhibe les mégacaryocytes","Elle est libérée par la rate"],1,"Principalement hépatique, elle soutient l’endomitose et la maturation des mégacaryocytes, qui libèrent des plaquettes anucléées."],
+["Quel saignement oriente davantage vers un déficit de coagulation que vers l’hémostase primaire ?",["Pétéchies","Épistaxis répétées","Gingivorragies","Hémarthrose ou hématome musculaire profond, avec récidive retardée","Ménorragies"],3,"Les saignements cutanéo-muqueux précoces évoquent l’hémostase primaire ; les hémarthroses et hématomes profonds évoquent notamment l’hémophilie (même si un von Willebrand sévère à facteur VIII très bas peut en donner)."],
+["Un purpura pétéchial ecchymotique spontané apparaît typiquement pour :",["Plaquettes > 150 G/L","Plaquettes entre 100 et 150 G/L","Plaquettes < 50 G/L","Plaquettes > 400 G/L","Uniquement si le TP est allongé"],2,"Le cours associe le purpura pétéchial ecchymotique à une thrombopénie inférieure à 50 G/L."],
+["Quel phénomène fournit une surface aux complexes de coagulation ?",["Exposition de phosphatidylsérine par certaines plaquettes activées","Libération de NO","Hydrolyse de l’ADP","Expression de CD39","Inhibition de COX-1"],0,"La membrane des plaquettes activées expose la phosphatidylsérine, surface procoagulante favorisant la génération de thrombine."],
+["Par quels récepteurs la thrombine active-t-elle les plaquettes ?",["GPVI","Récepteurs PAR, activés par protéolyse","P2Y₁₂","GPIb seul","α2β1"],1,"La thrombine clive les PAR (protease-activated receptors). GPVI est le récepteur du collagène."],
+["Quel est le rôle de la plasmine ?",["Transformer le fibrinogène en fibrine","Activer αIIbβ3","Transporter le facteur VIII","Dégrader progressivement la fibrine, permettant la résorption du caillot","Synthétiser le thromboxane A₂"],3,"La plasmine dégrade la fibrine (fibrinolyse), alors que la thrombine forme la fibrine."],
+["Où est stocké le VWF endothélial libérable après activation ?",["Granules denses","Lysosomes","Granules alpha des hépatocytes","Matrice sous-endothéliale uniquement","Corps de Weibel-Palade"],4,"Les cellules endothéliales activées libèrent du VWF stocké dans les corps de Weibel-Palade."],
+["Quel est le rôle de NO et de la prostacycline (PGI₂) ?",["Freiner l’activation plaquettaire et favoriser la vasodilatation","Activer les plaquettes","Dégrader la fibrine","Lier le collagène","Stocker le VWF"],0,"NO et PGI₂ sont des freins chimiques de l’endothélium intact."],
+["Parmi ces situations, laquelle est une thrombopathie acquise ?",["Thrombasthénie de Glanzmann","Syndrome de Bernard–Soulier","Urémie","Maladie de von Willebrand de type 3","Pseudo-thrombopénie à l’EDTA"],2,"L’urémie, certaines hémopathies et des médicaments (aspirine, clopidogrel) altèrent la fonction plaquettaire. Glanzmann et Bernard–Soulier sont héréditaires."],
+["Quel est le rôle de l’ADP libéré par les granules denses ?",["Il lie le collagène","Il transforme le fibrinogène en fibrine","Il transporte le facteur VIII","Il recrute et active les plaquettes voisines via P2Y₁ et P2Y₁₂","Il est hydrolysé par la COX-1"],3,"L’ADP agit sur P2Y₁ et P2Y₁₂ ; P2Y₁₂ amplifie et prolonge la réponse. CD39, et non COX-1, l’hydrolyse."],
+["Quel bilan ciblé de première intention explore une suspicion de maladie de von Willebrand ?",["VWF:Ag, activité plaquettaire du VWF, facteur VIII","TP, TCA, fibrinogène","NFS, frottis, TCA","CD41, CD61, CD42","Temps de saignement, PFA, TP"],0,"L’antigène mesure la quantité, l’activité plaquettaire la capacité d’interaction avec GPIb, et le facteur VIII la conséquence sur la coagulation."],
+["L’agglutination induite par la ristocétine dépend de :",["Collagène – GPVI","ADP – P2Y₁₂","Thromboxane A₂","Fibrinogène – αIIbβ3","Interaction VWF – GPIb"],4,"La ristocétine explore l’axe VWF–GPIb, donc l’adhésion, alors que l’agrégation aux agonistes (ADP, collagène, acide arachidonique) explore l’activation et αIIbβ3."]
+];
+const W=[
+["Intervient dans l’agrégation, pas dans la capture initiale.","","GPVI active la plaquette mais ne la ralentit pas sous fort cisaillement.","P2Y₁₂ répond à l’ADP : amplification, pas adhésion.","Les PAR activent la plaquette, ils ne l’accrochent pas à la paroi."],
+["C’est GPIb-IX-V qui lie le VWF.","C’est αIIbβ3 qui fixe le fibrinogène.","L’ADP est hydrolysé par CD39, pas par GPVI.","","Le facteur VIII est lié par le VWF plasmatique, pas par GPVI."],
+["GPIb-IX-V lie le VWF (adhésion), pas le fibrinogène.","GPVI est le récepteur du collagène.","P2Y₁ est un récepteur de l’ADP.","","α2β1 est une intégrine d’ancrage au collagène."],
+["C’est la cible du clopidogrel.","","L’aspirine n’agit pas sur αIIbβ3.","L’aspirine n’inhibe pas la thrombine.","L’ADP est dégradé par CD39 ; l’aspirine ne l’hydrolyse pas."],
+["COX-1 est la cible de l’aspirine.","GPIb est le récepteur du VWF.","","Les PAR sont les récepteurs de la thrombine.","CD39 est une enzyme endothéliale, non bloquée par le clopidogrel."],
+["Le NO freine l’activation mais n’hydrolyse pas l’ADP.","La PGI₂ freine l’activation par une autre voie.","L’endothéline est vasoconstrictrice.","Ils stockent le VWF ; pas d’effet sur l’ADP.",""],
+["L’ADP est dans les granules denses.","La sérotonine est dans les granules denses.","L’ATP est dans les granules denses.","Le calcium est dans les granules denses.",""],
+["C’est le profil de Bernard–Soulier.","","Dans Glanzmann la ristocétine est conservée et l’agrégation n’est pas normale.","La ristocétine n’est pas augmentée ; la numération est normale.","Le VWF est normal : c’est αIIbβ3 qui est touché."],
+["Cela décrit Glanzmann, pas Bernard–Soulier.","Cela décrit un type 3 de von Willebrand.","","COX-1 concerne les thrombopathies médicamenteuses (aspirine).","Ici l’atteinte est celle de GPIb-IX-V, pas du fibrinogène."],
+["Il explore l’hémostase primaire, pas la coagulation plasmatique.","","Le coût n’est pas la raison invoquée.","Il dépend de la paroi et des plaquettes.","Le TP explore la coagulation plasmatique et ne le remplace pas."],
+["TP/TCA normaux n’excluent pas un trouble de l’hémostase primaire.","Le TCA reste normal si le facteur VIII est préservé : von Willebrand non exclu.","L’hémophilie donne plutôt des saignements profonds avec TCA allongé.","","Le fibrinogène seul n’explore pas le VWF."],
+["Dans le type 1, la baisse est proportionnelle : rapport conservé.","Dans le type 3, le VWF est quasi absent.","","Le 2N touche la liaison au facteur VIII ; rapport habituellement normal.","L’hémophilie A n’est pas définie par ce rapport."],
+["0,24/0,40 = 0,60, pas 1,67.","","Un type 3 aurait un VWF quasi absent.","Le rapport est 0,60, pas 0,96.","Interprétable : le rapport suffit à orienter."],
+["2A : perte des grands multimères.","2B : affinité accrue pour GPIb.","2M : interaction plaquettaire altérée.","","Type 1 : déficit quantitatif partiel."],
+["2A : perte des grands multimères.","","2M : interaction avec les plaquettes altérée.","2N : liaison au facteur VIII réduite.","Type 3 : VWF quasi absent."],
+["","C’est le type 3.","C’est le type 2N.","Le 2A perd les grands multimères, il n’en a pas en excès.","Sans rapport avec le VWF."],
+["Incompatible avec un type 3 sévère.","","Le VWF est absent, pas élevé.","C’est le profil du type 1.","C’est le type 2A."],
+["La fibrinolyse n’est pas activée par le déficit en VWF.","","Le fibrinogène n’est pas consommé.","Le VWF n’inhibe pas la thrombine.","Le VWF n’agit pas sur la numération."],
+["Un résultat limite peut sous-estimer le déficit.","Un type 3 n’est pas retenu sur un résultat limite.","","Le temps de saignement n’est plus recommandé.","Le PFA seul ne règle pas la question."],
+["Sans saignement, la transfusion n’est pas justifiée avant d’écarter l’artefact.","Pas de corticoïdes avant d’avoir confirmé la thrombopénie.","","Le myélogramme n’est pas la première étape.","Le facteur VIII n’explique pas un chiffre bas."],
+["Les schizocytes avec hémolyse ne sont pas un artefact.","","Une thrombopathie ne donne pas schizocytes ni hémolyse.","La séquestration n’explique pas les schizocytes.","L’attente est dangereuse."],
+["L’anémie peut le modifier.","Un résultat normal peut manquer un trouble léger.","","Le TP n’est pas mesuré par le PFA.","Il explore la fonction plaquettaire globale, pas αIIbβ3 seul."],
+["CD42 explore GPIb-IX.","","CD39 est une enzyme endothéliale.","CD9 n’est pas le marqueur d’αIIbβ3.","CD34 est un marqueur de progéniteurs."],
+["Elle est surtout hépatique.","","Les plaquettes ne la sécrètent pas.","Elle stimule les mégacaryocytes.","La rate séquestre des plaquettes, elle ne produit pas la TPO."],
+["Pétéchies : hémostase primaire.","Épistaxis : hémostase primaire.","Gingivorragies : hémostase primaire.","","Ménorragies : cutanéo-muqueux, hémostase primaire."],
+["Numération normale : pas de purpura thrombopénique.","Thrombopénie modérée, rarement spontanément purpurique.","","Valeur élevée, sans purpura thrombopénique.","Ce n’est pas le TP mais le chiffre de plaquettes qui compte."],
+["","Le NO freine l’activation plaquettaire.","L’hydrolyse de l’ADP limite le recrutement.","CD39 limite le recrutement plaquettaire.","L’inhibition de COX-1 baisse le thromboxane A₂ ; ce n’est pas une surface."],
+["GPVI est le récepteur du collagène.","","P2Y₁₂ est un récepteur de l’ADP.","GPIb lie le VWF.","α2β1 lie le collagène."],
+["C’est la thrombine qui forme la fibrine.","αIIbβ3 est activé par signalisation intracellulaire.","Le facteur VIII est transporté par le VWF.","","Le thromboxane est produit via COX-1."],
+["Les granules denses contiennent ADP, ATP, calcium, sérotonine.","Les lysosomes sont des organites digestifs.","Les hépatocytes ne stockent pas ce VWF.","La matrice contient du VWF, mais le stock libérable est cellulaire.",""],
+["","Ils freinent l’activation, ils ne l’activent pas.","La fibrine est dégradée par la plasmine.","Le collagène est lié par GPVI et α2β1.","Le VWF est stocké dans les corps de Weibel-Palade."],
+["Glanzmann est héréditaire.","Bernard–Soulier est héréditaire.","","C’est une maladie du VWF, pas une thrombopathie acquise.","C’est un artefact de numération, pas un défaut de fonction."],
+["Le collagène est lié par GPVI.","La fibrine vient de la thrombine.","Le VWF transporte le facteur VIII.","","COX-1 produit le thromboxane ; CD39 hydrolyse l’ADP."],
+["","TP/TCA/fibrinogène explorent la coagulation.","NFS, frottis et TCA ne mesurent pas le VWF.","Ce sont des marqueurs de cytométrie.","Le temps de saignement n’est plus recommandé."],
+["GPVI ne dépend pas de la ristocétine.","L’ADP explore l’agrégation.","Le thromboxane A₂ n’intervient pas ici.","Fibrinogène/αIIbβ3 : agrégation, conservée dans Glanzmann.",""]
+];
+let score=0,done=0;
+function init(){
+  score=0;done=0;
+  const L=document.getElementById('list');L.innerHTML='';
+  document.getElementById('fin').style.display='none';
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    const h=document.createElement('h2');
+    h.innerHTML='<span class="n">'+(i+1)+'.</span> ';
+    h.appendChild(document.createTextNode(q[0]));
+    d.appendChild(h);
+    const ex=document.createElement('div');ex.className='ex';
+    const btns=[];
+    q[1].forEach((t,j)=>{
+      const b=document.createElement('button');b.className='o';
+      const l=document.createElement('b');l.textContent='ABCDE'[j]+'.';
+      b.appendChild(l);b.appendChild(document.createTextNode(t));
+      b.onclick=()=>{
+        btns.forEach(x=>x.disabled=true);
+        btns[q[2]].classList.add('ok');
+        if(j===q[2])score++;else b.classList.add('ko');
+        done++;
+        ex.textContent='';const p=document.createElement('div');p.textContent='✓ Réponse '+'ABCDE'[q[2]]+' — '+q[3];ex.appendChild(p);W[i].forEach((w,k)=>{if(k===q[2])return;const r=document.createElement('div');r.style.marginTop='6px';r.textContent='✗ '+'ABCDE'[k]+' — '+w;ex.appendChild(r);});
+        ex.classList.add('show');
+        upd();
+      };
+      btns.push(b);d.appendChild(b);
+    });
+    d.appendChild(ex);L.appendChild(d);
+  });
+  upd();window.scrollTo(0,0);
+}
+function upd(){
+  document.getElementById('sc').textContent='Score : '+score+' / '+done+' (sur '+Q.length+')';
+  if(done===Q.length){
+    const f=document.getElementById('fin');
+    f.style.display='block';
+    f.textContent='Résultat final : '+score+' / '+Q.length+' ('+Math.round(score/Q.length*100)+' %)';
+  }
+}
+init();
+</script>
+</body>
+</html>
