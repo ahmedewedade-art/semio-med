@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Pharmacodynamie et notion de récepteur</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#14213d;--m:#5b6478;--b:#d5dbe8;--p:#0b63ce;--ok:#0f7b3f;--okb:#e0f5e8;--ko:#b3261e;--kob:#fde7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#192236;--t:#e8ecf6;--m:#9aa5bd;--b:#2d3a55;--p:#5aa2ff;--ok:#5fd18b;--okb:#12301f;--ko:#ff8a80;--kob:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:12px}
+.w{max-width:720px;margin:auto}h1{font-size:1.2rem;margin:4px 0}.s{color:var(--m);font-size:.85rem}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--p);border-radius:3px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px}
+.pg{color:var(--p);font-weight:700;font-size:.8rem}.q{font-weight:600;margin:6px 0 10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o.sel{border-color:var(--p);background:rgba(11,99,206,.1)}.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.r{font-size:.85rem;color:var(--m);margin-top:4px;display:block}.v{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--b);color:var(--t)}.btn:disabled{opacity:.4}
+.res{text-align:center;padding:20px}.res h2{font-size:2rem;margin:6px}
+</style></head><body><div class="w">
+<h1>Quiz – Pharmacodynamie et notion de récepteur</h1>
+<div class="s">QCM à réponses multiples (A–E) · une ou plusieurs bonnes réponses · point si la sélection est exacte · <span id="sc">0</span> pt</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="app"></div></div>
+<script>
+// [texte, 1=vrai/0=faux, justification]
+const Q=[
+{p:"2",q:"Définition de l'effet pharmacodynamique : quelles propositions sont exactes ?",o:[
+["C'est une modification reproductible et quantifiable, fonctionnelle ou organique, provoquée par un médicament.",1,"Définition du cours."],
+["Elle survient dans un système biologique appelé effecteur.",1,"Terme du cours."],
+["L'effecteur est l'ensemble des molécules qui transmettent l'interaction médicament-récepteur.",1,"Il matérialise l'interaction par le changement de l'activité cellulaire."],
+["Les effets comportent un effet principal et des effets secondaires (utiles ou nuisibles).",1,"Cité."],
+["Les effets secondaires sont toujours nuisibles.",0,"Ils peuvent être utiles ou nuisibles."]]},
+{p:"3",q:"Doses et famille pharmacologique : quelles propositions sont exactes ?",o:[
+["Un même médicament à des doses différentes peut avoir des effets pharmacodynamiques différents.",1,"Cité."],
+["Exemples cités : les BZD et les AINS.",1,"Exemples du cours."],
+["Les médicaments aux effets pharmacodynamiques identiques forment une famille pharmacologique.",1,"Définition."],
+["Une famille pharmacologique regroupe des médicaments de même forme galénique.",0,"Critère = effets pharmacodynamiques identiques."],
+["L'effet pharmacodynamique est indépendant de la dose.",0,"Il peut varier avec la dose."]]},
+{p:"4",q:"Mécanisme d'action des médicaments (deux grands types) : quelles propositions sont exactes ?",o:[
+["Action portant sur la modification de l'environnement.",1,"Type 1."],
+["Elle résulte des propriétés physiques ou chimiques du médicament.",1,"Précisé dans le cours."],
+["Action liée à une activité sur un site de fixation (récepteur).",1,"Type 2."],
+["Tous les médicaments agissent par un récepteur.",0,"Une partie agit par propriétés physicochimiques."],
+["Le type 1 nécessite un site de fixation spécifique.",0,"C'est le type 2."]]},
+{p:"5",q:"Action dépendante des propriétés physicochimiques : quelles associations sont exactes ?",o:[
+["Antiacides : hydroxyde d'aluminium, neutralisation des ions H⁺.",1,"Cité."],
+["Modificateur de l'osmolalité plasmatique : mannitol.",1,"Cité."],
+["Lubrifiants : laxatifs, huile de paraffine.",1,"Cité."],
+["Chélateurs : cholestyramine ; antimétabolites (faux substrats) : anticancéreux.",1,"Cités."],
+["Mannitol : chélateur.",0,"Modificateur de l'osmolalité."]]},
+{p:"6",q:"Récepteur et nature du site de fixation : quelles propositions sont exactes ?",o:[
+["Le récepteur est une protéine membranaire, cytosolique ou nucléaire.",1,"Définition."],
+["Activé par un stimulus extérieur, il produit une réponse biologique spécifique.",1,"Définition."],
+["Nature du site : protéines 40 %, enzymes 30 %.",1,"Pourcentages du cours."],
+["Transporteurs membranaires 21 %, canaux ioniques 9 %.",1,"Pourcentages du cours."],
+["Les canaux ioniques représentent 30 % des sites.",0,"9 % ; 30 % = enzymes."]]},
+{p:"7",q:"Médicament dépendant d'un site de fixation : quelles propositions sont exactes ?",o:[
+["Le site doit pouvoir reconnaître le médicament, transmettre l'information et la traiter.",1,"Cité."],
+["L'activité résulte d'une cascade de réactions biochimiques ou physiologiques.",1,"Cité."],
+["Ces sites sont utilisés par les neurotransmetteurs et les hormones.",1,"Cité."],
+["C'est le cas de la grande majorité des médicaments.",1,"Cité."],
+["C'est un mécanisme rare.",0,"C'est le mécanisme de la grande majorité."]]},
+{p:"8",q:"Notion de récepteur : quelles propositions sont exactes ?",o:[
+["Structure moléculaire souvent protéique où se fixe un médicament ou un médiateur endogène.",1,"Définition."],
+["Il induit un effet ou une action biologique.",1,"Cité."],
+["Localisation : membrane cellulaire, cytoplasme ou noyau.",1,"Cité."],
+["Répartition ubiquitaire, différente selon les organes.",1,"Cité."],
+["Un même organe ne peut abriter qu'un seul type de récepteur.",0,"Il peut abriter différents types."]]},
+{p:"9",q:"Récepteur membranaire : quelles propositions sont exactes ?",o:[
+["Il comporte trois parties : extramembranaire, transmembranaire et intracellulaire.",1,"Cité."],
+["La partie extramembranaire est le site de reconnaissance.",1,"Cité."],
+["La densité des récepteurs est variable (up/down régulation).",1,"Cité."],
+["Dans certains cas, la présence des récepteurs est inductible.",1,"Cité."],
+["Le site de reconnaissance est intracellulaire.",0,"Extramembranaire."]]},
+{p:"10",q:"Récepteur couplé à un canal : quelles propositions sont exactes ?",o:[
+["Structure canalaire : l'activation module l'ouverture ou la fermeture du canal (entrée ou sortie d'ions).",1,"Cité."],
+["Réponse rapide et de courte durée.",1,"Caractéristique du cours."],
+["Exemple : récepteur GABA aux benzodiazépines.",1,"Cité."],
+["L'ouverture du canal favorise l'entrée de chlore, augmente la polarisation et diminue l'excitabilité.",1,"Mécanisme du cours."],
+["Autre exemple : récepteurs nicotiniques de l'acétylcholine (synapse) ; réponse lente et prolongée.",0,"Exemple exact mais « lente et prolongée » est faux : rapide et brève."]]},
+{p:"11",q:"Récepteur couplé à un canal (propriétés et états) : quelles propositions sont exactes ?",o:[
+["Activation par un ligand agoniste.",1,"Cité."],
+["Passage d'ions à travers un pore.",1,"Cité."],
+["Sélectivité pour différents ions.",1,"Cité."],
+["États : fermé, ouvert, inactivé.",1,"Trois états."],
+["États : fermé, ouvert, internalisé.",0,"« Inactivé »."]]},
+{p:"12",q:"Récepteur couplé à une enzyme : quelles propositions sont exactes ?",o:[
+["C'est un récepteur de surface.",1,"Cité."],
+["Type tyrosine kinase : récepteur à l'insuline, facteurs de croissance.",1,"Cité."],
+["Type guanylate cyclase : facteurs de croissance, division cellulaire, inflammation.",1,"Cité."],
+["Le récepteur à l'insuline est de type guanylate cyclase.",0,"Tyrosine kinase."],
+["Il comporte sept hélices transmembranaires.",0,"Caractéristique des récepteurs couplés aux protéines G."]]},
+{p:"13",q:"Récepteur couplé aux protéines G : quelles propositions sont exactes ?",o:[
+["Il comporte sept hélices transmembranaires.",1,"Cité."],
+["Action liée à des seconds messagers : AMPc, diacylglycérol, ions Ca, IP3.",1,"Cités."],
+["Intervient dans la neurotransmission et le métabolisme cellulaire.",1,"Cité."],
+["Intervient dans différenciation, croissance cellulaire, réponse inflammatoire et immunitaire.",1,"Cité."],
+["Il est localisé dans le noyau.",0,"Ce sont les récepteurs nucléaires."]]},
+{p:"14",q:"Récepteurs nucléaires : quelles propositions sont exactes ?",o:[
+["Récepteurs des hormones stéroïdiennes.",1,"Cité."],
+["Récepteurs des hormones thyroïdiennes.",1,"Cité."],
+["Localisés dans le noyau cellulaire.",1,"Cité."],
+["Ils contrôlent la transcription et la synthèse protéique.",1,"Cité."],
+["Ils modulent l'ouverture d'un canal ionique en quelques millisecondes.",0,"Ce sont les récepteurs-canaux."]]},
+{p:"15",q:"Liaison récepteur-médicament (R + S ⇌ RS) : quelles propositions sont exactes ?",o:[
+["La liaison est réversible.",1,"Cité."],
+["Elle met en jeu une faible énergie.",1,"Cité."],
+["Liaisons possibles : ionique, hydrogène, hydrophobe, Van der Waals.",1,"Cité."],
+["Rarement, elle peut être irréversible : aspirine–cyclo-oxygénase.",1,"Exemple du cours."],
+["Elle est en général covalente et irréversible.",0,"En général réversible, de faible énergie."]]},
+{p:"16",q:"Caractéristiques de la liaison médicament-récepteur : quelles propositions sont exactes ?",o:[
+["Saturabilité pour des sites récepteurs spécifiques.",1,"Cité."],
+["Stéréosélectivité : stéréo-isomères pour les molécules asymétriques.",1,"Cité."],
+["Sensible au pH et à la température : optimale au pH physiologique et entre 25 et 37 °C.",1,"Cité."],
+["Sélectivité : fixation à un sous-type de récepteur (bêtabloquant cardiosélectif).",1,"Exemple du cours."],
+["La liaison est insensible au pH et à la température.",0,"Elle y est sensible."]]},
+{p:"17",q:"Agonistes et antagonistes : quelles propositions sont exactes ?",o:[
+["Agoniste : liaison spécifique qui induit une action biologique.",1,"Définition."],
+["Antagoniste : liaison spécifique sans action biologique ; il diminue ou inhibe l'action des agonistes.",1,"Définition."],
+["Antagonisme compétitif et non compétitif (inhibiteur calcique).",1,"Cité."],
+["Antagonistes chimiques : protamine–héparine.",1,"Exemple du cours."],
+["Antagonistes physiologiques : thromboxane A2–prostacycline.",1,"Exemple du cours."]]},
+{p:"18–19",q:"Désensibilisation : quelles propositions sont exactes ?",o:[
+["Stimulation soutenue d'un récepteur entraînant des mécanismes intracellulaires qui contrôlent l'intensité et la durée de la réponse.",1,"Définition."],
+["À l'opposé, l'hyperactivité résulte d'une période prolongée de non-stimulation ou d'inhibition.",1,"Cité."],
+["Désensibilisation homologue : elle ne porte que sur la substance qui l'a induite.",1,"Définition."],
+["Exemple : stimulation soutenue des récepteurs bêta, désensibilisation des récepteurs bêta.",1,"Exemple du cours."],
+["L'hyperactivité résulte d'une stimulation soutenue.",0,"Elle résulte d'une période prolongée de non-stimulation ou d'inhibition."]]},
+{p:"20–21",q:"Désensibilisation hétérologue et mécanismes : quelles propositions sont exactes ?",o:[
+["Hétérologue : elle porte sur d'autres substances que celle qui l'a induite.",1,"Définition."],
+["Exemple : activation soutenue des récepteurs de l'adénosine, diminution de la réactivité des récepteurs bêta.",1,"Exemple du cours."],
+["Mécanisme : internalisation des récepteurs.",1,"Cité."],
+["Mécanisme : découplage fonctionnel (récepteur–protéine G par exemple).",1,"Cité."],
+["Mécanisme : régulation négative (down régulation) ; l'exemple bêta/adénosine est homologue.",0,"Down régulation est exacte, mais l'exemple bêta/adénosine est hétérologue."]]},
+{p:"22–23",q:"Régulation négative (down régulation) : quelles propositions sont exactes ?",o:[
+["Diminution du nombre total de récepteurs cellulaires associée à une perte de stimulation de l'effecteur.",1,"Définition."],
+["Elle survient après une stimulation prolongée.",1,"Cité."],
+["Elle résulterait d'une dégradation protéique, d'une modification conformationnelle ou d'une relocalisation.",1,"Cité."],
+["Elle impose un arrêt progressif (clonidine, bêtabloquants).",1,"Exemples du cours."],
+["Le phénomène inverse est l'up régulation (hypersensibilité).",1,"Cité."]]},
+{p:"24",q:"Tachyphylaxie et tolérance : quelles propositions sont exactes ?",o:[
+["Tachyphylaxie : diminution progressive d'une réponse pharmacologique d'installation rapide.",1,"Définition."],
+["Tolérance : diminution progressive d'une réponse pharmacologique d'installation lente.",1,"Définition."],
+["Dans les deux cas, le stimulus est rapproché ou de forte concentration.",1,"Cité."],
+["La tolérance s'installe plus vite que la tachyphylaxie.",0,"Inverse : tachyphylaxie rapide, tolérance lente."],
+["La tachyphylaxie est une augmentation de la réponse.",0,"C'est une diminution."]]},
+{p:"25–26",q:"Facteurs pharmacodynamiques de variation : quelles propositions sont exactes ?",o:[
+["Des états pathologiques peuvent modifier qualitativement ou quantitativement les récepteurs.",1,"Cité."],
+["Hypokaliémie : sensibilité accrue des récepteurs aux digitaliques.",1,"Exemple du cours."],
+["Hypothyroïdie : modification du nombre des récepteurs alpha et bêta adrénergiques.",1,"Exemple du cours."],
+["Opiacés chez l'insuffisant respiratoire : dépression respiratoire.",1,"Implication dans un système physiopathologique."],
+["Bêtabloquants : déséquilibre glycémique chez les patients traités.",1,"Exemple du cours."]]}
+];
+let i=0,sel=new Set(),done=Array(Q.length).fill(null);
+const L="ABCDE",$=id=>document.getElementById(id);
+function render(){
+ if(i>=Q.length){const n=done.filter(x=>x&&x.ok).length;
+  $("app").innerHTML=`<div class="card res"><div>Résultat final</div><h2>${n} / ${Q.length}</h2><div class="s">${n>=17?"Excellent !":n>=12?"Bien, revoyez les pièges.":"À retravailler : relisez le cours."}</div><div class="nav"><button class="btn" onclick="i=0;done.fill(null);sel.clear();upd();render()">Recommencer</button></div></div>`;return}
+ const q=Q[i],d=done[i];if(d)sel=new Set(d.sel);
+ let h=`<div class="card"><div class="pg">Diapositive(s) ${q.p} · Question ${i+1}/${Q.length}</div><div class="q">${q.q}</div>`;
+ q.o.forEach((o,k)=>{let c="o";if(d)c+=o[1]?" ok":(sel.has(k)?" ko":"");else if(sel.has(k))c+=" sel";
+  h+=`<button class="${c}" onclick="tg(${k})"><b>${L[k]}.</b><span>${o[0]}${d?`<span class="r"><span class="v">${o[1]?"✔ Vrai":"✘ Faux"}${sel.has(k)?(sel.has(k)==!!o[1]?" (vous : correct)":" (votre choix : erroné)"):(o[1]?" (oublié)":"")}</span> — ${o[2]}</span>`:""}</span></button>`});
+ h+=`<div class="nav"><button class="btn g" ${i?"":"disabled"} onclick="i--;sel.clear();render()">←</button><button class="btn" onclick="${d?"nx()":"val()"}">${d?(i==Q.length-1?"Résultat":"Suivante →"):"Valider"}</button></div></div>`;
+ $("app").innerHTML=h;$("pb").style.width=(i/Q.length*100)+"%"}
+function tg(k){if(done[i])return;sel.has(k)?sel.delete(k):sel.add(k);render()}
+function val(){if(!sel.size){alert("Sélectionnez au moins une réponse.");return}
+ const q=Q[i],good=q.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0),ok=good.length==sel.size&&good.every(k=>sel.has(k));
+ done[i]={sel:[...sel],ok};upd();render()}
+function nx(){i++;sel.clear();render()}
+function upd(){$("sc").textContent=done.filter(x=>x&&x.ok).length}
+render();
+</script></body></html>

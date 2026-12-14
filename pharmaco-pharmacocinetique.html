@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Pharmacocinétique des médicaments</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#14213d;--m:#5b6478;--b:#d5dbe8;--p:#0b63ce;--ok:#0f7b3f;--okb:#e0f5e8;--ko:#b3261e;--kob:#fde7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#192236;--t:#e8ecf6;--m:#9aa5bd;--b:#2d3a55;--p:#5aa2ff;--ok:#5fd18b;--okb:#12301f;--ko:#ff8a80;--kob:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:12px}
+.w{max-width:720px;margin:auto}h1{font-size:1.2rem;margin:4px 0}.s{color:var(--m);font-size:.85rem}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--p);border-radius:3px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px}
+.pg{color:var(--p);font-weight:700;font-size:.8rem}.q{font-weight:600;margin:6px 0 10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o.sel{border-color:var(--p);background:rgba(11,99,206,.1)}.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.r{font-size:.85rem;color:var(--m);margin-top:4px;display:block}.v{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--b);color:var(--t)}.btn:disabled{opacity:.4}
+.res{text-align:center;padding:20px}.res h2{font-size:2rem;margin:6px}
+</style></head><body><div class="w">
+<h1>Quiz – Pharmacocinétique des médicaments</h1>
+<div class="s">QCM à réponses multiples (A–E) · une ou plusieurs bonnes réponses · point si la sélection est exacte · <span id="sc">0</span> pt</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="app"></div></div>
+<script>
+// [texte, 1=vrai/0=faux, justification]
+const Q=[
+{p:"1",q:"Objectifs du cours : quelles propositions sont exactes ?",o:[
+["Objectif général : connaître les principes généraux de la pharmacocinétique des médicaments.",1,"Énoncé du cours."],
+["Objectif spécifique : connaître les différentes phases de la cinétique d'un médicament.",1,"Premier objectif spécifique."],
+["Objectif spécifique : connaître les processus susceptibles d'interférer avec ces phases.",1,"Même objectif spécifique."],
+["Objectif spécifique : appliquer les données pharmacocinétiques pour moduler l'activité d'un médicament.",1,"Second objectif spécifique."],
+["Objectif général : connaître les mécanismes d'action pharmacodynamiques.",0,"Le cours porte sur la pharmacocinétique."]]},
+{p:"2–3",q:"Définition et intérêt de la pharmacocinétique : quelles propositions sont exactes ?",o:[
+["C'est l'étude du devenir d'un médicament dans l'organisme.",1,"Définition."],
+["Elle étudie comment il est absorbé, distribué, métabolisé puis éliminé.",1,"Reformulation du cours."],
+["Elle permet de choisir la voie d'administration optimale et les formes galéniques appropriées.",1,"Intérêt 1."],
+["Elle permet d'adapter la posologie (dose-rythme) et de déterminer le délai pour atteindre l'état d'équilibre (concentration stable).",1,"Intérêts 2 et 3."],
+["Elle étudie l'effet du médicament sur l'organisme.",0,"C'est la pharmacodynamie ; la PK étudie l'action de l'organisme sur le médicament. Elle permet aussi d'étudier l'influence des facteurs exogènes ou physiopathologiques."]]},
+{p:"4",q:"Voies d'administration (1) : quelles propositions sont exactes ?",o:[
+["Voie orale ou per os.",1,"Citée."],
+["Voie intraveineuse : sur une veine périphérique ou centrale.",1,"Citée."],
+["Voie sublinguale : veines linguales et maxillaires internes, puis jugulaire externe et veine cave supérieure.",1,"Évite le premier passage hépatique."],
+["Voie rectale : veines hémorroïdaires inférieures et moyennes, puis en partie le tronc porte.",1,"Cité."],
+["Voie sublinguale : drainage vers le tronc porte.",0,"C'est la voie rectale (en partie)."]]},
+{p:"5",q:"Voies d'administration (2) : quelles propositions sont exactes ?",o:[
+["Voie sous-cutanée : généralement sur l'abdomen.",1,"Cité."],
+["Voie cutanée ou transdermique.",1,"Citée."],
+["Voie intramusculaire : quadrant supéro-externe du fessier ou deltoïde.",1,"Cité."],
+["Voie nasale (sprays), voie oculaire (collyres), voie inhalée.",1,"Citées."],
+["Voie intramusculaire : généralement sur l'abdomen.",0,"C'est la voie sous-cutanée."]]},
+{p:"6",q:"Étapes de la pharmacocinétique : quelles propositions sont exactes ?",o:[
+["On distingue schématiquement 4 étapes.",1,"Cité."],
+["L'absorption.",1,"Étape 1."],
+["La diffusion (distribution) dans l'organisme.",1,"Étape 2."],
+["La métabolisation puis l'élimination de l'organisme.",1,"Étapes 3 et 4."],
+["La pharmacodynamie est la 5ᵉ étape.",0,"Elle n'est pas une étape de la PK."]]},
+{p:"7–8",q:"Absorption : définition et franchissement des barrières. Quelles propositions sont exactes ?",o:[
+["C'est le processus par lequel le médicament inchangé passe de son site d'administration à la circulation générale (site de mesure).",1,"Définition."],
+["La voie d'administration influence cette première phase.",1,"Cité."],
+["La voie intraveineuse est la voie de référence : toute la dose atteint la circulation générale.",1,"Par définition."],
+["Elle nécessite le franchissement de barrières par différents mécanismes.",1,"Cité."],
+["Ce franchissement ne dépend que de la nature de la barrière.",0,"Aussi de l'environnement et des caractéristiques physicochimiques du médicament."]]},
+{p:"9",q:"Diffusion passive : quelles propositions sont exactes ?",o:[
+["C'est le phénomène le plus courant (grande majorité des médicaments).",1,"Cité."],
+["Elle dépend du gradient de concentration, de la liposolubilité, de la surface d'échange, de la taille de la molécule.",1,"Liste du cours."],
+["Elle ne consomme pas d'énergie et n'est pas spécifique.",1,"Cité."],
+["Il n'y a ni compétition ni saturation.",1,"Cité."],
+["Elle est saturable et soumise à compétition.",0,"Cela caractérise le transport actif."]]},
+{p:"10",q:"Transport actif : quelles propositions sont exactes ?",o:[
+["Mécanisme rare.",1,"Cité."],
+["Passage d'une substance à travers une membrane contre un gradient de concentration.",1,"Définition."],
+["Il existe un transporteur ; le processus est saturable et spécifique.",1,"Cité."],
+["Compétition++ et énergie++.",1,"Cité."],
+["Exemples types : vitamines, méthyldopa.",1,"Exemples du cours."]]},
+{p:"11",q:"Autres mécanismes d'absorption : quelles associations sont exactes ?",o:[
+["Diffusion facilitée.",1,"Citée."],
+["Pinocytose : invagination membranaire.",1,"Définition."],
+["Filtration : passage des médicaments à travers des pores membranaires.",1,"Définition."],
+["Pinocytose : passage à travers des pores membranaires.",0,"C'est la filtration."],
+["Filtration : invagination membranaire.",0,"C'est la pinocytose."]]},
+{p:"12",q:"Facteurs limitant la résorption digestive (dissolution) : quelles propositions sont exactes ?",o:[
+["La dissolution dépend de la présentation du médicament.",1,"Cité."],
+["Elle est facilitée pour les formes liquides plutôt que solides.",1,"Cité."],
+["La résorption est meilleure pour les sels de Na ou K que pour les formes libres.",1,"Cité."],
+["La résorption est meilleure pour les molécules de petite taille.",1,"Cité."],
+["Elle est meilleure pour les formes solides que liquides.",0,"Inverse."]]},
+{p:"13",q:"Vidange gastrique : quelles propositions sont exactes ?",o:[
+["La résorption est meilleure au niveau intestinal qu'au niveau gastrique.",1,"Cité."],
+["Elle est augmentée par le métoclopramide et par la position couchée sur le côté droit.",1,"Cité."],
+["Elle est diminuée par un repas riche en graisses, l'exercice physique, la douleur, l'émotion.",1,"Cité."],
+["Elle est aussi diminuée par la morphine et les amphétamines.",1,"Cité."],
+["La position couchée sur le côté gauche l'augmente.",0,"Côté droit."]]},
+{p:"14",q:"Débit sanguin : quelles propositions sont exactes ?",o:[
+["Une diminution du débit sanguin diminue la résorption.",1,"Cité."],
+["Exemple : médicaments vasoconstricteurs.",1,"Cité."],
+["Une augmentation du débit sanguin augmente la résorption.",1,"Cité."],
+["Exemple : effet des médicaments vasodilatateurs.",1,"Cité."],
+["Les vasoconstricteurs augmentent la résorption.",0,"Ils la diminuent."]]},
+{p:"15–16",q:"Facteurs modifiant la résorption digestive (substances) : quelles propositions sont exactes ?",o:[
+["Substances endogènes (sécrétions digestives) : dégradation chimique, transformation en métabolites, complexation.",1,"Cité."],
+["Alimentation : en général, la prise à estomac vide favorise la résorption.",1,"Cité."],
+["Interactions médicamenteuses : modification du pH (antiacides).",1,"Cité."],
+["Modification de la vidange gastrique (métoclopramide–paracétamol ou acide acétylsalicylique).",1,"Exemple du cours."],
+["Complexation et adsorption (charbon) peuvent aussi modifier la résorption.",1,"Cité."]]},
+{p:"17",q:"États pathologiques modifiant la résorption : quelles propositions sont exactes ?",o:[
+["Modification de la vidange : ulcères, migraines, diarrhées.",1,"Cité."],
+["Modification du pH : achlorhydrie.",1,"Cité."],
+["Modification de la perfusion : insuffisance cardiaque (IC), insuffisance rénale (IR).",1,"Cité."],
+["La vidange n'est jamais modifiée par une pathologie.",0,"Ulcères, migraines, diarrhées la modifient."],
+["Achlorhydrie : modification de la perfusion.",0,"Modification du pH."]]},
+{p:"18",q:"Facteurs liés aux médicaments : quelles propositions sont exactes ?",o:[
+["pKa : la forme non ionisée est absorbée plus facilement.",1,"Cité."],
+["L'hydro/liposolubilité influence l'absorption.",1,"Cité."],
+["La taille et la morphologie de la molécule interviennent.",1,"Cité."],
+["La forme galénique (sirop, comprimé, gélule) détermine la vitesse de dissolution.",1,"Cité."],
+["La forme ionisée est absorbée plus facilement.",0,"La forme non ionisée."]]},
+{p:"19",q:"Effet de premier passage hépatique : quelles propositions sont exactes ?",o:[
+["Concerne un médicament résorbé par voie orale.",1,"Cité."],
+["Il subit une métabolisation et/ou une élimination, plus ou moins importante, lors de son passage dans le foie.",1,"Avant la circulation générale."],
+["Il n'est pas toujours défavorable.",1,"Cité."],
+["Il est imprévisible et saturable par une augmentation des doses.",1,"Cité."],
+["Il survient après l'arrivée dans la circulation générale.",0,"Avant."]]},
+{p:"20",q:"Évaluation de l'absorption (biodisponibilité) : quelles propositions sont exactes ?",o:[
+["Fraction de la dose administrée qui atteint la circulation générale.",1,"Définition."],
+["Et la vitesse à laquelle elle l'atteint.",1,"Deuxième composante."],
+["Elle peut être relative ou absolue.",1,"Cité."],
+["Elle peut être altérée par dégradation gastrique, métabolisme entérocytaire ou premier passage hépatique.",1,"Cité."],
+["L'étude de biodisponibilité est obligatoire dans l'AMM d'un médicament générique.",1,"Cité."]]},
+{p:"21",q:"Distribution : quelles propositions sont exactes ?",o:[
+["Répartition du médicament dans tous les compartiments sanguins et tissulaires.",1,"Définition."],
+["Le transport utilise souvent les protéines plasmatiques.",1,"Cité."],
+["Seule la forme libre est pharmacologiquement active.",1,"Cité."],
+["Elle est quantifiée par le volume de distribution (Vd).",1,"Cité."],
+["Son intérêt est surtout en cas de fixation importante ou d'index thérapeutique faible ; la nature du médicament détermine le type de liaison.",1,"Cité."]]},
+{p:"22",q:"Métabolisme ou biotransformation : quelles propositions sont exactes ?",o:[
+["Transformation d'un médicament en un ou plusieurs métabolites.",1,"Définition."],
+["Lieu : le foie (jonction des systèmes porte et veineux systémique, équipement enzymatique).",1,"Cité."],
+["Phase I : hydroxylation, oxydation, réduction (CytP450).",1,"Cité."],
+["Phase II : conjugaison (glucuronyl-acétyl transférases).",1,"Cité."],
+["Objectif : hydrosolubilité et élimination.",1,"Cité."]]},
+{p:"23",q:"Variations du métabolisme : quelles propositions sont exactes ?",o:[
+["Inducteurs cités : barbituriques, phénytoïne, carbamazépine.",1,"Cité."],
+["Inhibiteurs cités : cimétidine, métronidazole.",1,"Cité."],
+["Polymorphisme génétique (acétyleurs).",1,"Cité."],
+["Résultats : métabolites inactifs, actifs ou réactifs.",1,"Cité."],
+["Le métabolisme est quantifié par la clairance rénale.",0,"Par la clairance hépatique."]]},
+{p:"24",q:"Élimination : quelles propositions sont exactes ?",o:[
+["Voie hépatique : cycle entéro-hépatique.",1,"Cité."],
+["Voie rénale : filtration glomérulaire, réabsorption tubulaire, sécrétion active.",1,"Cité."],
+["Autres voies : salivaire, sudation, lactée.",1,"Cité."],
+["Clairance rénale : volume de plasma épuré par unité de temps.",1,"Définition."],
+["Demi-vie (t½) : temps nécessaire pour éliminer 50 % du médicament.",1,"Définition."]]},
+{p:"25–26",q:"Facteurs modifiant l'élimination et conclusion : quelles propositions sont exactes ?",o:[
+["Facteurs modifiant l'élimination : insuffisances rénale, hépatique, cardiaque.",1,"Cité."],
+["La PK comporte 4 phases (AMDE) : absorption, métabolisation, distribution, élimination.",1,"Sigle du cours (ordre logique : ADME)."],
+["Elle détermine le choix de la voie d'administration et de la posologie.",1,"Cité."],
+["Elle subit des influences physiopathologiques diverses.",1,"Cité."],
+["La conclusion dit qu'elle débute à la phase I (« phase préclinique »).",1,"Formulation du cours, ambiguë : la phase I est clinique ; la PK est déjà étudiée en préclinique (cours 1)."]]}
+];
+let i=0,sel=new Set(),done=Array(Q.length).fill(null);
+const L="ABCDE",$=id=>document.getElementById(id);
+function render(){
+ if(i>=Q.length){const n=done.filter(x=>x&&x.ok).length;
+  $("app").innerHTML=`<div class="card res"><div>Résultat final</div><h2>${n} / ${Q.length}</h2><div class="s">${n>=18?"Excellent !":n>=12?"Bien, revoyez les pièges.":"À retravailler : relisez le cours."}</div><div class="nav"><button class="btn" onclick="i=0;done.fill(null);sel.clear();upd();render()">Recommencer</button></div></div>`;return}
+ const q=Q[i],d=done[i];if(d)sel=new Set(d.sel);
+ let h=`<div class="card"><div class="pg">Diapositive(s) ${q.p} · Question ${i+1}/${Q.length}</div><div class="q">${q.q}</div>`;
+ q.o.forEach((o,k)=>{let c="o";if(d)c+=o[1]?" ok":(sel.has(k)?" ko":"");else if(sel.has(k))c+=" sel";
+  h+=`<button class="${c}" onclick="tg(${k})"><b>${L[k]}.</b><span>${o[0]}${d?`<span class="r"><span class="v">${o[1]?"✔ Vrai":"✘ Faux"}${sel.has(k)?(sel.has(k)==!!o[1]?" (vous : correct)":" (votre choix : erroné)"):(o[1]?" (oublié)":"")}</span> — ${o[2]}</span>`:""}</span></button>`});
+ h+=`<div class="nav"><button class="btn g" ${i?"":"disabled"} onclick="i--;sel.clear();render()">←</button><button class="btn" onclick="${d?"nx()":"val()"}">${d?(i==Q.length-1?"Résultat":"Suivante →"):"Valider"}</button></div></div>`;
+ $("app").innerHTML=h;$("pb").style.width=(i/Q.length*100)+"%"}
+function tg(k){if(done[i])return;sel.has(k)?sel.delete(k):sel.add(k);render()}
+function val(){if(!sel.size){alert("Sélectionnez au moins une réponse.");return}
+ const q=Q[i],good=q.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0),ok=good.length==sel.size&&good.every(k=>sel.has(k));
+ done[i]={sel:[...sel],ok};upd();render()}
+function nx(){i++;sel.clear();render()}
+function upd(){$("sc").textContent=done.filter(x=>x&&x.ok).length}
+render();
+</script></body></html>

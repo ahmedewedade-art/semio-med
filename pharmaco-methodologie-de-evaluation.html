@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Médicaments et méthodologie d'évaluation</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#14213d;--m:#5b6478;--b:#d5dbe8;--p:#0b63ce;--ok:#0f7b3f;--okb:#e0f5e8;--ko:#b3261e;--kob:#fde7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#192236;--t:#e8ecf6;--m:#9aa5bd;--b:#2d3a55;--p:#5aa2ff;--ok:#5fd18b;--okb:#12301f;--ko:#ff8a80;--kob:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:12px}
+.w{max-width:720px;margin:auto}h1{font-size:1.2rem;margin:4px 0}.s{color:var(--m);font-size:.85rem}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--p);border-radius:3px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px}
+.pg{color:var(--p);font-weight:700;font-size:.8rem}.q{font-weight:600;margin:6px 0 10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o.sel{border-color:var(--p);background:rgba(11,99,206,.1)}.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.r{font-size:.85rem;color:var(--m);margin-top:4px;display:block}.v{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--b);color:var(--t)}.btn:disabled{opacity:.4}
+.res{text-align:center;padding:20px}.res h2{font-size:2rem;margin:6px}
+</style></head><body><div class="w">
+<h1>Quiz – Médicaments et méthodologie d'évaluation (Cours 2)</h1>
+<div class="s">QCM à réponses multiples (A–E) · une ou plusieurs bonnes réponses · point si la sélection est exacte · <span id="sc">0</span> pt</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="app"></div></div>
+<script>
+// [texte, 1=vrai/0=faux, justification]
+const Q=[
+{p:"2",q:"Objectifs du cours : quelles propositions sont exactes ?",o:[
+["Objectif général : mettre en évidence l'effet d'un médicament et maîtriser les outils d'évaluation.",1,"Énoncé de l'objectif général."],
+["Objectif spécifique : mettre au point et conduire un essai clinique.",1,"Premier objectif spécifique."],
+["Objectif spécifique : analyser et critiquer un essai clinique.",1,"Second objectif spécifique."],
+["Objectif général : découvrir de nouvelles molécules.",0,"Non cité."],
+["Objectif spécifique : déterminer la DL50 chez l'animal.",0,"Relève du préclinique, pas de ce cours."]]},
+{p:"3–4",q:"Introduction historique et éthique : quelles propositions sont exactes ?",o:[
+["Le code de Nuremberg repose sur dix principes.",1,"Réponse à des expérimentations sans consentement (prisonniers, condamnés ; Allemands et Japonais, 2e guerre mondiale)."],
+["En 1964, l'Association médicale mondiale rédige un texte qui servira de base à la déclaration d'Helsinki.",1,"Attention : AMM = Association médicale mondiale ici, pas Autorisation de mise sur le marché."],
+["Les législations ont évolué avec des comités d'éthique et des comités de protection des personnes.",1,"Évolution citée."],
+["Recherche interventionnelle : dernières connaissances scientifiques, rapport bénéfice-risque favorable, but scientifique, minimum de désagréments.",1,"Fondements du cours."],
+["Le code de Nuremberg est fondé sur quinze principes.",0,"Dix principes."]]},
+{p:"5",q:"Introduction (suite) : quelles propositions sont exactes ?",o:[
+["L'appréciation d'un traitement peut résulter d'une observation clinique ou d'une opinion scientifique.",1,"Énoncé du cours."],
+["L'objectif est d'apporter la preuve de l'efficacité ou de la tolérance.",1,"Finalité."],
+["La méthodologie des essais cliniques est l'outil pour apporter cette preuve.",1,"Titre du dernier point."],
+["Une observation clinique isolée suffit à prouver l'efficacité.",0,"Elle ne constitue pas une preuve : il faut un essai comparatif."],
+["Une opinion scientifique constitue une preuve d'efficacité.",0,"Ce n'est qu'une appréciation."]]},
+{p:"6",q:"Un essai clinique est éthique si : quelles propositions sont exactes ?",o:[
+["Des garanties précliniques obtenues chez l'animal autorisent le passage à l'homme.",1,"Condition 1."],
+["Il a un intérêt scientifique et médical.",1,"Valeur scientifique."],
+["Sa méthodologie est rigoureuse.",1,"Valeur scientifique."],
+["L'exposition se fait à un risque acceptable.",1,"Condition 3."],
+["Il peut se passer des garanties précliniques si la maladie est grave.",0,"Aucune exception dans le cours."]]},
+{p:"7",q:"Consentement et comité d'éthique : quelles propositions sont exactes ?",o:[
+["Le consentement doit être libre, éclairé et écrit.",1,"Trois qualités exigées."],
+["Le patient peut se retirer.",1,"Possibilité de retrait."],
+["Le patient a accès à ses informations médicales personnelles.",1,"Droit du patient."],
+["Le comité d'éthique juge pertinence du projet, moyens, gravité de l'affection et moyens thérapeutiques disponibles ou espérés.",1,"Critères du comité."],
+["Un consentement oral suffit.",0,"Il doit être écrit."]]},
+{p:"8",q:"Lieu de l'étude : quelles propositions sont exactes ?",o:[
+["Le lieu doit offrir des moyens humains, techniques et matériels adaptés (hôpital, CET…).",1,"Condition du cours."],
+["Étude monocentrique : un unique centre.",1,"Définition."],
+["Étude multicentrique : plusieurs centres.",1,"Définition."],
+["Étude monocentrique : plusieurs centres suivant le même protocole.",0,"Cela définit le multicentrique."],
+["Tout lieu convient, même sans moyens adaptés.",0,"Les moyens doivent être adaptés."]]},
+{p:"9",q:"Acteurs de l'essai : quelles propositions sont exactes ?",o:[
+["Le promoteur est l'initiateur (financement, gestion, assurance).",1,"Définition."],
+["L'investigateur est le clinicien qui conduit l'étude.",1,"Définition."],
+["L'ARC est mandaté par le promoteur pour suivre et contrôler la qualité de l'essai.",1,"Attaché de recherche clinique."],
+["Le CPP est le comité de protection des personnes ; l'autorité de régulation est une agence ou direction.",1,"Définitions du cours."],
+["Le promoteur est le clinicien qui conduit l'étude.",0,"C'est l'investigateur."]]},
+{p:"10",q:"Phase 1 d'un essai clinique : quelles propositions sont exactes ?",o:[
+["Il existe quatre phases dont trois avant la commercialisation.",1,"Phase 4 = post-AMM."],
+["Phase 1 : étude de tolérance.",1,"Définition."],
+["Sujets sains (sauf en cancérologie), petit groupe.",1,"Exception de la cancérologie."],
+["On détermine deux seuils : apparition des effets secondaires et apparition de l'effet thérapeutique.",1,"Spécificité de la phase 1."],
+["Elle se fait toujours chez des sujets malades.",0,"Sujets sains, sauf cancérologie."]]},
+{p:"11",q:"Phases 2, 3 et 4 : quelles propositions sont exactes ?",o:[
+["Phase 2 : étude d'efficacité pharmacologique, chez des sujets malades.",1,"Définition."],
+["Phase 2 : cinétique chez les malades et étude pharmacodynamique (posologie, mode d'administration).",1,"Contenu cité."],
+["Phase 3 : efficacité thérapeutique, comparaison à un groupe témoin (référence ou placebo).",1,"Définition."],
+["Phase 4 : pharmacovigilance post-AMM.",1,"Après autorisation."],
+["Phase 3 : étude de tolérance chez des sujets sains.",0,"Cela décrit la phase 1."]]},
+{p:"12–13",q:"Principe de comparaison : quelles propositions sont exactes ?",o:[
+["Les essais obéissent à trois principes : comparaison, causalité, signification.",1,"Principes du cours."],
+["L'évolution peut résulter d'une régression spontanée de la maladie.",1,"Source de confusion."],
+["Régression à la moyenne, effet placebo, dérive des instruments de mesure et facteurs non contrôlés peuvent aussi l'expliquer.",1,"Liste du cours."],
+["D'où la nécessité d'un essai comparatif (référence ou placebo) pour apporter la preuve.",1,"Conclusion."],
+["Un groupe unique traité suffit à prouver l'efficacité.",0,"Il faut un groupe comparatif."]]},
+{p:"14",q:"Principe de signification : quelles propositions sont exactes ?",o:[
+["La différence doit être médicalement significative.",1,"Critère clinique."],
+["Elle traduit une différence de probabilité de guérison entre deux hypothèses thérapeutiques.",1,"Définition."],
+["Elle doit être statistiquement démontrable avec un risque consenti (5 %).",1,"Seuil classique."],
+["Elle ne doit pas résulter d'une fluctuation d'échantillonnage.",1,"Sinon due au hasard."],
+["Une différence statistiquement significative est forcément médicalement significative.",0,"Les deux critères sont distincts."]]},
+{p:"15",q:"Principe de causalité : le lien causal n'est établi que si… (plusieurs réponses)",o:[
+["Les groupes sont homogènes.",1,"Condition du cours."],
+["L'attribution des traitements est aléatoire (randomisation).",1,"Évite le biais de sélection."],
+["La comparabilité est maintenue tout au long de l'essai : double aveugle.",1,"Évite le biais d'évaluation."],
+["La lecture des résultats est faite à l'aveugle.",1,"Condition du cours."],
+["L'attribution est choisie par le clinicien selon le patient.",0,"Contraire à la randomisation."]]},
+{p:"16",q:"Le protocole : quelles propositions sont exactes ?",o:[
+["C'est un document écrit garant de la qualité, retraçant toutes les étapes de l'essai.",1,"Définition."],
+["Il prévoit une conduite pratique pour tout incident grave.",1,"Précisé dans le cours."],
+["Son élaboration est multidisciplinaire (promoteur, investigateur, ARC…).",1,"Équipe."],
+["Il obéit aux BPC : dispositions assurant la qualité requise dans le respect de l'éthique.",1,"Bonnes pratiques cliniques."],
+["Il est rédigé par l'investigateur seul.",0,"Équipe multidisciplinaire."]]},
+{p:"17–18",q:"Contenu du protocole et but de l'essai : quelles propositions sont exactes ?",o:[
+["Le protocole contient : but, méthodologie, sujets, traitement, critères d'évaluation, type d'analyse, organisation pratique, conduite devant un événement critique.",1,"Liste du cours."],
+["Le but doit être médicalement intéressant, réaliste, accessible financièrement et techniquement.",1,"Conditions."],
+["Il faut l'adhésion de l'ensemble des participants.",1,"Condition."],
+["Il est formulé précisément (une seule question) et vise efficacité, tolérance, mécanisme d'action.",1,"Précisé dans le cours."],
+["L'essai doit poser plusieurs questions principales simultanément.",0,"Une seule question."]]},
+{p:"19",q:"Méthodologie de l'essai : quelles propositions sont exactes ?",o:[
+["Attribution des traitements par tirage au sort.",1,"Randomisation."],
+["Double aveugle préférable.",1,"Procédure aveugle."],
+["Comparaison : groupes parallèles ou cross-over (essai croisé).",1,"Deux schémas."],
+["Placebo ou traitement de référence ; nombre de sujets à inclure ; multicentrique.",1,"Éléments listés."],
+["Attribution selon la préférence du clinicien.",0,"Tirage au sort."]]},
+{p:"20–21",q:"Sujets à inclure : quelles propositions sont exactes ?",o:[
+["Présence du symptôme ou de l'affection, avec consensus sur la pathologie étudiée.",1,"Condition."],
+["L'homogénéité du groupe garantit la puissance de l'essai.",1,"Cité."],
+["Clause d'ambivalence : aptitude à recevoir l'un ou l'autre des traitements comparés.",1,"Définition."],
+["Critères d'inclusion : âge, sexe, pathologie associée ; difficultés de recrutement imposent la multicentricité ; le nombre de sujets garantit la puissance.",1,"Cité."],
+["Clause d'ambivalence : le patient peut refuser l'un des deux traitements.",0,"C'est l'aptitude à recevoir l'un ou l'autre."]]},
+{p:"22",q:"Traitement : quelles propositions sont exactes ?",o:[
+["Fenêtre thérapeutique : arrêt des traitements antérieurs en maîtrisant les effets de l'absence de traitement.",1,"Définition."],
+["Placebo possible en l'absence de traitement ou en cas de maladie bénigne.",1,"Condition."],
+["On peut aussi utiliser un produit de référence.",1,"Alternative."],
+["L'idéal est la monothérapie ; traitements autorisés identiques dans les deux groupes.",1,"Traitement associé."],
+["Les traitements associés peuvent différer entre les groupes.",0,"Ils doivent être identiques."]]},
+{p:"23",q:"Qualités d'un critère d'évaluation : quelles propositions sont exactes ?",o:[
+["Pertinent (répond au problème posé) et cliniquement signifiant.",1,"Cité."],
+["Consensuel pour la communauté médicale.",1,"Cité."],
+["Disponible chez tous les sujets, recueil facile pour les patients.",1,"Cité."],
+["Précis, reproductible, sensible ; objectif, direct, unique.",1,"Cité."],
+["Subjectif, indirect et multiple.",0,"Inverse des qualités requises."]]},
+{p:"24",q:"Critère de jugement en pratique : quelles propositions sont exactes ?",o:[
+["Son appréciation doit être similaire dans les deux groupes.",1,"Cité."],
+["Le moment du recueil doit être précisé.",1,"Cité."],
+["Sa mesure doit être standardisée et centralisée.",1,"Cité."],
+["Son évaluation doit se faire à l'aveugle.",1,"Cité."],
+["Chaque centre peut utiliser sa propre méthode de mesure.",0,"Mesure standardisée, centralisée."]]},
+{p:"25",q:"Analyse de l'essai : quelles propositions sont exactes ?",o:[
+["On décrit les patients et les motifs des écarts.",1,"Cité."],
+["Écarts : patients inclus à tort, traitement modifié ou interrompu, perdus de vue.",1,"Liste du cours."],
+["Elle renseigne sur la qualité de l'essai et l'acceptation du traitement.",1,"Cité."],
+["L'analyse en intention de traiter porte sur tous les patients et reflète mieux la pratique médicale.",1,"Définition."],
+["L'intention de traiter ne garde que les patients ayant terminé le traitement.",0,"Elle inclut tous les patients."]]},
+{p:"26",q:"Risques statistiques : quelles propositions sont exactes ?",o:[
+["Risque alpha : conclure que les traitements diffèrent alors qu'ils ne diffèrent pas.",1,"Faux positif."],
+["Alpha est en général de 5 % (p).",1,"Valeur usuelle."],
+["Risque bêta : conclure à l'égalité alors que les traitements diffèrent.",1,"Faux négatif."],
+["1 − bêta est la puissance de l'essai.",1,"Définition."],
+["Alpha : conclure à l'égalité alors que les traitements diffèrent.",0,"C'est bêta."]]},
+{p:"27–28",q:"Organisation pratique : quelles propositions sont exactes ?",o:[
+["Promoteur : initie l'essai (industrie pharmaceutique).",1,"Cité."],
+["Moniteur (ARC) : gestion et suivi de l'essai.",1,"Cité."],
+["Investigateur : réalise l'essai selon les BPC ; statisticien : analyse les données.",1,"Cité."],
+["Entreprise complexe : coordination, standardisation, communication ; la rigueur détermine la qualité ; respect des BPC.",1,"Page 28."],
+["Le statisticien assure la gestion et le suivi de l'essai.",0,"C'est le moniteur (ARC)."]]},
+{p:"29",q:"Principales causes d'erreur : quelles associations sont exactes ?",o:[
+["Manque de comparabilité des groupes → homogénéité, randomisation (biais de sélection).",1,"Cité."],
+["Subjectivité de l'évaluation (préférence du clinicien ou du patient) → double insu (biais d'évaluation).",1,"Cité."],
+["Erreurs d'analyse → prise en compte de tous les patients.",1,"Cité."],
+["La randomisation corrige le biais d'évaluation.",0,"Elle corrige le biais de sélection."],
+["Le double aveugle corrige le biais de sélection.",0,"Il corrige le biais d'évaluation."]]},
+{p:"30",q:"Conclusion : quelles propositions sont exactes ?",o:[
+["Les essais multicentriques répondent à une difficulté de recrutement.",1,"Cité."],
+["Causes : rareté de la maladie, modestie du gain attendu.",1,"Cité."],
+["Ils nécessitent coordination, standardisation et communication.",1,"Cité."],
+["La multicentricité vise à avoir trop de patients.",0,"Elle pallie un manque de patients."],
+["Ils permettent de se passer de standardisation.",0,"Elle est indispensable."]]}
+];
+let i=0,sel=new Set(),done=Array(Q.length).fill(null);
+const L="ABCDE",$=id=>document.getElementById(id);
+function render(){
+ if(i>=Q.length){const n=done.filter(x=>x&&x.ok).length;
+  $("app").innerHTML=`<div class="card res"><div>Résultat final</div><h2>${n} / ${Q.length}</h2><div class="s">${n>=19?"Excellent !":n>=13?"Bien, revoyez les pièges.":"À retravailler : relisez le cours."}</div><div class="nav"><button class="btn" onclick="i=0;done.fill(null);sel.clear();upd();render()">Recommencer</button></div></div>`;return}
+ const q=Q[i],d=done[i];if(d)sel=new Set(d.sel);
+ let h=`<div class="card"><div class="pg">Diapositive(s) ${q.p} · Question ${i+1}/${Q.length}</div><div class="q">${q.q}</div>`;
+ q.o.forEach((o,k)=>{let c="o";if(d)c+=o[1]?" ok":(sel.has(k)?" ko":"");else if(sel.has(k))c+=" sel";
+  h+=`<button class="${c}" onclick="tg(${k})"><b>${L[k]}.</b><span>${o[0]}${d?`<span class="r"><span class="v">${o[1]?"✔ Vrai":"✘ Faux"}${sel.has(k)?(sel.has(k)==!!o[1]?" (vous : correct)":" (votre choix : erroné)"):(o[1]?" (oublié)":"")}</span> — ${o[2]}</span>`:""}</span></button>`});
+ h+=`<div class="nav"><button class="btn g" ${i?"":"disabled"} onclick="i--;sel.clear();render()">←</button><button class="btn" onclick="${d?"nx()":"val()"}">${d?(i==Q.length-1?"Résultat":"Suivante →"):"Valider"}</button></div></div>`;
+ $("app").innerHTML=h;$("pb").style.width=(i/Q.length*100)+"%"}
+function tg(k){if(done[i])return;sel.has(k)?sel.delete(k):sel.add(k);render()}
+function val(){if(!sel.size){alert("Sélectionnez au moins une réponse.");return}
+ const q=Q[i],good=q.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0),ok=good.length==sel.size&&good.every(k=>sel.has(k));
+ done[i]={sel:[...sel],ok};upd();render()}
+function nx(){i++;sel.clear();render()}
+function upd(){$("sc").textContent=done.filter(x=>x&&x.ok).length}
+render();
+</script></body></html>

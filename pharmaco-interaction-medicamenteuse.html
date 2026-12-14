@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Interactions médicamenteuses</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#14213d;--m:#5b6478;--b:#d5dbe8;--p:#0b63ce;--ok:#0f7b3f;--okb:#e0f5e8;--ko:#b3261e;--kob:#fde7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#192236;--t:#e8ecf6;--m:#9aa5bd;--b:#2d3a55;--p:#5aa2ff;--ok:#5fd18b;--okb:#12301f;--ko:#ff8a80;--kob:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:12px}
+.w{max-width:720px;margin:auto}h1{font-size:1.2rem;margin:4px 0}.s{color:var(--m);font-size:.85rem}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--p);border-radius:3px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px}
+.pg{color:var(--p);font-weight:700;font-size:.8rem}.q{font-weight:600;margin:6px 0 10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o.sel{border-color:var(--p);background:rgba(11,99,206,.1)}.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.r{font-size:.85rem;color:var(--m);margin-top:4px;display:block}.v{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--b);color:var(--t)}.btn:disabled{opacity:.4}
+.res{text-align:center;padding:20px}.res h2{font-size:2rem;margin:6px}
+</style></head><body><div class="w">
+<h1>Quiz – Interactions médicamenteuses</h1>
+<div class="s">QCM à réponses multiples (A–E) · une ou plusieurs bonnes réponses · point si la sélection est exacte · <span id="sc">0</span> pt</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="app"></div></div>
+<script>
+// [texte, 1=vrai/0=faux, justification]
+const Q=[
+{p:"1",q:"Définition d'une interaction médicamenteuse : quelles propositions sont exactes ?",o:[
+["Modification des effets thérapeutiques d'un médicament par un autre médicament.",1,"Définition du cours."],
+["Elle peut aussi être due à une autre substance (aliments, alcool, tabac…) administrée de façon concomitante.",1,"Substances non médicamenteuses incluses."],
+["Pour être retenue, elle doit avoir une traduction clinique décrite ou potentiellement grave.",1,"Critère de rétention."],
+["Elle peut induire ou aggraver un effet secondaire.",1,"Conséquence citée."],
+["Elle ne peut que diminuer l'efficacité d'un traitement.",0,"Elle peut aussi réduire l'activité, mais aussi aggraver un effet secondaire ; elle n'est pas limitée à une perte d'efficacité."]]},
+{p:"2–4",q:"Conditions et mécanismes : quelles propositions sont exactes ?",o:[
+["Il faut une présence simultanée des deux médicaments dans l'organisme.",1,"Condition 1."],
+["Il faut une persistance de l'effet de l'un lors de l'administration de l'autre.",1,"Condition 2."],
+["Les mécanismes sont pharmacocinétiques et pharmacodynamiques.",1,"Deux grands mécanismes."],
+["Interaction pharmacocinétique : un médicament modifie la pharmacocinétique d'un autre (absorption, distribution, métabolisation, élimination).",1,"Devenir du médicament dans l'organisme."],
+["Interaction pharmacocinétique : un médicament modifie la réponse pharmacologique d'un autre au niveau de la cible.",0,"C'est la définition de la pharmacodynamique."]]},
+{p:"5",q:"Facteurs influençant l'absorption : quelles propositions sont exactes ?",o:[
+["Liés au médicament : liposolubilité, degré d'ionisation, poids moléculaire.",1,"Liste du cours."],
+["Forme galénique : vitesse de libération et site de résorption en dépendent.",1,"Cité."],
+["Activité enzymatique et systèmes de transport : entérocytes, hépatocytes, transporteurs entérocytaires (interactions possibles).",1,"Cité."],
+["Liés au patient : pH gastrique, vidange gastrique, motilité intestinale (physiologiques, pathologiques ou médicamenteux).",1,"Cité (âge, alimentation, troubles digestifs ou hémodynamiques)."],
+["La forme galénique n'influence pas le site de résorption.",0,"Elle détermine vitesse de libération et site."]]},
+{p:"6–7",q:"Mécanismes d'interaction au niveau de l'absorption : quelles propositions sont exactes ?",o:[
+["Modification des concentrations diffusibles du médicament.",1,"Mécanisme cité."],
+["Modification de la motilité gastro-intestinale / du péristaltisme.",1,"Mécanisme cité."],
+["Compétition entre deux médicaments au niveau du même système de transport actif.",1,"Mécanisme cité."],
+["Altération de la flore intestinale.",1,"Mécanisme cité."],
+["Compétition pour les sites de fixation à l'albumine.",0,"C'est un mécanisme de distribution."]]},
+{p:"8–9",q:"pH, ionisation et solubilisation : quelles propositions sont exactes ?",o:[
+["La variation du pH gastrique modifie le degré d'ionisation des molécules.",1,"Cité."],
+["La forme non ionisée est la forme majoritairement résorbée par diffusion passive.",1,"Cité."],
+["Les molécules lipophiles traversent plus facilement les membranes biologiques.",1,"Cité."],
+["Une biodisponibilité pH-dépendante peut être altérée par toute modification du pH gastrique.",1,"Cité."],
+["Une augmentation de la dissolution (forme plus soluble) diminue l'absorption digestive.",0,"Elle augmente absorption et biodisponibilité."]]},
+{p:"10",q:"Adsorption : quelles propositions sont exactes ?",o:[
+["C'est la fixation d'un médicament à la surface d'une autre substance.",1,"Définition."],
+["Le médicament devient non absorbable : baisse d'absorption et d'efficacité thérapeutique.",1,"Conséquence."],
+["Exemples : topiques gastro-intestinaux, antiacides, adsorbants (charbon actif, sucralfate).",1,"Exemples du cours."],
+["Conduite à tenir : espacer les prises de plus de 2 heures.",1,"CAT du cours."],
+["Elle augmente la biodisponibilité du médicament adsorbé.",0,"Elle la diminue."]]},
+{p:"11",q:"Complexation : quelles propositions sont exactes ?",o:[
+["La substance forme avec le médicament un complexe non résorbable de haut poids moléculaire.",1,"Définition."],
+["Elle diminue l'absorption digestive et la biodisponibilité.",1,"Conséquence."],
+["Exemple : tétracyclines + calcium, avec formation de complexes insolubles.",1,"Exemple du cours."],
+["Exemple : charbon actif + médicament oral.",0,"Cet exemple relève de l'adsorption."],
+["Le complexe formé est de petit poids moléculaire et très diffusible.",0,"Haut poids moléculaire, non résorbable."]]},
+{p:"12",q:"Vidange gastrique : quelles propositions sont exactes ?",o:[
+["Une vidange accélérée amène plus vite le produit à l'intestin grêle, zone principale d'absorption.",1,"Action plus rapide."],
+["Exemple : le métoclopramide accélère la vidange et peut augmenter la vitesse d'action des anxiolytiques.",1,"Exemple du cours."],
+["Une vidange ralentie retarde l'arrivée à l'intestin grêle et diminue l'efficacité.",1,"Cité."],
+["Exemple : les morphiniques ralentissent la vidange et retardent l'absorption d'antibiotiques associés.",1,"Exemple du cours."],
+["Le métoclopramide ralentit la vidange gastrique.",0,"Il l'accélère."]]},
+{p:"13",q:"Péristaltisme : quelles propositions sont exactes ?",o:[
+["Les ralentisseurs du transit (anticholinergiques, morphiniques, antispasmodiques) prolongent le temps de séjour intestinal.",1,"Cité."],
+["Cela peut favoriser l'absorption de certains médicaments comme la digoxine.",1,"Exemple du cours."],
+["Les accélérateurs du transit (laxatifs stimulants, colchicine) réduisent le temps de contact avec la muqueuse.",1,"Cité."],
+["Ils entravent l'absorption de certains médicaments associés.",1,"Conséquence."],
+["Les laxatifs stimulants prolongent le temps de séjour intestinal.",0,"Ils le réduisent."]]},
+{p:"14–15",q:"Compétition de transport et flore intestinale : quelles propositions sont exactes ?",o:[
+["Des médicaments ou aliments de structure voisine peuvent être pris en charge par le même transporteur membranaire.",1,"Cité."],
+["Il en résulte un ralentissement réciproque de leur absorption.",1,"Phénomène de compétition."],
+["Une antibiothérapie à large spectre diminue la synthèse de vitamine K : risque hémorragique potentialisé avec les AVK.",1,"Cité."],
+["La diminution de la flore peut réduire le métabolisme et l'inactivation de certains médicaments (risque de surdosage en digoxine).",1,"Cité."],
+["L'antibiothérapie à large spectre diminue le risque hémorragique des AVK.",0,"Elle le potentialise."]]},
+{p:"16–17",q:"Distribution et liaison aux protéines : quelles propositions sont exactes ?",o:[
+["La majorité des médicaments se lie aux protéines plasmatiques ; l'albumine est la plus abondante.",1,"Cité."],
+["Seule la fraction libre est active et diffuse dans les tissus.",1,"Cité."],
+["Il existe un équilibre libre/lié : une molécule liée est libérée quand une libre est utilisée ou métabolisée.",1,"Cité."],
+["Le déplacement d'un médicament par un autre augmente sa fraction libre, donc son effet et/ou sa toxicité.",1,"Conséquence."],
+["La fraction liée est la seule à diffuser dans les tissus.",0,"C'est la fraction libre."]]},
+{p:"18–19",q:"Déplacement protéique : quelles propositions sont exactes ?",o:[
+["Le phénomène concerne surtout les médicaments fortement liés (> 90 %) et les acides faibles.",1,"Cité."],
+["Exemples fortement liés : AINS, anticoagulants oraux, sulfamides hypoglycémiants, méthotrexate.",1,"Liste du cours."],
+["AINS + AVK : défixation des AVK et augmentation de leur fraction libre.",1,"Mécanisme."],
+["Conséquence : augmentation de l'effet thérapeutique et risque hémorragique accru.",1,"Cité."],
+["Le phénomène concerne surtout les médicaments faiblement liés (< 10 %).",0,"Fortement liés (> 90 %)."]]},
+{p:"20–21",q:"Métabolisme et cytochromes P450 : quelles propositions sont exactes ?",o:[
+["Phase I : oxydation, réduction, hydrolyse ; métabolites plus polaires.",1,"Cité."],
+["Phase II : conjugaison à d'autres substances pour obtenir des molécules inactives.",1,"Cité."],
+["Le système CYP450 réalise la majorité des réactions de phase I.",1,"Cité."],
+["Grande famille d'isoenzymes dont une douzaine identifiée au niveau du foie chez l'homme ; chaque isoenzyme métabolise préférentiellement des substrats déterminés.",1,"Cité."],
+["Le CYP450 réalise la majorité des réactions de phase II.",0,"Phase I."]]},
+{p:"22",q:"Inducteurs enzymatiques : quelles propositions sont exactes ?",o:[
+["L'induction accélère le métabolisme des médicaments.",1,"Cité."],
+["L'effet diminue si les métabolites sont inactifs ; effet ou toxicité augmentent si les métabolites sont actifs.",1,"Deux cas."],
+["Processus lent (1 à 3 semaines) : augmentation de l'expression des gènes et synthèse de protéines.",1,"Cité."],
+["À l'arrêt, la diminution de l'effet inducteur est progressive ; l'effet persiste quelques jours. Exemple : acénocoumarol–carbamazépine.",1,"Cité."],
+["L'induction est un phénomène rapide par blocage direct de l'enzyme.",0,"Cela décrit l'inhibition."]]},
+{p:"23",q:"Inhibiteurs enzymatiques : quelles propositions sont exactes ?",o:[
+["L'inhibition diminue le métabolisme des médicaments.",1,"Cité."],
+["Elle augmente effets bénéfiques ou toxiques des molécules directement actives.",1,"Cité."],
+["Elle diminue l'effet des prodrogues.",1,"Prodrogue = activée par métabolisme."],
+["Phénomène rapide, dès le premier contact ; disparaît à l'arrêt selon la demi-vie de l'inhibiteur. Exemple : kétoconazole–atorvastatine (rhabdomyolyse).",1,"Cité."],
+["L'inhibition met 1 à 3 semaines à s'installer.",0,"C'est l'induction."]]},
+{p:"24–26",q:"Élimination : quelles propositions sont exactes ?",o:[
+["La plupart des médicaments sont excrétés par voie rénale et/ou biliaire.",1,"Cité."],
+["Mécanismes rénaux : filtration glomérulaire, réabsorption tubulaire, sécrétion tubulaire.",1,"Cité."],
+["Baisse du débit de filtration glomérulaire : diminution de l'élimination, risque de toxicité (ex. AINS + IEC).",1,"Cité."],
+["Sécrétion tubulaire : deux systèmes de transport au tube proximal (acides faibles ou bases faibles).",1,"Cité."],
+["Ces systèmes sont non saturables : pas de compétition possible.",0,"Ils sont saturables : compétition, baisse réciproque d'excrétion, risque de surdosage."]]},
+{p:"27–28",q:"Interactions pharmacodynamiques et antagonisme : quelles propositions sont exactes ?",o:[
+["Elles résultent de l'action d'un médicament qui modifie la réponse à un autre médicament.",1,"Définition."],
+["Elles peuvent renforcer l'efficacité thérapeutique (effet synergique) ou causer des effets indésirables parfois graves.",1,"Cité."],
+["Effet global possible : antagonisme, synergie additive, synergie potentialisatrice.",1,"Trois types."],
+["Antagonisme : même cible, effets opposés ; diminution voire disparition de l'effet du premier.",1,"Définition."],
+["Antagonisme : deux médicaments agissant sur des cibles différentes avec des effets identiques.",0,"Même cible, effets opposés."]]},
+{p:"29–30",q:"Synergies : quelles propositions sont exactes ?",o:[
+["Synergie additive : même cible, action pharmacologique similaire.",1,"Définition."],
+["L'augmentation correspond à la somme de l'effet de chaque médicament.",1,"Cité."],
+["Exemple : association de plusieurs antihypertenseurs pour une hypertension résistante.",1,"Exemple du cours."],
+["Synergie potentialisatrice : médicaments d'activité qualitativement différente.",1,"Définition."],
+["B potentialise A si l'effet de A associé à B est supérieur à celui de A seul.",1,"Définition."]]},
+{p:"31",q:"Sujets âgés : quels facteurs augmentent le risque d'interaction ?",o:[
+["Polypathologies.",1,"Cité."],
+["Polymédication (prescriptions multiples).",1,"Cité."],
+["Sensibilité accrue aux effets des médicaments et modifications du métabolisme liées à l'âge.",1,"Cité."],
+["Altération des mécanismes physiologiques de compensation.",1,"Cité."],
+["Altération de la fonction rénale rare.",0,"Elle est fréquente."]]},
+{p:"32–33",q:"Autres facteurs liés au patient : quelles propositions sont exactes ?",o:[
+["L'insuffisance rénale ou hépatique modifie la pharmacocinétique de certains médicaments.",1,"Cité."],
+["Elle augmente les effets indésirables liés aux interactions.",1,"Cité."],
+["Le polymorphisme génétique (équipement enzymatique) rend certains sujets plus exposés.",1,"Cité."],
+["L'automédication (médicaments en vente libre, compléments alimentaires, plantes) expose à un risque accru.",1,"Cité."],
+["L'automédication ne concerne que les médicaments sur ordonnance.",0,"Elle concerne aussi vente libre, compléments, plantes."]]},
+{p:"34",q:"Alimentation : quelles propositions sont exactes ?",o:[
+["Jus de pamplemousse : inhibition du CYP3A4.",1,"Cité."],
+["Il expose à un risque de surdosage et de toxicité (statines, antihypertenseurs, immunosuppresseurs).",1,"Cité."],
+["Millepertuis : induction enzymatique (CYP3A4 et P-gp).",1,"Cité."],
+["Il diminue l'efficacité de contraceptifs, antiviraux, anticoagulants.",1,"Cité."],
+["Le millepertuis inhibe le CYP3A4 et augmente la toxicité des statines.",0,"Il induit ; c'est le jus de pamplemousse qui inhibe."]]},
+{p:"35",q:"Alcool et tabac : quelles propositions sont exactes ?",o:[
+["Alcool : sédation excessive avec les psychotropes (benzodiazépines, opioïdes).",1,"Cité."],
+["Alcool : hépatotoxicité aggravée (paracétamol).",1,"Cité."],
+["Tabac : action médiée par le goudron, avec induction du CYP1A2.",1,"Cité."],
+["Cette induction diminue les concentrations plasmatiques de certains substrats.",1,"Cité."],
+["Ces habitudes ne sont recherchées qu'en cas d'effet indésirable.",0,"À rechercher systématiquement avant toute prescription."]]},
+{p:"36",q:"Médicaments à marge thérapeutique étroite (MMTE) : quelles propositions sont exactes ?",o:[
+["Les limites entre dose efficace, dose toxique et dose inefficace sont très proches.",1,"Définition."],
+["Ils sont très sensibles aux interactions médicamenteuses.",1,"Cité."],
+["Une très faible variation de concentration peut avoir des conséquences cliniques graves.",1,"Cité."],
+["La dose toxique est très éloignée de la dose efficace.",0,"Très proches."],
+["Ils sont peu exposés aux interactions car leur dose est fixe.",0,"Très sensibles."]]},
+{p:"37",q:"Exemples de MMTE cités : quelles propositions sont exactes ?",o:[
+["Lithium, AVK, colchicine, théophylline.",1,"Dans la liste."],
+["Bêtabloquants de l'insuffisance cardiaque (bisoprolol, carvédilol, métoprolol), antiépileptiques.",1,"Dans la liste."],
+["Digitaliques : « les 3 R » (ralentissent, régularisent, renforcent).",1,"Mnémotechnique du cours."],
+["Œstroprogestatifs (risque d'inefficacité), immunosuppresseurs, hormones thyroïdiennes.",1,"Dans la liste."],
+["Paracétamol et vitamine C.",0,"Non cités."]]},
+{p:"38",q:"Polymédication et posologie : quelles propositions sont exactes ?",o:[
+["La polymédication est la situation à risque la plus évidente.",1,"Cité."],
+["Le risque d'interactions croît avec le nombre de médicaments administrés.",1,"Cité."],
+["Plus la posologie est importante, plus le risque de manifestations cliniques augmente.",1,"Cité."],
+["La durée de la thérapeutique est un facteur de risque.",1,"Cité."],
+["Le risque d'interactions est indépendant du nombre de médicaments.",0,"Il croît avec ce nombre."]]}
+];
+let i=0,sel=new Set(),done=Array(Q.length).fill(null);
+const L="ABCDE",$=id=>document.getElementById(id);
+function render(){
+ if(i>=Q.length){const n=done.filter(x=>x&&x.ok).length;
+  $("app").innerHTML=`<div class="card res"><div>Résultat final</div><h2>${n} / ${Q.length}</h2><div class="s">${n>=20?"Excellent !":n>=14?"Bien, revoyez les pièges.":"À retravailler : relisez le cours."}</div><div class="nav"><button class="btn" onclick="i=0;done.fill(null);sel.clear();upd();render()">Recommencer</button></div></div>`;return}
+ const q=Q[i],d=done[i];if(d)sel=new Set(d.sel);
+ let h=`<div class="card"><div class="pg">Diapositive(s) ${q.p} · Question ${i+1}/${Q.length}</div><div class="q">${q.q}</div>`;
+ q.o.forEach((o,k)=>{let c="o";if(d)c+=o[1]?" ok":(sel.has(k)?" ko":"");else if(sel.has(k))c+=" sel";
+  h+=`<button class="${c}" onclick="tg(${k})"><b>${L[k]}.</b><span>${o[0]}${d?`<span class="r"><span class="v">${o[1]?"✔ Vrai":"✘ Faux"}${sel.has(k)?(sel.has(k)==!!o[1]?" (vous : correct)":" (votre choix : erroné)"):(o[1]?" (oublié)":"")}</span> — ${o[2]}</span>`:""}</span></button>`});
+ h+=`<div class="nav"><button class="btn g" ${i?"":"disabled"} onclick="i--;sel.clear();render()">←</button><button class="btn" onclick="${d?"nx()":"val()"}">${d?(i==Q.length-1?"Résultat":"Suivante →"):"Valider"}</button></div></div>`;
+ $("app").innerHTML=h;$("pb").style.width=(i/Q.length*100)+"%"}
+function tg(k){if(done[i])return;sel.has(k)?sel.delete(k):sel.add(k);render()}
+function val(){if(!sel.size){alert("Sélectionnez au moins une réponse.");return}
+ const q=Q[i],good=q.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0),ok=good.length==sel.size&&good.every(k=>sel.has(k));
+ done[i]={sel:[...sel],ok};upd();render()}
+function nx(){i++;sel.clear();render()}
+function upd(){$("sc").textContent=done.filter(x=>x&&x.ok).length}
+render();
+</script></body></html>

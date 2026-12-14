@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Généralités sur les médicaments</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#14213d;--m:#5b6478;--b:#d5dbe8;--p:#0b63ce;--ok:#0f7b3f;--okb:#e0f5e8;--ko:#b3261e;--kob:#fde7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#192236;--t:#e8ecf6;--m:#9aa5bd;--b:#2d3a55;--p:#5aa2ff;--ok:#5fd18b;--okb:#12301f;--ko:#ff8a80;--kob:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:12px}
+.w{max-width:720px;margin:auto}h1{font-size:1.2rem;margin:4px 0}.s{color:var(--m);font-size:.85rem}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--p);border-radius:3px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px}
+.pg{color:var(--p);font-weight:700;font-size:.8rem}.q{font-weight:600;margin:6px 0 10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o.sel{border-color:var(--p);background:rgba(11,99,206,.1)}.o b{min-width:1.2em}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.r{font-size:.85rem;color:var(--m);margin-top:4px;display:block}.v{font-weight:700}
+.nav{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--b);color:var(--t)}.btn:disabled{opacity:.4}
+.res{text-align:center;padding:20px}.res h2{font-size:2rem;margin:6px}
+</style></head><body><div class="w">
+<h1>Quiz – Généralités sur les médicaments</h1>
+<div class="s">QCM à réponses multiples (A–E) · une ou plusieurs bonnes réponses · score = question entièrement juste · <span id="sc">0</span> pt</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div id="app"></div></div>
+<script>
+// [texte, 1=vrai/0=faux, justification]
+const Q=[
+{p:2,q:"Définition légale (Loi N°22 du 10/02/2010) : quelles propositions sont exactes ?",o:[
+["Elle ne concerne que les maladies humaines.",0,"Elle vise les maladies humaines OU animales."],
+["Substance ou composition présentée comme ayant des propriétés curatives ou préventives.",1,"Mot pour mot l'idée de la définition."],
+["Inclut tout produit administré pour établir un diagnostic.",1,"Le diagnostic fait partie de la définition."],
+["Inclut tout produit pour restaurer, corriger ou modifier une fonction organique.",1,"Troisième volet de la définition."],
+["Elle exclut les produits administrés à l'animal.",0,"« à l'homme ou à l'animal » est explicitement inclus."]]},
+{p:3,q:"Commentaires sur la définition : quelles associations catégorie → exemple sont conformes au cours ?",o:[
+["Curatif : antibiotiques.",1,"Ils traitent la cause infectieuse."],
+["Préventif : vaccins, contraceptifs oraux.",1,"Ils préviennent une maladie / une grossesse."],
+["Substitutif : antidiabétiques, antithyroïdiens.",1,"Exemples donnés dans le cours."],
+["Curatif : antalgiques, antihypertenseurs.",0,"Ce sont des médicaments symptomatiques."],
+["Un médicament n'est défini que par sa fonction, jamais par sa présentation.",0,"Il est défini par sa présentation OU sa fonction."]]},
+{p:4,q:"Origine des médicaments : quelles propositions sont exactes ?",o:[
+["Naturelle : extraite de plante, animal ou champignon et utilisée telle quelle.",1,"Définition du cours."],
+["Semi-synthétique : substance naturelle subissant une modification structurale.",1,"C'est la définition."],
+["Synthétique : obtenue entièrement par synthèse chimique.",1,"Aucune matière naturelle de départ."],
+["Une substance extraite d'un champignon puis modifiée chimiquement est naturelle.",0,"Modifiée = semi-synthétique."],
+["Semi-synthétique signifie obtenu entièrement par synthèse chimique.",0,"Cela définit le synthétique."]]},
+{p:5,q:"Composition du médicament : quelles propositions sont exactes ?",o:[
+["Le principe actif (PA) est responsable de l'activité pharmacologique.",1,"Définition du PA."],
+["L'excipient est une substance active secondaire.",0,"L'excipient est inerte."],
+["L'excipient peut donner un volume, une présentation, une identification.",1,"Rôles cités dans le cours."],
+["L'excipient peut améliorer l'observance en camouflant une odeur ou un goût.",1,"Ex. : masquer un goût amer."],
+["Un médicament est caractérisé par une DCI et un nom commercial.",1,"Dénomination commune internationale + nom de spécialité."]]},
+{p:6,q:"Illustrations (Tenordate® et Doliprane® 500 mg) : quelles propositions sont exactes ?",o:[
+["Tenordate® associe deux principes actifs : aténolol et nifédipine.",1,"Association de substances."],
+["« Doliprane » est la DCI du paracétamol.",0,"C'est le nom commercial ; la DCI est paracétamol."],
+["« Paracétamol » est la DCI.",1,"Nom international du PA."],
+["Doliprane 500 mg : boîte de 16 gélules, utilisable dès 27 kg.",1,"Mentions de la boîte."],
+["Tenordate® et Doliprane® sont fabriqués par le même laboratoire.",0,"AstraZeneca vs Sanofi Aventis."]]},
+{p:7,q:"Formes galéniques : quelles propositions sont exactes ?",o:[
+["L'ampoule injectable est une forme unitaire.",1,"Exemple du cours."],
+["Les solutés sont des formes unitaires.",1,"Exemple du cours."],
+["Un blister de comprimés ou de gélules est une forme pluri-unitaire.",1,"Plusieurs unités de prise."],
+["Le sirop est une forme unitaire.",0,"Le cours le classe en pluri-unitaire."],
+["Un blister de comprimés est une forme unitaire.",0,"Pluri-unitaire."]]},
+{p:8,q:"Présentation des médicaments : quelles propositions sont exactes ?",o:[
+["La préparation magistrale est une catégorie de présentation.",1,"Citée dans le cours."],
+["La spécialité pharmaceutique est fabriquée à l'avance, sous conditionnement particulier et dénomination spéciale.",1,"Définition du cours."],
+["Le médicament générique et le médicament orphelin sont aussi des catégories.",1,"Ils figurent dans la liste."],
+["La spécialité pharmaceutique est préparée au cas par cas pour un patient.",0,"C'est la préparation magistrale."],
+["Le médicament orphelin ne fait pas partie des présentations.",0,"Il est cité."]]},
+{p:9,q:"Cycle de développement : quelles propositions sont exactes ?",o:[
+["La phase préclinique (pré-requis) vient en premier.",1,"Avant toute étude chez l'homme."],
+["L'ordre est : préclinique, I, II, III, phase administrative (AMM), pharmacovigilance.",1,"Ordre de la diapositive."],
+["L'AMM est obtenue avant la phase III.",0,"Elle suit la phase III."],
+["La phase IV correspond à la pharmacovigilance.",1,"Phase post-commercialisation."],
+["La pharmacovigilance précède l'AMM.",0,"Elle suit la commercialisation."]]},
+{p:10,q:"Phase préclinique (structure) : quelles propositions sont exactes ?",o:[
+["Étape laboratoire : identification, dosage, stabilité.",1,"Étape analytique."],
+["Étape animale : garanties avant le passage à l'homme.",1,"Objectif de l'étape animale."],
+["Elle comporte toxicité, reproduction, mutagenèse, carcinogenèse et pharmacocinétique.",1,"Liste du cours."],
+["Elle comprend des essais chez des sujets sains.",0,"C'est la phase I clinique."],
+["Identification, dosage et stabilité relèvent de l'étape animale.",0,"Ils relèvent du laboratoire analytique."]]},
+{p:11,q:"Toxicité aiguë et chronique : quelles propositions sont exactes ?",o:[
+["Aiguë : mortalité après administration unique de doses croissantes.",1,"Définition du cours."],
+["DMM, DL50 et DL100 sont des paramètres de la toxicité aiguë.",1,"Cités pour l'aiguë."],
+["Chronique : administration répétée de différentes doses.",1,"Altérations fonctionnelles ou anatomopathologiques."],
+["Chronique : durée = durée prévisible de la prescription, voie identique à celle prévue chez l'homme.",1,"Conditions du cours (surveillance clinique, biologique ou paraclinique)."],
+["Le choix de l'espèce animale est indépendant de son métabolisme.",0,"Il dépend de son métabolisme."]]},
+{p:12,q:"Reproduction et mutagenèse : quelles propositions sont exactes ?",o:[
+["La reproduction évalue fécondité, embryogenèse, tératogenèse, péri et post-natalité.",1,"Liste du cours."],
+["Lots de 12 à 24 animaux, de deux espèces mammifères au métabolisme proche de l'homme.",1,"Précisé dans le cours."],
+["Une seule espèce animale suffit.",0,"Deux espèces de mammifères."],
+["La mutagenèse étudie les altérations du patrimoine génétique.",1,"Définition."],
+["Mutagenèse : risque génétique pour les générations actuelles et cancer pour les futures.",0,"Inversé : génétique pour les futures, cancer pour les actuelles."]]},
+{p:13,q:"Carcinogenèse, pharmacologie, cinétique : quelles propositions sont exactes ?",o:[
+["Carcinogenèse : relevé systématique des tumeurs sur des lots traités longtemps, puis extrapolation à l'homme.",1,"Définition du cours."],
+["La pharmacologie définit effet principal, mécanisme d'action, doses efficaces et effets secondaires.",1,"Contenu cité."],
+["La cinétique détermine absorption, distribution, métabolisation, élimination.",1,"ADME."],
+["La cinétique définit le mécanisme d'action.",0,"C'est l'étude de pharmacologie."],
+["La carcinogenèse repose sur une administration brève.",0,"Longue durée."]]},
+{p:14,q:"Phase clinique I : quelles propositions sont exactes ?",o:[
+["Objectif : seuil des doses tolérées et premières données pharmacocinétiques.",1,"Objectif de la phase I."],
+["Administration de dose unique croissante.",1,"Méthodologie."],
+["Petits groupes de sujets sains.",1,"Volontaires sains."],
+["Elle est réalisée exclusivement chez des patients.",0,"Sujets sains."],
+["Son objectif est de déterminer la dose minimale efficace.",0,"C'est l'objectif de la phase II."]]},
+{p:15,q:"Phase clinique II : quelles propositions sont exactes ?",o:[
+["Objectif : conditions d'efficacité et dose minimale efficace.",1,"Définition du cours."],
+["Sujets en général de même profil que les patients.",1,"Méthodologie."],
+["Durée courte.",1,"Selon le cours."],
+["Détermination de la dose optimale, cinétique sur formes galéniques définitives.",1,"Méthodologie."],
+["Essais souvent multicentriques, uniquement patients, protocole rigoureux.",0,"Caractéristiques de la phase III."]]},
+{p:16,q:"Phase clinique III : quelles propositions sont exactes ?",o:[
+["Objectif : préciser l'efficacité, les indications et apprécier la tolérance.",1,"Objectif du cours."],
+["Essais souvent multicentriques.",1,"Méthodologie."],
+["Uniquement des patients, avec un protocole rigoureux.",1,"Méthodologie."],
+["Détermine le seuil des doses tolérées.",0,"Phase I."],
+["Réalisée sur des sujets sains.",0,"Uniquement patients."]]},
+{p:17,q:"Phase administrative (AMM) : quelles propositions sont exactes ?",o:[
+["Collecte des données analytique, toxicologique, pharmacologique, pharmacocinétique et galénique.",1,"Contenu du dossier."],
+["Le dossier est présenté pour obtenir l'AMM.",1,"Finalité."],
+["La validité de l'AMM est de 5 ans.",1,"« Validité : 05 ans »."],
+["Procédure allégée pour les génériques.",1,"Précisé dans le cours."],
+["La validité de l'AMM est de 10 ans.",0,"5 ans. (NB : la diapo la titre « Phase 4 », mais la phase IV = pharmacovigilance, cf. diapo 9.)"]]},
+{p:18,q:"Pharmacovigilance : quelles propositions sont exactes ?",o:[
+["Ensemble de techniques et d'outils de détection, recueil, validation et exploitation des données.",1,"Définition du cours."],
+["Elle concerne les effets secondaires probablement dus aux médicaments.",1,"Objet de la pharmacovigilance."],
+["Son but est de prévenir l'apparition des effets et leurs complications.",1,"Finalité."],
+["Elle correspond à la phase post-commercialisation.",1,"Titre de la diapo."],
+["Elle intervient avant l'obtention de l'AMM.",0,"Après commercialisation."]]},
+{p:19,q:"Intérêt de la pharmacovigilance : quelles propositions justifient son existence ?",o:[
+["Difficulté de transposition des données animales à l'homme.",1,"Limite du préclinique."],
+["Durée limitée des études cliniques humaines.",1,"Effets tardifs non détectés."],
+["Rigidité du cadre des études cliniques.",1,"Population sélectionnée."],
+["Difficulté de prévoir certains effets secondaires.",1,"Ex. effets rares."],
+["Les essais cliniques détectent déjà tous les effets rares.",0,"Faux : c'est justement leur limite."]]},
+{p:20,q:"Méthodologie de la pharmacovigilance : quelles propositions sont exactes ?",o:[
+["La notification spontanée en fait partie.",1,"Méthode citée."],
+["L'imputabilité repose sur des données chronologiques et sémiologiques.",1,"Selon le cours."],
+["Étude de cohorte : surveillance sur période définie d'un groupe exposé à un produit.",1,"Définition du cours."],
+["Registre : enregistrement systématique, depuis une date donnée, de tous les cas d'une affection dans une région définie.",1,"Définition (épidémiologie)."],
+["L'étude cas-témoin consiste à surveiller un groupe exposé sur une période définie.",0,"Cela définit la cohorte ; le cas-témoin compare des cas à des témoins."]]}
+];
+let i=0,score=0,sel=new Set(),done=Array(Q.length).fill(null);
+const L="ABCDE",$=id=>document.getElementById(id);
+function render(){
+ if(i>=Q.length){const n=done.filter(x=>x&&x.ok).length;
+  $("app").innerHTML=`<div class="card res"><div>Résultat final</div><h2>${n} / ${Q.length}</h2><div class="s">${n>=16?"Excellent !":n>=11?"Bien, revoyez les pièges.":"À retravailler : relisez le cours."}</div><div class="nav"><button class="btn" onclick="i=0;score=0;done.fill(null);sel.clear();upd();render()">Recommencer</button></div></div>`;return}
+ const q=Q[i],d=done[i];if(d)sel=new Set(d.sel);
+ let h=`<div class="card"><div class="pg">Diapositive ${q.p} · Question ${i+1}/${Q.length}</div><div class="q">${q.q}</div>`;
+ q.o.forEach((o,k)=>{let c="o";if(d)c+=o[1]?" ok":(sel.has(k)?" ko":"");else if(sel.has(k))c+=" sel";
+  h+=`<button class="${c}" onclick="tg(${k})"><b>${L[k]}.</b><span>${o[0]}${d?`<span class="r"><span class="v">${o[1]?"✔ Vrai":"✘ Faux"}${sel.has(k)?(sel.has(k)==!!o[1]?" (vous : correct)":" (votre choix : erroné)"):(o[1]?" (oublié)":"")}</span> — ${o[2]}</span>`:""}</span></button>`});
+ h+=`<div class="nav"><button class="btn g" ${i?"":"disabled"} onclick="i--;sel.clear();render()">←</button><button class="btn" onclick="${d?"nx()":"val()"}">${d?(i==Q.length-1?"Résultat":"Suivante →"):"Valider"}</button></div></div>`;
+ $("app").innerHTML=h;$("pb").style.width=(i/Q.length*100)+"%"}
+function tg(k){if(done[i])return;sel.has(k)?sel.delete(k):sel.add(k);render()}
+function val(){if(!sel.size){alert("Sélectionnez au moins une réponse.");return}
+ const q=Q[i],good=q.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0),ok=good.length==sel.size&&good.every(k=>sel.has(k));
+ done[i]={sel:[...sel],ok};if(ok)score++;upd();render()}
+function nx(){i++;sel.clear();render()}
+function upd(){$("sc").textContent=done.filter(x=>x&&x.ok).length}
+render();
+</script></body></html>
