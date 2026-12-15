@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Troubles du métabolisme glucidique et lipidique</title>
+<style>
+:root{--moon:#f8f5ec;--gold:#ffd166}
+*{box-sizing:border-box}
+html{background:#1a0003}
+body{margin:0;min-height:100vh;color:var(--moon);font:17px/1.55 Georgia,'Palatino Linotype',serif;
+background:radial-gradient(ellipse at 50% -5%,#ff7a1f 0%,#e0281c 28%,#a10d1b 55%,#4a0008 82%,#1a0003 100%) fixed}
+body::before{content:"";position:fixed;top:-70px;right:-70px;width:260px;height:260px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 38% 36%,#fff 0%,#f8f5ec 45%,#e4dcc6 70%,#cfc5aa 100%);
+box-shadow:0 0 60px 20px rgba(255,248,230,.55),0 0 160px 60px rgba(255,248,230,.25);opacity:.9;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 80px 28px rgba(255,248,230,.7),0 0 200px 80px rgba(255,248,230,.3)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{position:sticky;top:0;z-index:5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(26,0,3,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(248,245,236,.35)}
+header b{font-size:15px;letter-spacing:.06em}
+#sc{font:700 14px system-ui,sans-serif;border:1px solid var(--moon);border-radius:20px;padding:3px 12px}
+main{position:relative;max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:28px;font-weight:400;letter-spacing:.08em;margin:18px 0 6px;text-shadow:0 0 18px rgba(255,248,230,.6)}
+.intro{font:14px/1.6 system-ui,sans-serif;opacity:.92;max-width:520px}
+h2{font-size:19px;font-weight:400;letter-spacing:.05em;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid rgba(248,245,236,.5)}
+.q{background:rgba(30,0,5,.58);border:1px solid rgba(248,245,236,.35);border-radius:14px;padding:16px;margin-bottom:16px;backdrop-filter:blur(3px)}
+.q h3{font-size:17px;font-weight:600;margin:0 0 12px}.q h3 span{color:var(--gold)}
+.o{display:flex;gap:12px;align-items:flex-start;padding:9px 11px;border:1px solid rgba(248,245,236,.3);border-radius:10px;margin:7px 0;cursor:pointer;font:15px/1.45 system-ui,sans-serif;background:rgba(255,255,255,.04)}
+.o input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#ff7a1f}
+.o b{flex:none;width:18px;color:var(--gold)}
+.o.ok{background:var(--moon);color:#2a0a0a;border-color:var(--moon);box-shadow:0 0 14px rgba(255,248,230,.6)}.o.ok b{color:#7a1010}
+.o.ok::after{content:"✔";margin-left:auto;font-weight:700}
+.o.bad{background:#1a0003;border:2px solid var(--moon);text-decoration:line-through}.o.bad::after{content:"✘";margin-left:auto;font-weight:700}
+.o.miss{border:2px dashed var(--gold);color:var(--gold)}.o.miss::after{content:"oubli";margin-left:auto;font-size:12px}
+button{font:700 14px system-ui,sans-serif;border:0;border-radius:24px;padding:10px 20px;background:var(--moon);color:#4a0008;cursor:pointer;box-shadow:0 0 14px rgba(255,248,230,.4)}
+button.g{background:transparent;color:var(--moon);border:1px solid var(--moon);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{display:none;margin-top:12px;font:14px/1.55 system-ui,sans-serif}
+.fb.s{display:block;padding:11px 13px;border-radius:10px;background:rgba(0,0,0,.4);border-left:4px solid var(--gold)}
+.fb strong{display:block;margin-bottom:4px;color:var(--gold)}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+</style>
+</head>
+<body>
+<header><b>☾ MÉTABOLISME GLUCIDIQUE ET LIPIDIQUE · QCM EXPERT</b><span id="sc"></span></header>
+<main>
+<h1>Sémiologie des troubles du métabolisme glucidique et lipidique</h1>
+<p class="intro">Questions couvrant les diapositives du cours du Pr Isselmou Abdehamid (une ou plusieurs questions par diapositive). Chaque question propose 5 items (A à E) avec <b>une ou plusieurs</b> bonnes réponses ; elle est comptée juste seulement si l’ensemble exact est coché. ✔ bonne réponse cochée · ✘ coché à tort · « oubli » : bonne réponse non cochée.</p>
+<div class="bar"><button id="all">Tout corriger</button><button class="g" id="rst">Recommencer</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{p:"Diapositive 2 · Troubles du métabolisme glucidique",q:[
+["Les troubles du métabolisme des glucides comprennent :",["Les glycogénoses, primitives héréditaires ou secondaires","Les mucopolysaccharides (MPS)","Le diabète sucré","Les xanthomes tendineux","Uniquement des glycogénoses acquises"],"ABC","D relève des lipides. E faux : les glycogénoses peuvent être primitives héréditaires ou secondaires."]]},
+{p:"Diapositive 3 · Définition et types de diabète",q:[
+["Le diabète sucré :",["Ensemble d’affections métaboliques d’hyperglycémie chronique par défaut de sécrétion d’insuline, de son action, ou des deux","Dans près de 90 % des cas : diabète de type 2 (non insulinodépendant)","Type 2 : après 40 ans, souvent surcharge pondérale, sédentarité, notion familiale","Type 1 (insulinodépendant) : environ 10 %, début chez l’enfant et l’adulte jeune","Type 1 : environ 90 % des cas"],"ABCD","E faux : le type 1 représente environ 10 %."]]},
+{p:"Diapositive 4 · Syndrome d’hyperglycémie : signes cardinaux",q:[
+["Signes cliniques du syndrome d’hyperglycémie :",["Polyurie de 2 à 5 L/24 h, d’abord diurne puis diurne et nocturne","Polydipsie exclusivement nocturne","Polyphagie : faim constante contrastant avec l’amaigrissement","Asthénie souvent associée","Signes cardinaux : polyurie, polydipsie, polyphagie, amaigrissement"],"ACDE","B faux : polydipsie d’abord diurne puis permanente (2 à 5 L/24 h)."]]},
+{p:"Diapositive 5 · Signes biologiques et complications dégénératives",q:[
+["Critères biologiques et complications :",["Glycémie à jeun > 1,26 g/L à deux reprises","Ou glycémie > 2 g/L à n’importe quel moment de la journée","Une seule glycémie à jeun > 1,26 g/L suffit","Glycémie > 2 g/L retenue seulement à jeun","Complications dégénératives vasculaires : micro- et macroangiopathie (athérosclérose)"],"ABE","C faux : à deux reprises. D faux : à n’importe quel moment."]]},
+{p:"Diapositive 6 · Macro- et microangiopathie",q:[
+["Complications vasculaires :",["Gros et moyens vaisseaux : infarctus coronarien, AVC, artérite des membres inférieurs, sténose rénale","Petits vaisseaux : microangiopathie diabétique diffuse à tout l’organisme","Néphropathie (glomérulopathie avec ou sans syndrome néphrotique)","Rétinopathie pouvant conduire à la cécité","La sténose rénale est une microangiopathie"],"ABCD","E faux : la sténose rénale touche les artères de gros et moyen calibre."]]},
+{p:"Diapositive 7 · Neuropathie diabétique",q:[
+["Neuropathie diabétique :",["Mono ou polynévrite périphérique","Forme motrice : paralysie","Forme sensitive : paralysie","Forme végétative : atonie vésicale, gastroparésie, impuissance chez l’homme","Ostéoarthropathie avec douleur et déformation des articulations"],"ABDE","C faux : sensitive = douleur violente."]]},
+{p:"Diapositive 8 · Complications infectieuses et métaboliques",q:[
+["Complications infectieuses et métaboliques :",["Cutanées : furoncle, abcès, anthrax","Urinaires : cystite, pyélonéphrite","Métaboliques : comas diabétiques","Coma acidocétosique plus fréquent chez le type 1, mais possible chez le type 2","Coma acidocétosique exclusivement chez le type 1"],"ABCD","E faux."]]},
+{p:"Diapositive 9 · Coma acidocétosique : précoma",q:[
+["Coma acidocétosique classique :",["S’installe en deux phases : précoma puis coma","S’installe en quelques minutes sans prodromes","Précoma : syndrome polyuro-polydipsique et perte de poids","Précoma : crampes nocturnes, troubles visuels","Précoma : dyspnée et troubles digestifs"],"ACDE","B faux : installation en plusieurs jours."]]},
+{p:"Diapositive 10 · Coma acidocétosique : signes neuropsychiques et respiratoires",q:[
+["Phase de coma acidocétosique :",["Troubles du comportement (agitation, prostration, somnolence) et de la conscience (obnubilation, coma)","Coma hypertonique","Polypnée ample et profonde (dyspnée de Kussmaul)","FR > 20, pouvant atteindre 30 à 40","Odeur acétonique de l’haleine"],"ACDE","B faux : coma hypotonique."]]},
+{p:"Diapositive 11 · Coma acidocétosique : cardiovasculaire et digestif",q:[
+["Signes cardiovasculaires et digestifs :",["Bradycardie","TA normale ou abaissée","Signes digestifs fréquents et précoces","Nausées, vomissements","Douleur abdominale pouvant simuler un abdomen chirurgical"],"BCDE","A faux : tachycardie sinusale."]]},
+{p:"Diapositive 12 · Coma acidocétosique : signes généraux",q:[
+["Signes généraux :",["Déshydratation intracellulaire : soif, sécheresse des muqueuses, cernes","Déshydratation extracellulaire : plis cutanés, yeux excavés, hypotension jusqu’au collapsus","Hypothermie fréquente","Hyperthermie constante","L’examen physique recherche une cause déclenchante, notamment l’infection, et confirme l’absence d’atteinte viscérale ou neurologique"],"ABCE","D faux : hypothermie fréquente."]]},
+{p:"Diapositive 13 · Coma acidocétosique : biologie",q:[
+["Examens biologiques :",["Bandelettes urinaires : glycosurie ++, acétonurie +++","Glycémie capillaire > 2 g/L, en général entre 3 et 4 g/L","pH alcalin","Kaliémie variable","Créatinine et urée diminuées"],"ABD","C faux : pH acide. E faux : tendent à augmenter, en faveur d’une IRA fonctionnelle."]]},
+{p:"Diapositive 14 · Syndrome hypoglycémique",q:[
+["Syndrome hypoglycémique :",["Faim impérieuse, sueurs profuses, grande asthénie, trouble du caractère","Agitation, convulsions, contracture, coma hypoglycémique","Le coma apparaît généralement agité","L’examen peut mettre en évidence des signes en foyer","Coma calme, toujours sans signe en foyer"],"ABCD","E faux."]]},
+{p:"Diapositive 15 · Hypoglycémie : diagnostic et seuils",q:[
+["Diagnostic et seuils glycémiques :",["La glycémie capillaire confirme le diagnostic et impose un traitement d’urgence","Le coma est rapidement résolutif sous sérum glucosé","Malaise léger : glycémie entre 0,65 et 0,75 g/L","Malaise grave : glycémie inférieure à 0,50 g/L","Coma : glycémie inférieure à 0,50 g/L"],"ABCE","D faux : malaise grave entre 0,5 et 0,65 g/L."]]},
+{p:"Diapositive 16 · Coma hyperosmolaire",q:[
+["Coma hyperosmolaire :",["5 à 10 % des comas métaboliques des diabétiques","Déshydratation massive","Osmolarité > 350 mmol/L","Hyperglycémie > 33 mmol/L (souvent 44) et hypernatrémie","Installation brutale en quelques heures chez le sujet jeune"],"ABCD","E faux : installation progressive (> 7 jours), patient de plus de 60 ans souvent débilité."]]},
+{p:"Diapositive 17 · Acidose lactique",q:[
+["Acidose lactique :",["À évoquer chez un diabétique connu sous biguanides","Notion d’insuffisance rénale et/ou hépatique","Acidose : pH < 7,3","Taux artériels élevés de lactates","À évoquer sous insulinothérapie seule sans insuffisance d’organe"],"ABCD","E faux."]]},
+{p:"Diapositive 18 · Classification des lipides",q:[
+["Classification des lipides :",["Lipides simples : acides gras et triglycérides","Cholestérol et esters du cholestérol","Lipides complexes : lécithines, céphaline, sphingomyélines, cérébrosides, sulfatides","Les triglycérides sont des lipides complexes","Les lécithines sont des lipides simples"],"ABC","D et E inversés."]]},
+{p:"Diapositive 19 · Antécédents dans les hyperlipidémies",q:[
+["Interrogatoire dans les troubles lipidiques :",["Nombreuses hyperlipidémies familiales","Antécédents de maladies métaboliques : diabète, obésité, goutte","Antécédents endocriniens et manifestations ischémiques","Affections digestives : douleurs abdominales, pancréatite, insuffisance hépatique ou des voies biliaires","Les hyperlipidémies ne sont jamais familiales"],"ABCD","E faux."]]},
+{p:"Diapositive 20 · Xanthomes cutanés",q:[
+["Xanthomes cutanés :",["Plans ou tubéreux, élévations nodulaires non confluentes","Consistance ferme et élastique","Jaune orangé sur peau claire","Siège à la face d’extension des articulations","Siège à la face de flexion des articulations"],"ABCD","E faux."]]},
+{p:"Diapositive 21 · Xanthomes tendineux",q:[
+["Xanthomes tendineux :",["Tumeurs des tendons d’évolution lente ou chronique","Consistance dure, faisant corps avec le tendon et se mobilisant avec lui","Adhérents à la peau et au plan ostéo-articulaire","Non douloureux","Multiples, souvent bilatéraux, sur les tendons extenseurs"],"ABDE","C faux : non adhérents à la peau ni au plan ostéo-articulaire."]]},
+{p:"Diapositive 22 · Xanthélasma, gérontoxon, athérosclérose",q:[
+["Autres signes cliniques :",["Xanthélasma : dépôt sous-cutané de cholestérol au niveau des paupières","Gérontoxon (arc péri-cornéen) : valeur seulement chez le sujet de moins de 40 ans","Gérontoxon : valeur diagnostique à tout âge","Athérosclérose : claudication intermittente, angine de poitrine, souffle sur les gros troncs","Insuffisance coronarienne et artériopathie des MI : conséquences de la plupart des hyperlipidémies"],"ABDE","C faux."]]},
+{p:"Diapositive 23 · Biologie lipidique",q:[
+["Analyse de la lipidémie :",["Après au moins 4 h de jeûne","Cholestérolémie totale","Triglycéridémie totale","Lipidogramme","Autres : phospholipides totaux, acides gras non estérifiés, anticorps anti-lipoprotéines"],"BCDE","A faux : au moins 14 h de jeûne."]]}
+];
+const L="ABCDE",app=document.getElementById("app");let n=0,tot=0,score=0;const Q=[];
+D.forEach(g=>{const h=document.createElement("h2");h.textContent=g.p;app.append(h);
+g.q.forEach(([s,o,a,e])=>{n++;tot++;const d=document.createElement("div");d.className="q";
+d.innerHTML=`<h3><span>Q${n}.</span> ${s}</h3>`+o.map((t,i)=>`<label class="o"><input type="checkbox" value="${L[i]}"><b>${L[i]}.</b><span>${t}</span></label>`).join("")+`<button>Valider</button><div class="fb"></div>`;
+app.append(d);const q={d,a,e,done:false};Q.push(q);d.querySelector("button").onclick=()=>check(q)})});
+function check(q){if(q.done)return;q.done=true;let ex=true;
+q.d.querySelectorAll(".o").forEach(l=>{const i=l.querySelector("input"),c=i.checked,r=q.a.includes(i.value);i.disabled=true;
+if(c&&r)l.classList.add("ok");else if(c){l.classList.add("bad");ex=false}else if(r){l.classList.add("miss");ex=false}});
+if(ex)score++;q.d.querySelector("button").style.display="none";
+const f=q.d.querySelector(".fb");f.className="fb s";f.innerHTML=`<strong>${ex?"✔ Correct":"✘ Incorrect"} · Réponses : ${q.a.split("").join(", ")}</strong>${q.e}`;
+sc.textContent=score+" / "+tot}
+all.onclick=()=>Q.forEach(check);rst.onclick=()=>location.reload();sc.textContent="0 / "+tot;
+</script>
+</body>
+</html>
