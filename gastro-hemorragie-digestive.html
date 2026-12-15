@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Hémorragie digestive</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--card:#f4f5f7;--b:#d0d3d9;--ok:#1a7f37;--okb:#dcf5e3;--ko:#b42318;--kob:#fde4e1;--ac:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e9eb;--card:#22252b;--b:#3a3e46;--ok:#6fdc8c;--okb:#173a24;--ko:#ff8a80;--kob:#43201c;--ac:#6cb4ff}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;max-width:760px;margin:auto}
+h1{font-size:1.3rem}h2{font-size:1rem;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:3px;margin-top:26px}
+.q{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:flex;gap:8px;padding:7px;border:1px solid var(--b);border-radius:8px;margin:5px 0;cursor:pointer}
+label.ok{background:var(--okb)}label.ko{background:var(--kob)}
+.j{display:block;font-size:.85rem;margin-top:3px;opacity:.9}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;font-size:.95rem;margin-top:6px}
+#sc{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700;z-index:2}
+.r{font-weight:700;margin-top:6px}
+</style></head><body>
+<h1>QCM difficile – Hémorragie digestive</h1>
+<p>Chaque question comporte 5 propositions (A à E). Une ou plusieurs réponses sont exactes. Cochez, puis « Valider » pour voir la correction justifiée.</p>
+<div id="sc"></div><div id="a"></div>
+<button onclick="all()">Tout corriger</button> <button onclick="location.reload()">Recommencer</button>
+<script>
+// [page, énoncé, [[proposition, 1=vrai/0=faux, justification], ...]]
+const Q=[
+[2,"Objectifs du cours : le diplômé doit pouvoir…",[
+["Reconnaître une HD et ses critères de gravité",1,"Objectif 1 du cours."],
+["Connaître les causes les plus fréquentes d’HD",1,"Objectif 2."],
+["Connaître les mesures à prendre en urgence",1,"Objectif 3."],
+["Initier la prise en charge",1,"Objectif 4."],
+["Réaliser seul l’hémostase endoscopique",0,"Non cité dans les objectifs."]]],
+[5,"Introduction : concernant HDH et HDB",[
+["HDH : lésion en amont de l’angle de Treitz",1,"Définition topographique."],
+["HDB : lésion en aval de l’angle de Treitz",1,"Définition topographique."],
+["C’est une urgence thérapeutique uniquement ; le diagnostic peut attendre",0,"Urgence diagnostique ET thérapeutique."],
+["La démarche diagnostique confirme l’HD, évalue la gravité, cherche la cause",1,"Les 3 buts de la PEC."],
+["UGD et rupture de VO et/ou gastriques sont les 2 principales causes d’HDH",1,"Cité en page 5."]]],
+[6,"Épidémiologie : répartition des HD",[
+["HD œsogastroduodénale : 80 %",1,"Chiffre du cours."],
+["HD colique : 15 %",1,"Chiffre du cours."],
+["HD grêlique : 5 %",1,"Chiffre du cours."],
+["L’HD basse est plus fréquente et plus grave que l’HD haute",0,"L’HD basse est plus rare et en général moins grave."],
+["En pratique : HD haute = œsogastroduodénale ; HD basse = colique ou grêlique",1,"Distinction pratique du cours."]]],
+[7,"Présentations cliniques et orientation",[
+["Hématémèse : toujours HD haute",1,"Toujours haute."],
+["Méléna : HD haute > HD basse",1,"Plus souvent haute."],
+["Rectorragies : HD basse > HD haute",1,"Plus souvent basse."],
+["Une hématémèse peut révéler une HD basse",0,"Toujours haute."],
+["L’anémie ferriprive non extériorisée est une des 4 présentations",1,"4e présentation citée."]]],
+[8,"Diagnostic positif",[
+["L’hématémèse localise l’origine entre la bouche œsophagienne et l’angle de Treitz",1,"Plus grande valeur diagnostique."],
+["Méléna : selles noires, nauséabondes, goudronneuses, bordeaux à l’étalement sur compresse",1,"Description du cours."],
+["Le méléna traduit toujours une HD haute",0,"Souvent haute, mais possible colique ou grêlique."],
+["Rectorragies : le plus souvent colorectales, mais évoquer une HD haute si choc",1,"Cas d’HD haute abondante."],
+["Un saignement non extériorisé peut être massif : chercher choc ou anémie occulte",1,"Cité en page 8."]]],
+[9,"Diagnostic différentiel",[
+["Hématémèse : vomissements alimentaires colorés",1,"Cité."],
+["Hématémèse : hémoptysie et épistaxis déglutie (examen ORL si doute)",1,"Cité."],
+["Les gingivorragies sont exclues du diagnostic différentiel",0,"Elles en font partie."],
+["Méléna : coloration alimentaire des selles possible",1,"Cité."],
+["Méléna : prise de fer ou de charbon",1,"Causes médicamenteuses citées."]]],
+[10,"Évaluation de la gravité : abondance",[
+["L’interrogatoire est fiable et sous-estime souvent le saignement",0,"Peu fiable ; les malades tendent à surestimer."],
+["Examen clinique : pouls, TA, état neurologique, signes de choc",1,"Cité."],
+["Biologie : Hb et Hte",1,"Cité."],
+["Évaluer les besoins transfusionnels : nombre de CG pour rétablir l’hémodynamique",1,"Cité."],
+["L’interrogatoire est l’élément le plus fiable",0,"Faux, il est peu fiable."]]],
+[11,"Activité de l’hémorragie et terrain",[
+["L’activité est un élément pronostique important",1,"Cité."],
+["Elle s’apprécie par l’évolution de l’Hb et de l’Hte",1,"Cité."],
+["Elle s’apprécie par le rythme de compensation des pertes sanguines",1,"Cité."],
+["L’aspect endoscopique n’intervient pas dans l’activité",0,"Il fait partie des critères."],
+["Terrain : âge avancé, insuffisance cardiaque, rénale, respiratoire, hépatique",1,"Facteurs de gravité."]]],
+[12,"L’HDH est GRAVE si…",[
+["Âge > 60 ans",1,"Critère du cours."],
+["PAS < 100 mmHg",0,"Le seuil est PAS < 90 mmHg."],
+["Hématocrite < 30 %",1,"Critère du cours."],
+["FC > 120 bpm et FR > 30 cpm",1,"Critères du cours."],
+["Troubles de la conscience, état de choc, terrain à risque",1,"Critères du cours."]]],
+[13,"HD grave : mesures d’urgence",[
+["Hospitalisation en soins intensifs",1,"Cité."],
+["Mise en place de 2 voies veineuses périphériques et O₂ nasal",1,"Cité."],
+["Intubation si troubles de la conscience",1,"Cité."],
+["Chez le cirrhotique : remplissage large, objectif PAM 80 mmHg",0,"Remplissage MODÉRÉ avec objectif de PAM 80."],
+["Bilan : NFS, groupage, hémostase, ionogramme, fonctions rénale et hépatique",1,"Bilan urgent cité."]]],
+[14,"Transfusion",[
+["Transfusion iso groupe iso Rhésus",1,"Cité."],
+["Hb < 7 g/dl chez un patient sans comorbidité",1,"Seuil du cours."],
+["Hb < 10 g/dl si comorbidité, en particulier cardiaque",1,"Seuil du cours."],
+["Objectif d’Hb chez le cirrhotique : 7 g/dl",1,"Transfusion restrictive."],
+["Objectif d’Hb chez le cirrhotique : 10 g/dl",0,"L’objectif est 7 g/dl."]]],
+[15,"HD sans gravité / cas particuliers",[
+["Hospitalisation en service médical pour surveillance et préparation à la FOGD",1,"Cité."],
+["FOGD non concluante (lac sanglant) : refaire l’examen",1,"Cité."],
+["Hémorragie cataclysmique : laparotomie exploratrice",1,"Cité."],
+["Tout patient sans signe de gravité doit aller en soins intensifs",0,"Service médical suffisant."],
+["Un lac sanglant dispense de refaire la FOGD",0,"Il impose de la refaire."]]],
+[16,"Interrogatoire (étiologie)",[
+["Épisodes hémorragiques antérieurs, maladie ulcéreuse, hépatopathie, HTP",1,"Cité."],
+["Pathologie hémorroïdaire",1,"Cité."],
+["Les antécédents familiaux de cancer digestif sont sans intérêt",0,"Ils sont à rechercher."],
+["Alcoolisme, médicaments gastro-toxiques",1,"Cité."],
+["Chirurgie abdominale, AEG, épigastralgies, ictère, distension abdominale",1,"Cité."]]],
+[17,"Examen physique",[
+["Pâleur, érythrose palmaire, hippocratisme, ongles blancs, ictère",1,"Signes cutanéo-muqueux / IHC."],
+["Pouls, PA, FR, état neurologique",1,"État hémodynamique."],
+["Abdomen : HMG, signes d’HTP et d’IHC, ascite, masse, anévrysme aortique",1,"Cité."],
+["Hématome, purpura, télangiectasies : maladie hémorragique",1,"Cité."],
+["Le toucher rectal est inutile",0,"Doigtier souillé de sang noirâtre ou propre."]]],
+[18,"FOGD",[
+["Examen clé en cas d’HDH",1,"Cité."],
+["À réaliser dans les 24 h chez un patient stable",1,"Délai du cours."],
+["Intérêt diagnostique, thérapeutique et pronostique",1,"Cité."],
+["Pose le diagnostic dans 90 % des cas",1,"Cité."],
+["À réaliser dans les 72 h",0,"Le délai est de 24 h."]]],
+[19,"Coloscopie totale avec cathétérisme de la DAI (HDB)",[
+["Examen de référence de l’HDB",1,"Cité."],
+["Hémorragie active : critère de diagnostic de saignement colique",1,"Critère endoscopique."],
+["Vaisseau visible, caillot adhérent",1,"Critères cités."],
+["Diverticule avec saignement actif",1,"Critère cité."],
+["Sang frais dans l’iléon avec absence de sang dans le côlon",0,"Inversé : absence de sang frais dans l’iléon avec sang frais dans le côlon."]]],
+[20,"Lésions recherchées et explorations du grêle",[
+["MICI",1,"Lésion citée."],
+["Néoplasie",1,"Lésion citée."],
+["Les biopsies sont systématiques et obligatoires",0,"Biopsies « +/- »."],
+["Colite ischémique",1,"Lésion citée."],
+["Entéroscopie et vidéocapsule font partie de la démarche",1,"Étape 5 du cours."]]],
+[21,"TDM sans puis avec injection",[
+["Indiquée si HD grave (extériorisation abondante + retentissement hémodynamique)",1,"Condition de base."],
+["Présomption d’HD haute mais EOGD non disponible immédiatement",1,"Indication."],
+["Suspicion de fistule aorto-duodénale",1,"Indication."],
+["Indiquée avant la FOGD pour toute HD stable",0,"Seulement en HD grave dans les cas cités."],
+["Complétée par artériographie si saignement au scanner, pour embolisation dans le même temps",1,"Cité."]]],
+[22,"Ulcère gastroduodénal : facteurs de risque",[
+["Antécédents d’UGD",1,"Cité."],
+["Anti-agrégation plaquettaire, AINS",1,"Cité."],
+["Thrombopénie",1,"Cité."],
+["Insuffisance rénale",1,"Cité."],
+["Infection à H. pylori éradiquée avec succès",0,"FR : H. pylori NON traitée ou échec d’éradication."]]],
+[23,"Autres causes d’HD haute",[
+["Angiodysplasie",1,"Cité."],
+["Ulcération de Dieulafoye",1,"Cité."],
+["Tumeur œsophagienne ou gastrique",1,"Cité."],
+["Syndrome de Mallory-Weiss ou œsophagite",1,"Cités."],
+["Diverticule de Meckel",0,"Cause d’HD grêlique."]]],
+[24,"Facteurs de risque d’HD colique",[
+["Diverticulose : âge ; 50 % des plus de 80 ans",1,"Cité."],
+["Colite ischémique : FRCV, artériopathie, bas débit cardiaque, état prothrombogène",1,"Cité."],
+["Polypes/cancer colorectal : âge, antécédents familiaux ou personnels",1,"Cité."],
+["Colite toxique : AINS, chimiothérapie ; colite infectieuse : post-antibiothérapie",1,"Cité."],
+["Colite ischémique : sujet jeune sans facteur cardio-vasculaire",0,"Elle survient sur terrain vasculaire."]]],
+[24,"MICI et rectorragies",[
+["RCH/Crohn : adulte jeune",1,"Cité."],
+["Crohn : tabagisme",1,"Fumeur (Crohn)."],
+["Antécédents familiaux de MICI",1,"Cité."],
+["Rectorragies souvent associées à une diarrhée",1,"Cité."],
+["MICI : sujet âgé, non-fumeur",0,"Adulte jeune."]]],
+[25,"Étiologies des HD basses",[
+["Cancer colique et hémorragie diverticulaire",1,"Cités."],
+["Angiodysplasie",1,"Citée."],
+["MICI",1,"Citée."],
+["Pathologie hémorroïdaire/fissuraire",1,"Citée."],
+["Syndrome de Mallory-Weiss",0,"Cause d’HD haute."]]],
+[26,"Tableau des étiologies",[
+["Lésions aiguës : ulcérations médicamenteuses (aspirine, AINS) et de stress",1,"Origine haute."],
+["HTP : rupture de varices œsophagiennes/gastriques ou gastropathie",1,"Origine haute."],
+["Ano-rectale : hémorroïdes, ulcère rectal, cancer du rectum, rectites inflammatoires/infectieuses/actiniques",1,"Rectorragies."],
+["Grêle : angiodysplasies, tumeurs, ulcères médicamenteux, diverticule de Meckel",1,"Méléna/hématochézie."],
+["Colique : Crohn > RCUH",0,"Inversé : RCUH > Crohn."]]],
+[27,"Traitement et conclusion",[
+["Le traitement est étiologique",1,"Page 27."],
+["La PEC relève de mesures immédiates et d’une hospitalisation",1,"Conclusion."],
+["Le plus souvent en hépato-gastroentérologie",1,"Conclusion."],
+["Éventuel passage préalable en USI ou réanimation médicale/chirurgicale",1,"Conclusion."],
+["L’HD est une urgence différable",0,"Urgence ++++."]]]
+];
+const L="ABCDE",a=document.getElementById("a"),sc=document.getElementById("sc"),res={};
+let h="",lp=0;
+Q.forEach((q,i)=>{
+ if(q[0]!==lp){h+="<h2>Page "+q[0]+"</h2>";lp=q[0];}
+ h+="<div class='q' id='q"+i+"'><p>Q"+(i+1)+". "+q[1]+"</p>";
+ q[2].forEach((o,k)=>{h+="<label id='l"+i+k+"'><input type='checkbox' id='c"+i+k+"'><span><b>"+L[k]+".</b> "+o[0]+"<span class='j' id='j"+i+k+"'></span></span></label>";});
+ h+="<button onclick='chk("+i+")'>Valider</button><div class='r' id='r"+i+"'></div></div>";
+});
+a.innerHTML=h;
+function upd(){const n=Object.values(res).filter(Boolean).length;sc.textContent="Score : "+n+" / "+Q.length+" ("+Object.keys(res).length+" validées)";}
+function chk(i){
+ let good=true,corr="";
+ Q[i][2].forEach((o,k)=>{
+  const s=document.getElementById("c"+i+k).checked;
+  if(s!==!!o[1])good=false;
+  if(o[1])corr+=L[k];
+  const l=document.getElementById("l"+i+k);
+  l.className=o[1]?"ok":"ko";
+  document.getElementById("j"+i+k).textContent=(o[1]?"✔ Vrai – ":"✘ Faux – ")+o[2];
+ });
+ res[i]=good;
+ document.getElementById("r"+i).textContent=(good?"✅ Correct. ":"❌ Incorrect. ")+"Réponse(s) : "+corr;
+ upd();
+}
+function all(){Q.forEach((_,i)=>chk(i));}
+upd();
+</script></body></html>

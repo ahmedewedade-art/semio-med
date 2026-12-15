@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Sémiologie de l’œsophage</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--card:#f4f5f7;--b:#d0d3d9;--ok:#1a7f37;--okb:#dcf5e3;--ko:#b42318;--kob:#fde4e1;--ac:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e9eb;--card:#22252b;--b:#3a3e46;--ok:#6fdc8c;--okb:#173a24;--ko:#ff8a80;--kob:#43201c;--ac:#6cb4ff}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;max-width:760px;margin:auto}
+h1{font-size:1.3rem}h2{font-size:1rem;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:3px;margin-top:26px}
+.q{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:12px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:flex;gap:8px;padding:7px;border:1px solid var(--b);border-radius:8px;margin:5px 0;cursor:pointer}
+label.ok{background:var(--okb)}label.ko{background:var(--kob)}
+.j{display:block;font-size:.85rem;margin-top:3px;opacity:.9}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;font-size:.95rem;margin-top:6px}
+#sc{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700;z-index:2}
+.r{font-weight:700;margin-top:6px}
+</style></head><body>
+<h1>QCM difficile – Sémiologie de l’œsophage</h1>
+<p>Chaque question comporte 5 propositions (A à E). Une ou plusieurs réponses sont exactes. Cochez, puis « Valider » pour voir la correction justifiée.</p>
+<div id="sc"></div><div id="a"></div>
+<button onclick="all()">Tout corriger</button> <button onclick="location.reload()">Recommencer</button>
+<script>
+// [page, énoncé, [[proposition, 1=vrai/0=faux, justification], ...]]
+const Q=[
+[2,"Objectifs du cours",[
+["Définir dysphagie, pyrosis, régurgitation, odynophagie",1,"Objectif 1."],
+["Reconnaître et caractériser les principaux symptômes œsophagiens",1,"Objectif 2."],
+["Conduire un interrogatoire et un examen clinique orientés",1,"Objectif 3."],
+["Identifier les signes d’alarme et les situations urgentes",1,"Objectif 4."],
+["Pratiquer la manométrie œsophagienne en autonomie",0,"Seule la connaissance des examens est visée."]]],
+[4,"Introduction",[
+["La sémiologie est dominée par la dysphagie et les signes du RGO",1,"Cité."],
+["L’examen physique est riche en signes",0,"Pauvreté de l’examen physique."],
+["L’endoscopie a un intérêt majeur",1,"Cité."],
+["La sémiologie concerne l’œsophage et le cardia",1,"Cité."],
+["Le tableau est dominé par les signes d’hémorragie digestive",0,"Dysphagie et RGO dominent."]]],
+[6,"Anatomie : dimensions",[
+["Longueur moyenne : 25 cm (25–30 cm)",1,"Cité."],
+["Étage cervical : 5 cm",1,"Cité."],
+["Étage thoracique : 16–18 cm",1,"Cité."],
+["Étage abdominal : 2–4 cm",1,"Cité."],
+["Diamètre de 5 cm et épaisseur de 1 cm",0,"Diamètre 2–3 cm, épaisseur 3 mm."]]],
+[6,"Zones de haute pression et barrière anti-reflux",[
+["Il existe 2 zones de haute pression : sphincter supérieur et inférieur",1,"Cité."],
+["La barrière anti-reflux dépend du SIO",1,"Cité."],
+["Elle dépend aussi du diaphragme",1,"Cité."],
+["Elle dépend aussi de l’anatomie de la jonction œso-gastrique",1,"Cité."],
+["Le SSO est le seul acteur de la barrière anti-reflux",0,"Le SIO est le principal acteur."]]],
+[7,"Rapports de l’œsophage (distances à l’arcade dentaire, AD)",[
+["Bord inférieur du cricoïde : 15 cm AD",1,"Cité."],
+["Défilé cervico-thoracique : 20 cm AD",1,"Cité."],
+["Trachée et bronche souche gauche : 25 cm AD",1,"Cité."],
+["Cardia (SIO) : 40 cm AD",1,"Cité."],
+["Orifice hiatal : T4 ; crosse aortique : T10",0,"Inversé : crosse T4, hiatus T10."]]],
+[7,"Zones de rétrécissement physiologique",[
+["Cricoïde",1,"Cité."],
+["Crosse aortique",1,"Cité."],
+["Bronche souche gauche",1,"Cité."],
+["Hiatus diaphragmatique",1,"Cité."],
+["Bronche souche droite",0,"C’est la gauche qui est citée."]]],
+[8,"Histologie",[
+["Muqueuse malpighienne",1,"Cité."],
+["Sous-muqueuse",1,"Cité."],
+["Musculeuse",1,"Cité."],
+["Adventice",1,"Cité."],
+["Muqueuse cylindrique de type intestinal à l’état normal",0,"Elle n’apparaît que dans l’endobrachy-œsophage."]]],
+[9,"Physiologie de la déglutition",[
+["Phase orale : volontaire (préparation et propulsion du bolus)",1,"Cité."],
+["Phase pharyngée : réflexe, protège les voies aériennes",1,"Cité."],
+["Phase pharyngée : ouverture du sphincter supérieur",1,"Cité."],
+["Phase œsophagienne : péristaltisme primaire puis secondaire",1,"Cité."],
+["La phase œsophagienne est volontaire",0,"Elle ne l’est pas ; seule la phase orale est volontaire."]]],
+[10,"Cadres physiopathologiques",[
+["RGO : passage du contenu gastrique à travers le cardia, avec symptômes ou lésions muqueuses",1,"Définition."],
+["Sténose : rétrécissement de la lumière par processus inflammatoire ou tumoral",1,"Cité."],
+["La compression extrinsèque est la cause la plus fréquente de sténose",0,"Elle est rare."],
+["Troubles moteurs : atteinte de la propulsion ou anomalie du SIO",1,"Cité."],
+["Le RGO est toujours pathologique",0,"Il existe un RGO physiologique (p.29)."]]],
+[11,"Signes fonctionnels (1)",[
+["Dysphagie : obstacle à la progression du bol alimentaire entre bouche et estomac",1,"Définition."],
+["Régurgitation : remontée sans effort de vomissement et sans nausée",1,"Définition."],
+["Pyrosis : brûlure traçante ascendante rétrosternale, souvent avec aigreur",1,"Définition."],
+["Éructation : toujours pathologique",0,"Pathologique si très fréquente et douloureuse."],
+["Éructation : renvoi bruyant d’air gastrique par la bouche",1,"Définition."]]],
+[12,"Signes fonctionnels (2)",[
+["Sialorrhée : lésion œsophagienne haute, obstacle ou réflexe par irritation",1,"Cité."],
+["Hoquet : contraction spasmodique du diaphragme avec fermeture de la glotte, en salve",1,"Cité."],
+["Une anémie microcytaire hyposidérémique peut révéler une lésion œsophagienne",1,"Cité."],
+["Les brûlures épigastriques font partie des signes",1,"Cité."],
+["Les signes extradigestifs sont exclus",0,"Douleurs angineuses, toux, dyspnée, signes ORL."]]],
+[12,"Manifestations extradigestives",[
+["Douleurs thoraciques de type angineux",1,"Cité."],
+["Toux, dyspnée asthmatiforme postprandiale ou nocturne",1,"Cité."],
+["Symptômes ORL",1,"Cité."],
+["Elles sont exclusivement diurnes",0,"Postprandiales ou nocturnes."],
+["Une douleur angineuse écarte toute cause œsophagienne",0,"Elle peut être d’origine œsophagienne."]]],
+[13,"Signes physiques",[
+["L’examen physique est pauvre",1,"Cité."],
+["Seul l’œsophage cervical est accessible à l’examen",1,"Cité."],
+["On explore la sphère ORL",1,"Cité."],
+["On recherche tuméfaction cervicale et adénopathies sus-cervicales",1,"Cité."],
+["L’examen abdominal est l’élément central",0,"Œsophage non accessible, hors portion cervicale."]]],
+[14,"Endoscopie et transit baryté",[
+["Endoscopie : méthode la plus performante",1,"Cité."],
+["Endoscopie : étude de la muqueuse et biopsies",1,"Cité."],
+["Transit baryté : en deuxième intention",1,"Cité."],
+["Transit baryté : si endoscopie impossible ou incomplète (sténose infranchissable)",1,"Cité."],
+["Le transit baryté ne montre jamais de compression extrinsèque",0,"Il l’objective."]]],
+[15,"Scanner et écho-endoscopie",[
+["Scanner : coupes axiales transverses",1,"Cité."],
+["Scanner : extension pariétale, médiastinale et ganglionnaire des cancers",1,"Cité."],
+["Écho-endoscopie : explore précisément la paroi œsophagienne",1,"Cité."],
+["Écho-endoscopie : structures péri-œsophagiennes (adénopathies)",1,"Cité."],
+["Le scanner est la méthode la plus performante pour la muqueuse",0,"C’est l’endoscopie."]]],
+[20,"Manométrie œsophagienne",[
+["Examen clé des troubles moteurs de l’œsophage",1,"Cité."],
+["Enregistre la pression de repos du SIO",1,"Cité."],
+["Enregistre la relaxation du SIO lors de la déglutition",1,"Cité."],
+["Enregistre le péristaltisme du corps de l’œsophage",1,"Cité."],
+["Quantifie l’exposition acide de l’œsophage",0,"C’est la pH-métrie."]]],
+[21,"pH-métrie œsophagienne",[
+["Électrode placée 5 cm au-dessus du SIO",1,"Cité."],
+["Maintenue pendant 24 heures",1,"Cité."],
+["Quantifie l’exposition acide",1,"Cité."],
+["Normal : pH < 4 pendant moins de 5 % des 24 h",1,"Valeur du cours."],
+["Normal : pH < 4 pendant moins de 15 % des 24 h",0,"Le seuil est 5 %."]]],
+[22,"Définitions autour de la dysphagie",[
+["Dysphagie : sensation de gêne ou d’obstruction lors du passage alimentaire",1,"Définition."],
+["Aphagie : impossibilité totale de progression des aliments",1,"Définition."],
+["Dysphagie = odynophagie",0,"L’odynophagie est une douleur à la déglutition."],
+["Dysphagie = anorexie",0,"Distinctes."],
+["L’odynophagie est une douleur à la déglutition",1,"Définition."]]],
+[23,"Analyse sémiologique de la dysphagie",[
+["Antécédents : ORL, digestifs, éthylo-tabagisme",1,"Cité."],
+["Intensité : minime, maximale, complète",1,"Cité."],
+["Localisation : cervicale ou thoracique rétroxiphoïdienne",1,"Cité."],
+["Électivité pour les solides, ou caractère paradoxal pour les liquides",1,"Cité."],
+["L’ancienneté et l’évolution sont secondaires",0,"Éléments à préciser."]]],
+[23,"Éléments de gravité d’une dysphagie",[
+["Altération de l’état général, amaigrissement, anorexie",1,"Cité."],
+["Anémie, hématémèse ou méléna",1,"Cité."],
+["Déshydratation, dénutrition",1,"Cité."],
+["Pneumopathies d’inhalation",1,"Cité."],
+["Une dysphagie isolée ancienne est un signe de gravité",0,"Non cité comme critère."]]],
+[24,"Cancer de l’œsophage : dysphagie",[
+["Symptôme dominant",1,"Cité."],
+["Élective pour les solides",1,"Cité."],
+["Apparition récente, évolution progressive",1,"Cité."],
+["Entraîne une dénutrition",1,"Cité."],
+["Dysphagie paradoxale élective pour les liquides",0,"Orientation motrice."]]],
+[24,"Cancer de l’œsophage évolué : complications",[
+["Dysphonie par atteinte récurrentielle",1,"Cité."],
+["Syndrome de Claude Bernard-Horner : ptosis, myosis, énophtalmie",1,"Atteinte du sympathique cervical."],
+["Dyspnée inspiratoire par compression trachéale",1,"Cité."],
+["Hémorragie par érosion des gros vaisseaux ; ganglion de Troisier",1,"Cités."],
+["Infection broncho-pulmonaire par fausse route ou fistulisation",1,"Cité."]]],
+[24,"Découverte du cancer et terrain",[
+["Peut être découvert à l’endoscopie sans signes d’appel",1,"Cité."],
+["Terrain : tabac et alcool",1,"Cité."],
+["Une douleur thoracique signe une lésion évoluée",1,"Cité."],
+["Le cancer survient sur un terrain sans facteur de risque",0,"Terrain tabac + alcool."],
+["Le syndrome de Horner par atteinte parasympathique",0,"Atteinte du sympathique cervical."]]],
+[25,"Autres causes mécaniques de dysphagie",[
+["Sténose peptique ou caustique",1,"Cité."],
+["Diverticule de Zenker",1,"Cité."],
+["Œsophagite peptique, médicamenteuse ou mycosique : symptôme principal = odynophagie",1,"Cité."],
+["Cancer de l’estomac envahissant le cardia",1,"Cité."],
+["Léiomyomes et adénomes sont des tumeurs malignes",0,"Tumeurs bénignes."]]],
+[25,"Anneaux, corps étrangers et compressions",[
+["Anneau de Schatzki : œsophage inférieur",1,"Cité."],
+["Syndrome de Plummer-Vinson : anémie + anneau de l’œsophage supérieur",1,"Cité."],
+["Corps étrangers : surtout chez l’enfant",1,"Cité."],
+["Compressions extrinsèques : hypertrophie de l’OG, anévrysme aortique, adénopathies médiastinales",1,"Cités."],
+["Anneau de Schatzki : œsophage supérieur",0,"Il est inférieur."]]],
+[27,"Iconographie : œsophagite peptique et sténose peptique",[
+["Les deux sont des lésions d’origine peptique (reflux acide)",1,"Titres des images, p.27."],
+["La sténose peptique est une complication de l’œsophagite",1,"Évolution du RGO, p.31."],
+["La sténose réduit la lumière œsophagienne",1,"Définition, p.10."],
+["L’endoscopie permet de les visualiser et de réaliser des biopsies",1,"Cité."],
+["La sténose peptique est une cause fonctionnelle de dysphagie",0,"Cause mécanique."]]],
+[28,"Dysphagie d’origine motrice : caractères",[
+["Paradoxale : élective pour les liquides",1,"Cité."],
+["Capricieuse : intermittente et inopinée",1,"Cité."],
+["Peut survenir à la suite d’une émotion",1,"Cité."],
+["Cède lors de manœuvres inspiratoires ou de changements de position",1,"Cité."],
+["Élective pour les solides et d’aggravation progressive",0,"Évoque une sténose."]]],
+[28,"Causes fonctionnelles",[
+["Primitives : achalasie (cardiospasme, mégaœsophage)",1,"Cité."],
+["Primitives : maladie des spasmes diffus, œsophage « casse-noisette »",1,"Cités."],
+["Secondaires : sclérodermie, diabète, amylose",1,"Cités."],
+["Secondaires : lésion médicamenteuse, radiothérapie",1,"Cités."],
+["Le diverticule de Zenker est une cause motrice primitive",0,"Cause mécanique."]]],
+[29,"Définition du RGO",[
+["Passage de contenu gastrique à travers le cardia dans l’œsophage",1,"Définition."],
+["Existe chez tous les sujets de façon physiologique, surtout après les repas",1,"Cité."],
+["Le RGO physiologique ne donne ni symptôme ni lésion",1,"Cité."],
+["RGO pathologique : symptômes et/ou œsophagite",1,"Cité."],
+["Tout RGO est pathologique",0,"Le RGO physiologique existe."]]],
+[30,"Signes fonctionnels du RGO",[
+["Pyrosis et régurgitations acides : quasi pathognomoniques",1,"Cité."],
+["Caractère postural et/ou postprandial : très évocateur",1,"Cité."],
+["Brûlures épigastriques sans trajet ascendant",1,"Cité."],
+["Toux, dyspnée asthmatiforme, surtout nocturnes",1,"Cité."],
+["Les douleurs pseudo-angineuses excluent le RGO",0,"Elles en font partie."]]],
+[30,"Manifestations atypiques du RGO",[
+["Laryngite postérieure",1,"Cité."],
+["Angines à répétition",1,"Cité."],
+["Gingivites",1,"Cité."],
+["Caries dentaires à répétition",1,"Cité."],
+["Les signes pulmonaires sont exclusivement diurnes",0,"Surtout nocturnes."]]],
+[31,"Évolution du RGO",[
+["Le plus souvent bénigne",1,"Cité."],
+["Œsophagite peptique, sténose peptique, ulcère œsophagien",1,"Complications."],
+["Hémorragie digestive",1,"Cité."],
+["Endobrachy-œsophage : épithélium malpighien remplacé par un épithélium cylindrique métaplasique",1,"Définition."],
+["L’endobrachy-œsophage est une lésion bénigne sans risque de cancer",0,"Précancéreuse : risque d’adénocarcinome."]]],
+[32,"Conclusion",[
+["L’œsophage est profond et intra-thoracique",1,"Cité."],
+["Il n’est pas accessible à un examen clinique simple",1,"Cité."],
+["La sémiologie repose sur les symptômes d’appel et leur chronologie",1,"Cité."],
+["Elle repose aussi sur la connaissance physiopathologique des affections",1,"Cité."],
+["L’examen physique est l’élément principal du diagnostic",0,"L’examen est pauvre."]]]
+];
+const L="ABCDE",a=document.getElementById("a"),sc=document.getElementById("sc"),res={};
+let h="",lp=0;
+Q.forEach((q,i)=>{
+ if(q[0]!==lp){h+="<h2>Page "+q[0]+"</h2>";lp=q[0];}
+ h+="<div class='q' id='q"+i+"'><p>Q"+(i+1)+". "+q[1]+"</p>";
+ q[2].forEach((o,k)=>{h+="<label id='l"+i+k+"'><input type='checkbox' id='c"+i+k+"'><span><b>"+L[k]+".</b> "+o[0]+"<span class='j' id='j"+i+k+"'></span></span></label>";});
+ h+="<button onclick='chk("+i+")'>Valider</button><div class='r' id='r"+i+"'></div></div>";
+});
+a.innerHTML=h;
+function upd(){const n=Object.values(res).filter(Boolean).length;sc.textContent="Score : "+n+" / "+Q.length+" ("+Object.keys(res).length+" validées)";}
+function chk(i){
+ let good=true,corr="";
+ Q[i][2].forEach((o,k)=>{
+  const s=document.getElementById("c"+i+k).checked;
+  if(s!==!!o[1])good=false;
+  if(o[1])corr+=L[k];
+  document.getElementById("l"+i+k).className=o[1]?"ok":"ko";
+  document.getElementById("j"+i+k).textContent=(o[1]?"✔ Vrai – ":"✘ Faux – ")+o[2];
+ });
+ res[i]=good;
+ document.getElementById("r"+i).textContent=(good?"✅ Correct. ":"❌ Incorrect. ")+"Réponse(s) : "+corr;
+ upd();
+}
+function all(){Q.forEach((_,i)=>chk(i));}
+upd();
+</script></body></html>
