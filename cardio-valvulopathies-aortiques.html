@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Sémiologie des valvulopathies aortiques</title>
+<style>
+:root{--moon:#f8f5ec;--gold:#ffd166}
+*{box-sizing:border-box}
+html{background:#1a0003}
+body{margin:0;min-height:100vh;color:var(--moon);font:17px/1.55 Georgia,'Palatino Linotype',serif;
+background:radial-gradient(ellipse at 50% -5%,#ff7a1f 0%,#e0281c 28%,#a10d1b 55%,#4a0008 82%,#1a0003 100%) fixed}
+body::before{content:"";position:fixed;top:-70px;right:-70px;width:260px;height:260px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 38% 36%,#fff 0%,#f8f5ec 45%,#e4dcc6 70%,#cfc5aa 100%);
+box-shadow:0 0 60px 20px rgba(255,248,230,.55),0 0 160px 60px rgba(255,248,230,.25);opacity:.9;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 80px 28px rgba(255,248,230,.7),0 0 200px 80px rgba(255,248,230,.3)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{position:sticky;top:0;z-index:5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(26,0,3,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(248,245,236,.35)}
+header b{font-size:15px;letter-spacing:.06em}
+#sc{font:700 14px system-ui,sans-serif;border:1px solid var(--moon);border-radius:20px;padding:3px 12px}
+main{position:relative;max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:30px;font-weight:400;letter-spacing:.08em;margin:18px 0 6px;text-shadow:0 0 18px rgba(255,248,230,.6)}
+.intro{font:14px/1.6 system-ui,sans-serif;opacity:.92;max-width:520px}
+h2{font-size:19px;font-weight:400;letter-spacing:.05em;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid rgba(248,245,236,.5)}
+.q{background:rgba(30,0,5,.58);border:1px solid rgba(248,245,236,.35);border-radius:14px;padding:16px;margin-bottom:16px;backdrop-filter:blur(3px)}
+.q h3{font-size:17px;font-weight:600;margin:0 0 12px}.q h3 span{color:var(--gold)}
+.o{display:flex;gap:12px;align-items:flex-start;padding:9px 11px;border:1px solid rgba(248,245,236,.3);border-radius:10px;margin:7px 0;cursor:pointer;font:15px/1.45 system-ui,sans-serif;background:rgba(255,255,255,.04)}
+.o input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#ff7a1f}
+.o b{flex:none;width:18px;color:var(--gold)}
+.o.ok{background:var(--moon);color:#2a0a0a;border-color:var(--moon);box-shadow:0 0 14px rgba(255,248,230,.6)}.o.ok b{color:#7a1010}
+.o.ok::after{content:"✔";margin-left:auto;font-weight:700}
+.o.bad{background:#1a0003;border:2px solid var(--moon);text-decoration:line-through}.o.bad::after{content:"✘";margin-left:auto;font-weight:700}
+.o.miss{border:2px dashed var(--gold);color:var(--gold)}.o.miss::after{content:"oubli";margin-left:auto;font-size:12px}
+button{font:700 14px system-ui,sans-serif;border:0;border-radius:24px;padding:10px 20px;background:var(--moon);color:#4a0008;cursor:pointer;box-shadow:0 0 14px rgba(255,248,230,.4)}
+button.g{background:transparent;color:var(--moon);border:1px solid var(--moon);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{display:none;margin-top:12px;font:14px/1.55 system-ui,sans-serif}
+.fb.s{display:block;padding:11px 13px;border-radius:10px;background:rgba(0,0,0,.4);border-left:4px solid var(--gold)}
+.fb strong{display:block;margin-bottom:4px;color:var(--gold)}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+</style>
+</head>
+<body>
+<header><b>☾ VALVULOPATHIES AORTIQUES · QCM EXPERT</b><span id="sc"></span></header>
+<main>
+<h1>Sémiologie des valvulopathies aortiques</h1>
+<p class="intro">Questions couvrant le cours du Dr Fatimata Ba, page par page. Chaque question propose 5 items (A à E) avec <b>une ou plusieurs</b> bonnes réponses ; elle est comptée juste seulement si l’ensemble exact est coché. ✔ bonne réponse cochée · ✘ coché à tort · « oubli » : bonne réponse non cochée.</p>
+<div class="bar"><button id="all">Tout corriger</button><button class="g" id="rst">Recommencer</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{p:"Pages 3–5 · Objectifs et plan",q:[
+["Objectifs du cours :",["Définir le rétrécissement aortique valvulaire et l’insuffisance aortique","Décrire la physiopathologie du RA et de l’IA","Décrire les techniques chirurgicales de remplacement valvulaire","Décrire les signes fonctionnels et physiques caractéristiques","Savoir orienter le diagnostic clinique avant les examens complémentaires"],"ABDE","C faux : non cité dans les objectifs."],
+["Plan du cours :",["Introduction : généralités, intérêt, rappel anatomique","L’IA est traitée avant le RA","Pour chaque valvulopathie : définition, physiopathologie, signes, éléments du diagnostic (positif/différentiel)","Un résumé comparatif précède la conclusion","Le RA est traité avant l’IA"],"ABCD","E faux : l’IA (II) précède le RA (III)."]]},
+{p:"Pages 7–14 · Introduction et rappels",q:[
+["Généralités et intérêt :",["Affections graves par leur retentissement sur le VG et leurs complications","Fréquentes du fait du RAA dans nos contrées","Diagnostic ayant bénéficié des progrès (ETT, TDM, IRM)","Accessibles à la chirurgie ou à une procédure interventionnelle","Rares car le RAA a disparu"],"ABCD","E faux : le RAA reste fréquent dans nos contrées."],
+["Rappels anatomiques et auscultatoires (pp. 8–14) :",["La valve aortique normale est tricuspide (trois sigmoïdes)","Le foyer aortique est au 2e EIC droit","Le foyer pulmonaire est au 2e EIC gauche","Le foyer aortique est au 5e EIC droit","Les bruits normaux sont illustrés par « lub-dub » (B1, B2)"],"ABCE","D faux : le foyer aortique est au 2e EICD."]]},
+{p:"Page 16 · IA : définition",q:[
+["Définition de l’IA :",["Reflux du sang de l’aorte vers le VG pendant la diastole","Dû à la perte d’étanchéité des sigmoïdes aortiques","Reflux pendant la systole","Défaut d’ouverture des sigmoïdes","Reflux du VG vers l’oreillette gauche"],"AB","C, D, E : définitions du RA ou de l’IM."]]},
+{p:"Pages 17–18 · IA : lésions anatomiques",q:[
+["Lésions anatomiques de l’IA :",["Lésions variables selon l’étiologie","Elles aboutissent à une fermeture incomplète de l’orifice aortique en diastole","Elles peuvent toucher sigmoïdes et/ou anneau et/ou aorte ascendante","Elles aboutissent à une ouverture incomplète en systole","Elles touchent toujours uniquement les sigmoïdes"],"ABC","D : c’est le RA. E faux : anneau et aorte ascendante peuvent être atteints."],
+["Mécanismes lésionnels de l’IA :",["Rétraction et fusion commissurale : IA rhumatismale","Atteinte dégénérative : IA dystrophique","Mutilation et perforation valvulaires : endocardite","Prolapsus sigmoïdien (excès de mouvement valvulaire)","Maladie annulo-ectasiante : mutilation valvulaire par perforation"],"ABCD","E faux : lésion de l’aorte ascendante avec dilatation de l’anneau. Valves bicuspides également citées."]]},
+{p:"Pages 19–22 · IA : physiopathologie",q:[
+["Conséquences hémodynamiques de l’IA :",["Reflux diastolique de l’aorte vers le VG","Retentissement en amont (VG), en aval (aorte, artères) et sur les valves","Reflux en systole","Retentissement limité au VG","Surcharge en pression pure"],"AB","C, D, E faux."],
+["IA : au niveau du ventricule gauche :",["Augmentation du volume et de la pression télédiastolique (dilatation) : surcharge de volume","Augmentation du VES","Augmentation d’épaisseur : HVG adaptatif","Surcharge de pression pure","Diminution du VES"],"ABC","D : c’est le RA. E faux."],
+["IA : au niveau aortique :",["Élargissement de la pression artérielle différentielle","Chute de la PA diastolique (fuite diastolique)","Élévation de la PA systolique (VES augmenté)","Augmentation du débit coronaire","Hyperpulsatilité artérielle (VES augmenté, éjection vigoureuse)"],"ABCE","D faux : diminution du débit coronaire (chute de PAD), d’où l’angor fonctionnel."],
+["IA : au niveau des valves :",["Turbulences","Souffle diastolique","Souffle systolique de sténose","Click d’éjection","Frémissement systolique"],"AB","C, D, E : signes du RA."]]},
+{p:"Pages 23–24 · IA : signes fonctionnels",q:[
+["Signes fonctionnels de l’IA :",["Variables selon le type clinique et le stade d’évolution","Longtemps asymptomatique","IA chronique : asthénie, fatigabilité à l’effort","Plus tard : douleurs angineuses, dyspnée","Syncope d’effort inaugurale constante"],"ABCD","E faux : la syncope d’effort est un symptôme majeur du RA."]]},
+{p:"Pages 25–26 · IA : inspection et palpation",q:[
+["Signes physiques de l’IA, inspection et palpation :",["Deux ordres de signes : cardiaques et périphériques","Déviation de la pointe en bas et en dehors","Choc en dôme de Bard ou choc en masse si cardiomégalie importante","Choc de pointe peu dévié et tonique","Frémissement systolique au foyer aortique"],"ABC","D et E : signes du RA."]]},
+{p:"Pages 27–30 · IA : auscultation",q:[
+["Souffle de l’IA :",["Protodiastolique, decrescendo, se termine avant B1","Maximum au foyer aortique ou le long du bord gauche du sternum","Irradie le long du bord gauche du sternum vers la pointe ou la xiphoïde","Doux, humé, aspiratif","Intensité augmentée assis, en inspiration profonde"],"ABCD","E faux : augmenté penché en avant et en expiration profonde."],
+["Images des pp. 28–30 (foyer 2EICD, schéma de jet, tracé phonocardiographique) :",["Le souffle part du 2e EICD avec une flèche d’irradiation vers la pointe","Le schéma montre un jet de régurgitation dans le VG","Le tracé montre un souffle diastolique decrescendo après les bruits","Le tracé montre un souffle systolique crescendo-decrescendo","Le tracé montre un souffle présystolique crescendo"],"ABC","D et E : souffles du RA et du RM."]]},
+{p:"Page 31 · IA : signes d’accompagnement",q:[
+["Autres signes d’accompagnement de l’IA :",["Souffle systolique aortique (éjection d’un volume augmenté)","Pistol-shot mésosystolique : claquement du jet systolique sur l’aorte rigide","Roulement diastolique de Flint au niveau mitral","Flint = véritable RM organique rhumatismal","Le souffle systolique prouve toujours un RA associé"],"ABC","D faux : fermeture partielle de la valve mitrale par le flux d’IA (RM fonctionnel). E faux : éjection d’un volume augmenté."]]},
+{p:"Pages 32–36 · IA : signes périphériques",q:[
+["Signes périphériques : généralités :",["D’autant plus importants que la fuite est plus sévère","Ils tendent à disparaître quand s’installe une insuffisance VG","Ils sont maximaux au stade terminal","Ils sont absents dans l’IA sévère","Ils sont toujours présents dans l’IA aiguë"],"AB","C, D, E faux."],
+["Hyperpulsatilité artérielle :",["Pouls ample et bondissant de Corrigan","Signe de Musset : secousses rythmiques synchrones au cou","Danse des artères","Corrigan = double souffle fémoral","Musset = alternance pâleur-rougeur des ongles"],"ABC","D : Duroziez. E : pouls capillaire."],
+["Autres signes périphériques :",["Ictus pupillaire : myosis systolique et mydriase diastolique","Pouls capillaire : alternance de pâleur et de rougeur au niveau des ongles","Double ton de Traube, double souffle fémoral de Duroziez","Ictus pupillaire : mydriase systolique et myosis diastolique","Duroziez = secousses de la tête"],"ABC","D inversé. E : Musset."],
+["Étude de la pression artérielle :",["Élargissement de la différentielle (PAS − PAD)","Phénomène de Hill et Flack : PAS fémorale > PAS humérale","Différence supérieure à 20 mmHg","PAS humérale > PAS fémorale","Différentielle pincée"],"ABC","D et E faux."],
+["Formes cliniques :",["Maladie de Corrigan du sujet jeune : VG tonique, artères souples","IA du sujet âgé : VG asthénique, artères rigides, peu de signes périphériques","Distinguer IA chronique et IA aiguë (OAP, EDC)","Le sujet âgé présente beaucoup de signes périphériques","L’IA aiguë est parfaitement tolérée"],"ABC","D et E faux."]]},
+{p:"Pages 37–41 · IA : examen complet et diagnostic",q:[
+["Examen physique complet dans l’IA :",["Recherche d’une autre valvulopathie","Recherche de signes d’IC","Signes en faveur d’une étiologie (fièvre, RAA, morphotype)","Il se limite à l’auscultation du foyer aortique","Il est inutile avant l’écho"],"ABC","D et E faux."],
+["Échocardiographie Doppler dans l’IA :",["Diagnostic positif","Diagnostic étiologique","Quantification de la fuite","Elle n’évalue pas le retentissement","Autres : ETO, angio-TDM, IRM"],"ABCE","D faux : elle évalue le retentissement et recherche les lésions associées. La page 40 montre un jet de fuite aorte-VG en Doppler couleur."]]},
+{p:"Pages 42–43 · IA : diagnostic différentiel et étiologies",q:[
+["Diagnostic différentiel de l’IA :",["Insuffisance pulmonaire : souffle diastolique","Fistule aorto-pulmonaire","Rupture d’anévrisme du sinus de Valsalva dans les cavités droites","Rétrécissement aortique","Insuffisance mitrale"],"ABC","D et E donnent des souffles systoliques."],
+["Étiologies de l’IA :",["Rhumatisme articulaire aigu","Dystrophies aortiques : Marfan, maladie annulo-ectasiante","Congénital : bicuspidie, syndrome de Laubry et Pezzi","Aortites (syphilis, spondylarthropathies), traumatismes, dissection aortique","Maladie de Mönckeberg"],"ABCD","E : étiologie du RA dégénératif. L’endocardite bactérienne est aussi citée."]]},
+{p:"Pages 45–47 · RA : définition et lésions",q:[
+["Définition du RA :",["Réduction de la surface utile de l’orifice aortique, inférieure à 3 cm²","Obstacle à l’éjection systolique du VG vers l’aorte","Surface inférieure à 1,5 cm²","Reflux diastolique de l’aorte vers le VG","Obstacle au remplissage du VG"],"AB","C : seuil non cité. D : IA. E faux."],
+["Lésions anatomiques du RA :",["Dépendent de l’étiologie","Ouverture incomplète de l’orifice aortique en systole","Causes : congénitale, RAA, dégénérative","Fermeture incomplète en diastole","Toujours une fusion commissurale"],"ABC","D : IA. E faux : RAA seulement."],
+["Aspects selon l’étiologie :",["RAA : fusion commissurale, rétraction valvulaire ± calcifications","Congénital : valves uni, bi ou quadricuspides","Dégénératif : calcifications importantes gênant l’ouverture","RAA : valves bicuspides","Dégénératif : fusion commissurale"],"ABC","D et E inversés."]]},
+{p:"Pages 48–51 · RA : physiopathologie",q:[
+["Conséquences hémodynamiques du RA :",["En amont : VG","En aval : artères","Au niveau des valves : souffle systolique et modification des bruits","Au niveau des valves : souffle diastolique","En amont : oreillette droite en premier"],"ABC","D et E faux."],
+["RA : retentissement sur le VG :",["Surcharge systolique du VG (surcharge de pression)","Hypertrophie ventriculaire gauche pour maintenir un débit aortique correct","Le VG lutte contre l’obstacle","Surcharge de volume","Dilatation d’emblée"],"ABC","D et E faux : surcharge de pression, HVG."],
+["RA : en aval de la valve :",["Chute du débit cardiaque et mauvaise perfusion de certains organes","Le débit aortique ne peut pas s’élever à l’effort","Diminution de la circulation cérébrale : syncope, lipothymie","Bas débit périphérique : pouls faible, asthénie","Augmentation de la circulation coronaire : palpitations"],"ABCD","E faux : diminution de la circulation coronaire, angor."],
+["RA : au niveau des valves :",["Souffle systolique","Modification des bruits dépendant de l’aspect des valves (B2, click systolique)","Souffle diastolique","Les bruits sont toujours normaux","Les modifications ne dépendent que de la sévérité"],"AB","C, D, E faux."]]},
+{p:"Pages 52–54 · RA : signes fonctionnels et palpation",q:[
+["Signes fonctionnels du RA :",["Longtemps asymptomatique, même sévère","Trois symptômes majeurs à l’effort traduisant la sévérité","Angor de repos d’emblée","Syncope d’effort ou lipothymie","Dyspnée d’effort puis de repos (signe d’IC)"],"ABDE","C faux : angor d’abord d’effort."],
+["RA : inspection et palpation :",["Choc de pointe peu ou pas dévié, tonique","Frémissement systolique au 2e EICD","Frémissement = signe majeur à la palpation","Choc dévié en bas et en dehors","Frémissement diastolique à la pointe"],"ABC","D : IA. E faux."],
+["RA : auscultation :",["Temps essentiel de l’examen clinique","3 signes principaux : souffle systolique, variation de B2, click d’éjection","La palpation est le temps essentiel","Le souffle diastolique est un signe principal","Le B3 est le signe principal"],"AB","C, D, E faux."]]},
+{p:"Pages 55–60 · RA : souffle, B2 et click",q:[
+["Souffle systolique du RA :",["Protodiastolique, decrescendo","Rude, râpeux","Souvent intense, mais peut être faible en cas de bas débit","Augmente après une diastole longue (pause post-extrasystolique)","Siège au 2e EICD, irradie aux vaisseaux du cou, plus rarement à l’apex"],"BCDE","A faux : mésosystolique, crescendo-decrescendo."],
+["Images des pp. 56–58 :",["Schéma : souffle rude, râpeux au 2EICD, irradiant au cou et parfois à l’apex","Tracé : souffle mésosystolique entre B1 et B2","Tracé : souffle diastolique","Irradiation exclusive à la xiphoïde","Souffle decrescendo pur"],"AB","C, D, E faux."],
+["Le B2 dans le RA :",["Aboli ou diminué si les valves sont calcifiées et rigides","Bien perçu, voire intense, si les valves sont souples","Intense si les valves sont calcifiées","Aboli si les valves sont souples","Toujours normal"],"AB","C, D, E faux."],
+["Click d’éjection dans le RA :",["Absent si les valves sont rigides","Présent si les valves sont souples","Protosystolique","Présent si les valves sont rigides","Télésystolique"],"ABC","D et E faux."]]},
+{p:"Pages 61–62 · RA : autres signes et examen complet",q:[
+["Autres signes physiques du RA :",["Présence d’un B4 (hypertrophie ventriculaire gauche)","B1 augmenté","Signes périphériques inconstants : baisse de la PA systolique","Pouls faible et retardé","Pouls ample et bondissant"],"ACD","B faux : B1 diminué. E : IA."],
+["Examen complet dans le RA :",["Recherche d’une autre valvulopathie","Recherche de signes d’IC","Recherche d’une atteinte vasculaire périphérique","Il se pratique seulement après l’écho","Il se limite au foyer aortique"],"ABC","D et E faux."]]},
+{p:"Pages 63–66 · RA : diagnostic et étiologies",q:[
+["Examens complémentaires du RA :",["ECG","Échocœur","Autres : ETO, EE, scanner cardiaque, coronarographie","Phonocardiographie obligatoire","Aucun examen n’est utile"],"ABC","D et E faux. Les ECG des pp. 38 et 63 sont des images non commentées par le texte."],
+["Diagnostic différentiel du RA :",["RA sous- ou supravalvulaire","Rétrécissement pulmonaire","Souffle fonctionnel au foyer aortique (hyperdébit, anémie, sclérose aortique)","Autres souffles systoliques : IM, CIV, CMHO","Insuffisance pulmonaire"],"ABCD","E : souffle diastolique."],
+["Étiologies du RA :",["Rhumatisme articulaire aigu","Congénital (bicuspidie ++)","Dégénératif : maladie de Mönckeberg (RAC)","Syphilis","Maladie de Marfan"],"ABC","D et E : étiologies de l’IA."]]},
+{p:"Page 67 · Résumé comparatif RA / IA",q:[
+["Souffle du RA dans le tableau :",["Mésosystolique, crescendo-decrescendo","Siège 2e EICD","Irradiation au cou, parfois à l’apex","Timbre doux, humé, aspiratif","Symptômes : dyspnée, angor, syncope"],"ABCE","D : IA."],
+["Souffle de l’IA dans le tableau :",["Protodiastolique, decrescendo","Siège 2e EICD et bord sternal gauche","Irradiation le long du bord gauche du sternum, apex","Timbre rude, râpeux","Symptômes : dyspnée, palpitations, asthénie"],"ABCE","D : RA."],
+["Intensité et signes associés :",["RA : pouls faible, retardé","IA : pouls ample, bondissant","RA : souvent intense, frémissant","IA : souvent intense, frémissant","RA : pouls ample et bondissant"],"ABC","D : intensité variable dans l’IA. E : IA."]]},
+{p:"Pages 68–69 · Take home et conclusion",q:[
+["Take home :",["Ausculter tous ses patients (valvulopathies longtemps asymptomatiques)","Une valvulopathie symptomatique est à opérer","Conséquences des valvulopathies aortiques : penser 3 (VG, aorte, valve)","IAo : 3 (cardiaques, périphériques, étiologiques)","RAo : 2 (auscultation, symptômes)"],"ABC","D : IAo = 2 (cardiaque, périphériques). E : RAo = 3 (auscultation, symptômes majeurs, causes majeures)."],
+["Mnémotechnique et conclusion :",["« Aorte = Assis »","Importance de la sémiologie avant tout examen complémentaire","La valvulopathie aortique est une maladie d’auscultation avant d’être une maladie d’imagerie","Une maladie d’imagerie avant d’être d’auscultation","L’imagerie précède la sémiologie"],"ABC","D et E inversés."]]}
+];
+const L="ABCDE",app=document.getElementById("app");let n=0,tot=0,score=0;const Q=[];
+D.forEach(g=>{const h=document.createElement("h2");h.textContent=g.p;app.append(h);
+g.q.forEach(([s,o,a,e])=>{n++;tot++;const d=document.createElement("div");d.className="q";
+d.innerHTML=`<h3><span>Q${n}.</span> ${s}</h3>`+o.map((t,i)=>`<label class="o"><input type="checkbox" value="${L[i]}"><b>${L[i]}.</b><span>${t}</span></label>`).join("")+`<button>Valider</button><div class="fb"></div>`;
+app.append(d);const q={d,a,e,done:false};Q.push(q);d.querySelector("button").onclick=()=>check(q)})});
+function check(q){if(q.done)return;q.done=true;let ex=true;
+q.d.querySelectorAll(".o").forEach(l=>{const i=l.querySelector("input"),c=i.checked,r=q.a.includes(i.value);i.disabled=true;
+if(c&&r)l.classList.add("ok");else if(c){l.classList.add("bad");ex=false}else if(r){l.classList.add("miss");ex=false}});
+if(ex)score++;q.d.querySelector("button").style.display="none";
+const f=q.d.querySelector(".fb");f.className="fb s";f.innerHTML=`<strong>${ex?"✔ Correct":"✘ Incorrect"} · Réponses : ${q.a.split("").join(", ")}</strong>${q.e}`;
+sc.textContent=score+" / "+tot}
+all.onclick=()=>Q.forEach(check);rst.onclick=()=>location.reload();sc.textContent="0 / "+tot;
+</script>
+</body>
+</html>

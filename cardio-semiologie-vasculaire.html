@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Sémiologie vasculaire (QCM à réponses multiples)</title>
+<style>
+:root{--bg:#f6f3f1;--card:#fff;--tx:#241a1d;--mut:#6d6266;--ac:#5e1224;--ln:#ddd3d5;--ok:#1f7a4a;--okb:#e1f3e8;--ko:#b3263e;--kob:#fbe4e8;--mi:#b36b00;--mib:#fdf0d8}
+@media(prefers-color-scheme:dark){:root{--bg:#171214;--card:#221a1d;--tx:#f1e9ea;--mut:#a89aa0;--ac:#e8a0b0;--ln:#3a2e32;--ok:#6fd49a;--okb:#16301f;--ko:#ff8a9d;--kob:#3a1820;--mi:#f0b45a;--mib:#38280e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media(prefers-color-scheme:dark){header{color:#171214}}
+header b{font-size:15px}
+#sc{font:600 14px system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+.intro{color:var(--mut);font:14px/1.5 system-ui,sans-serif;margin:4px 0 14px}
+h2{font-size:18px;color:var(--ac);margin:26px 0 10px;border-bottom:2px solid var(--ac);padding-bottom:4px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.q h3{font-size:16px;margin:0 0 10px}
+.q h3 span{color:var(--ac)}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer;font-family:system-ui,sans-serif;font-size:15px}
+.o input{margin-top:4px;width:18px;height:18px;flex:none}
+.o b{flex:none;width:18px}
+.o.ok{background:var(--okb);border-color:var(--ok)}
+.o.bad{background:var(--kob);border-color:var(--ko)}
+.o.miss{background:var(--mib);border-color:var(--mi);border-style:dashed}
+.q.done .o{cursor:default}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:8px;padding:9px 14px;background:var(--ac);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#171214}}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
+.fb{margin-top:10px;font:14px/1.5 system-ui,sans-serif;display:none}
+.fb.s{display:block;padding:10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--ac)}
+.fb strong{display:block;margin-bottom:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+</style>
+</head>
+<body>
+<header><b>Sémiologie vasculaire · QCM niveau expert</b><span id="sc">0 / 0</span></header>
+<main>
+<p class="intro">25 questions couvrant toutes les pages du cours (pp. 2 à 11). Chaque question propose 5 items (A à E) avec <b>une ou plusieurs</b> bonnes réponses. Une question est comptée juste seulement si l’ensemble exact des bonnes réponses est coché. Le code vert = bonne réponse cochée, rouge = coché à tort, orange pointillé = oubli.</p>
+<div class="bar"><button id="all">Tout corriger</button><button class="g" id="rst">Recommencer</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{p:"Page 2 · Examen artériel clinique",q:[
+["À propos de l’examen artériel clinique, quelles propositions sont exactes ?",
+["L’aorte abdominale s’examine par palpation et auscultation épigastriques ; l’estimation du diamètre est difficile chez l’obèse","La palpation des artères périphériques peut se limiter au côté symptomatique","L’abolition d’un pouls traduit une ischémie / une artériopathie","Un pouls irrégulier évoque une fibrillation atriale","Le temps de recoloration cutanée est normal s’il est < 1 s"],"ACD",
+"B faux : l’examen est toujours bilatéral et comparatif (on compare au côté sain). E faux : le temps de recoloration normal est < 3 s."],
+["Concernant les caractères du pouls et les sites d’examen :",
+["L’amplitude reflète le volume d’éjection systolique","L’amplitude reflète la fréquence cardiaque","Une artère rigide évoque l’athérome, un trajet anormal évoque un anévrysme","Les sites cités sont : carotidien, huméral, radial, fémoral, poplité, tibial postérieur, pédieux","L’aorte abdominale se palpe dans l’hypochondre gauche"],"ACD",
+"B faux : l’amplitude reflète le VES, pas la fréquence. E faux : l’aorte se palpe et s’ausculte à l’épigastre."]]},
+{p:"Page 3 · Index de pression systolique (IPS)",q:[
+["Technique et intérêt de l’IPS :",
+["IPS = PAS cheville / PAS bras","Le brassard est placé à la cheville, avec doppler de poche sur le pouls pédieux ou tibial postérieur","C’est le meilleur test de dépistage de l’AOMI : simple, non invasif, au lit du malade","Pour chaque côté, on retient la PAS de cheville la plus basse et la PAS humérale la plus basse","Il nécessite obligatoirement une artériographie préalable"],"ABC",
+"D faux : on retient la PAS cheville la plus haute / la PAS humérale la plus haute. E faux : test au lit du malade, non invasif."],
+["Interprétation de l’IPS : quelles propositions sont exactes ?",
+["IPS = 1,50 : valeur normale","IPS = 0,95 : valeur limite","IPS = 0,80 : AOMI compensée","IPS = 0,40 : AOMI mal compensée","IPS > 1,40 : artères incompressibles (médiacalcose)"],"BCE",
+"A faux : > 1,40 = artères incompressibles, valeur non interprétable. D faux : 0,50–0,75 = mal compensée ; < 0,50 = AOMI sévère (ischémie critique). Normal = 1,00–1,40."]]},
+{p:"Page 4 · Troubles trophiques et ulcères",q:[
+["Troubles trophiques artériels :",
+["Refroidissement des extrémités","Peau sèche","Dépilation","Atrophie des ongles","Pigmentation ocre avec eczéma"],"ABCD",
+"La pigmentation et l’eczéma appartiennent à l’insuffisance veineuse (CEAP C4), pas aux troubles trophiques artériels."],
+["Comparaison ulcère artériel / ulcère veineux (siège, forme, pouls) :",
+["Artériel : siège aux extrémités (orteils, talon, zones d’appui)","Veineux : région malléolaire interne","Artériel : large et superficiel","Artériel : très douloureux, calmé jambe pendante","Veineux : pouls abolis"],"ABD",
+"C faux : l’ulcère artériel est petit, profond, à l’emporte-pièce (le veineux est large et superficiel). E faux : pouls présents dans le veineux, abolis dans l’artériel."],
+["Autres caractères des ulcères :",
+["Veineux : peu douloureux, calmé jambe surélevée","Artériel : calmé par la jambe surélevée","Artériel : bords irréguliers, nécrose possible","Veineux : bords irréguliers, peau péri-ulcéreuse pigmentée","Veineux : pouls présents"],"ACDE",
+"B faux : l’ulcère artériel est calmé jambe pendante (la surélévation aggrave l’ischémie), le veineux est calmé jambe surélevée."]]},
+{p:"Page 5 · AOMI : classification de Leriche et Fontaine",q:[
+["Stades de Leriche et Fontaine :",
+["Stade I : périmètre de marche limité","Stade II : ischémie d’effort, claudication intermittente, périmètre de marche limité","Stade III : ischémie de repos, douleurs de décubitus","Stade IV : troubles trophiques (membre froid, ulcères, nécrose, gangrène)","Les stades III et IV définissent l’ischémie chronique menaçant le membre (CLTI)"],"BCDE",
+"A faux : le stade I est asymptomatique (pouls absent, atteinte infraclinique) sans limitation du périmètre de marche."],
+["Autres éléments de la classification :",
+["La douleur est à type de crampe avec claudication intermittente à la marche","Stade III : troubles trophiques fréquents (peau sèche, ongles déformés, amyotrophie)","Stade I : pouls toujours présents","La CLTI regroupe les stades I et II","Stade IV : gangrène possible"],"ABE",
+"C faux : au stade I le pouls est absent (atteinte infraclinique). D faux : la CLTI regroupe les stades III et IV."]]},
+{p:"Page 6 · Phénomène de Raynaud",q:[
+["Définition et phases du Raynaud :",
+["Acrosyndrome paroxystique déclenché par le froid et l’émotion","Touche surtout les doigts","Il évolue en 4 phases successives","Phase syncopale (blanche) : vasospasme, doigts blancs, froids, insensibles","Phase asphyxique (bleue) : cyanose par stase veineuse désoxygénée"],"ABDE",
+"C faux : 3 phases successives (syncopale, asphyxique, hyperhémie réactionnelle)."],
+["Séquence du Raynaud :",
+["Hyperhémie réactionnelle : rougeur, chaleur, picotements par reperfusion","La phase bleue est due à une vasodilatation artérielle","Ordre : blanche, puis bleue, puis rouge","La phase blanche est due à un vasospasme","L’hyperhémie précède la phase asphyxique"],"ACD",
+"B faux : la cyanose résulte d’une stase veineuse désoxygénée. E faux : l’hyperhémie est la 3e et dernière phase."]]},
+{p:"Page 7 · Anévrysme aortique et ischémie mésentérique",q:[
+["Anévrysme de l’aorte abdominale :",
+["Diamètre ≥ 40 mm à l’échographie","Masse battante et expansive épigastrique","Dépistage échographique : homme ≥ 65 ans, surtout fumeur","Complications : embolie, fissuration, rupture, dissection","Touche surtout le sujet jeune"],"BCD",
+"A faux : seuil ≥ 30 mm. E faux : surtout le sujet âgé."],
+["Ischémie mésentérique aiguë :",
+["Crampe brutale péri-ombilicale ou de la FID","La douleur disparaît lors de l’infarcissement","Douleur intense contrastant avec un abdomen souple","Évolution : occlusion, vomissements, fièvre, choc","Contracture abdominale d’emblée"],"ACD",
+"B faux : la douleur devient permanente (infarcissement) avec agitation. E faux : l’abdomen est souple, c’est le contraste qui est évocateur."],
+["Triade de l’ischémie mésentérique chronique :",
+["Crampe péri-ombilicale 15–30 min après le repas (angor mésentérique)","Crainte de s’alimenter","Amaigrissement","Prise de poids par hyperphagie","Douleur survenant pendant le jeûne nocturne"],"ABC",
+"D et E sont faux : la douleur est post-prandiale, entraîne une sitophobie et donc un amaigrissement."]]},
+{p:"Page 8 · Examen veineux et jugulaire",q:[
+["Examen veineux des membres inférieurs :",
+["Bilatéral et comparatif, couché puis debout","Varices : dilatation du réseau superficiel, lourdeur, œdème vespéral","TVP : signes unilatéraux (douleur, œdème, diminution du ballottement du mollet)","Signe de Homans : douleur du mollet à la dorsiflexion du pied, peu fiable","Varices : dilatation du réseau veineux profond"],"ABCD",
+"E faux : les varices touchent le réseau superficiel."],
+["Veine jugulaire et pression veineuse centrale :",
+["La jugulaire interne communique librement avec l’oreillette droite","La turgescence jugulaire traduit une augmentation de la pression veineuse centrale","Causes citées : IVD, tamponnade, constriction","L’examen se fait patient assis à 90°","Reflux hépato-jugulaire : turgescence majorée par la compression du foie"],"ABCE",
+"D faux : décubitus avec buste à 45°."]]},
+{p:"Page 9 · Thrombose veineuse profonde (TVP)",q:[
+["Triade de Virchow :",
+["Stase (variations hémodynamiques)","Lésion endothéliale","Hypercoagulabilité","Hyperviscosité","Dilatation veineuse"],"ABC",
+"D et E ne font pas partie de la triade."],
+["Facteurs de risque de TVP :",
+["Majeurs transitoires : plâtre, alitement > 3 j, chirurgie récente","Mineurs : voyage > 6 h, post-partum < 6 sem, contraception hormonale","Terrain : cancer, ATCD de MTEV, paralysie, thrombophilie, obésité","Le voyage > 6 h est un facteur majeur","La contraception hormonale est un facteur majeur"],"ABC",
+"D et E faux : ce sont des facteurs mineurs."],
+["Score de Wells : valeurs des items (1) :",
+["Cancer actif : +1","Mollet augmenté > 3 cm vs controlatéral : +1","Autre diagnostic au moins aussi probable : −2","Œdème prenant le godet (côté atteint) : +2","Alitement > 3 j ou chirurgie < 12 sem : +1"],"ABCE",
+"D faux : +1."],
+["Score de Wells : valeurs des items (2) :",
+["Paralysie ou immobilisation plâtrée récente : +2","Douleur sur un trajet veineux profond : +1","Œdème de tout le membre : +1","Veines superficielles collatérales : +1 ; antécédent de TVP : +1","Antécédent de TVP : −1"],"BCD",
+"A faux : +1. E faux : +1. Le seul item négatif est « autre diagnostic au moins aussi probable » (−2)."],
+["Interprétation du score de Wells :",
+["≥ 2 : TVP probable","< 2 : TVP peu probable, on réalise les D-dimères","Cancer actif + paralysie récente = score 2 : TVP peu probable","Alitement > 3 j (+1) et autre diagnostic aussi probable (−2) : score −1, peu probable","Score = 1 : TVP probable"],"ABD",
+"C faux : 2 = TVP probable. E faux : 1 < 2 = peu probable."]]},
+{p:"Page 10 · Insuffisance veineuse chronique",q:[
+["Insuffisance veineuse chronique : clinique :",
+["Varices : dilatation du réseau superficiel (grande et petite saphène)","Symptômes : lourdeur, pesanteur, fatigabilité, douleur de topographie imprécise","Aggravés par la station debout et le froid","Soulagés par la marche (activation de la pompe musculaire du mollet) et le décubitus jambes surélevées","Aggravés par la marche"],"ABD",
+"C faux : aggravés par la chaleur. E faux : la marche soulage."],
+["Classification CEAP :",
+["C1 : télangiectasies, veines réticulaires","C3 : œdème","C4 : troubles cutanés (pigmentation, eczéma, lipodermatosclérose)","C5 : ulcère actif","C6 : ulcère actif"],"ABCE",
+"D faux : C5 = ulcère cicatrisé. C0 = pas de signe visible, C2 = varices."]]},
+{p:"Page 11 · À retenir",q:[
+["Messages clés :",
+["Syncope d’effort ou précédée de palpitations : cause cardiaque jusqu’à preuve du contraire","Douleur thoracique prolongée : ECG en moins de 10 min","Dyspnée : classification NYHA","IPS ≤ 1,00 = AOMI","Œdème unilatéral : penser à une insuffisance cardiaque"],"ABC",
+"D faux : IPS ≤ 0,90 = AOMI. E faux : œdème unilatéral = penser TVP."],
+["Démarche sémiologique :",
+["L’interrogatoire fait le diagnostic dans la majorité des cas : 7 attributs par symptôme","Ordre de l’examen : auscultation, inspection, palpation, percussion","En 3e année : observation complète jusqu’au résumé syndromique","Pouls bilatéraux et comparatifs","Ordre inchangé : inspection, palpation, percussion, auscultation, toujours dans cet ordre"],"ACDE",
+"B faux : l’ordre correct est inspection, palpation, percussion, auscultation (E est donc vrai)."]]}
+];
+const L="ABCDE",app=document.getElementById("app");let n=0,tot=0,score=0;const Q=[];
+D.forEach(g=>{const h=document.createElement("h2");h.textContent=g.p;app.append(h);
+g.q.forEach(([s,o,a,e])=>{n++;tot++;const id=n,d=document.createElement("div");d.className="q";
+d.innerHTML=`<h3><span>Q${id}.</span> ${s}</h3>`+o.map((t,i)=>`<label class="o"><input type="checkbox" value="${L[i]}"><b>${L[i]}.</b><span>${t}</span></label>`).join("")+`<button>Valider</button><div class="fb"></div>`;
+app.append(d);const obj={d,a,e,done:false,ok:false};Q.push(obj);
+d.querySelector("button").onclick=()=>check(obj)})});
+function check(q){if(q.done)return;q.done=true;const ls=[...q.d.querySelectorAll(".o")];let exact=true;
+ls.forEach(l=>{const i=l.querySelector("input"),c=i.checked,r=q.a.includes(i.value);i.disabled=true;
+if(c&&r)l.classList.add("ok");else if(c&&!r){l.classList.add("bad");exact=false}else if(!c&&r){l.classList.add("miss");exact=false}});
+q.ok=exact;if(exact)score++;q.d.classList.add("done");q.d.querySelector("button").style.display="none";
+const f=q.d.querySelector(".fb");f.className="fb s";f.innerHTML=`<strong>${exact?"✔ Correct":"✘ Incorrect"} · Réponses : ${q.a.split("").join(", ")}</strong>${q.e}`;
+document.getElementById("sc").textContent=score+" / "+tot}
+document.getElementById("all").onclick=()=>Q.forEach(check);
+document.getElementById("rst").onclick=()=>location.reload();
+document.getElementById("sc").textContent="0 / "+tot;
+</script>
+</body>
+</html>

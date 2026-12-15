@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Sémiologie de l’insuffisance cardiaque</title>
+<style>
+:root{--bg:#f4f2f5;--card:#fff;--tx:#1f1a24;--mut:#675f6e;--ac:#3b1f6e;--ln:#d9d2e0;--ok:#1f7a4a;--okb:#e1f3e8;--ko:#b3263e;--kob:#fbe4e8;--mi:#b36b00;--mib:#fdf0d8}
+@media(prefers-color-scheme:dark){:root{--bg:#15121a;--card:#201b28;--tx:#efe9f3;--mut:#a79fb0;--ac:#c8b0f5;--ln:#3a3246;--ok:#6fd49a;--okb:#16301f;--ko:#ff8a9d;--kob:#3a1820;--mi:#f0b45a;--mib:#38280e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,serif}
+header{position:sticky;top:0;z-index:5;background:var(--ac);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;gap:8px}
+@media(prefers-color-scheme:dark){header{color:#15121a}}
+header b{font-size:15px}#sc{font:600 14px system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+.intro{color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+h2{font-size:18px;color:var(--ac);margin:26px 0 10px;border-bottom:2px solid var(--ac);padding-bottom:4px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.q h3{font-size:16px;margin:0 0 10px}.q h3 span{color:var(--ac)}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer;font:15px system-ui,sans-serif}
+.o input{margin-top:4px;width:18px;height:18px;flex:none}.o b{flex:none;width:18px}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.bad{background:var(--kob);border-color:var(--ko)}.o.miss{background:var(--mib);border-color:var(--mi);border-style:dashed}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:8px;padding:9px 14px;background:var(--ac);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#15121a}}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
+.fb{display:none;margin-top:10px;font:14px/1.5 system-ui,sans-serif}
+.fb.s{display:block;padding:10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--ac)}
+.fb strong{display:block;margin-bottom:4px}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+</style>
+</head>
+<body>
+<header><b>Insuffisance cardiaque · QCM niveau expert</b><span id="sc"></span></header>
+<main>
+<p class="intro">Questions couvrant les 14 pages du cours (Pr Houleymata Ba). Chaque question propose 5 items (A à E) avec <b>une ou plusieurs</b> bonnes réponses ; elle n’est comptée juste que si l’ensemble exact est coché. Vert : bonne réponse cochée · rouge : coché à tort · orange pointillé : oubli.</p>
+<div class="bar"><button id="all">Tout corriger</button><button class="g" id="rst">Recommencer</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{p:"Page 1 · Définition, plan, intérêt",q:[
+["Définition et épidémiologie de l’insuffisance cardiaque (IC) :",
+["L’IC est l’incapacité du cœur à assurer un débit suffisant aux besoins des organes dans des conditions normales de remplissage","Le débit cardiaque est égal à FC / VES","Environ 64 millions de personnes sont atteintes dans le monde","La prévalence dépasse 10 % chez les plus de 70 ans","C’est une maladie exclusivement de la personne âgée"],"ACD",
+"B faux : Qc = VES × FC. E faux : maladie de la personne âgée, mais elle peut toucher adultes et enfants."],
+["Intérêt de l’IC (suite) :",
+["Maladie pouvant être grave, avec risque vital, et très souvent handicapante","Problème majeur de santé publique devenu en quelques décennies","Les dépenses représentent plus de 10 % des dépenses médicales totales en France","Conséquence finale des atteintes cardiaques","La prise en charge est monodisciplinaire"],"ABD",
+"C faux : plus de 1 % des dépenses médicales totales. E faux : la PEC est multidisciplinaire. Progrès thérapeutiques majeurs mais aussi limites."]]},
+{p:"Page 2 · Classification",q:[
+["Classification selon la présentation clinique :",
+["IC de novo : première présentation, quel que soit le mode (aigu ou progressif)","IC transitoire : cause curable (myocardite, ischémie…)","IC chronique : stable ou s’aggravant (décompensée)","L’IC de novo ne concerne que le mode aigu","L’IC transitoire est par définition irréversible"],"ABC",
+"D faux : aigu ou progressif. E faux : cause curable donc réversible."],
+["Autres classifications :",
+["IC aiguë = décompensation","FE > 50 % : IC à fonction systolique préservée (FE préservée)","FE > 50 % : IC à fonction systolique altérée","IC droite isolée ou gauche","À débit élevé : anémie, thyrotoxicose, septicémie, shunt, béribéri, Paget, cirrhose"],"ABDE",
+"C faux : FE > 50 % = fonction systolique ou FE préservée."]]},
+{p:"Page 3 · Physiopathologie",q:[
+["Mécanismes adaptatifs (Qc = VES × FC) :",
+["Rétention hydrosodée (+++) et dilatation du VG pour maintenir le VES","Tachycardie pour maintenir la FC","Ils sont bénéfiques à long terme, sans conséquence délétère","Ils sont des cibles thérapeutiques","Ils sont délétères au long cours"],"ABDE",
+"C faux : ces mécanismes sont délétères au long cours, d’où leur intérêt comme cibles thérapeutiques."],
+["Schéma du débit (image des deux réservoirs) :",
+["Débit abaissé : pression produite basse","Débit abaissé : accumulation de fluide en amont et pressions d’amont élevées","Débit élevé : pressions d’amont basses, pas d’accumulation de fluide","Débit élevé : accumulation de fluide en amont","Débit abaissé : pression produite élevée"],"ABC",
+"D et E faux : débit élevé = pas d’accumulation ; débit abaissé = pression produite basse."]]},
+{p:"Page 4 · Dyspnée, NYHA, dyspnée paroxystique",q:[
+["La dyspnée dans l’IC gauche chronique :",
+["Maître symptôme","Phénomène objectif identique chez tous les patients","Décrite de façon particulière selon le mode de vie et l’activité physique habituelle","L’interrogatoire doit être adapté au patient pour la coter selon la NYHA","Elle ne se cote pas"],"ACD",
+"B faux : phénomène subjectif. E faux : cotation NYHA recommandée."],
+["Classification NYHA :",
+["I : symptômes pour des efforts exceptionnels (sprint derrière un bus)","II : symptômes pour des efforts importants inhabituels","III : symptômes pour des efforts exceptionnels","III : efforts de la vie courante (marche lente sur le plat, quelques marches)","IV : symptômes seulement à l’effort intense"],"ABD",
+"C faux : cela correspond à la classe I. E faux : classe IV = moindre effort ou repos."],
+["Dyspnée paroxystique nocturne :",
+["Degré de plus dans la sévérité de la dyspnée","Patient réveillé en pleine nuit par une gêne respiratoire sévère avec sensation de suffocation","Le patient se lève debout ou assis au bord du lit et se calme au bout de 20 à 30 min","Forme d’OAP à minima, précède souvent la grande crise d’OAP","Elle cède en moins de 2 minutes en restant allongé"],"ABCD",
+"E faux : retour au calme en 20–30 min, patient assis ou debout. Les sibilants possibles ont fait nommer la crise « asthme cardiaque »."]]},
+{p:"Page 5 · Toux, signes généraux, pouls, TA, inspection",q:[
+["Toux et hémoptysie :",
+["Toux sèche, quinteuse, à l’effort ou au décubitus","Trompeuse : fait souvent parler à tort de grippe ou de bronchite","Hémoptysie : crachat hémoptoïque","Toux grasse productive matinale","Toux survenant surtout au repos diurne"],"ABC",
+"D et E faux : toux sèche et quinteuse à l’effort ou au décubitus."],
+["Signes généraux :",
+["Asthénie secondaire à la baisse du débit systémique","L’asthénie est spécifique de l’IC","Signes cérébraux secondaires à la baisse du débit sanguin cérébral","Confusion, troubles de mémoire, difficulté de concentration, insomnie, anxiété","Signes dus à une hypertension intracrânienne"],"ACD",
+"B faux : fréquente mais non spécifique. E faux : bas débit cérébral."],
+["Pouls, TA, inspection :",
+["Pouls rapide, régulier ou irrégulier selon un trouble du rythme auriculaire ou ventriculaire","TA souvent pincée avec systolique abaissée","TA élevée avec pression différentielle large","Polypnée","Cyanose fréquente"],"ABD",
+"C faux : TA pincée. E faux : la cyanose est rare."]]},
+{p:"Page 6 · Palpation, percussion, auscultation",q:[
+["Palpation et percussion :",
+["Déviation en bas et à gauche du choc de pointe","Diminution uni ou bilatérale des vibrations vocales en cas d’épanchement pleural","Frémissement en cas de cardiopathie valvulaire","La percussion a un grand intérêt dans l’examen cardiaque proprement dit","La percussion est surtout pulmonaire (recherche d’épanchement pleural)"],"ABCE",
+"D faux : la percussion n’a pas d’intérêt dans l’examen cardiaque proprement dit."],
+["Auscultation cardiaque :",
+["Tachycardie quasi constante, régulière ou non","La tachycardie peut être un facteur déclenchant de la décompensation","Galop gauche apexien, habituellement présystolique (avant B1)","Le galop présystolique disparaît en cas de fibrillation auriculaire","Le galop est mieux perçu en décubitus dorsal, de timbre aigu"],"ABCD",
+"E faux : mieux perçu en décubitus latéral gauche ou après effort, de timbre sourd."],
+["Galop gauche : précisions :",
+["Peut être protodiastolique, survenant après le deuxième bruit","Mieux perçu en décubitus latéral gauche ou juste après un effort","Timbre sourd","Le galop présystolique survient après B2","Il persiste en cas de fibrillation auriculaire"],"ABC",
+"D et E faux : présystolique = avant B1 et disparaît en FA."]]},
+{p:"Page 7 · Souffles, râles, ECG, radiographie",q:[
+["Souffles :",
+["Souffle systolique d’IM fonctionnelle fréquent","Apexo-axillaire, holosystolique, peu intense","Éclat de B2 traduisant une HTAP","Souffle organique : valvulopathie sténosante, fuyante ou mixte, cardiomyopathie obstructive, défaut septal","Souffle d’IM fonctionnelle protosystolique, très intense"],"ABCD",
+"E faux : holosystolique et peu intense."],
+["Auscultation pulmonaire :",
+["Râles crépitants aux deux champs pulmonaires, aux bases","Ils persistent après la toux","Ils disparaissent après la toux","Murmure vésiculaire parfois aboli (épanchement pleural)","Ils prédominent aux sommets"],"ABD",
+"C faux : persistent après la toux. E faux : aux bases."],
+["ECG de l’IC gauche chronique :",
+["Tachycardie sinusale ou irrégulière","Déviation axiale droite","Troubles de repolarisation","Bloc complet ou incomplet de branche gauche","Onde Q de nécrose (infarctus récent ou ancien)"],"ACDE",
+"B faux : déviation axiale gauche."],
+["Radiographie pulmonaire (silhouette) :",
+["Anomalies de la silhouette inconstantes","Augmentation du volume cardiaque aux dépens de l’arc inférieur gauche = HVG","Oreillette gauche dilatée : image en double contour","Arc moyen droit saillant","Débord de l’arc inférieur droit"],"ABC",
+"D faux : arc moyen gauche saillant. E faux : c’est un signe d’IC droite."]]},
+{p:"Page 8 · Stades radiologiques, biologie, échodoppler",q:[
+["Modifications pleuro-pulmonaires :",
+["Stade 1 (HTVP post-capillaire) : redistribution vasculaire au profit des sommets","Stade 2 (œdème interstitiel) : stries de Kerley et épanchements interlobaires","Stade 3 (œdème alvéolaire) : images floconneuses péri-hilaires, pression capillaire > 25 mmHg","Stade 1 : redistribution au profit des bases","Stade 2 : images floconneuses péri-hilaires"],"ABC",
+"D faux : au profit des sommets. E faux : c’est le stade 3."],
+["Biologie et échodoppler :",
+["Biologie : recherche d’une étiologie ou d’une complication thérapeutique","Hypoxie, hypocapnie, alcalose","BNP élevé","Hypercapnie et acidose constantes","Échodoppler = clé : cavités, hypertrophie pariétale, cinétique globale et régionale, valvulopathies, anomalies associées"],"ABCE",
+"D faux : perturbation des échanges gazeux avec hypoxie, hypocapnie, alcalose."]]},
+{p:"Page 9 · OAP (IC aiguë)",q:[
+["OAP : signes fonctionnels :",
+["Grande crise de suffocation, pronostic vital engagé sans traitement immédiat","Patient assis au bord du lit, polypnéique, agité, couvert de sueur","Dyspnée aiguë stade IV NYHA avec orthopnée +++","Crachats purulents jaunâtres","Patient allongé, calme"],"ABC",
+"D faux : crachats mousseux, aérés, blancs ou rosés, abondants. E faux : patient assis, agité."],
+["OAP : examen clinique :",
+["Crépitants en marée montante","Seulement des sibilants","Cyanose","Signes de lutte : tirage, respiration abdominale","Tachycardie, galop gauche, signes de la cardiopathie causale"],"ACDE",
+"B faux : crépitants en marée montante."]]},
+{p:"Page 10 · IC droite chronique (1)",q:[
+["Signes fonctionnels de l’IC droite :",
+["Hépatalgie d’effort : la stase hépatique augmente à l’effort et distend la capsule de Glisson","Au stade terminal elle devient permanente avec troubles digestifs","La dyspnée est en rapport avec l’étiologie","La dyspnée est toujours de stade IV","L’hépatalgie survient d’emblée au repos"],"ABC",
+"D et E faux."],
+["Hépatomégalie et jugulaires :",
+["Foie tendu, lisse, débordant du rebord costal","Foie nodulaire et indolore","Reflux hépato-jugulaire","Turgescence des veines jugulaires","Peut évoluer vers une cirrhose cardiaque (note manuscrite)"],"ACDE",
+"B faux : la pression du foie est sensible et douloureuse."]]},
+{p:"Page 11 · IC droite chronique (2)",q:[
+["Œdèmes des membres inférieurs :",
+["Précoces, durs, douloureux","Mous, indolores, prenant le godet","Déclives et bilatéraux","S’étendent au scrotum (homme) ou aux grandes lèvres (femme)","Marquent aussi les lombes"],"BCDE",
+"A faux : ils sont plus tardifs."],
+["Signes physiques de l’IC droite :",
+["Tachycardie avec galop droit","Signe de Harzer : palpation du VD dans le creux épigastrique","Éclat de B2 au foyer pulmonaire : HTAP","Éclat de B2 au foyer aortique","Harzer : déviation du choc de pointe"],"ABC",
+"D faux : foyer pulmonaire. E faux."],
+["ECG et radiographie dans l’IC droite :",
+["HAD, HVD, déviation axiale droite","Troubles du rythme : tachysystolie auriculaire, FA","Pointe du cœur sus-diaphragmatique, débord de l’arc inférieur droit","Œdème alvéolaire pulmonaire ou poumon cardiaque","Artères pulmonaires dilatées en cas d’HTAP"],"ABCE",
+"D faux : pas d’œdème alvéolaire ni de poumon cardiaque."]]},
+{p:"Page 12 · Écho, IC droite aiguë, IC globale, étiologies",q:[
+["Échocardiographie et IC droite aiguë :",
+["Étude des cavités, recherche d’IT et sa quantification, valvulopathie ou autres cardiopathies causales","Polypnée, collapsus cardiovasculaire","Bradycardie constante","Signes de choc : refroidissement cutané, lividités, oligurie, acidose","La cyanose peut exister"],"ABDE",
+"C faux : tachycardie avec galop et signes d’hypertension veineuse. Exemple d’IC droite aiguë : la tamponnade (note)."],
+["IC globale et cardiomyopathie dilatée :",
+["IC globale : signes d’IC gauche et droite","CMD primitive","CMD infectieuse : virale, bactérienne ou fongique","CMD toxique : alcool, cocaïne, anthracyclines","CMD carentielle : vitamine C"],"ABCD",
+"E faux : carence en vitamine B1."]]},
+{p:"Page 13 · Étiologies",q:[
+["Étiologies de l’IC gauche ou globale (1) :",
+["Cardiopathie rythmique","Cardiopathie du péripartum","HTA","Endocriniennes : dysthyroïdie, hypercalcémie, diabète, Cushing, acromégalie","Cardiomyopathies hypertrophique et restrictive"],"ABCE",
+"D faux : hypocalcémie."],
+["Étiologies de l’IC gauche ou globale (2) :",
+["Cardiopathies valvulaires (RAO, IAO, IM)","Cardiopathies ischémiques","Péricardites constrictives","Cardiopathies congénitales","Cardiopathie valvulaire = rétrécissement tricuspide exclusivement"],"ABCD",
+"E faux. L’HTA figure aussi dans la liste."],
+["Étiologies de l’IC droite :",
+["IC gauche","Cœur pulmonaire aigu et chronique","IDM du VG","Dysplasie arythmogène du VD","Péricardite constrictive"],"ABDE",
+"C faux : IDM du VD. Aussi : valvulopathies droites."],
+["IC à débit élevé :",
+["Anémies importantes","FAV périphérique","Hyperthyroïdie","Carence en vitamine B1","Hypothyroïdie"],"ABCD",
+"E faux : hyperthyroïdie, pas hypothyroïdie."]]},
+{p:"Page 14 · Évolution, traitement, conclusion",q:[
+["Évolution et complications :",
+["Hémodynamiques : choc cardiogénique, IC réfractaire","Troubles du rythme","Complications thromboemboliques","Iatrogènes : hyperkaliémie, intoxication digitalique, IR","Mort subite"],"ABCE",
+"D faux : hypokaliémie (avec intoxication digitalique, IR, effets pro-arythmogènes)."],
+["Buts du traitement (noté « ne fait pas partie des objectifs ») :",
+["Supprimer l’étiologie (hyperthyroïdie, valvulopathie…)","Restaurer la fonction ventriculaire gauche","Limiter ou interrompre la progression de l’altération du VG","Augmenter la rétention hydrosodée","Restaurer un débit cardiaque normal"],"ABCE",
+"D faux : il faut diminuer la rétention hydrosodée."],
+["Moyens thérapeutiques :",
+["Oxygénothérapie","Régime modérément salé","Activité physique modérée","Diurétiques, vasodilatateurs, bêtabloquants, tonicardiaques, anticoagulants, antibiotiques","Régime sans sel strict et repos strict au lit"],"ABCD",
+"E faux : régime modérément salé, activité physique modérée."],
+["Conclusion :",
+["L’IC demeure fréquente et grave malgré les progrès","La lutte contre les facteurs de risque cardiovasculaire et la PEC précoce de toute pathologie cardiaque peuvent diminuer l’incidence","L’IC est devenue une maladie rare","Les progrès thérapeutiques n’ont aucune limite","La prise en charge est multidisciplinaire"],"ABE",
+"C faux. D faux : progrès majeurs mais aussi limites."]]}
+];
+const L="ABCDE",app=document.getElementById("app");let n=0,tot=0,score=0;const Q=[];
+D.forEach(g=>{const h=document.createElement("h2");h.textContent=g.p;app.append(h);
+g.q.forEach(([s,o,a,e])=>{n++;tot++;const d=document.createElement("div");d.className="q";
+d.innerHTML=`<h3><span>Q${n}.</span> ${s}</h3>`+o.map((t,i)=>`<label class="o"><input type="checkbox" value="${L[i]}"><b>${L[i]}.</b><span>${t}</span></label>`).join("")+`<button>Valider</button><div class="fb"></div>`;
+app.append(d);const q={d,a,e,done:false};Q.push(q);d.querySelector("button").onclick=()=>check(q)})});
+function check(q){if(q.done)return;q.done=true;let ex=true;
+q.d.querySelectorAll(".o").forEach(l=>{const i=l.querySelector("input"),c=i.checked,r=q.a.includes(i.value);i.disabled=true;
+if(c&&r)l.classList.add("ok");else if(c){l.classList.add("bad");ex=false}else if(r){l.classList.add("miss");ex=false}});
+if(ex)score++;q.d.querySelector("button").style.display="none";
+const f=q.d.querySelector(".fb");f.className="fb s";f.innerHTML=`<strong>${ex?"✔ Correct":"✘ Incorrect"} · Réponses : ${q.a.split("").join(", ")}</strong>${q.e}`;
+sc.textContent=score+" / "+tot}
+all.onclick=()=>Q.forEach(check);rst.onclick=()=>location.reload();sc.textContent="0 / "+tot;
+</script>
+</body>
+</html>

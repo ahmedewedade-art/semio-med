@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Hypertrophies auriculaires et ventriculaires</title>
+<style>
+:root{--moon:#f8f5ec;--gold:#ffd166;--deep:#2a0006}
+*{box-sizing:border-box}
+html{background:#1a0003}
+body{margin:0;min-height:100vh;color:var(--moon);font:17px/1.55 Georgia,'Palatino Linotype',serif;
+background:radial-gradient(ellipse at 50% -5%,#ff7a1f 0%,#e0281c 28%,#a10d1b 55%,#4a0008 82%,#1a0003 100%) fixed}
+body::before{content:"";position:fixed;top:-70px;right:-70px;width:260px;height:260px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 38% 36%,#fff 0%,#f8f5ec 45%,#e4dcc6 70%,#cfc5aa 100%);
+box-shadow:0 0 60px 20px rgba(255,248,230,.55),0 0 160px 60px rgba(255,248,230,.25);opacity:.9;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 80px 28px rgba(255,248,230,.7),0 0 200px 80px rgba(255,248,230,.3)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{position:sticky;top:0;z-index:5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+background:rgba(26,0,3,.72);backdrop-filter:blur(8px);border-bottom:1px solid rgba(248,245,236,.35)}
+header b{font-size:15px;letter-spacing:.06em}
+#sc{font:700 14px system-ui,sans-serif;border:1px solid var(--moon);border-radius:20px;padding:3px 12px}
+main{position:relative;max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:30px;font-weight:400;letter-spacing:.08em;margin:18px 0 6px;text-shadow:0 0 18px rgba(255,248,230,.6)}
+.intro{font:14px/1.6 system-ui,sans-serif;opacity:.92;max-width:520px}
+h2{font-size:19px;font-weight:400;letter-spacing:.05em;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid rgba(248,245,236,.5)}
+.q{background:rgba(30,0,5,.58);border:1px solid rgba(248,245,236,.35);border-radius:14px;padding:16px;margin-bottom:16px;backdrop-filter:blur(3px)}
+.q h3{font-size:17px;font-weight:600;margin:0 0 12px}.q h3 span{color:var(--gold)}
+.o{display:flex;gap:12px;align-items:flex-start;padding:9px 11px;border:1px solid rgba(248,245,236,.3);border-radius:10px;margin:7px 0;cursor:pointer;font:15px/1.45 system-ui,sans-serif;background:rgba(255,255,255,.04)}
+.o input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#ff7a1f}
+.o b{flex:none;width:18px;color:var(--gold)}
+.o.ok{background:var(--moon);color:#2a0a0a;border-color:var(--moon);box-shadow:0 0 14px rgba(255,248,230,.6)}.o.ok b{color:#7a1010}
+.o.ok::after{content:"✔";margin-left:auto;font-weight:700}
+.o.bad{background:#1a0003;border:2px solid var(--moon);text-decoration:line-through}.o.bad::after{content:"✘";margin-left:auto;font-weight:700}
+.o.miss{border:2px dashed var(--gold);color:var(--gold)}.o.miss::after{content:"oubli";margin-left:auto;font-size:12px}
+button{font:700 14px system-ui,sans-serif;border:0;border-radius:24px;padding:10px 20px;background:var(--moon);color:#4a0008;cursor:pointer;box-shadow:0 0 14px rgba(255,248,230,.4)}
+button.g{background:transparent;color:var(--moon);border:1px solid var(--moon);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{display:none;margin-top:12px;font:14px/1.55 system-ui,sans-serif}
+.fb.s{display:block;padding:11px 13px;border-radius:10px;background:rgba(0,0,0,.4);border-left:4px solid var(--gold)}
+.fb strong{display:block;margin-bottom:4px;color:var(--gold)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+</style>
+</head>
+<body>
+<header><b>☾ HYPERTROPHIES · QCM EXPERT</b><span id="sc"></span></header>
+<main>
+<h1>Hypertrophies auriculaires et ventriculaires</h1>
+<p class="intro">Questions couvrant toutes les pages du cours (Pr Issa Kharchi). Chaque question propose 5 items (A à E) avec <b>une ou plusieurs</b> bonnes réponses ; elle est comptée juste seulement si l’ensemble exact est coché. ✔ bonne réponse cochée · ✘ coché à tort · « oubli » : bonne réponse non cochée.</p>
+<div class="bar"><button id="all">Tout corriger</button><button class="g" id="rst">Recommencer</button></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{p:"Pages 2–3 · Plan et introduction",q:[
+["Plan du cours :",
+["L’hypertrophie auriculaire droite comprend les signes électriques puis les étiologies","Les hypertrophies ventriculaires gauches sont traitées avant les droites","L’introduction est le point I","La conclusion est le point IV","Les hypertrophies auriculaires constituent le point III"],"ACD",
+"B faux : HVD (A) puis HVG (B). E faux : les hypertrophies auriculaires sont le point II, les ventriculaires le III."],
+["Définition en électrophysiologie :",
+["Modifications électriques résultant d’une modification de la masse myocardique","Elle résulte d’une hypertrophie de paroi, d’une dilatation de cavité, ou des deux","Ce sont des troubles rares","Le diagnostic électrique est difficile","Les étiologies sont multiples"],"ABE",
+"C faux : troubles très fréquents. D faux : diagnostic électrique facile."]]},
+{p:"Page 4 · Hypertrophie auriculaire droite (périphérie)",q:[
+["HAD : signes en périphérie :",
+["Les hypertrophies auriculaires modifient l’onde P","Amplitude de P > 2,5 mm (2,5/10 mV)","Durée de P augmentée","Axe de P entre +60° et +90°","Morphologie pointue dite « en tente » ou P pulmonaire"],"ABDE",
+"C faux : la durée de P est normale dans l’HAD."]]},
+{p:"Page 5 · HAD en V1",q:[
+["HAD : signes en V1 :",
+["P diphasique avec positivité initiale","Positivité ≥ 2 mm ou pente de raccordement abrupte (raide)","Négativité terminale le plus souvent de durée normale","Négativité terminale très large en cupule","Pente de raccordement très douce"],"ABC",
+"D et E correspondent à l’HAG."]]},
+{p:"Page 6 · ECG (D1, D2, D3, aVR, P cerclée en D2)",q:[
+["Sur le tracé de la page 6, l’onde P cerclée en D2 est ample et pointue :",
+["Elle évoque une HAD","On parle de P pulmonaire","Elle évoque une HAG avec P en double bosse","L’axe de P attendu est entre +60° et +90°","La durée de P attendue est augmentée ≥ 3 mm"],"ABD",
+"C et E faux : double bosse et durée augmentée = HAG. L’HAD donne une P ample, pointue, de durée normale."]]},
+{p:"Page 7 · Étiologies de l’HAD",q:[
+["Principe et étiologies de l’HAD :",
+["Toute pathologie qui augmente la pression dans l’oreillette droite","Cœur pulmonaire chronique et HTAP","Insuffisance cardiaque (globale ou droite), rétrécissement mitral et tricuspide","Insuffisance aortique pure","Cardiopathies congénitales : tétralogie de Fallot"],"ABCE",
+"D faux : l’IA pure n’est pas citée ; elle entraîne une HVG."]]},
+{p:"Page 8 · Hypertrophie auriculaire gauche (périphérie)",q:[
+["HAG : signes en D2 :",
+["Amplitude de P normale","Durée augmentée ≥ 3 mm (12/100 s)","Axe de P entre +60° et +90°","Morphologie bifide (double bosse) ou en plateau","Amplitude de P > 2,5 mm"],"ABD",
+"C faux : axe de P à gauche (+20°, entre 0 et 30°). E faux : l’amplitude est normale (c’est la durée qui augmente)."]]},
+{p:"Page 9 · HAG en V1 et précordiales gauches",q:[
+["HAG : signes précordiaux :",
+["En V1 : P diphasique","Négativité terminale très large en cupule, plus ou moins profonde","Durée ≥ 1 mm (4/100 s)","Pente de raccordement abrupte","En précordiales gauches : aspect en double bosse"],"ABCE",
+"D faux : pente de raccordement très douce (raide dans l’HAD)."]]},
+{p:"Page 10 · ECG (V1 cerclée)",q:[
+["Sur le tracé de la page 10, l’onde cerclée en V1 est une P à négativité terminale :",
+["Elle correspond à la négativité terminale du P diphasique","Elle évoque une HAG","Elle évoque une HAD","L’axe de P attendu est entre 0° et 30°","En précordiales gauches on attend un aspect en double bosse"],"ABDE",
+"C faux : l’HAD donne une positivité initiale dominante en V1, l’HAG une négativité terminale large."]]},
+{p:"Page 11 · Étiologies de l’HAG",q:[
+["Étiologies de l’HAG :",
+["Rétrécissement mitral","Insuffisance mitrale","HVG de toute nature : RA, IA, HTA","Cardiopathies ischémiques, myocardiopathies, péricardite constrictive","Tétralogie de Fallot"],"ABCD",
+"E faux : Fallot est cité parmi les causes d’HAD."]]},
+{p:"Page 12 · Hypertrophie bi-auriculaire",q:[
+["Hypertrophie bi-auriculaire :",
+["Regroupe des signes d’HAD et d’HAG","Augmentation de la durée et de l’amplitude de P","En D2 : P en double bosse, durée ≥ 3 mm et amplitude < 2 mm","En V1 : positivité initiale > 2 mm et négativité terminale large ≥ 1 mm","Les signes peuvent être dissociés : HAG en standard et HAD en V1"],"ABD",
+"C faux : amplitude > 2,5 mm. E faux : la dissociation citée est HAD en standard et HAG en V1."]]},
+{p:"Page 13 · Hypertrophie ventriculaire droite (périphérie)",q:[
+["HVD : signes en périphérie :",
+["Axe de QRS droit au-delà de +90°","Indice de Lewis (ou White et Bock) : (R1−R3)+(S3−S1) < −14 mm","Indice de Lewis ≥ +17 mm","Axe de QRS entre 0 et 30°","L’indice de Lewis et celui de White et Bock désignent la même formule"],"ABE",
+"C et D faux : Lewis ≥ +17 mm et axe 0–30° correspondent à l’HVG."]]},
+{p:"Page 14 · HVD en précordiales",q:[
+["HVD : signes précordiaux :",
+["Bloc de branche droit incomplet (rsR’, rSR’ ou rsR’s’) avec R > 5 mm","Déflexion intrinsécoïde augmentée > 4/100 s","Grande R en V1, V2 : R/S > 1 ou R exclusive","En V5, V6 : onde S profonde, rS ou RS avec R/S < 2 (normal ≥ 4–5)","Grande R en V5, V6 avec R/S ≥ 4–5"],"ACD",
+"B faux : 3 à 6/100 s dans l’HVD (> 4/100 s en V5V6 dans l’HVG). E faux : c’est la valeur normale."]]},
+{p:"Page 15 · Conclusion HVD",q:[
+["Le diagnostic d’HVD se fait :",
+["Sur des signes en périphérie et en précordiales","Sur le seul aspect des précordiales droites","Uniquement si l’axe est > +90°","Uniquement par échocardiographie","Uniquement par l’indice de Sokolov-Lyon"],"AB",
+"C, D, E faux : le seul aspect des précordiales droites suffit ; Sokolov-Lyon concerne l’HVG."]]},
+{p:"Page 16 · Étiologies de l’HVD",q:[
+["Étiologies de l’HVD :",
+["Systoliques : RM, toute cause d’HTAP","Systoliques : embolie pulmonaire, cœur pulmonaire chronique","Systoliques : sténose pulmonaire, tétralogie de Fallot","Diastoliques : CIA, retour veineux pulmonaire partiel anormal, insuffisance tricuspide","Diastoliques : insuffisance aortique et persistance du canal artériel"],"ABCD",
+"E faux : IA et PCA sont des causes d’HVG diastolique."]]},
+{p:"Page 17 · Hypertrophie ventriculaire gauche (indices)",q:[
+["HVG : signes et indices :",
+["Axe de QRS gauche : 0 à 30°","Complexe transitionnel à gauche","Indice de Lewis ≥ +17 mm","Cornell ≥ 20 mm chez la femme et 28 mm chez l’homme","Sokolov-Lyon > 35 mm (≥ 25 ans)"],"ACDE",
+"B faux : transition déplacée à droite dans l’HVG (à gauche dans l’HVD)."],
+["Formules des indices :",
+["Cornell = R en aVL + S en V3","Sokolov-Lyon = S en V1 + R en V5","Lewis de l’HVD : (R1−R3)+(S3−S1) < −14 mm","Cornell = R en aVL + S en V1","Sokolov-Lyon s’applique à partir de 25 ans"],"ABCE",
+"D faux : S en V3."]]},
+{p:"Page 18 · HVG : onde R, DI, repolarisation",q:[
+["HVG : signes (suite) :",
+["Grande R > 27 mm en V1","Déflexion intrinsécoïde augmentée > 4/100 s","Onde T positive : HVG de type diastolique","Onde T négative : HVG de type systolique","Troubles secondaires de la repolarisation"],"BCDE",
+"A faux : grande R > 27 mm en V5 ou V6."]]},
+{p:"Page 19 · Étiologies de l’HVG",q:[
+["Étiologies de l’HVG :",
+["Systolique : HTA, IM, RA, coarctation de l’aorte","Systolique : myocardiopathie dilatée ou hypertrophique","Diastolique : IM, IA, persistance du canal artériel","Diastolique : rétrécissement aortique","Diastolique : coarctation de l’aorte"],"ABC",
+"D et E faux : RA et coarctation sont systoliques (surcharge de pression)."]]},
+{p:"Page 20 · Hypertrophie biventriculaire",q:[
+["Hypertrophie biventriculaire :",
+["Signes : HVG + HVD","Causes : cardiopathies congénitales avec shunt gauche-droite","Causes : cardiomyopathie dilatée, hypertrophique ou rhumatismale","Causes : cardiopathies avec shunt droite-gauche exclusivement","Elle a un aspect unique et spécifique"],"ABC",
+"D et E faux : l’aspect est variable (cf. tableau page 21)."]]},
+{p:"Page 21 · Tableau récapitulatif",q:[
+["Tableau : HVG :",
+["Axe 0 à 30°","Complexe transitionnel à droite","DI > 0,03 s en V1V2","Indices : ISL > 35, Cornell, Lewis > +17 mm","QRS : R > 27 mm en V5V6 ou S profond en V1V2"],"ABDE",
+"C faux : DI > 0,04 s en V5V6."],
+["Tableau : HVD :",
+["Axe > 90°","↑R en V1V2 et S en V5V6","Complexe transitionnel à gauche","DI > 0,03 s en V1V2","Repolarisation : T négative systolique spécifique"],"ABCD",
+"E faux : repolarisation non spécifique ; indice de Lewis < −14 mm."],
+["Tableau : hypertrophie biventriculaire (HBV) :",
+["Axe normal ou HVG ou HVD","Complexe transitionnel normal","Augmentation des DI en V1V2","Indice de Lewis < −14 mm spécifique","Trouble diffus de la repolarisation"],"ABCE",
+"D faux : indices normaux ou HVG ou HVD."]]},
+{p:"Page 22 · Conclusion",q:[
+["Conclusion du cours :",
+["Trouble électrique fréquent en pathologie cardiovasculaire","Diagnostic facile à l’ECG","Étiologies multiples","Oriente vers les étiologies quand elle est couplée à la clinique","Diagnostic difficile imposant systématiquement l’échographie"],"ABCD",
+"E faux : le diagnostic est facile à l’ECG."]]}
+];
+const L="ABCDE",app=document.getElementById("app");let n=0,tot=0,score=0;const Q=[];
+D.forEach(g=>{const h=document.createElement("h2");h.textContent=g.p;app.append(h);
+g.q.forEach(([s,o,a,e])=>{n++;tot++;const d=document.createElement("div");d.className="q";
+d.innerHTML=`<h3><span>Q${n}.</span> ${s}</h3>`+o.map((t,i)=>`<label class="o"><input type="checkbox" value="${L[i]}"><b>${L[i]}.</b><span>${t}</span></label>`).join("")+`<button>Valider</button><div class="fb"></div>`;
+app.append(d);const q={d,a,e,done:false};Q.push(q);d.querySelector("button").onclick=()=>check(q)})});
+function check(q){if(q.done)return;q.done=true;let ex=true;
+q.d.querySelectorAll(".o").forEach(l=>{const i=l.querySelector("input"),c=i.checked,r=q.a.includes(i.value);i.disabled=true;
+if(c&&r)l.classList.add("ok");else if(c){l.classList.add("bad");ex=false}else if(r){l.classList.add("miss");ex=false}});
+if(ex)score++;q.d.querySelector("button").style.display="none";
+const f=q.d.querySelector(".fb");f.className="fb s";f.innerHTML=`<strong>${ex?"✔ Correct":"✘ Incorrect"} · Réponses : ${q.a.split("").join(", ")}</strong>${q.e}`;
+sc.textContent=score+" / "+tot}
+all.onclick=()=>Q.forEach(check);rst.onclick=()=>location.reload();sc.textContent="0 / "+tot;
+</script>
+</body>
+</html>
