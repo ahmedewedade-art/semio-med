@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QROC – Sémiologie de la glande thyroïde</title>
+<title>QROC – Endocrinologie</title>
 <style>
 :root{
   --bg:#eef2f6; --surface:#ffffff; --ink:#14202b; --muted:#5b6b7a; --line:#d5dde5;
-  --hyper:#b4430f; --hyper-bg:#fbeee6; --hypo:#1d5fa8; --hypo-bg:#e6f0fa;
+  --hyper:#b4430f; --hyper-bg:#fbeee6; --hypo:#1d5fa8; --hypo-bg:#e6f0fa; --para:#2c7a4b; --para-bg:#e4f3ea; --surr:#7a3fa0; --surr-bg:#f0e8f6; --diab:#b0295f; --diab-bg:#fae6ee;
   --accent:var(--hyper); --accent-bg:var(--hyper-bg);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0f161d; --surface:#18222c; --ink:#e8eef4; --muted:#93a3b3; --line:#2b3a48;
-    --hyper:#f08a54; --hyper-bg:#2c1c13; --hypo:#6fb0f2; --hypo-bg:#132436;}
+    --hyper:#f08a54; --hyper-bg:#2c1c13; --hypo:#6fb0f2; --hypo-bg:#132436; --para:#6fcf97; --para-bg:#12281b; --surr:#c79af0; --surr-bg:#241830; --diab:#f08bb0; --diab-bg:#2e1520;}
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -55,13 +55,16 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 </head>
 <body>
 <div class="wrap">
-  <h1>QROC – Sémiologie de la glande thyroïde</h1>
-  <p class="sub">Réponses tirées uniquement du cours du Pr Isselmou Abdelhamid.</p>
+  <h1>QROC – Endocrinologie</h1>
+  <p class="sub">Réponses tirées uniquement des cours du Pr Isselmou Abdelhamid (thyroïde, parathyroïdes, surrénales, diabète).</p>
 
   <div class="bar" role="group" aria-label="Options">
     <button id="btnAll" aria-pressed="true">Toutes</button>
     <button id="btnHyper" aria-pressed="false">Hyperthyroïdie</button>
     <button id="btnHypo" aria-pressed="false">Hypothyroïdie</button>
+    <button id="btnPara" aria-pressed="false">Parathyroïdes</button>
+    <button id="btnSurr" aria-pressed="false">Surrénales</button>
+    <button id="btnDiab" aria-pressed="false">Diabète</button>
     <button id="btnReview" aria-pressed="false">À revoir</button>
     <button id="btnShuffle">Mélanger</button>
   </div>
@@ -227,6 +230,181 @@ const CARDS = [
   </ul>`,
   src:"Diapositives 15, 16, 17"
 }
+,{
+  id:"p1", group:"para",
+  q:"Donner les signes cliniques de l'hyperparathyroïdie.",
+  a:`<p class="note">Hyperparathyroïdie primaire : quatre ordres de signes majeurs. Elle se développe très progressivement : le diagnostic doit être porté avant la symptomatologie complète.</p>
+  <h3>1) Signes osseux</h3>
+  <ul><li>Douleurs des os longs et de la colonne vertébrale, tenaces, résistantes aux antalgiques</li><li>Tuméfactions (moins fréquentes)</li><li>Fractures spontanées (plus tardives)</li></ul>
+  <h3>2) Signes rénaux</h3>
+  <ul><li>Lithiase et insuffisance rénale (néphropathie interstitielle)</li><li>Syndrome polyuro-polydipsie, coliques néphrétiques, infections urinaires</li></ul>
+  <h3>3) Signes digestifs (fréquents et trompeurs)</h3>
+  <ul><li>État nauséeux persistant, crises de vomissements, constipation</li><li>Ulcères digestifs fréquents, multiples et récidivants</li><li>Pancréatites</li></ul>
+  <h3>4) Manifestations neuromusculaires (pratiquement constantes)</h3>
+  <ul><li>Asthénie</li><li>Hypotonie musculaire, très fréquente, parfois extrême</li><li>Troubles psychiques : dépression, voire états confusionnels</li></ul>
+  <h3>5) Autres signes</h3>
+  <ul><li>Troubles cardiaques : raccourcissement de l'espace QT</li><li>Calcifications métastatiques (tardives, inconstantes, uniquement radiologiques)</li><li>Tumeur cervicale (rare)</li></ul>`,
+  src:"Diapositives 9 à 16"
+},
+{
+  id:"p2", group:"para",
+  q:"Hyperparathyroïdie primaire : Décrire les signes cliniques osseux et rénaux.",
+  a:`<h3>Signes osseux</h3>
+  <ul>
+   <li><b>Douleurs</b> : siègent volontiers sur les os longs et la colonne vertébrale ; intensité variable, exagérées par l'effort et la fatigue ; ténacité dans le temps, résistance aux antalgiques ; douleur à la pression des os.</li>
+   <li><b>Tuméfactions</b> : moins fréquentes ; siège surtout au fémur, au tibia, à la mâchoire ; profondes, fixes, souvent sensibles.</li>
+   <li><b>Fractures spontanées</b> : survenant ou non sur des déformations ; plus tardives.</li>
+  </ul>
+  <h3>Signes rénaux</h3>
+  <p>Manifestations intriquées de <b>lithiase</b> et d'<b>insuffisance rénale</b> de type néphropathie interstitielle.</p>
+  <ul>
+   <li><b>Syndrome polyuro-polydipsie</b> : 3 à 5 L/24 h, urines pâles de faible densité, souvent au premier plan, lié à l'hypercalcémie.</li>
+   <li><b>Crises de colique néphrétique</b> : uni ou bilatérales, répétées, associées parfois à une hématurie ; néphrocalcinose.</li>
+   <li><b>Infections urinaires</b> : cystite, pyélonéphrite, fréquentes, aggravent la condition rénale.</li>
+   <li><b>Insuffisance rénale</b> : peut ouvrir la scène et rendre le diagnostic difficile.</li>
+  </ul>`,
+  src:"Diapositives 10, 11, 12, 13"
+},
+{
+  id:"p3", group:"para",
+  q:"Décrire le signe de Chvostek et la manœuvre de Trousseau.",
+  a:`<h3>Signe de Chvostek</h3>
+  <ul>
+   <li><b>Technique</b> : on observe le malade de face, bouche légèrement entrouverte ; on percute avec un marteau à réflexe un point situé à mi-distance entre la commissure labiale et le lobule de l'oreille, sous le zygoma.</li>
+   <li><b>Résultat</b> : contraction de l'orbiculaire des lèvres, qui projette les lèvres en avant et dessine un « museau de carpe ».</li>
+   <li><b>Valeur</b> : évoque fortement une tétanie latente, mais peut avoir d'autres origines (hypokaliémie, neuro-végétative).</li>
+  </ul>
+  <h3>Manœuvre de Trousseau</h3>
+  <ul>
+   <li><b>Technique</b> : sujet allongé au repos ; pose au bras d'un garrot pneumatique (tensiomètre de Vaquez) gonflé au-dessus de la pression artérielle maximale ; ischémie maintenue 5 à 10 min.</li>
+   <li><b>Résultat</b> : crise sensitivomotrice typique : paresthésies, contracture donnant la « main d'accoucheur ». Parfois à la levée du garrot.</li>
+   <li><b>Valeur</b> : signifie toujours tétanie.</li>
+  </ul>`,
+  src:"Diapositives 32, 33, 34"
+},
+{
+  id:"p4", group:"para",
+  q:"Citer 6 signes cliniques d'hypercalcémie.",
+  a:`<p class="note">Le cours ne donne pas de liste intitulée « hypercalcémie » : ces signes sont tirés de l'hyperparathyroïdie primaire.</p>
+  <ol style="margin:0;padding-left:22px">
+   <li><b>Syndrome polyuro-polydipsie</b> (3 à 5 L/24 h, urines pâles), lié à l'hypercalcémie</li>
+   <li><b>Nausées</b> persistantes / crises de <b>vomissements</b></li>
+   <li><b>Constipation</b></li>
+   <li><b>Asthénie</b></li>
+   <li><b>Hypotonie musculaire</b></li>
+   <li><b>Troubles psychiques</b> : dépression, voire états confusionnels</li>
+  </ol>
+  <p class="note">Autre signe cité : raccourcissement de l'espace QT à l'ECG.</p>`,
+  src:"Diapositives 12, 14, 15, 16"
+},
+{
+  id:"p5", group:"para",
+  q:"Décrire les manifestations aiguës de la crise de tétanie.",
+  a:`<h3>Forme typique</h3>
+  <p>Début brutal, spontané ou après un effort (polypnée d'effort), en général aux mains. Associe des signes sensitifs, moteurs et neurovégétatifs.</p>
+  <ul>
+   <li><b>Sensitifs</b> (les premiers) : fourmillements, engourdissement, picotements, débutant à la pulpe des doigts puis gagnant l'avant-bras.</li>
+   <li><b>Moteurs</b> : fasciculations musculaires visibles au 1<sup>er</sup> espace interosseux, puis <b>contracture</b> (signe majeur) qui s'étend vers le haut.</li>
+   <li><b>Membres supérieurs</b> : « main d'accoucheur » (doigts rapprochés, demi-fléchis, adduction forcée du pouce).</li>
+   <li><b>Pieds</b> : plante creusée, orteils fléchis ; avec les mains = <b>spasme carpo-pédal</b>.</li>
+   <li><b>Face</b> : lèvres projetées en avant (surtout la supérieure) = « museau de carpe ».</li>
+   <li><b>Tronc</b> : contracture des muscles rachidiens plus rare.</li>
+   <li><b>Viscères</b> : atteinte du tube digestif et de la vessie exceptionnelle ou discutable.</li>
+   <li><b>Neurovégétatifs</b> : agitation, angoisse, pleurs ; conscience intacte.</li>
+  </ul>
+  <p><b>Durée</b> : de quelques minutes à quelques heures.</p>
+  <h3>Formes majeures (graves)</h3>
+  <ul><li>Spasme respiratoire</li><li>Crises comitiales, convulsions, syncopes</li></ul>`,
+  src:"Diapositives 23, 24, 25, 26, 27"
+}
+,{
+  id:"s1", group:"surr",
+  q:"Décrire les signes cliniques de l'hyperglucocorticisme.",
+  a:`<p class="note">Reproduit le syndrome de Cushing d'origine hypophysaire.</p>
+  <ul>
+   <li><b>Obésité facio-tronculaire</b> : déplacement du tissu adipeux du bas vers le haut, donnant le « buffalo neck ».</li>
+   <li><b>Amyotrophie</b>, surtout des membres.</li>
+   <li><b>Vergetures pourpres</b> de l'abdomen et des flancs.</li>
+   <li><b>Hirsutisme</b> et <b>acné</b>.</li>
+   <li><b>Ostéoporose</b> : douleurs osseuses calmées par le repos.</li>
+   <li><b>HTA</b> stable et permanente.</li>
+   <li><b>Diabète</b> peu sensible à l'insuline : peut être mis en évidence par un syndrome polyuro-polydipsie et polyphagie.</li>
+   <li><b>Asthénie</b> et crampes musculaires.</li>
+   <li><b>Troubles psychiques</b> et <b>génitaux</b> (impuissance chez l'homme, frigidité chez la femme).</li>
+  </ul>`,
+  src:"Diapositives 23, 24, 25"
+},
+{
+  id:"s2", group:"surr",
+  q:"Décrire la triade de la période d'état de l'insuffisance corticosurrénalienne chronique.",
+  a:`<p class="note">Forme lente, type maladie d'Addison d'origine tuberculeuse : début insidieux. Triade : asthénie, mélanodermie, hypotension.</p>
+  <h3>1) Asthénie (globale)</h3>
+  <ul>
+   <li><b>Musculaire</b> : maître symptôme ; fatigabilité rapide des muscles, surtout le soir, sans paralysie ni atrophie (EMG normal) ; mise en évidence par l'ergographe.</li>
+   <li><b>Psychique</b> (anxieux, déprimé) et <b>intellectuelle</b>.</li>
+   <li><b>Sexuelle</b> : impuissance ou frigidité, résultat de la psychasthénie et de l'impossibilité de l'effort.</li>
+  </ul>
+  <h3>2) Mélanodermie</h3>
+  <ul>
+   <li>Peau et muqueuses ; d'apparition tardive.</li>
+   <li>Parties découvertes et normalement pigmentées : face, cou, mains, plis d'extension et de flexion, OGE.</li>
+   <li>Muqueuses : petites taches ardoisées sur la gencive, les joues et le palais.</li>
+   <li>Se généralise par poussées ; absence de prurit.</li>
+  </ul>
+  <h3>3) Hypotension artérielle</h3>
+  <ul>
+   <li>Inconstante et relative ; surtout nette lors des poussées aiguës.</li>
+   <li>Parfois annoncée par des lipothymies et des syncopes ; pouls faible mais régulier.</li>
+  </ul>
+  <p class="note">Autres signes : amaigrissement important et rapide (plusieurs kg en quelques mois) avec fonte musculaire ; anorexie, nausées, vomissements, diarrhées, douleurs abdominales ; troubles génitaux ; frilosité, dépilation axillaire et pubienne.</p>`,
+  src:"Diapositives 8, 9, 10, 11, 12"
+},
+{
+  id:"s3", group:"surr",
+  q:"Décrire les signes cliniques de la forme aiguë de l'insuffisance corticosurrénalienne.",
+  a:`<p class="note">Urgence médicale dominée par l'importance des troubles hydro-électrolytiques. Signes digestifs au premier plan. Évolution spontanée rapidement mortelle.</p>
+  <ul>
+   <li><b>Gastro-intestinaux</b> : diarrhée, douleurs abdominales et vomissements incoercibles, pouvant simuler n'importe quelle urgence chirurgicale.</li>
+   <li><b>Cardio-vasculaires</b> : hypotension artérielle allant jusqu'au collapsus cardiovasculaire.</li>
+   <li><b>Neurologiques</b> : céphalées, délire, convulsions et agitation pouvant aller jusqu'à la folie.</li>
+  </ul>`,
+  src:"Diapositives 17, 18"
+},
+{
+  id:"s4", group:"surr",
+  q:"Décrire les signes cliniques de l'hyperaldostéronisme (syndrome de Conn).",
+  a:`<p class="note">Hyperaldostéronisme primaire : quatre signes importants.</p>
+  <ul>
+   <li><b>Syndrome polyuro-polydipsie</b> : diurèse osmotique insensible à l'ADH (3 à 5 L), qui réveille le malade.</li>
+   <li><b>HTA</b> (excès de sel) : permanente, systolo-diastolique et modérée.</li>
+   <li><b>Troubles neuromusculaires</b> : accès de paralysies transitoires.</li>
+   <li><b>Crises de tétanie vraie</b>.</li>
+  </ul>`,
+  src:"Diapositive 21"
+}
+,{
+  id:"d1", group:"diab",
+  q:"Donner les signes cardinaux du diabète.",
+  a:`<p class="note">Syndrome d'hyperglycémie : signes cliniques.</p>
+  <ul>
+   <li><b>Polyurie</b> : 2 à 5 L/24 h ; au début diurne, puis rapidement diurne et nocturne.</li>
+   <li><b>Polydipsie</b> : au début diurne puis permanente, 2 à 5 L/24 h ; le malade a toujours soif.</li>
+   <li><b>Polyphagie</b> : le malade a toujours faim.</li>
+   <li><b>Amaigrissement</b> : le patient maigrit progressivement.</li>
+  </ul>
+  <p>À ces signes cardinaux s'associe souvent une <b>asthénie</b>.</p>`,
+  src:"Diapositive 4"
+},
+{
+  id:"d2", group:"diab",
+  q:"Quels sont les critères diagnostiques du diabète selon l'ADA ?",
+  a:`<p class="note">Le cours ne cite pas l'ADA par son nom : voici les critères biologiques donnés dans le cours.</p>
+  <ul>
+   <li><b>Glycémie à jeun &gt; 1,26 g/L</b> à deux reprises,</li>
+   <li><b>ou</b> glycémie &gt; <b>2 g/L</b> à n'importe quel moment de la journée.</li>
+  </ul>`,
+  src:"Diapositive 5"
+}
 ];
 
 const $ = id => document.getElementById(id);
@@ -238,7 +416,7 @@ function saveReview(){ try{ localStorage.setItem("thyroide_review",JSON.stringif
 function visible(){
   return order.filter(i=>{
     const c=CARDS[i];
-    if(filter==="hyper"||filter==="hypo") return c.group===filter;
+    if(filter==="hyper"||filter==="hypo"||filter==="para"||filter==="surr"||filter==="diab") return c.group===filter;
     if(filter==="review") return review.has(c.id);
     return true;
   });
@@ -251,10 +429,10 @@ function render(){
   if(!has){$("tag").textContent="";return;}
   if(pos>=list.length) pos=list.length-1;
   const c=CARDS[list[pos]];
-  const isHyper=c.group==="hyper";
-  document.documentElement.style.setProperty("--accent",isHyper?"var(--hyper)":"var(--hypo)");
-  document.documentElement.style.setProperty("--accent-bg",isHyper?"var(--hyper-bg)":"var(--hypo-bg)");
-  $("tag").textContent=isHyper?"Hyperthyroïdie":"Hypothyroïdie";
+  const G={hyper:["Hyperthyroïdie","--hyper"],hypo:["Hypothyroïdie","--hypo"],para:["Parathyroïdes","--para"],surr:["Surrénales","--surr"],diab:["Diabète","--diab"]}[c.group];
+  document.documentElement.style.setProperty("--accent","var("+G[1]+")");
+  document.documentElement.style.setProperty("--accent-bg","var("+G[1]+"-bg)");
+  $("tag").textContent=G[0];
   qEl.textContent=c.q;
   aEl.innerHTML=c.a+`<div class="src">Source : ${c.src}</div>`;
   card.classList.remove("flipped");
@@ -266,13 +444,16 @@ function flip(){ card.classList.toggle("flipped"); }
 function move(d){ const n=visible().length; if(!n) return; pos=(pos+d+n)%n; render(); }
 function setFilter(f){
   filter=f; pos=0;
-  [["all","btnAll"],["hyper","btnHyper"],["hypo","btnHypo"],["review","btnReview"]]
+  [["all","btnAll"],["hyper","btnHyper"],["hypo","btnHypo"],["para","btnPara"],["surr","btnSurr"],["diab","btnDiab"],["review","btnReview"]]
     .forEach(([k,id])=>$(id).setAttribute("aria-pressed",String(k===f)));
   render();
 }
 $("btnAll").onclick=()=>setFilter("all");
 $("btnHyper").onclick=()=>setFilter("hyper");
 $("btnHypo").onclick=()=>setFilter("hypo");
+$("btnPara").onclick=()=>setFilter("para");
+$("btnSurr").onclick=()=>setFilter("surr");
+$("btnDiab").onclick=()=>setFilter("diab");
 $("btnReview").onclick=()=>setFilter("review");
 $("btnShuffle").onclick=()=>{
   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
