@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz joyeux – Hématologie fondamentale : hématopoïèse</title>
+<style>
+:root{--bg:#fff8e1;--card:#ffffff;--tx:#2d2a4a;--mut:#6b6890;--pri:#ff6f91;--pri2:#ffb347;--sky:#6ec6ff;--grass:#7bd88f;--ok:#1d9a50;--okbg:#e3f8e9;--ko:#e0394f;--kobg:#ffe6ea;--mi:#c27c00;--mibg:#fff1cf;--bd:#ffe0a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font:16px/1.55 'Trebuchet MS','Segoe UI',system-ui,sans-serif;min-height:100vh;background:linear-gradient(#bfe9ff 0,#e6f7ff 35%,#fff8e1 70%);background-attachment:fixed;position:relative;overflow-x:hidden}
+/* collines + soleil */
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:-1;background:radial-gradient(ellipse 60% 100% at 20% 100%,#8be0a0 0 60%,transparent 61%),radial-gradient(ellipse 70% 120% at 75% 100%,#6fd08a 0 60%,transparent 61%)}
+body::after{content:"☀️";position:fixed;right:14px;top:70px;font-size:56px;z-index:-1;animation:spin 40s linear infinite;filter:drop-shadow(0 0 18px #ffd54f)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:fixed;font-size:46px;z-index:-1;opacity:.9;animation:float 60s linear infinite}
+.cloud.a{top:12vh;left:-10%}.cloud.b{top:30vh;left:-20%;animation-duration:85s;font-size:34px}
+@keyframes float{to{transform:translateX(130vw)}}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px #ff6f9155}
+h1{margin:0;font-size:18px;display:flex;gap:8px;align-items:center}
+h1 small{display:block;font-weight:400;font-size:12px;opacity:.95}
+.bar{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.hp{flex:1;min-width:110px;height:12px;background:#ffffff66;border-radius:8px;overflow:hidden}
+.hp i{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width .5s}
+main{max-width:860px;margin:0 auto;padding:14px 12px 60px}
+.info{background:var(--card);border:3px dashed var(--sky);border-radius:18px;padding:10px 14px;font-size:14px;color:var(--mut)}
+.info b{color:var(--pri)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.ph h2{margin:0;font-size:20px;color:var(--pri)}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:700 14px 'Trebuchet MS',sans-serif;cursor:pointer;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 0 #d9547a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9547a}
+.btn.s{background:#fff;color:var(--pri);box-shadow:0 3px 0 #ffc3d1;border:2px solid var(--pri)}
+.q{background:var(--card);border-radius:20px;padding:15px;margin:16px 0;box-shadow:0 6px 0 #ffd98a,0 10px 24px #0001;border:3px solid var(--bd);position:relative}
+.qn{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--sky);border-radius:999px;padding:2px 12px}
+.qs{font-weight:700;margin:8px 0 10px;font-size:17px}
+.o{display:flex;gap:10px;align-items:flex-start;border:2px solid #eee;border-radius:14px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fffdf6;transition:transform .12s}
+.o:hover{transform:scale(1.01)}
+.o input{margin-top:5px;accent-color:var(--pri);width:20px;height:20px;flex:none}
+.o b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri2);color:#fff;display:grid;place-items:center;font-size:13px}
+.o.sel{border-color:var(--pri);background:#fff0f4}
+.o.good{border-color:var(--ok);background:var(--okbg)}
+.o.bad{border-color:var(--ko);background:var(--kobg)}
+.o.miss{border-color:var(--mi);background:var(--mibg)}
+.ex{display:none;font-size:13.5px;margin-top:6px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:6px}
+.tv{background:var(--ok);color:#fff}.tf{background:var(--ko);color:#fff}
+.done .ex{display:block}
+.o .t{flex:1}
+.res{display:none;margin-top:8px;padding:9px 12px;border-radius:14px;font-weight:700;font-size:14px}
+.done .res{display:block}
+.res.p{background:var(--okbg);color:var(--ok);animation:pop .5s}.res.m{background:var(--mibg);color:var(--mi)}.res.f{background:var(--kobg);color:var(--ko)}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.fin{display:none;text-align:center;padding:22px;background:#fff;border:4px solid var(--pri);border-radius:24px;margin:18px 0;box-shadow:0 8px 0 #ffc3d1}
+.fin h3{margin:0 0 6px;font-size:24px;color:var(--pri)}
+.conf{position:fixed;top:-20px;z-index:20;font-size:22px;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="cloud a">☁️</div><div class="cloud b">☁️</div>
+<header>
+  <h1>😄 <span>Quiz joyeux<small>Hématologie fondamentale · Hématopoïèse</small></span></h1>
+  <div class="bar"><span id="sc">Score : 0 / 0</span><span>⭐</span><div class="hp"><i id="pg"></i></div><span id="cnt">0 / 0 faites</span></div>
+</header>
+<main>
+  <div class="info"><b>Prêt(e) pour une super séance de révision ?</b> 🌈 Chaque question propose les propositions <b>A à E</b> avec <b>une ou plusieurs réponses exactes</b> (de 1 à 5). Coche toutes les vraies puis clique sur « Valider » : chaque proposition est justifiée. Notation : 1 point si la sélection est exacte, sinon crédit partiel = (bonnes cochées − fausses cochées) / nombre de bonnes (minimum 0).</div>
+  <div id="view"></div>
+  <div class="fin" id="fin"><h3 id="finT"></h3><div id="finTxt"></div></div>
+</main>
+
+<script>
+const T=true,F=false;
+const Q=(s,o)=>({p:0,s,o});
+const DATA=[
+Q("Objectifs d'apprentissage et contenu du module :",[
+["Décrire les lignées hématopoïétiques et leurs affiliations cellulaires.",T,"Premier point de l'objectif."],
+["Décrire leurs cinétiques.",T,"Deuxième point."],
+["Décrire leurs explorations et variations physiopathologiques.",T,"Troisième point."],
+["Le module d'hématologie cellulaire comprend : hématopoïèse, érythropoïèse, granulopoïèse neutrophile, mégacaryocytopoïèse et lignées lymphoïdes.",T,"Les cinq chapitres listés, chacun en « physiologie et exploration »."],
+["Le module comprend un chapitre sur l'hémostase et la coagulation.",F,"Non cité dans la liste du module."]
+]),
+Q("Définition de l'hématopoïèse :",[
+["C'est l'ensemble des processus physiologiques assurant la production, la différenciation et la maturation des cellules sanguines.",T,"Définition du cours."],
+["Elle est assurée de manière continue et régulée.",T,"Deux adjectifs clés de la définition."],
+["Elle part des cellules souches hématopoïétiques.",T,"Origine de toutes les cellules sanguines."],
+["Les cellules sanguines matures sont les leucocytes, les hématies (érythrocytes) et les plaquettes (thrombocytes).",T,"Trois grandes catégories du cours."],
+["Elle est ponctuelle et non régulée.",F,"Elle est continue et régulée."]
+]),
+Q("Capacité productive de l'hématopoïèse :",[
+["L'hématopoïèse est assurée par les cellules souches hématopoïétiques (CSH ou stem cells).",T,"Énoncé du cours."],
+["Elle est quantitativement très importante.",T,"Énoncé du cours."],
+["Exemple du cours : plus de 2.10<sup>6</sup> GR produits par seconde.",T,"Exemple chiffré cité."],
+["Cette valeur est cohérente avec une production de 200.10<sup>9</sup> hématies par jour : 200.10<sup>9</sup> / 86 400 s ≈ 2,3.10<sup>6</sup> GR/s.",T,"Vérification par le calcul : 2,3.10<sup>6</sup> &gt; 2.10<sup>6</sup>."],
+["Elle produit moins de 1000 GR par seconde.",F,"Ordre de grandeur de 10<sup>6</sup> par seconde."]
+]),
+Q("Tableau durée de vie / production des cellules sanguines :",[
+["Hématies : durée de vie 120 j ; production 200.10<sup>9</sup>/j.",T,"Ligne du tableau."],
+["Plaquettes : durée de vie 7-10 j ; production 100.10<sup>9</sup>/j.",T,"Ligne du tableau."],
+["Polynucléaires neutrophiles : durée de vie 1-3 j ; production 50.10<sup>9</sup>/j.",T,"Ligne du tableau."],
+["Monocytes : quelques mois ; lymphocytes : quelques mois à plusieurs années.",T,"Lignes du tableau (production non précisée)."],
+["Les polynucléaires neutrophiles vivent plus longtemps que les hématies.",F,"1-3 jours contre 120 jours."]
+]),
+Q("Comparaison quantitative (à partir du tableau) :",[
+["La production d'hématies (200.10<sup>9</sup>/j) est le double de celle des plaquettes (100.10<sup>9</sup>/j).",T,"200 / 100 = 2."],
+["La production d'hématies est le quadruple de celle des polynucléaires neutrophiles.",T,"200 / 50 = 4."],
+["Les cellules à durée de vie courte (PNN) exigent un renouvellement rapide, d'où une production importante malgré un nombre moindre que les hématies.",T,"Déduction : demi-vie de 1-3 j contre 120 j."],
+["La production de plaquettes est supérieure à celle des hématies.",F,"100 contre 200.10<sup>9</sup>/j."],
+["Les lymphocytes ont la durée de vie la plus courte.",F,"Ils ont la plus longue (mois à années)."]
+]),
+Q("Devenir des cellules après leur passage dans le sang :",[
+["Hématies, polynucléaires et plaquettes sont incapables de se multiplier.",T,"Absence de multiplication."],
+["Les monocytes poursuivent leur différenciation dans les organes et tissus pour devenir des macrophages.",T,"Différenciation tissulaire."],
+["Les lymphocytes se multiplient et se différencient après leur passage sanguin pour assurer l'un des deux types d'immunité.",T,"Prolifération et différenciation."],
+["Les polynucléaires se multiplient dans le sang circulant.",F,"Ils sont incapables de se multiplier."],
+["Les monocytes deviennent des plaquettes dans les tissus.",F,"Ils deviennent des macrophages."]
+]),
+Q("Schéma classique de l'hématopoïèse – hiérarchie :",[
+["La CSH donne le progéniteur multipotent (PMP).",T,"Premier échelon sous la CSH."],
+["Le PMP se divise en PCEM (progéniteur commun érythroïde-myéloïde) et PCL (progéniteur commun lymphoïde).",T,"Deux branches."],
+["Le PCEM donne le progéniteur érythroïde (PE), le progéniteur granulo-monocytaire (PGM) et le progéniteur mégacaryocytaire (PMC).",T,"Trois progéniteurs restreints."],
+["Le PGM donne le progéniteur monocytaire (PM) et le progéniteur granulocytaire (PG).",T,"Deux branches."],
+["Le PCL donne les progéniteurs lymphoïdes B (PB) et T (PT).",T,"Branche lymphoïde."]
+]),
+Q("Lecture du schéma classique (suite) :",[
+["Du haut vers le bas du schéma, la prolifération diminue et la différenciation augmente.",T,"Triangles opposés à gauche du schéma."],
+["LT-CSH et CT-CSH correspondent aux cellules souches, puis viennent les progéniteurs et les précurseurs.",T,"Niveaux à droite du schéma."],
+["Les lymphocytes T maturent dans le thymus.",T,"Astérisque de la légende."],
+["Le schéma distingue les lignées myéloïdes et les lignées lymphoïdes.",T,"Bas du schéma."],
+["Le PMC (progéniteur mégacaryocytaire) appartient à la lignée lymphoïde.",F,"Il dérive du PCEM : lignée myéloïde."]
+]),
+Q("Hématopoïèse primitive mésodermique intra-utérine :",[
+["Elle débute à J21 de la vie embryonnaire.",T,"Date du cours."],
+["Elle dérive du mésoderme du sac vitellin.",T,"Origine du cours."],
+["Elle se forme dans des îlots de Wolf et Pander.",T,"Structures décrites."],
+["Au sein des îlots, les cellules centrales se différencient en cellules érythroblastiques.",T,"Partie centrale."],
+["Les cellules périphériques des îlots forment les premières cellules endothéliales (vaisseaux primitifs).",T,"Partie périphérique."]
+]),
+Q("Hématopoïèse médullaire :",[
+["Elle débute au 4<sup>e</sup> mois de la vie fœtale.",T,"Début indiqué."],
+["Elle devient prépondérante à partir du 6<sup>e</sup> mois.",T,"Selon le texte de ce cours."],
+["Elle est exclusive à partir de la naissance pour les lignées myéloïdes et lymphoïde B.",T,"Énoncé du cours."],
+["Le thymus assure l'hématopoïèse lymphoïde T et NK.",T,"Exception à l'exclusivité médullaire."],
+["La moelle assure à la naissance aussi l'hématopoïèse lymphoïde T de façon exclusive.",F,"La lignée T relève du thymus."]
+]),
+Q("Courbe « Localisation de l'hématopoïèse chez le fœtus » :",[
+["Le sac vitellin domine en tout début de gestation puis disparaît vers 2,5 mois.",T,"La courbe part d'environ 75 % puis tombe à 0."],
+["Le foie culmine vers 4-4,5 mois (environ 75 %).",T,"Pic de la courbe hépatique."],
+["La rate a une contribution modeste (maximum ≈ 15-20 %) entre 2,5 et 6,5 mois environ.",T,"Courbe en pointillé."],
+["La moelle osseuse démarre vers 4 mois et atteint près de 95 % à 9 mois.",T,"Courbe en tirets-points."],
+["Le foie reste la source dominante jusqu'à la naissance.",F,"Sa contribution tombe vers 0 à 9-10 mois."]
+]),
+Q("Évolution de la moelle osseuse avec l'âge :",[
+["À la naissance, la quasi-totalité des os sont remplis de moelle osseuse active.",T,"Étape 01."],
+["L'involution médullaire est la régression progressive de la moelle rouge au profit de la moelle jaune.",T,"Étape 02."],
+["À partir de 5 ans, la moelle des os longs se transforme en moelle jaune.",T,"Étape 03."],
+["La moelle jaune est la moelle hématopoïétiquement active.",F,"C'est la moelle <b>rouge</b>."],
+["À la naissance, seule la moelle du sternum est active.",F,"Quasi-totalité des os."]
+]),
+Q("Moelle hématopoïétique chez l'adulte de 40 ans :",[
+["Elle constitue environ 50 % de la moelle osseuse.",T,"Valeur du cours."],
+["Elle est localisée aux vertèbres, au sternum, aux côtes, au crâne, aux os iliaques, au maxillaire…",T,"Localisations citées."],
+["Le fémur et le tibia contiennent de la moelle rouge avant l'âge de 18-24 ans.",T,"Précision du cours."],
+["À 40 ans, la moelle active représente 100 % de la moelle osseuse.",F,"Environ 50 %."],
+["Le tibia et le fémur sont des sites majeurs de moelle active chez l'adulte de 40 ans.",F,"Ils ne contiennent plus de moelle rouge après 18-24 ans."]
+]),
+Q("Courbe « Variations de la moelle osseuse active selon l'âge » :",[
+["La cellularité du tibia tombe à zéro vers 17 ans.",T,"Courbe la plus précoce."],
+["La cellularité du fémur tombe à zéro vers 24 ans.",T,"Cohérent avec « avant 18-24 ans »."],
+["Les côtes se stabilisent autour de 20-25 % après environ 40 ans.",T,"Plateau de la courbe des côtes."],
+["Les vertèbres gardent la cellularité la plus élevée à un âge avancé (≈ 55 % à 70-80 ans).",T,"Courbe supérieure."],
+["Les vertèbres perdent plus vite leur cellularité que le tibia.",F,"Le tibia s'éteint en premier ; les vertèbres déclinent lentement."]
+]),
+Q("Compartiments cellulaires de l'hématopoïèse médullaire :",[
+["Elle est constituée de 4 compartiments.",T,"Énoncé du cours."],
+["Cellules souches hématopoïétiques.",T,"Compartiment 1."],
+["Progéniteurs.",T,"Compartiment 2."],
+["Précurseurs, puis cellules matures.",T,"Compartiments 3 et 4."],
+["Le compartiment des cellules matures est situé en amont des précurseurs.",F,"Ordre : CSH → progéniteurs → précurseurs → cellules matures."]
+]),
+Q("Propriétés des CSH – effectif et quiescence :",[
+["Multipotence : les CSH peuvent donner naissance à toutes les cellules de l'hématopoïèse.",T,"Propriété 1."],
+["Leur taux est faible : 10<sup>5</sup> à 4.10<sup>5</sup> cellules dans la moelle osseuse.",T,"Ordre de grandeur du cours."],
+["Environ 150 cellules sont sollicitées chaque jour.",T,"Chiffre du cours."],
+["Quiescence : la majorité des CSH sont en phase G0.",T,"Propriété du cours."],
+["En G0, elles échappent aux agressions (radiothérapie, chimiothérapie) pendant quelques semaines.",T,"Conséquence de la quiescence."]
+]),
+Q("Propriétés des CSH – auto-renouvellement et différenciation :",[
+["L'auto-renouvellement est une multiplication sans différenciation.",T,"Définition du cours."],
+["Il permet de maintenir intact un pool de cellules souches primitives.",T,"But de l'auto-renouvellement."],
+["La différenciation est l'engagement de façon irréversible vers une ou plusieurs lignées.",T,"Définition du cours."],
+["Les CSH ne sont pas reconnaissables morphologiquement au myélogramme en coloration MGG.",T,"Énoncé du cours."],
+["La différenciation est réversible : un progéniteur peut redevenir une CSH.",F,"Elle est <b>irréversible</b>."]
+]),
+Q("Schéma d'auto-renouvellement et de différenciation :",[
+["Le schéma part d'une cellule souche primitive.",T,"Point de départ."],
+["Les flèches courbes représentent la capacité d'auto-renouvellement.",T,"Légende."],
+["Les flèches droites représentent la capacité de différenciation.",T,"Légende."],
+["Quand on s'éloigne de la cellule souche, la capacité d'auto-renouvellement diminue tandis que la différenciation augmente.",T,"Les flèches courbes rétrécissent, les flèches droites s'épaississent."],
+["La capacité d'auto-renouvellement est maximale dans les cellules les plus différenciées.",F,"Elle est maximale dans la cellule souche primitive."]
+]),
+Q("Étude des CSH par cytométrie en flux :",[
+["Elle permet d'isoler et de quantifier les CSH.",T,"Rôle du cours."],
+["Elle repose sur l'expression (ou non) d'antigènes CD (Clusters of Differentiation).",T,"Principe."],
+["Les LT-CSH, CSH les plus primitives, sont CD133+ CD34− CD38−.",T,"Phénotype du cours."],
+["Les ST-CSH, CSH plus tardives, sont CD34+.",T,"Phénotype du cours."],
+["Les LT-CSH sont CD34+.",F,"Elles sont CD34−."]
+]),
+Q("Méthode in vivo de Till et McCulloch (CFU-S) :",[
+["La souris reçoit une irradiation de 1000 rads.",T,"Schéma."],
+["On lui injecte ensuite de la moelle osseuse.",T,"Schéma."],
+["Huit jours après, on observe des colonies macroscopiques dans la rate.",T,"Schéma."],
+["CFU-S signifie Colony Forming Unit in Spleen.",T,"Définition."],
+["Les colonies sont recherchées dans le foie 30 jours après l'injection.",F,"Dans la rate, après 8 jours."]
+]),
+Q("Raisonnement sur la technique des CFU-S :",[
+["L'irradiation détruit la moelle de la souris receveuse, ce qui permet d'étudier les cellules injectées.",T,"Principe de l'expérience (déduction)."],
+["Chaque colonie splénique dérive d'une cellule souche injectée.",T,"Concept de CFU-S (une colonie = une cellule initiale)."],
+["Cette technique étudie les CSH in vivo, par opposition à la culture in vitro des progéniteurs.",T,"Opposition in vivo / in vitro du cours."],
+["La technique repose sur la cytométrie en flux.",F,"Elle repose sur l'observation de colonies dans la rate."],
+["La technique est décrite pour étudier les polynucléaires matures.",F,"Elle étudie les cellules souches."]
+]),
+Q("Progéniteurs – caractéristiques générales :",[
+["Ils proviennent de la différenciation irréversible des CSH.",T,"Énoncé du cours."],
+["Ils sont engagés dans une ou plusieurs voies de différenciation.",T,"Énoncé du cours."],
+["Leur capacité d'auto-renouvellement est réduite.",T,"Énoncé du cours."],
+["Ils ne sont pas reconnaissables morphologiquement au myélogramme (MGG).",T,"Énoncé du cours."],
+["En culture in vitro, il existe des colonies BFU puis CFU.",T,"Classification selon la culture."]
+]),
+Q("Classification des progéniteurs :",[
+["Progéniteurs multilignés : CFU-GEMM (granulocytes, érythroblastes, mégacaryocytes, monocytes) et progéniteur lymphoïde.",T,"Liste du cours."],
+["Progéniteurs restreints à 2 lignées : CFU-GM.",T,"Liste du cours."],
+["Progéniteurs restreints à une seule lignée : CFU-G et CFU-M.",T,"Liste du cours."],
+["Le CFU-GEMM peut donner quatre types cellulaires.",T,"G, E, M(ég), M(ono)."],
+["Le CFU-GM est restreint à une seule lignée.",F,"Il est restreint à deux lignées (granuleuse et monocytaire)."]
+]),
+Q("Progéniteurs – exploration et fréquence :",[
+["Ils sont aussi étudiés et isolés par cytométrie en flux.",T,"Énoncé du cours."],
+["Ils sont CD34+, comme les CSH tardives.",T,"Énoncé du cours."],
+["Ils représentent 10 à 20 pour 10<sup>5</sup> cellules médullaires.",T,"Fréquence médullaire (indice 5 lu sur la diapositive)."],
+["Ils représentent 1 à 2 pour 10<sup>5</sup> cellules sanguines.",T,"Fréquence sanguine."],
+["Ils sont donc plus fréquents dans le sang que dans la moelle.",F,"Plus fréquents dans la moelle (10-20 contre 1-2)."]
+]),
+Q("Précurseurs :",[
+["Ils se multiplient (nombre limité de mitoses).",T,"Énoncé du cours."],
+["Ils subissent une maturation nucléocytoplasmique et membranaire.",T,"Énoncé du cours."],
+["La majorité sont morphologiquement reconnaissables au myélogramme en coloration MGG.",T,"Différence avec CSH et progéniteurs."],
+["Ils sont engagés vers l'une ou l'autre des lignées hématopoïétiques.",T,"Énoncé du cours."],
+["Les précurseurs sont, comme les CSH, morphologiquement indiscernables au myélogramme.",F,"Les précurseurs sont reconnaissables."]
+]),
+Q("Comparaison CSH / progéniteurs / précurseurs :",[
+["CSH et progéniteurs : non identifiables au myélogramme MGG.",T,"Deux compartiments non reconnaissables."],
+["Précurseurs : identifiables au myélogramme MGG.",T,"Seuls reconnaissables."],
+["L'auto-renouvellement diminue de la CSH aux progéniteurs, puis disparaît (précurseurs : mitoses en nombre limité).",T,"Cohérent avec « capacité réduite » puis « nombre limité de mitoses »."],
+["CSH tardives et progéniteurs sont tous deux CD34+.",T,"Énoncé du cours."],
+["Les progéniteurs sont facilement distingués des précurseurs sur frottis médullaire coloré au MGG.",F,"Les progéniteurs ne sont pas reconnaissables morphologiquement ; c'est la culture qui les identifie."]
+]),
+Q("Techniques d'exploration des précurseurs :",[
+["Ponction-aspiration de la moelle osseuse (myélogramme).",T,"Technique 1."],
+["Biopsie ostéo-médullaire (BOM).",T,"Technique 2."],
+["Imagerie : scintigraphie, résonance magnétique, PET scan.",T,"Technique 3."],
+["La ponction sternale et l'aspiration de la moelle servent à réaliser les étalements du myélogramme.",T,"Illustrations du cours."],
+["La BOM est réalisée au niveau des crêtes iliaques.",T,"Illustration du cours."]
+]),
+Q("Myélogramme et BOM – ce qu'ils étudient :",[
+["Le myélogramme étudie la cytologie de cellules dispersées après aspiration.",T,"Définition du cours."],
+["La BOM montre l'aspect histologique de la moelle osseuse (travées osseuses, cellularité, adipocytes).",T,"Titre de l'illustration."],
+["Le myélogramme donne un aspect cytologique de la moelle osseuse (avec, par exemple, un mégacaryocyte géant).",T,"Illustration du cours."],
+["La BOM étudie des cellules dispersées étalées sur lame.",F,"Elle étudie un fragment osseux avec son architecture."],
+["Le myélogramme se fait obligatoirement sur la crête iliaque.",F,"Le cours illustre une ponction sternale pour le myélogramme ; la BOM se fait sur la crête iliaque."]
+]),
+Q("Myélogramme normal chez l'adulte (valeurs du cours) :",[
+["Érythroblastes : 10 à 30 %.",T,"Valeur du cours."],
+["Granuleux neutrophiles : 50 à 75 %.",T,"Valeur du cours."],
+["Lymphocytes : 5 à 15 %.",T,"Valeur du cours."],
+["Éosinophiles 0-1 % ; basophiles 0-1 %.",T,"Valeurs du cours."],
+["Plasmocytes 0-3 % ; macrophages 0-2 %.",T,"Valeurs du cours."]
+]),
+Q("Application du myélogramme normal :",[
+["Un taux d'érythroblastes de 20 % est dans les limites normales.",T,"10-30 %."],
+["Un taux de granuleux neutrophiles de 40 % est inférieur à la normale.",T,"Normal : 50-75 %."],
+["Un taux de lymphocytes de 10 % est normal.",T,"5-15 %."],
+["Un taux de plasmocytes de 2 % est normal.",T,"0-3 %."],
+["Un taux d'éosinophiles de 8 % est normal.",F,"Normal 0-1 %."]
+]),
+Q("Cellules matures :",[
+["L'essentiel de l'hématopoïèse a lieu dans la moelle osseuse.",T,"Énoncé du cours."],
+["L'hématopoïèse lymphoïde T et NK se fait dans le thymus.",T,"Énoncé du cours."],
+["Les cellules matures du sang : polynucléaires neutrophiles, éosinophiles, basophiles, hématies, plaquettes, lymphocytes, monocytes.",T,"Liste du cours."],
+["Elles sont explorées par l'hémogramme.",T,"Examen de référence."],
+["Elles peuvent aussi être explorées par le myélogramme et la BOM.",T,"Précision du cours."]
+]),
+Q("Frottis de sang normal :",[
+["Il est coloré au MGG (May-Grünwald-Giemsa).",T,"Légende."],
+["L'observation est faite à fort grossissement (Gr × 1000).",T,"Légende."],
+["On y voit des hématies et des plaquettes sanguines.",T,"Titre de la diapositive."],
+["Les hématies y sont rondes, de taille voisine, avec une zone centrale plus claire.",T,"Aspect de la photo."],
+["Les plaquettes apparaissent comme de grosses cellules nucléées plus grandes que les hématies.",F,"Ce sont de petits éléments anucléés violacés, plus petits que les hématies."]
+]),
+Q("Prélèvement pour hémogramme et coloration MGG :",[
+["Le prélèvement se fait sur sang veineux.",T,"Énoncé du cours."],
+["Il se fait sur tube sous vide, sous anticoagulant.",T,"Énoncé du cours."],
+["L'anticoagulant permet une meilleure conservation des cellules.",T,"But indiqué."],
+["L'anticoagulant utilisé est l'EDTA (éthylène diamine tétra-acétique acide).",T,"Énoncé du cours."],
+["Les étalements sur lame doivent être faits le plus rapidement possible après le prélèvement.",T,"Consigne du cours."]
+]),
+Q("EDTA – précisions :",[
+["L'EDTA est un complexon (chélateur) du Ca<sup>2+</sup>.",T,"Énoncé du cours."],
+["En chélatant le calcium, il bloque la coagulation (anticoagulant).",T,"Le calcium est nécessaire à la coagulation (déduction)."],
+["Le sigle EDTA signifie éthylène diamine tétra-acétique acide.",T,"Développement du sigle."],
+["L'EDTA est un complexon du fer.",F,"Du Ca<sup>2+</sup>."],
+["Le sang pour hémogramme est prélevé sur tube sans anticoagulant.",F,"Il est prélevé sous anticoagulant."]
+]),
+Q("Facteurs de croissance – IL et CSF :",[
+["IL1, IL4, IL6 et SCF (Stem Cell Factor) augmentent le nombre de cellules souches.",T,"Première ligne de la diapositive."],
+["IL3 et GM-CSF agissent sur la survie et la différenciation des cellules souches.",T,"Deuxième ligne."],
+["G-CSF stimule la lignée granuleuse neutrophile.",T,"Spécificité du G-CSF."],
+["M-CSF stimule la lignée monocytaire.",T,"Spécificité du M-CSF."],
+["CSF signifie Colony Stimulating Factor.",T,"Définition du cours."]
+]),
+Q("Facteurs de croissance – spécificités de lignée :",[
+["IL5 : lignée granuleuse éosinophile.",T,"Diapositive."],
+["IL4 : lignée granuleuse basophile.",T,"Diapositive."],
+["IL6 : lignée mégacaryocytaire.",T,"Diapositive."],
+["EPO (érythropoïétine) : lignée érythroïde.",T,"Diapositive."],
+["TPO (thrombopoïétine) : lignée mégacaryocytaire.",T,"Diapositive."]
+]),
+Q("Régulation de l'hématopoïèse – trois éléments :",[
+["Le microenvironnement médullaire.",T,"Élément 1."],
+["Certaines vitamines et oligoéléments.",T,"Élément 2."],
+["Les facteurs de croissance.",T,"Élément 3."],
+["L'hématopoïèse est régulée uniquement par l'EPO.",F,"Elle fait intervenir trois éléments."],
+["Les trois éléments sont : thymus, rate et foie.",F,"Ce sont le microenvironnement, vitamines/oligoéléments et facteurs de croissance."]
+]),
+Q("Microenvironnement médullaire (stroma) :",[
+["Le stroma médullaire est formé de fibroblastes, cellules endothéliales, macrophages, cellules épithéliales et adipocytes.",T,"Composition du cours."],
+["Le stroma sécrète des matrices extracellulaires.",T,"Rôle du cours."],
+["Le stroma sécrète des facteurs de croissance.",T,"Rôle du cours."],
+["Les adipocytes font partie du stroma.",T,"Cité dans la liste."],
+["Le stroma médullaire est constitué uniquement de cellules hématopoïétiques.",F,"Il est formé de cellules de soutien (non hématopoïétiques)."]
+]),
+Q("Vitamines et oligoéléments :",[
+["La vitamine B12 intervient dans la synthèse d'ADN.",T,"Énoncé du cours."],
+["L'acide folique (B9) intervient dans la synthèse d'ADN.",T,"Énoncé du cours."],
+["Le fer est nécessaire à l'hémoglobine.",T,"Énoncé du cours."],
+["Un déficit en B12 ou en folates perturbe la multiplication des précurseurs (synthèse d'ADN).",T,"Déduction du rôle sur l'ADN."],
+["Le fer sert à la synthèse d'ADN.",F,"Il sert à la synthèse de l'hémoglobine."]
+]),
+Q("Cas 1 : une cellule de la moelle est CD34+, non reconnaissable au MGG, forme des colonies en culture. Quelle est-elle ?",[
+["Un progéniteur (par exemple CFU-GM).",T,"Les progéniteurs sont CD34+, non reconnaissables et identifiés par culture."],
+["Une cellule engagée de façon irréversible vers une ou plusieurs lignées.",T,"Définition d'un progéniteur."],
+["Une cellule à capacité d'auto-renouvellement réduite.",T,"Caractéristique des progéniteurs."],
+["Un érythroblaste polychromatophile.",F,"Ce serait un précurseur, reconnaissable au MGG."],
+["Une LT-CSH CD133+ CD34− CD38−.",F,"Les LT-CSH sont CD34−."]
+]),
+Q("Cas 2 : un patient reçoit une chimiothérapie. Quelles affirmations expliquent la récupération hématologique ultérieure ?",[
+["La majorité des CSH sont en phase G0 et échappent à l'agression pendant quelques semaines.",T,"Quiescence."],
+["Les CSH conservent la capacité d'auto-renouvellement et de différenciation pour reconstituer la moelle.",T,"Propriétés des CSH."],
+["La multipotence permet de reconstituer toutes les lignées.",T,"Multipotence."],
+["Les CSH sont facilement détruites car elles se divisent en permanence.",F,"Elles sont majoritairement quiescentes (G0)."],
+["Les précurseurs sont plus résistants que les CSH.",F,"Les précurseurs, en multiplication, sont plus sensibles que les CSH quiescentes."]
+]),
+Q("Cas 3 : associer chaque cellule à son compartiment :",[
+["CFU-GEMM : progéniteur multiligné.",T,"Classification des progéniteurs."],
+["LT-CSH : cellule souche la plus primitive.",T,"Phénotype CD133+ CD34− CD38−."],
+["Érythroblastes et granuleux du myélogramme : précurseurs.",T,"Cellules reconnaissables dans la moelle."],
+["Hématies circulantes : cellules matures.",T,"Quatrième compartiment."],
+["CFU-S : précurseur visible au myélogramme.",F,"Les CFU-S sont des unités formant des colonies dans la rate (CSH)."]
+])
+];
+
+/* ====== MOTEUR ====== */
+const LET="ABCDE";
+const pages=[...new Set(DATA.map(d=>d.p))];
+let cur=pages[0];
+const state={};
+DATA.forEach((d,i)=>state[i]={done:false,score:0});
+const $=id=>document.getElementById(id);
+const label=p=>p==="S"?"Épreuve finale":"Sentier "+p;
+
+function renderTabs(){}
+function renderView(){
+  const v=$("view");
+  const items=DATA.map((d,i)=>[d,i]);
+  v.innerHTML='<div class="ph"><h2>Questions</h2><div><button class="btn s" id="vall">Tout valider</button> <button class="btn s" id="rall">Recommencer</button></div></div>';
+  items.forEach(([d,i],k)=>{
+    const c=document.createElement("div");c.className="q"+(state[i].done?" done":"");c.id="q"+i;
+    let h='<div class="qn">Question '+(k+1)+' · '+label(d.p)+' · plusieurs réponses possibles</div><div class="qs">'+d.s+'</div>';
+    d.o.forEach((o,j)=>{
+      h+='<label class="o" id="o'+i+'_'+j+'"><input type="checkbox" data-q="'+i+'" data-o="'+j+'"><b>'+LET[j]+'</b><span class="t">'+o[0]+'<div class="ex"><span class="tag '+(o[1]?'tv':'tf')+'">'+(o[1]?'VRAI':'FAUX')+'</span>'+o[2]+'</div></span></label>';
+    });
+    h+='<div class="res" id="r'+i+'"></div><div style="margin-top:10px"><button class="btn" data-v="'+i+'">Valider</button></div>';
+    c.innerHTML=h;v.appendChild(c);
+  });
+  v.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.closest(".o").classList.toggle("sel",cb.checked)));
+  v.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>validate(+b.dataset.v));
+  $("vall").onclick=()=>items.forEach(([,i])=>validate(i));
+  $("rall").onclick=()=>{items.forEach(([,i])=>state[i]={done:false,score:0});renderTabs();renderView();update()};
+  items.forEach(([,i])=>{if(state[i].done)apply(i,true)});
+}
+function validate(i){
+  if(state[i].done)return;
+  const sel=[...document.querySelectorAll('input[data-q="'+i+'"]')].map(c=>c.checked);
+  const d=DATA[i],good=d.o.filter(o=>o[1]).length;
+  let g=0,b=0;d.o.forEach((o,j)=>{if(sel[j]){o[1]?g++:b++}});
+  const exact=d.o.every((o,j)=>sel[j]===o[1]);
+  state[i]={done:true,sel,score:exact?1:Math.max(0,(g-b)/good),exact};
+  apply(i);renderTabs();update();
+}
+function apply(i,restore){
+  const d=DATA[i],s=state[i];
+  const q=document.getElementById("q"+i);q.classList.add("done");
+  if(!s.exact)q.classList.add("hurt");
+  d.o.forEach((o,j)=>{
+    const el=document.getElementById("o"+i+"_"+j),inp=el.querySelector("input");
+    if(restore)inp.checked=s.sel[j];
+    inp.disabled=true;el.classList.remove("sel");
+    if(o[1]&&s.sel[j])el.classList.add("good");
+    else if(!o[1]&&s.sel[j])el.classList.add("bad");
+    else if(o[1]&&!s.sel[j])el.classList.add("miss");
+  });
+  const r=document.getElementById("r"+i),pts=Math.round(s.score*100)/100;
+  r.className="res "+(s.exact?"p":(s.score>0?"m":"f"));
+  r.textContent=s.exact?"🎉 Bravo ! Sélection exacte (1 point)":(s.score>0?"😊 Presque ! "+pts+" point. Vert : justes cochées · rouge : fausses cochées · orange : justes oubliées":"🙈 Oups, pas grave ! 0 point. Rouge : fausses cochées · orange : justes oubliées");
+  const bt=document.querySelector('button[data-v="'+i+'"]');if(bt)bt.style.display="none";
+}
+function update(){
+  const done=DATA.filter((d,i)=>state[i].done).length;
+  const sc=DATA.reduce((a,d,i)=>a+(state[i].done?state[i].score:0),0);
+  const lost=DATA.reduce((a,d,i)=>a+(state[i].done?1-state[i].score:0),0);
+  $("sc").textContent="Score : "+(Math.round(sc*100)/100)+" / "+done;
+  $("cnt").textContent=done+" / "+DATA.length+" faites";
+  $("pg").style.width=(done/DATA.length*100)+"%";
+  const f=$("fin");
+  if(done===DATA.length){
+    const pct=Math.round(sc/DATA.length*100);
+    f.style.display="block";confetti();
+    $("finT").textContent=pct>=80?"🏆 Champion(ne) de l'hématopoïèse !":pct>=50?"😄 Bien joué, encore un petit effort !":"🌱 Courage, on révise et on recommence !";
+    $("finTxt").innerHTML="Score final : <b>"+(Math.round(sc*100)/100)+" / "+DATA.length+"</b> ("+pct+" %)<br><br><button class='btn' onclick='resetAll()'>Rejouer</button>";
+  }else f.style.display="none";
+}
+function resetAll(){DATA.forEach((d,i)=>state[i]={done:false,score:0});renderTabs();renderView();update();window.scrollTo({top:0})}
+renderTabs();renderView();update();
+
+function confetti(){const e=['🎉','🎊','⭐','🌈','💖','🎈'];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='conf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+</script>
+</body>
+</html>

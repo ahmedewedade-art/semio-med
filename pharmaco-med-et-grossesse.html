@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donjon Pharmaco – Médicaments & Grossesse</title>
+<style>
+:root{--bg:#06050e;--pn:#0b1430;--bl:#3ea6ff;--pu:#8a4dff;--ok:#2ee59d;--ko:#ff4d6d;--tx:#dbe8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#2a1466 0,#06050e 60%);color:var(--tx);font:16px/1.5 'Segoe UI',system-ui,sans-serif;padding:14px}
+.w{max-width:760px;margin:auto}
+.win{background:var(--pn);border:1px solid var(--bl);box-shadow:0 0 18px #3ea6ff55,inset 0 0 22px #3ea6ff18;border-radius:4px;padding:16px;margin-bottom:12px}
+h1{margin:0;font:700 1.5rem Georgia,serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 12px var(--bl)}
+.sub{color:#8fb4e8;font-size:.85rem}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:12px;background:#0004;border:1px solid #fff3;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .6s}
+#hp i{background:linear-gradient(90deg,#c0143c,var(--ko))}
+#bs i{background:linear-gradient(90deg,#4b1fb8,var(--pu));box-shadow:0 0 10px var(--pu)}
+.lb{font-size:.8rem;display:flex;justify-content:space-between;margin-bottom:3px}
+.pg{display:inline-block;border:1px solid var(--pu);color:#c9b0ff;padding:1px 10px;font-size:.8rem;border-radius:2px;margin-bottom:8px}
+.q{font-size:1.1rem;font-weight:600;margin:4px 0 12px}
+.hint{font-size:.8rem;color:#8fb4e8;margin-bottom:10px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:#0a1226;color:var(--tx);border:1px solid #3ea6ff44;border-radius:3px;padding:10px;margin-bottom:8px;font:inherit;cursor:pointer}
+.o b{min-width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--bl);color:var(--bl);border-radius:2px}
+.o:hover:not(:disabled){border-color:var(--bl)}
+.o:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.o.s{background:#123a66;border-color:var(--bl)}
+.o.ok{background:#0c3a2c;border-color:var(--ok)}
+.o.ok b{border-color:var(--ok);color:var(--ok)}
+.o.ko{background:#40101c;border-color:var(--ko)}
+.o.ko b{border-color:var(--ko);color:var(--ko)}
+.o.mi{border:1px dashed var(--ok)}
+.o:disabled{cursor:default}
+.ex{border-left:3px solid var(--pu);background:#8a4dff18;padding:10px 12px;margin:12px 0;font-size:.93rem}
+.btn{background:linear-gradient(#1c5fa8,#123f78);color:#fff;border:1px solid var(--bl);padding:10px 22px;font:600 1rem Georgia,serif;letter-spacing:.05em;border-radius:3px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hit{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.rank{font:700 5rem Georgia,serif;text-align:center;color:var(--pu);text-shadow:0 0 25px var(--pu);margin:0}
+.c{text-align:center}
+@media(prefers-reduced-motion:reduce){.hit{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="win"><h1>⚔ DONJON PHARMACO</h1><div class="sub">[Système] Boss : l'Ombre de la Grossesse — Effets indésirables des médicaments</div></div>
+ <div class="win bars">
+  <div><div class="lb"><span>Chasseur (PV)</span><span id="hv">100</span></div><div class="bar" id="hp"><i style="width:100%"></i></div></div>
+  <div><div class="lb"><span>Boss</span><span id="bv">100</span></div><div class="bar" id="bs"><i style="width:100%"></i></div></div>
+ </div>
+ <div class="win" id="main"></div>
+</div>
+<script>
+// [page, question, [[option, vrai(1)/faux(0)]x5], explication]
+const Q=[
+[2,"Effets indésirables (EI) des médicaments :",[
+["Réaction nocive non recherchée apparaissant aux doses préconisées chez l'homme",1],
+["Les EI prévisibles sont liés aux propriétés pharmacologiques ou toxiques et dépendent de la dose",1],
+["Les EI imprévisibles sont fréquents et dose-dépendants",0],
+["Les EI imprévisibles sont rares et indépendants de la dose",1],
+["Un EI ne survient qu'en cas de surdosage",0]],
+"Définition : réaction nocive non recherchée aux doses préconisées. Prévisibles = pharmacologiques/toxiques, dose-dépendants, assez fréquents. Imprévisibles = rares, indépendants de la dose. Aux doses préconisées : le surdosage n'est donc pas requis."],
+[3,"Mécanismes des EI :",[
+["La gastrotoxicité des AINS est liée à l'effet principal utilisé en thérapeutique",1],
+["L'effet atropinique des imipraminiques est lié à un effet autre que l'effet principal",1],
+["Les accidents hémorragiques des anticoagulants = exagération de l'effet thérapeutique recherché",1],
+["L'effet atropinique est l'effet principal des antidépresseurs imipraminiques",0],
+["La gastrotoxicité des AINS est un effet autre que l'effet principal",0]],
+"Gastrotoxicité des AINS = effet principal (inhibition des prostaglandines). Effet atropinique des imipraminiques = effet « autre ». Hémorragies des anticoagulants = exagération de l'effet recherché."],
+[4,"La grossesse en pharmacologie :",[
+["C'est un état physiologique très particulier",1],
+["Elle est exclue des étapes d'évaluation clinique pour des raisons éthiques",1],
+["Les risques démontrés chez l'animal se transposent facilement à la femme",0],
+["Une prescription médicale reste parfois nécessaire",1],
+["L'automédication ne présente pas de risque particulier",0]],
+"La transposition animal → femme est difficile. Les femmes enceintes sont exclues des essais pour raisons éthiques, mais la prescription reste possible si nécessaire, et l'automédication est un risque."],
+[5,"Appréciation et phases du risque :",[
+["Le risque se base sur les études animales, rapports de cas, registres d'exposition et études épidémiologiques",1],
+["Tératogène au 1er trimestre, fœtotoxique au 3e trimestre (affaire du thalidomide)",1],
+["Les études animales suffisent à elles seules",0],
+["Les effets fœtotoxiques dominent au 1er trimestre et les tératogènes au 3e",0],
+["Les risques concernent aussi la période périnatale, néonatale et l'allaitement",1]],
+"Le cours cite quatre sources de données. Tératogène = 1er trimestre, fœtotoxique = 3e. Les risques s'étendent à la période périnatale, néonatale et à l'allaitement."],
+[6,"Pharmacocinétique maternelle pendant la grossesse :",[
+["Augmentation du temps de transit et de contact → absorption favorisée",1],
+["Augmentation du pH favorable à l'absorption des bases faibles (BZD, antidépresseurs, antipsychotiques)",1],
+["Le volume de distribution diminue",0],
+["Hypoprotidémie de dilution (volémie et débit cardiaque augmentés)",1],
+["La filtration glomérulaire diminue",0]],
+"Volémie et débit cardiaque ↑ → volume de distribution ↑ et hypoprotidémie de dilution. Débit sanguin rénal et filtration glomérulaire ↑. Métabolisation : grande variabilité (multiplicité des enzymes)."],
+[7,"Placenta et fœtus :",[
+["Le placenta n'a aucun rôle filtrant ou protecteur",1],
+["Le passage transplacentaire se fait par simple diffusion",1],
+["Le placenta peut être le siège de processus oxydatifs (thalidomide)",1],
+["Le fœtus possède de fortes capacités métaboliques",0],
+["Shunt hépatique et faibles capacités métaboliques du fœtus → risque d'accumulation",1]],
+"Le placenta n'est pas une barrière. Le fœtus métabolise mal (shunt hépatique), d'où l'accumulation."],
+[8,"Périodes d'exposition :",[
+["Période péri-implantatoire (j0-j14) : loi du tout ou rien",1],
+["Période embryonnaire (j15-j60) = organogenèse : anomalies morphologiques majeures",1],
+["Les malformations majeures surviennent surtout j0-j14",0],
+["Le risque dépend du passage placentaire, de la période, de la durée et des doses",1],
+["Les substances responsables sont dites fœtotoxiques",0]],
+"Ces substances sont dites tératogènes. Le tout ou rien (mort de l'œuf ou intégrité) caractérise j0-j14 ; les malformations majeures, j15-j60."],
+[9,"Médicaments tératogènes :",[
+["Un médicament est tératogène s'il modifie le développement d'un ou plusieurs organes",1],
+["Manifestations possibles : avortement, mort in utero ou néonatale, RCIU, accouchement prématuré",1],
+["Cancer et troubles du développement cognitif ou physique après la naissance en font partie",1],
+["Les médicaments expliquent la majorité (> 50 %) des malformations",0],
+["La part des médicaments dans les malformations est modeste (4-5 %)",1]],
+"La tératogénicité inclut malformations, avortement, mort in utero/néonatale, RCIU, prématurité, cancer, troubles du développement. Part des médicaments : 4-5 %."],
+[10,"Règles de la tératogenèse :",[
+["Le passage dépend de la concentration maternelle et des propriétés physicochimiques",1],
+["La réponse fœtale dépend du génotype de l'embryon et de facteurs environnementaux",1],
+["L'effet est indépendant de l'âge de la grossesse à l'exposition",0],
+["Plus la dose est élevée, plus le risque d'atteinte fœtale est grand",1],
+["Le passage placentaire ne dépend pas de la concentration maternelle",0]],
+"L'effet dépend du terme de la grossesse, de la dose, du génotype, de l'environnement et de la concentration maternelle."],
+[11,"Période fœtale (j61-36 SA) et effets tardifs :",[
+["Période de maturation et de fonctionnalisation des tissus et organes",1],
+["Risque : malformations structurelles mineures ou fonctionnelles",1],
+["Les aminosides peuvent entraîner une surdité",1],
+["Les tétracyclines entraînent une surdité et les aminosides un retard de croissance",0],
+["Le diéthylstilbestrol cause un cancer du col chez la mère elle-même",0]],
+"Aminosides → surdité ; tétracyclines → retard de croissance. Le DES provoque un cancer du col et du vagin chez les filles exposées in utero, pas chez la mère."],
+[12,"Conduite avant le début d'un traitement :",[
+["Évaluer la nécessité selon les symptômes et leur impact sur la qualité de vie ; éviter tout traitement non essentiel",1],
+["Évaluer le bénéfice attendu (éviter une complication grave, bénéfice pour fœtus/nouveau-né)",1],
+["Privilégier la polythérapie pour réduire les doses",0],
+["Choisir un produit ancien, bien connu, dénué de toxicité",1],
+["Utiliser la dose efficace la plus faible possible",1]],
+"Règles : nécessité, bénéfice, efficacité reconnue, monothérapie (pas polythérapie), produit ancien et connu, dose minimale efficace."],
+[13,"Conduite après le début d'un traitement :",[
+["Confronter données expérimentales, épidémiologiques et cliniques",1],
+["Tenir compte de la chronologie et de la durée par rapport à la grossesse",1],
+["Prendre en compte le profil tératogène potentiel (structure chimique, classe pharmacologique)",1],
+["Les données animales seules suffisent à conclure",0],
+["Seule la dose compte, la chronologie est secondaire",0]],
+"L'évaluation croise les données et la chronologie ; la structure chimique et la classe orientent le risque potentiel."],
+[14,"Exemples de médicaments tératogènes :",[
+["Antiépileptiques (valproate, carbamazépine, phénobarbital) : malformations cardiaques, fentes labio-palatines, tube neural",1],
+["AINS (2e-3e trimestres) : fermeture prématurée du canal artériel, oligoamnios, dysfonction rénale",1],
+["Quinine (embryogenèse) : surdité et cécité par hypoplasie des nerfs auditif et optique",1],
+["Tétracyclines (14e semaine) : coloration de la première dentition",1],
+["AINS au 1er trimestre : fentes labio-palatines et anomalies du tube neural",0]],
+"Les AINS posent problème aux 2e et 3e trimestres (canal artériel, oligoamnios, rein), pas par fentes/tube neural, qui sont des effets des antiépileptiques."],
+[15,"Après constat d'une malformation :",[
+["Engager une enquête rétrospective pour prouver l'imputabilité du produit",1],
+["Notifier le constat aux services de pharmacovigilance",1],
+["La pharmacovigilance établit le lien entre malformation et introduction du médicament",1],
+["Il suffit d'arrêter le traitement sans notifier",0],
+["L'imputabilité est établie d'emblée par le seul constat",0]],
+"Enquête rétrospective + notification à la pharmacovigilance. L'imputabilité doit être démontrée, elle n'est pas présumée."],
+[16,"Période péri et néonatale :",[
+["Le risque existe à la délivrance via le placenta, ou plus tard par l'allaitement",1],
+["Les bêtabloquants maternels peuvent donner hypoglycémie et bradycardie néonatales",1],
+["Les psychotropes peuvent induire un syndrome d'imprégnation",1],
+["Conduite pratique : arrêter les médicaments les jours précédant l'accouchement (selon le cours)",1],
+["Les bêtabloquants maternels provoquent tachycardie et hyperglycémie chez le nouveau-né",0]],
+"Bêtabloquants → hypoglycémie et bradycardie (pas tachycardie). Psychotropes → syndrome d'imprégnation."],
+[17,"Risque néonatal et suivi :",[
+["Antidiabétiques oraux : hypoglycémie ; glycémies à la naissance et pendant les 24 premières heures",1],
+["Chloroquine : toxicité rétinienne ; test ophtalmologique 3 à 4 mois après la naissance",1],
+["Carbamazépine : sédation, hépatotoxicité, saignements, hypocalcémie",1],
+["Carbamazépine : bilan hépatique et calcémie à la naissance, suivi clinique des saignements",1],
+["Chloroquine : suivi des glycémies à la naissance",0]],
+"Chloroquine → œil ; antidiabétiques oraux → glycémie ; carbamazépine → foie, calcémie, saignements."],
+[18,"Allaitement – facteurs de passage :",[
+["L'héparine ne passe pas dans le lait (taille de la molécule)",1],
+["L'acénocoumarol, fortement lié aux protéines plasmatiques, ne passe pas",1],
+["Les AINS passent mal (état d'ionisation)",1],
+["L'horaire de prise par rapport à la tétée compte surtout pour les produits à demi-vie courte",1],
+["Il faut préférer les médicaments à forte concentration dans le lait (index élevé)",0]],
+"Il faut éviter les médicaments à forte concentration dans le lait (index faible souhaité). Taille, liaison protéique, ionisation et demi-vie conditionnent le passage."],
+[19,"Médicaments et production lactée :",[
+["La bromocriptine (agoniste dopaminergique) diminue la prolactine",1],
+["Métoclopramide, dompéridone et neuroleptiques (antagonistes dopaminergiques) stimulent la prolactine",1],
+["Les œstrogènes à forte dose peuvent diminuer la lactation",1],
+["Les diurétiques augmentent la lactation",0],
+["La bromocriptine stimule la production de prolactine",0]],
+"Agonistes dopaminergiques → prolactine ↓ ; antagonistes → prolactine ↑. Œstrogènes forte dose et diurétiques → lactation ↓."],
+[20,"Conduite pratique pendant l'allaitement :",[
+["Comparer le risque de passage dans le lait (souvent faible) au bénéfice de l'allaitement maternel",1],
+["Il est difficile d'établir une liste de produits interdits",1],
+["Sont cités : ergotamine, ciclosporine, cytostatiques, lithium, bromocriptine",1],
+["Préférer une voie à moindre risque (topique, inhalation)",1],
+["Le sevrage n'a aucune conséquence",0]],
+"Le sevrage a des conséquences ; on met en balance le risque (souvent faible) et le bénéfice. Voie topique/inhalée = moins de risque."],
+[21,"Produits interdits pendant l'allaitement (1) :",[
+["Amiodarone : toxicité thyroïdienne",1],
+["Anticancéreux (cyclophosphamide, méthotrexate, doxorubicine) : cytotoxicité, immunosuppression, neutropénie",1],
+["Amphétamines : excitation, troubles du sommeil",1],
+["Amiodarone : grey syndrome",0],
+["Amphétamines : aplasie médullaire",0]],
+"Grey syndrome = chloramphénicol ; aplasie médullaire = phénylbutazone. Amiodarone → thyroïde ; amphétamines → excitation et insomnie."],
+[22,"Produits interdits pendant l'allaitement (2) :",[
+["Chloramphénicol : « grey syndrome »",1],
+["Iode et iodures : risque de goitre et d'hypothyroïdie",1],
+["Rétinoïdes : risque d'accumulation",1],
+["Phénylbutazone : toxicité rénale et hépatique",0],
+["Sels d'or : aplasie médullaire",0]],
+"Phénylbutazone → aplasie médullaire ; sels d'or → toxicité rénale et hépatique. Dérivés de l'ergot (bromocriptine, ergotamine) → arrêt de la lactation."],
+[22,"Dérivés de l'ergot de seigle et autres interdits :",[
+["Bromocriptine et ergotamine entraînent l'arrêt de la lactation",1],
+["Phénylbutazone : aplasie médullaire",1],
+["Sels d'or : toxicité rénale et hépatique",1],
+["Les dérivés de l'ergot provoquent un goitre",0],
+["Le chloramphénicol provoque une accumulation tissulaire",0]],
+"Goitre → iode ; accumulation → rétinoïdes ; chloramphénicol → grey syndrome."],
+[23,"Pharmacocinétique chez l'enfant :",[
+["Résorption variable",1],
+["Fixation protéique faible",1],
+["Immaturité du système métabolique",1],
+["Faiblesse des moyens d'élimination → risque d'accumulation",1],
+["Les posologies s'adaptent à l'âge uniquement, sans tenir compte du poids",0]],
+"En pratique : adapter au poids, mieux à la surface corporelle, doser le plasma, anticiper l'accumulation."],
+[24,"Conclusion du cours :",[
+["Les médicaments sont à proscrire pendant la grossesse sauf si la situation l'exige",1],
+["Une fois prescrit, le traitement exige une surveillance étroite",1],
+["Les risques peuvent apparaître longtemps après la grossesse, avec difficulté d'établir le lien",1],
+["Après l'accouchement tout risque disparaît",0],
+["La surveillance peut être allégée si la molécule est ancienne",0]],
+"Prescription seulement si nécessaire, surveillance étroite, et effets possiblement tardifs (ex. DES)."]
+];
+const L="ABCDE",N=Q.length,$=id=>document.getElementById(id);
+let i,sel,ord,done,hp,bs,pts,full;
+function sh(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function bars(){$("hp").firstChild.style.width=hp+"%";$("bs").firstChild.style.width=bs+"%";$("hv").textContent=hp;$("bv").textContent=Math.round(bs)}
+function start(){i=0;hp=100;bs=100;pts=0;full=0;bars();show()}
+function show(){
+ sel=new Set;done=false;const [p,q,o]=Q[i];ord=sh([0,1,2,3,4]);
+ $("main").innerHTML=`<div class="pg">Page ${p} du cours · Question ${i+1}/${N}</div><div class="q">${q}</div><div class="hint">Plusieurs réponses possibles (0 à 5 vraies). Sélectionne puis valide.</div><div id="ol"></div><div id="fb"></div><button class="btn" id="go" disabled>ATTAQUER</button>`;
+ ord.forEach((k,n)=>{const b=document.createElement("button");b.className="o";b.innerHTML=`<b>${L[n]}</b><span>${o[k][0]}</span>`;b.onclick=()=>{if(done)return;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle("s");$("go").disabled=false};$("ol").appendChild(b)});
+ $("go").onclick=check;
+}
+function check(){
+ done=true;const [p,q,o,e]=Q[i];let good=0;
+ [...$("ol").children].forEach((b,n)=>{
+  const v=o[ord[n]][1],s=sel.has(n);b.disabled=true;b.classList.remove("s");
+  if(v===(s?1:0))good++;
+  if(s&&v)b.classList.add("ok");else if(s&&!v)b.classList.add("ko");else if(v)b.classList.add("mi");
+ });
+ pts+=good;const perfect=good===5;if(perfect)full++;
+ const dmg=(good/5)*(100/N);bs=Math.max(0,bs-dmg);hp=Math.max(0,hp-(5-good)*(100/N)/2);
+ bars();(perfect?$("bs"):$("hp")).classList.add("hit");setTimeout(()=>{$("bs").classList.remove("hit");$("hp").classList.remove("hit")},400);
+ $("fb").innerHTML=`<div class="ex"><b>${perfect?"Coup critique !":"Touché : "+good+"/5 décisions justes."}</b><br>${e}<br><small>Vert plein : juste · Rouge : erreur · Vert pointillé : bonne réponse oubliée.</small></div>`;
+ const g=$("go");g.textContent=i<N-1?"QUESTION SUIVANTE":"VOIR LE RÉSULTAT";g.onclick=()=>{i++;i<N?show():end()};
+}
+function end(){
+ const pc=Math.round(pts/(5*N)*100),r=pc>=92?"S":pc>=80?"A":pc>=65?"B":pc>=50?"C":pc>=35?"D":"E";
+ $("main").innerHTML=`<div class="c"><div class="sub">[Système] Évaluation du chasseur</div><p class="rank">${r}</p><h2>${pc}% de décisions justes</h2><p>${full}/${N} questions parfaites · PV restants : ${hp}% · Boss : ${bs<=15?"vaincu ☠":"encore debout"}</p><p class="sub">${r==="S"||r==="A"?"Niveau monarque : tu maîtrises le cours.":"Retourne au donjon et relis les pages ratées."}</p><button class="btn" id="rs">REJOUER LE DONJON</button></div>`;
+ $("rs").onclick=start;
+}
+start();
+</script>
+</body>
+</html>

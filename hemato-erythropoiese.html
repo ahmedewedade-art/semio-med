@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz expert – Érythropoïèse (QCM à réponses multiples)</title>
+<style>
+:root{--bg:#fbf5f6;--card:#fff;--tx:#241a1c;--mut:#6d5c60;--pri:#8b1d36;--ok:#1b7f4b;--okbg:#e6f5ec;--ko:#b3261e;--kobg:#fdeceb;--mi:#b36b00;--mibg:#fff4e0;--bd:#e6d6da}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1416;--card:#261d20;--tx:#f3e9eb;--mut:#b9a6ab;--pri:#e0708a;--ok:#5fd397;--okbg:#14301f;--ko:#ff8a80;--kobg:#3a1a18;--mi:#ffc266;--mibg:#3a2c10;--bd:#41313a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:10px 14px;box-shadow:0 2px 8px #0003}
+header h1{margin:0;font-size:17px}
+.bar{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px;flex-wrap:wrap}
+.prog{flex:1;min-width:120px;height:8px;background:#fff4;border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+main{max-width:860px;margin:0 auto;padding:12px}
+.info{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tab small{opacity:.8}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ph h2{margin:0;font-size:18px;color:var(--pri)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+.btn.s{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.qn{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.qs{font-weight:600;margin:4px 0 10px}
+.o{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:10px;padding:9px 10px;margin:7px 0;cursor:pointer}
+.o input{margin-top:5px;accent-color:var(--pri);width:18px;height:18px;flex:none}
+.o b{flex:none;color:var(--pri);width:18px}
+.o.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,transparent)}
+.o.good{border-color:var(--ok);background:var(--okbg)}
+.o.bad{border-color:var(--ko);background:var(--kobg)}
+.o.miss{border-color:var(--mi);background:var(--mibg)}
+.ex{display:none;font-size:13.5px;margin-top:6px;color:var(--tx)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px}
+.tv{background:var(--ok);color:#fff}.tf{background:var(--ko);color:#fff}
+.done .ex{display:block}
+.o .t{flex:1}
+.res{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;font-weight:600;font-size:14px}
+.done .res{display:block}
+.res.p{background:var(--okbg);color:var(--ok)}.res.m{background:var(--mibg);color:var(--mi)}.res.f{background:var(--kobg);color:var(--ko)}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.fin{display:none;text-align:center;padding:18px;background:var(--card);border:2px solid var(--pri);border-radius:14px;margin:16px 0}
+.fin h3{margin:0 0 6px;color:var(--pri)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🩸 Érythropoïèse – Quiz expert</h1>
+  <div class="bar"><span id="sc">Score : 0 / 0</span><div class="prog"><i id="pg"></i></div><span id="cnt">0 / 0 validées</span></div>
+</header>
+<main>
+  <div class="info">QCM de difficulté élevée : chaque question propose les propositions <b>A à E</b>, avec <b>une ou plusieurs réponses exactes</b> (de 1 à 5). Coche toutes les propositions vraies puis clique sur « Valider » : chaque proposition est justifiée. Notation : 1 point si la sélection est exacte ; sinon crédit partiel = (bonnes cochées − fausses cochées) / nombre de bonnes, minimum 0. Les questions sont classées par page du cours (diapos 2 à 24), plus une série de synthèse transversale.</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="fin" id="fin"><h3>Quiz terminé 🎉</h3><div id="finTxt"></div></div>
+</main>
+
+<script>
+/* ====== BANQUE DE QUESTIONS ======
+ Q(page, "stem", [ [texte, vrai?, justification], ×5 ])  — page = numéro de diapositive ("S" = synthèse) */
+const T=true,F=false;
+const Q=(p,s,o)=>({p,s,o});
+const DATA=[
+/* ---------- PAGE 2 : Définition ---------- */
+Q(2,"À propos de la définition et du renouvellement des globules rouges (GR) :",[
+["L'érythropoïèse est l'ensemble des mécanismes concourant à la formation des GR et au maintien du taux d'hémoglobine circulante dans les limites physiologiques.",T,"C'est la définition exacte donnée dans le cours (formation des GR + maintien du taux d'Hb)."],
+["La durée de vie des GR est de 120 jours.",T,"Valeur de référence du cours."],
+["Chaque jour, l'érythropoïèse renouvelle 1/120<sup>e</sup> de la masse érythrocytaire totale.",T,"Si la durée de vie est de 120 j, 1/120 de la masse est détruit puis remplacé chaque jour."],
+["Ce renouvellement correspond à environ 2.10<sup>11</sup> GR par jour.",T,"Chiffre donné dans le cours : 2.10<sup>11</sup> GR/j."],
+["La durée de vie des GR est d'environ 60 jours, d'où un renouvellement quotidien de 1/60<sup>e</sup>.",F,"Faux : 120 jours, donc 1/120<sup>e</sup>. 60 jours ne correspond pas aux données du cours."]
+]),
+Q(2,"Raisonnement quantitatif à partir des données de la diapositive 2 :",[
+["Une production de 2.10<sup>11</sup> GR/j × 120 j donne une masse érythrocytaire totale d'environ 2,4.10<sup>13</sup> GR.",T,"2.10<sup>11</sup> × 120 = 2,4.10<sup>13</sup> : cohérent avec un renouvellement de 1/120<sup>e</sup> par jour."],
+["Le renouvellement quotidien représente environ 0,83 % de la masse érythrocytaire.",T,"1/120 ≈ 0,0083 soit 0,83 %."],
+["Une production de 2.10<sup>10</sup> GR/j suffirait à maintenir la masse érythrocytaire.",F,"Dix fois trop faible : le cours indique 2.10<sup>11</sup> GR/j."],
+["Le « maintien du taux d'hémoglobine » ne fait pas partie de la définition de l'érythropoïèse.",F,"Il en fait partie : la définition inclut formation des GR ET maintien du taux d'Hb."],
+["Si l'hémolyse augmente sans augmentation compensatrice de la production, le taux d'Hb baisse.",T,"Équilibre production/destruction rompu : c'est le mécanisme « hyperhémolyse non compensée » des anémies (diapo 21)."]
+]),
+/* ---------- PAGE 3 ---------- */
+Q(3,"Stade primitif mésodermique intra-utérin :",[
+["Il se déroule au niveau des îlots de Wolff et Pander.",T,"Localisation citée dans le cours."],
+["Il synthétise les hémoglobines de type embryonnaire : Gower I, Gower II et Portland.",T,"Ce sont les Hb embryonnaires du cours."],
+["La production mésodermique érythroïde décroît à partir du 2<sup>e</sup> mois de vie intra-utérine.",T,"Elle cède la place au stade hépatosplénique."],
+["Ce stade synthétise principalement l'HbF.",F,"L'HbF est produite au stade hépatosplénique, pas au stade primitif."],
+["Il a lieu dans la moelle osseuse.",F,"La moelle n'intervient qu'à partir du 4<sup>e</sup> mois (diapo 4)."]
+]),
+Q(3,"Composition en chaînes des hémoglobines embryonnaires (diapo 7) :",[
+["Hb Gower 1 = ζ<sub>2</sub>ε<sub>2</sub>.",T,"Exact selon le tableau d'évolution des globines."],
+["Hb Gower 2 = α<sub>2</sub>ε<sub>2</sub>.",T,"Exact : c'est la première Hb embryonnaire contenant des chaînes α."],
+["Hb Portland = ζ<sub>2</sub>γ<sub>2</sub>.",T,"Exact."],
+["Hb Gower 2 = ζ<sub>2</sub>ε<sub>2</sub>.",F,"C'est la formule de Gower 1 ; Gower 2 = α<sub>2</sub>ε<sub>2</sub>."],
+["Hb Portland = α<sub>2</sub>γ<sub>2</sub>.",F,"α<sub>2</sub>γ<sub>2</sub> est l'HbF, pas l'Hb Portland."]
+]),
+/* ---------- PAGE 4 ---------- */
+Q(4,"Stades hépatosplénique et médullaire :",[
+["Le stade hépatosplénique débute à partir du 2<sup>e</sup> mois de vie intra-utérine et produit de l'HbF.",T,"Données du cours."],
+["La moelle osseuse devient prépondérante à partir du 7<sup>e</sup> mois de vie intra-utérine.",T,"Elle apparaît dès le 4<sup>e</sup> mois mais ne devient prépondérante qu'au 7<sup>e</sup>."],
+["La moelle osseuse devient exclusive dès la naissance.",T,"Après la naissance, plus d'érythropoïèse hépatosplénique."],
+["Le stade médullaire produit HbA, HbA<sub>2</sub> et HbF.",T,"Les trois hémoglobines de l'adulte sont produites par la moelle."],
+["La moelle osseuse est exclusive dès le 4<sup>e</sup> mois.",F,"Au 4<sup>e</sup> mois elle apparaît seulement ; exclusivité à la naissance."]
+]),
+Q(4,"Chronologie de l'ontogénie (diapos 3-4 et 6) :",[
+["Le déclin du stade mésodermique et le début du stade hépatosplénique se chevauchent autour du 2<sup>e</sup> mois.",T,"Les deux événements sont datés du 2<sup>e</sup> mois."],
+["La moelle commence à produire des GR (4<sup>e</sup> mois) bien avant d'être prépondérante (7<sup>e</sup> mois).",T,"Ordre : 4<sup>e</sup> mois (début) → 7<sup>e</sup> (prépondérante) → naissance (exclusive)."],
+["Le graphique de la diapo 6 enchaîne sac vitellin → foie fœtal (avec rate) → moelle osseuse.",T,"Succession des sites hématopoïétiques représentée sur le graphique."],
+["À la naissance, l'HbF est totalement remplacée par l'HbA.",F,"Faux : chez l'adulte l'HbF reste présente à moins de 1 % ; la substitution est progressive."],
+["La moelle osseuse est le site prépondérant dès le 4<sup>e</sup> mois.",F,"Prépondérante seulement à partir du 7<sup>e</sup> mois."]
+]),
+/* ---------- PAGE 5 ---------- */
+Q(5,"Figure « Ontogénie de l'érythropoïèse » :",[
+["Les hématies primitives (îlots sanguins du sac vitellin) synthétisent ζ<sub>2</sub>γ<sub>2</sub>, α<sub>2</sub>ε<sub>2</sub> et ζ<sub>2</sub>ε<sub>2</sub>.",T,"Les trois Hb embryonnaires apparaissent à côté des hématies primitives."],
+["Les îlots sanguins (blood islands) et l'aorte dorsale sont représentés au niveau de l'embryon.",T,"Légende de la figure : yolk sac, blood islands, dorsal aortae (embryon à 20 j)."],
+["Le foie fœtal (avec région AGM) est associé à la synthèse d'α<sub>2</sub>γ<sub>2</sub> (HbF).",T,"Figure : liver → α<sub>2</sub>γ<sub>2</sub>."],
+["La moelle osseuse (70 j) est associée à α<sub>2</sub>β<sub>2</sub> et α<sub>2</sub>δ<sub>2</sub>.",T,"HbA et HbA<sub>2</sub>."],
+["Le texte du cours situe la première érythropoïèse dans l'ectoderme.",F,"Le cours parle d'un stade primitif <b>mésodermique</b> (la figure porte l'étiquette « Ectoderm », mais c'est le mésoderme qui est retenu dans le texte)."]
+]),
+/* ---------- PAGE 6 ---------- */
+Q(6,"Graphique « Ontogenèse des chaînes de l'hémoglobine » (diapo 6) :",[
+["La synthèse des chaînes α reste voisine de 50 % de façon quasi constante dès la fin du 1<sup>er</sup> trimestre fœtal.",T,"Courbe α en plateau vers 50 % : toutes les Hb après l'embryon contiennent des α (α<sub>2</sub>)."],
+["Les courbes γ et β se croisent à proximité de la naissance (≈ 38-40 semaines).",T,"Le « switch » γ → β se fait autour du terme."],
+["Les chaînes embryonnaires ε et ζ disparaissent vers la 10<sup>e</sup>-12<sup>e</sup> semaine.",T,"Les deux courbes tombent à 0 % à ce moment."],
+["La synthèse de δ reste faible (quelques %) tout au long de la vie.",T,"Cohérent avec HbA<sub>2</sub> à 2,2–3,2 %."],
+["La synthèse de β dépasse celle de γ avant la 20<sup>e</sup> semaine de gestation.",F,"Avant 20 semaines γ est très dominante, β est très faible."]
+]),
+Q(6,"Bandeaux supérieurs du graphique :",[
+["Vie embryonnaire : Hb embryonnaires (Gower 1, Gower 2, Portland), sac vitellin.",T,"Lecture du bandeau."],
+["Vie fœtale : HbF (α<sub>2</sub>γ<sub>2</sub>), foie fœtal avec contribution de la rate.",T,"Lecture du bandeau."],
+["Vie postnatale : HbA (α<sub>2</sub>β<sub>2</sub>), moelle osseuse.",T,"Lecture du bandeau."],
+["La rate est seule responsable de l'érythropoïèse fœtale.",F,"Le foie fœtal est le site principal ; la rate s'y ajoute."],
+["L'HbF correspond à α<sub>2</sub>β<sub>2</sub>.",F,"HbF = α<sub>2</sub>γ<sub>2</sub> ; α<sub>2</sub>β<sub>2</sub> = HbA."]
+]),
+/* ---------- PAGE 7 ---------- */
+Q(7,"Hémoglobines de l'adulte (tableau d'évolution) :",[
+["HbA = 96-98 % ; chaînes α<sub>2</sub>β<sub>2</sub>.",T,"Valeur du tableau."],
+["HbA<sub>2</sub> = 2,2-3,2 % ; chaînes α<sub>2</sub>δ<sub>2</sub>.",T,"Valeur du tableau."],
+["HbF &lt; 1 % ; chaînes α<sub>2</sub>γ<sub>2</sub>.",T,"Valeur du tableau."],
+["HbA<sub>2</sub> a pour formule α<sub>2</sub>γ<sub>2</sub>.",F,"α<sub>2</sub>γ<sub>2</sub> est l'HbF ; HbA<sub>2</sub> = α<sub>2</sub>δ<sub>2</sub>."],
+["HbA représente 90-95 % chez l'adulte.",F,"90-95 % est la proportion d'HbF chez le fœtus ; HbA adulte = 96-98 %."]
+]),
+Q(7,"Hémoglobines fœtales et embryonnaires :",[
+["Chez le fœtus : HbF 90-95 % (α<sub>2</sub>γ<sub>2</sub>).",T,"Valeur du tableau."],
+["Chez le fœtus : HbA 5-10 % (α<sub>2</sub>β<sub>2</sub>).",T,"Valeur du tableau."],
+["L'Hb Gower 1 est ζ<sub>2</sub>ε<sub>2</sub>.",T,"Exact."],
+["L'Hb Portland est ζ<sub>2</sub>γ<sub>2</sub>.",T,"Exact."],
+["L'Hb Gower 2 est ζ<sub>2</sub>ε<sub>2</sub>.",F,"Gower 2 = α<sub>2</sub>ε<sub>2</sub>."]
+]),
+Q(7,"Analyse structurale comparative des hémoglobines :",[
+["Toutes les Hb adultes (A, A<sub>2</sub>, F) contiennent des chaînes α.",T,"α<sub>2</sub>β<sub>2</sub>, α<sub>2</sub>δ<sub>2</sub>, α<sub>2</sub>γ<sub>2</sub> : α est commune."],
+["HbA et HbF partagent les chaînes α et diffèrent par β ↔ γ.",T,"α<sub>2</sub>β<sub>2</sub> versus α<sub>2</sub>γ<sub>2</sub>."],
+["Toutes les Hb embryonnaires contiennent des chaînes ζ.",F,"Gower 2 = α<sub>2</sub>ε<sub>2</sub> ne contient pas de ζ."],
+["HbA<sub>2</sub> contient des chaînes γ.",F,"HbA<sub>2</sub> = α<sub>2</sub>δ<sub>2</sub>."],
+["Le passage Hb fœtale → Hb adulte correspond à la substitution γ → β (± δ).",T,"Cf. graphique diapo 6."]
+]),
+/* ---------- PAGE 8 ---------- */
+Q(8,"Localisation chromosomique des gènes de globine :",[
+["Les gènes α et le gène embryonnaire ζ sont situés sur le chromosome 16.",T,"Cluster α."],
+["Les gènes β, δ, ε et γ sont situés sur le chromosome 11.",T,"Cluster non-α."],
+["Il existe deux gènes α (α<sub>1</sub> et α<sub>2</sub>) par chromosome 16.",T,"Représentés sur le schéma (ζ, α<sub>2</sub>, α<sub>1</sub>). Un sujet diploïde en possède donc 4."],
+["Le gène γ existe sous deux formes, <sup>A</sup>γ et <sup>G</sup>γ.",T,"Schéma du cluster 11."],
+["Le gène ζ est porté par le chromosome 11.",F,"ζ est sur le chromosome 16, avec α."]
+]),
+Q(8,"Organisation des clusters (schéma de la diapo 8) :",[
+["Sur le chromosome 11, ε est le premier gène représenté et β le dernier.",T,"Ordre du schéma : ε – γ – δ – β."],
+["δ est situé en amont de β.",T,"Ordre : … δ – β."],
+["Les gènes embryonnaires ζ (chr. 16) et ε (chr. 11) sont tous deux embryonnaires.",T,"ζ et ε sont les chaînes embryonnaires."],
+["Le gène δ est situé sur le chromosome 16.",F,"Chromosome 11."],
+["Les chaînes α, β et γ sont toutes codées par le chromosome 11.",F,"α est codée par le chromosome 16."]
+]),
+/* ---------- PAGE 9 ---------- */
+Q(9,"Structure de la globine :",[
+["La globine α comporte 141 acides aminés.",T,"Donnée du cours."],
+["Les globines ζ et non-α comportent 146 acides aminés.",T,"Donnée du cours."],
+["L'Hb est décrite comme un dimère de protomères αβ (α<sub>1</sub>β<sub>1</sub> et α<sub>2</sub>β<sub>2</sub>).",T,"Formulation du cours."],
+["Les liaisons entre sous-unités sont surtout de nature hydrophobe.",T,"Donnée du cours."],
+["Les liaisons entre sous-unités sont surtout des liaisons covalentes disulfures.",F,"Elles sont surtout hydrophobes."]
+]),
+Q(9,"Calculs et déductions sur la structure de l'HbA :",[
+["Une molécule d'HbA (α<sub>2</sub>β<sub>2</sub>) comporte 2×141 + 2×146 = 574 acides aminés.",T,"282 + 292 = 574."],
+["Les chaînes ζ, β, δ, ε et γ ont toutes la même longueur (146 aa).",T,"Le cours regroupe ζ et non-α à 146 aa."],
+["La chaîne α est la plus courte de toutes les globines citées.",T,"141 aa contre 146 aa."],
+["La chaîne ζ comporte 141 aa comme la chaîne α.",F,"ζ comporte 146 aa."],
+["L'Hb est un monomère formé d'une seule chaîne.",F,"Elle est formée de deux protomères (4 chaînes au total)."]
+]),
+/* ---------- PAGE 10 ---------- */
+Q(10,"Structure de l'hème :",[
+["L'hème est une ferro-protoporphyrine.",T,"Définition du cours."],
+["Son noyau est tétrapyrrolique, centré par un atome de fer.",T,"Description du cours."],
+["Il est lié à l'histidine proximale de la globine.",T,"Liaison avec la globine."],
+["Il est lié à l'oxygène.",T,"Le fer fixe O<sub>2</sub>."],
+["Son noyau est pentapyrrolique et centré par du cobalt.",F,"Tétrapyrrolique et centré par du fer."]
+]),
+Q(10,"Déductions sur la liaison hème-globine-O<sub>2</sub> :",[
+["Une molécule d'Hb tétramérique peut fixer jusqu'à 4 molécules d'O<sub>2</sub> (un hème par chaîne).",T,"Déduction classique : 4 chaînes × 1 hème."],
+["L'histidine impliquée dans la liaison avec le fer est dite « proximale ».",T,"Terme du cours."],
+["Le fer est lié à l'histidine distale pour ancrer l'hème à la globine.",F,"L'ancrage se fait par l'histidine <b>proximale</b>."],
+["L'hème est une structure protéique.",F,"C'est un noyau tétrapyrrolique (non protéique) ; la globine est la partie protéique."],
+["Les hémoglobines Hb A, A<sub>2</sub> et F contiennent toutes de l'hème.",T,"L'hème est commun à toutes les Hb."]
+]),
+/* ---------- PAGE 11 ---------- */
+Q(11,"Compartiments cellulaires de l'érythropoïèse :",[
+["Il existe 4 compartiments : cellules souches, progéniteurs, précurseurs, globules rouges.",T,"Organisation du cours."],
+["Les précurseurs sont reconnaissables morphologiquement sur le frottis médullaire.",T,"Proérythroblaste, érythroblastes basophile, polychromatophile, acidophile."],
+["Les progéniteurs sont identifiés par leur capacité à former des colonies en culture.",T,"BFU-E et CFU-E sont définis par la taille et le délai de pousse des colonies."],
+["Les cellules souches hématopoïétiques constituent le compartiment de maturation terminale.",F,"C'est le compartiment le plus immature, initial."],
+["Les précurseurs donnent naissance aux progéniteurs.",F,"Le sens est inverse : progéniteurs → précurseurs."]
+]),
+Q(11,"Ordre et filiation :",[
+["Ordre : CSH → progéniteurs → précurseurs → GR.",T,"Ordre des compartiments."],
+["Un progéniteur est en amont d'un précurseur.",T,"Selon la filiation."],
+["Les GR matures dérivent des précurseurs par expulsion nucléaire de l'érythroblaste acidophile.",T,"Diapo 16."],
+["Le compartiment des GR contient des cellules nucléées.",F,"Le GR mature est anucléé (le noyau est expulsé au stade acidophile)."],
+["Les précurseurs peuvent être cultivés en colonies BFU-E.",F,"Les colonies BFU-E/CFU-E sont formées par les progéniteurs."]
+]),
+/* ---------- PAGE 12 ---------- */
+Q(12,"Progéniteurs érythroïdes :",[
+["Il existe trois types de progéniteurs : BFU-E/MK (MEP), BFU-E et CFU-E.",T,"Classification du cours."],
+["Le BFU-E/MK (MEP) est un progéniteur bipotent érythro-mégacaryocytaire.",T,"Définition du cours."],
+["Le BFU-E donne de grosses colonies (≈ 200 cellules) en 14-20 jours de culture.",T,"Donnée du cours."],
+["Le CFU-E donne de petites colonies (&lt; 50 cellules) en 7 jours de culture.",T,"Donnée du cours."],
+["Le CFU-E donne des colonies volumineuses en 14-20 jours.",F,"C'est le BFU-E ; le CFU-E donne de petites colonies en 7 j."]
+]),
+Q(12,"Raisonnement sur les progéniteurs :",[
+["Le BFU-E est plus immature que le CFU-E (plus de divisions, culture plus longue).",T,"Colonies plus volumineuses et plus tardives = capacité proliférative plus grande."],
+["Le MEP peut donner à la fois des cellules érythroïdes et des mégacaryocytes.",T,"Définition de « bipotent »."],
+["L'IL3 agit sur le BFU-E (diapo 19).",T,"Lien avec la régulation."],
+["Le BFU-E/MK est unipotent.",F,"Il est bipotent."],
+["Les colonies CFU-E comportent plus de 200 cellules.",F,"Moins de 50 cellules."]
+]),
+/* ---------- PAGE 13 ---------- */
+Q(13,"Proérythroblaste :",[
+["Il représente 1-2 % des cellules médullaires.",T,"Pourcentage du cours."],
+["Son diamètre est de 20-25 µm.",T,"Donnée du cours."],
+["Son rapport nucléo-cytoplasmique est de 0,8.",T,"Donnée du cours."],
+["Son noyau est arrondi, avec 1-2 nucléoles et une chromatine lâche.",T,"Description du cours."],
+["Son cytoplasme est acidophile.",F,"Il est nettement basophile."]
+]),
+Q(13,"Proérythroblaste – autres caractères :",[
+["Son cytoplasme est nettement basophile, avec zone archoplasmique et bourgeonnement possible.",T,"Description du cours."],
+["Il subit 2 mitoses avec maturation N/C.",T,"Donnée du cours."],
+["C'est la plus grande cellule de la lignée érythroblastique.",T,"20-25 µm contre 15-18, 12 et 9-10 µm."],
+["Son noyau est pycnotique.",F,"Le noyau pycnotique est celui de l'acidophile."],
+["Son rapport N/C est de 0,4.",F,"N/C = 0,8 (élevé)."]
+]),
+/* ---------- PAGE 14 ---------- */
+Q(14,"Érythroblaste basophile :",[
+["Il représente 3-5 % des cellules.",T,"Donnée du cours."],
+["Son diamètre est de 15-18 µm.",T,"Donnée du cours."],
+["Son rapport N/C est de 0,6-0,7.",T,"Donnée du cours."],
+["Son noyau présente des mottes chromatiniennes régulières, en damier.",T,"Description du cours."],
+["Il subit 2 mitoses.",F,"Une seule mitose (2 mitoses pour le proérythroblaste)."]
+]),
+Q(14,"Érythroblaste basophile – filiation et comparaison :",[
+["Il dérive du proérythroblaste par mitose et maturation N/C.",T,"Filiation du cours."],
+["Son cytoplasme est plus abondant et intensément basophile.",T,"Description du cours."],
+["Entre proérythroblaste et basophile, le rapport N/C diminue (0,8 → 0,6-0,7).",T,"Maturation N/C."],
+["Sa chromatine est très densifiée.",F,"Chromatine très densifiée = polychromatophile."],
+["Il est plus petit que l'érythroblaste polychromatophile.",F,"15-18 µm contre 12 µm : il est plus grand."]
+]),
+/* ---------- PAGE 15 ---------- */
+Q(15,"Érythroblaste polychromatophile :",[
+["Il représente 5-10 % des cellules.",T,"Donnée du cours."],
+["Il mesure environ 12 µm de diamètre.",T,"Donnée du cours."],
+["Sa chromatine est très densifiée.",T,"Description du cours."],
+["Son cytoplasme a une teinte intermédiaire entre basophile et acidophile.",T,"Origine du terme « polychromatophile »."],
+["Il subit 2 mitoses.",F,"Une mitose avec maturation N/C."]
+]),
+Q(15,"Mitoses successives et tailles :",[
+["Du proérythroblaste au polychromatophile inclus, le nombre de mitoses est de 4 (2 + 1 + 1).",T,"Somme des mitoses indiquées sur les diapos 13, 14 et 15."],
+["Le proérythroblaste est le seul stade à subir 2 mitoses.",T,"Basophile et polychromatophile : 1 chacun."],
+["Le polychromatophile (12 µm) est intermédiaire en taille entre basophile (15-18 µm) et acidophile (9-10 µm).",T,"Comparaison numérique."],
+["L'érythroblaste acidophile subit encore une mitose.",F,"Il ne se divise plus : sa maturation se termine par expulsion du noyau."],
+["Le cytoplasme du polychromatophile est purement basophile.",F,"Il est de teinte intermédiaire."]
+]),
+/* ---------- PAGE 16 ---------- */
+Q(16,"Érythroblaste acidophile :",[
+["Il représente environ 8 % des cellules.",T,"Donnée du cours."],
+["Son diamètre est de 9-10 µm.",T,"Donnée du cours."],
+["Son noyau est pycnotique, le plus souvent excentré.",T,"Description du cours."],
+["Son cytoplasme est acidophile.",T,"Origine du nom."],
+["Sa maturation se fait par fragmentation du noyau.",F,"Elle se fait par <b>expulsion</b> du noyau."]
+]),
+Q(16,"Tendances au cours de la maturation Pro → Baso → Poly → Acido :",[
+["Le diamètre cellulaire diminue (20-25 → 15-18 → 12 → 9-10 µm).",T,"Réduction de taille progressive."],
+["La chromatine se condense progressivement jusqu'à la pycnose.",T,"Mottes en damier → très dense → pycnotique."],
+["Le cytoplasme évolue de basophile vers acidophile en passant par la polychromatophilie.",T,"Hémoglobinisation progressive."],
+["Le proérythroblaste est le stade le moins représenté (1-2 %).",T,"Comparé à 3-5 %, 5-10 % et 8 %."],
+["Le proérythroblaste est la plus petite cellule du lot.",F,"C'est la plus grande."]
+]),
+/* ---------- PAGE 17 ---------- */
+Q(17,"Rôle du GR dans le transport de l'O<sub>2</sub> :",[
+["Le GR transporte l'O<sub>2</sub> vers les tissus et le CO<sub>2</sub> vers les poumons.",T,"Rôle du cours."],
+["La saturation de l'Hb est étudiée en fonction de la PO<sub>2</sub>.",T,"Courbe de saturation."],
+["La P50 varie en sens inverse de l'affinité de l'Hb pour l'O<sub>2</sub>.",T,"Formulation du cours."],
+["Une P50 augmentée traduit une affinité plus faible.",T,"Corollaire."],
+["Une P50 diminuée traduit une affinité plus faible.",F,"P50 diminuée = affinité augmentée."]
+]),
+Q(17,"Interprétation fine de la P50 et transport du CO<sub>2</sub> :",[
+["Le CO<sub>2</sub> se fixe sur l'hémoglobine pour former la carbaminohémoglobine.",T,"Définition du cours."],
+["La P50 est la PO<sub>2</sub> pour laquelle l'Hb est saturée à 50 %.",T,"Définition classique."],
+["Une augmentation de la P50 (déviation de la courbe vers la droite) facilite la libération d'O<sub>2</sub> aux tissus.",T,"Affinité plus faible ⇒ cession plus facile."],
+["Une augmentation de la P50 correspond à une augmentation de l'affinité.",F,"Elle correspond à une diminution."],
+["Le CO<sub>2</sub> est transporté exclusivement dissous dans le plasma.",F,"Il se fixe notamment sur l'Hb (carbhémoglobine)."]
+]),
+/* ---------- PAGE 18 ---------- */
+Q(18,"Hémolyse physiologique :",[
+["Elle est essentiellement intra-tissulaire (85-90 %).",T,"Donnée du cours."],
+["10-15 % de l'hémolyse est intravasculaire.",T,"Donnée du cours."],
+["En intra-tissulaire, les hématies âgées sont capturées par les macrophages.",T,"Mécanisme du cours."],
+["Les sites sont la moelle osseuse (90 %), le foie et la rate.",T,"Localisations du cours."],
+["L'hémolyse intravasculaire est majoritaire.",F,"Minoritaire (10-15 %)."]
+]),
+Q(18,"Marqueurs d'hyper-hémolyse :",[
+["Hyper-hémolyse intra-tissulaire : augmentation de la bilirubine non conjuguée.",T,"Marqueur du cours."],
+["Hyper-hémolyse intravasculaire : diminution de l'haptoglobine.",T,"Marqueur du cours."],
+["Hyper-hémolyse intravasculaire : diminution de l'hémopexine.",T,"Marqueur du cours."],
+["Hyper-hémolyse intravasculaire : augmentation de l'haptoglobine.",F,"L'haptoglobine diminue car elle est consommée."],
+["Le marqueur de l'hémolyse intra-tissulaire est la bilirubine conjuguée.",F,"C'est la bilirubine <b>non</b> conjuguée."]
+]),
+/* ---------- PAGE 19 ---------- */
+Q(19,"Érythropoïétine (Epo) :",[
+["Chez l'adulte, 90 % de l'Epo est produite par les reins (cellules interstitielles tubulaires).",T,"Donnée du cours."],
+["10 % de l'Epo est produite par le foie.",T,"Donnée du cours."],
+["Le stimulus physiologique de la production d'Epo est l'hypoxie rénale (↓ PaO<sub>2</sub>).",T,"Donnée du cours."],
+["L'Epo stimule la production d'Hb.",T,"Rôle indiqué dans le cours."],
+["L'Epo est produite à 90 % par le foie chez l'adulte.",F,"90 % rein, 10 % foie."]
+]),
+Q(19,"IL3 (BPA, multi-CSF) :",[
+["L'IL3 est aussi appelée BPA (Burst Promoting Activity).",T,"Synonyme du cours."],
+["L'IL3 est aussi appelée multi-CSF.",T,"Synonyme du cours."],
+["L'IL3 agit sur le BFU-E.",T,"Progéniteur ciblé."],
+["L'IL3 n'est pas spécifique de la lignée érythrocytaire.",T,"C'est une cytokine multipotente."],
+["L'IL3 est le stimulus physiologique de la production d'Epo.",F,"Le stimulus de l'Epo est l'hypoxie rénale."]
+]),
+Q(19,"Cas clinique théorique : destruction des cellules interstitielles tubulaires rénales :",[
+["La production d'Epo chute fortement (le rein en produit 90 %).",T,"Conséquence directe du cours."],
+["On attend une anémie avec réticulocytes bas (&lt; 80 G/L), donc arégénérative.",T,"Défaut de production ⇒ anémie arégénérative (diapo 24)."],
+["Des signes d'hypoxémie (pâleur, dyspnée, tachycardie) peuvent apparaître.",T,"Syndrome anémique (diapo 21)."],
+["On attend une réticulocytose &gt; 150 G/L.",F,"Ce serait une anémie régénérative, incompatible avec un déficit de production."],
+["L'IL3 devient la seule cytokine de l'érythropoïèse.",F,"L'IL3 n'est pas spécifique et ne remplace pas l'Epo."]
+]),
+/* ---------- PAGE 20 ---------- */
+Q(20,"Exploration cellulaire :",[
+["Le myélogramme (coloration panoptique) montre une lignée érythroblastique représentant 10-30 % des éléments nucléés.",T,"Donnée du cours."],
+["L'hémogramme est un examen de première importance (+++).",T,"Souligné dans le cours."],
+["Les réticulocytes représentent 0,5-1 % des GR circulants, soit 20-80 G/L.",T,"Donnée du cours."],
+["Les réticulocytes représentent 5-10 % des GR.",F,"0,5-1 %."],
+["La lignée érythroblastique représente 50-60 % des éléments nucléés médullaires.",F,"10-30 %."]
+]),
+Q(20,"Techniques spéciales d'exploration de l'érythropoïèse :",[
+["Étude de la membrane érythrocytaire.",T,"Cité dans le cours."],
+["Étude des hémoglobines et des enzymes érythrocytaires.",T,"Cité dans le cours."],
+["Bilan martial et bilan vitaminique B9 / B12.",T,"Cité dans le cours."],
+["Immunophénotypage par cytométrie en flux pour rechercher le clone HPN.",T,"Cité dans le cours (aussi biologie moléculaire)."],
+["Dosage de l'Epo urinaire comme technique spéciale systématique.",F,"Non cité dans la liste du cours."]
+]),
+/* ---------- PAGE 21 ---------- */
+Q(21,"Définition de l'anémie (seuils d'Hb) :",[
+["Hb &lt; 13 g/dL chez l'homme.",T,"Seuil du cours (VN 13-16,5 g/dL)."],
+["Hb &lt; 12 g/dL chez la femme menstruée.",T,"Seuil du cours (VN 12-16 g/dL)."],
+["Hb &lt; 11 g/dL chez la femme enceinte.",T,"Seuil du cours."],
+["La valeur normale de l'homme est 13-16,5 g/dL.",T,"Donnée du cours."],
+["Hb &lt; 12 g/dL chez l'homme définit l'anémie.",F,"Le seuil chez l'homme est 13 g/dL."]
+]),
+Q(21,"Application : Hb = 11,5 g/dL. Qui est anémique ?",[
+["Un homme.",T,"11,5 &lt; 13."],
+["Une femme menstruée.",T,"11,5 &lt; 12."],
+["Une femme enceinte n'est pas anémique.",T,"11,5 &gt; 11 : seuil non atteint."],
+["Une femme enceinte est anémique.",F,"Le seuil est &lt; 11 g/dL."],
+["Un homme avec Hb = 13,5 g/dL est anémique.",F,"13,5 est dans la normale (13-16,5)."]
+]),
+Q(21,"Syndrome anémique (hypoxémie) :",[
+["Pâleur cutanéo-muqueuse.",T,"Signe du cours."],
+["Dyspnée.",T,"Signe du cours."],
+["Tachycardie et asthénie.",T,"Signes du cours."],
+["Vertiges.",T,"Signe du cours."],
+["Les symptômes sont secondaires à une hyperoxémie.",F,"Ils sont secondaires à une <b>hypo</b>xémie."]
+]),
+Q(21,"Mécanismes physiopathologiques des anémies :",[
+["Défaut de production d'hémoglobine.",T,"Mécanisme 1."],
+["Perte importante de GR par hémorragie.",T,"Mécanisme 2."],
+["Hyperhémolyse non compensée.",T,"Mécanisme 3."],
+["Inflammation.",T,"Mécanisme 4."],
+["Hyperproduction d'érythropoïétine.",F,"Non cité ; elle tendrait plutôt à augmenter la production de GR."]
+]),
+/* ---------- PAGE 22 ---------- */
+Q(22,"VGM :",[
+["Normocytaire : VGM 80-98 fL (= 80-98 µm³).",T,"Donnée du cours."],
+["Microcytaire : VGM &lt; 80 fL.",T,"Donnée du cours."],
+["Macrocytaire : VGM &gt; 100 fL.",T,"Donnée du cours."],
+["1 fL équivaut à 1 µm³.",T,"Équivalence indiquée (80-98 fL ou 80-98 µm³)."],
+["Macrocytaire : VGM &gt; 110 fL.",F,"Seuil du cours : &gt; 100 fL."]
+]),
+Q(22,"TCMH et CCMH :",[
+["Normochrome : TCMH 27-34 pg.",T,"Donnée du cours."],
+["Normochrome : CCMH 32-38 %.",T,"Donnée du cours."],
+["Hypochrome : TCMH &lt; 27 pg.",T,"Donnée du cours."],
+["Hypochrome : CCMH &lt; 32 % (la valeur est illisible sur le scan, valeur usuelle).",T,"Déduction cohérente avec la borne basse du normochrome (32 %)."],
+["Normochrome : TCMH &gt; 34 pg.",F,"La normochromie est 27-34 pg."]
+]),
+Q(22,"Cas : classer les anémies selon VGM / TCMH :",[
+["VGM 72 fL, TCMH 24 pg : microcytaire hypochrome.",T,"72 &lt; 80 ; 24 &lt; 27."],
+["VGM 105 fL : macrocytaire.",T,"&gt; 100 fL."],
+["VGM 90 fL, TCMH 30 pg, CCMH 34 % : normocytaire normochrome.",T,"Toutes les valeurs dans les bornes."],
+["VGM 78 fL : normocytaire.",F,"&lt; 80 : microcytaire."],
+["VGM 85 fL : microcytaire.",F,"80-98 : normocytaire."]
+]),
+/* ---------- PAGE 23 ---------- */
+Q(23,"Étude du frottis :",[
+["La poïkilocytose est l'existence d'hématies de forme anormale.",T,"Définition du cours."],
+["Exemples de poïkilocytose : sphérocytes, ovalocytes/elliptocytes, cellules cibles, drépanocytes, schizocytes.",T,"Liste du cours."],
+["L'anisocytose est la présence d'hématies de tailles différentes.",T,"Définition du cours."],
+["L'anisocytose caractérise des hématies de forme anormale.",F,"C'est la poïkilocytose."],
+["La poïkilocytose désigne des GR de tailles différentes.",F,"Confusion avec l'anisocytose."]
+]),
+Q(23,"Application : anisocytose ou poïkilocytose ?",[
+["Des drépanocytes : poïkilocytose.",T,"Forme anormale."],
+["Des schizocytes : poïkilocytose.",T,"Forme anormale."],
+["Des sphérocytes : poïkilocytose.",T,"Forme anormale."],
+["Des GR de 5 µm et de 10 µm sur un même frottis : anisocytose.",T,"Tailles différentes."],
+["Des cellules cibles : anisocytose.",F,"Anomalie de forme : poïkilocytose."]
+]),
+/* ---------- PAGE 24 ---------- */
+Q(24,"Numération des réticulocytes :",[
+["Elle apprécie la qualité de l'érythropoïèse et oriente le diagnostic étiologique.",T,"Rôle du cours."],
+["La valeur de référence est 20-80 G/L.",T,"Donnée du cours."],
+["Réticulocytes &lt; 80 G/L : anémie arégénérative.",T,"Règle générale du cours."],
+["Réticulocytes &gt; 120-150 G/L : anémie régénérative.",T,"Règle générale du cours."],
+["Une anémie avec 200 G/L de réticulocytes est arégénérative.",F,"200 &gt; 150 : régénérative."]
+]),
+Q(24,"Application de la règle des réticulocytes :",[
+["50 G/L chez un patient anémique : arégénérative (production insuffisante).",T,"50 &lt; 80."],
+["180 G/L chez un patient anémique : régénérative (moelle réactive).",T,"180 &gt; 150."],
+["100 G/L : valeur située entre les seuils 80 et 120-150, non tranchée par la règle simple.",T,"Zone intermédiaire entre arégénérative et régénérative."],
+["Un taux élevé traduit une moelle capable de compenser l'anémie.",T,"Définition d'une anémie régénérative."],
+["Un taux de 60 G/L est régénératif.",F,"60 &lt; 80 : arégénératif."]
+]),
+/* ---------- SYNTHÈSE ---------- */
+Q("S","Cas 1 : Hb 8 g/dL, VGM 72 fL, TCMH 24 pg, réticulocytes 40 G/L. Quelles affirmations sont justes ?",[
+["Il s'agit d'une anémie microcytaire hypochrome.",T,"VGM &lt; 80 et TCMH &lt; 27."],
+["Elle est arégénérative.",T,"40 &lt; 80 G/L."],
+["Le mécanisme évoque un défaut de production d'hémoglobine ; un bilan martial est une exploration pertinente.",T,"Un bilan martial est listé parmi les explorations (diapo 20)."],
+["Elle correspond à une hyperhémolyse intravasculaire compensée.",F,"Réticulocytes bas : pas de réponse médullaire, donc pas de compensation."],
+["Le taux d'Hb la définit comme anémie chez tout adulte (homme, femme menstruée ou enceinte).",T,"8 &lt; 11, 12 et 13 g/dL."]
+]),
+Q("S","Cas 2 : Hb 7 g/dL, VGM 102 fL, réticulocytes 250 G/L, haptoglobine ↓, hémopexine ↓. Quelles propositions sont justes ?",[
+["Anémie régénérative.",T,"250 &gt; 150 G/L."],
+["Macrocytaire (VGM &gt; 100 fL), ce qui est cohérent avec la présence massive de réticulocytes, cellules plus grandes.",T,"Seuil macrocytaire du cours ; réticulocytes plus volumineux (notion classique)."],
+["La baisse de l'haptoglobine et de l'hémopexine évoque une hémolyse intravasculaire.",T,"Marqueurs de la diapo 18."],
+["Le mécanisme est un défaut de production médullaire.",F,"La moelle est très active (réticulocytose élevée)."],
+["La bilirubine non conjuguée est probablement effondrée.",F,"Dans l'hyper-hémolyse, elle augmente."]
+]),
+Q("S","Synthèse ontogénique et moléculaire :",[
+["Le switch γ → β s'accompagne d'une disparition quasi complète de l'HbF (&lt; 1 % chez l'adulte).",T,"Diapos 6 et 7."],
+["Le foie fœtal produit l'HbF (α<sub>2</sub>γ<sub>2</sub>) ; la moelle produit α<sub>2</sub>β<sub>2</sub> et α<sub>2</sub>δ<sub>2</sub>.",T,"Diapos 4 et 5."],
+["Les gènes α (chr 16) et β/γ/δ (chr 11) sont sur des chromosomes différents.",T,"Diapo 8."],
+["La globine α (141 aa) est plus courte que la globine β (146 aa).",T,"Diapo 9."],
+["L'Epo est produite à 90 % par le foie et stimulée par l'hypoxie hépatique.",F,"90 % rénale, stimulée par l'hypoxie rénale."]
+])
+];
+
+/* ====== MOTEUR ====== */
+const LET="ABCDE";
+const pages=[...new Set(DATA.map(d=>d.p))];
+let cur=pages[0];
+const state={}; // idx -> {done, score}
+DATA.forEach((d,i)=>state[i]={done:false,score:0});
+const $=id=>document.getElementById(id);
+
+function label(p){return p==="S"?"Synthèse":"Page "+p}
+function renderTabs(){
+  $("tabs").innerHTML="";
+  pages.forEach(p=>{
+    const idx=DATA.map((d,i)=>[d,i]).filter(([d])=>d.p===p);
+    const done=idx.filter(([,i])=>state[i].done).length;
+    const b=document.createElement("button");
+    b.className="tab"+(p===cur?" on":"");
+    b.innerHTML=label(p)+" <small>"+done+"/"+idx.length+"</small>";
+    b.onclick=()=>{cur=p;renderTabs();renderView();window.scrollTo({top:0,behavior:"smooth"})};
+    $("tabs").appendChild(b);
+  });
+}
+function renderView(){
+  const v=$("view");
+  const items=DATA.map((d,i)=>[d,i]).filter(([d])=>d.p===cur);
+  v.innerHTML='<div class="ph"><h2>'+(cur==="S"?"Synthèse transversale":"Diapositive "+cur)+'</h2><div><button class="btn s" id="vall">Tout valider</button> <button class="btn s" id="rall">Recommencer la page</button></div></div>';
+  items.forEach(([d,i],k)=>{
+    const c=document.createElement("div");c.className="q"+(state[i].done?" done":"");c.id="q"+i;
+    let h='<div class="qn">Question '+(k+1)+' · '+label(d.p)+' · plusieurs réponses possibles</div><div class="qs">'+d.s+'</div>';
+    d.o.forEach((o,j)=>{
+      h+='<label class="o" id="o'+i+'_'+j+'"><input type="checkbox" data-q="'+i+'" data-o="'+j+'"><b>'+LET[j]+'</b><span class="t">'+o[0]+'<div class="ex"><span class="tag '+(o[1]?'tv':'tf')+'">'+(o[1]?'VRAI':'FAUX')+'</span>'+o[2]+'</div></span></label>';
+    });
+    h+='<div class="res" id="r'+i+'"></div><div class="hint"></div><button class="btn" data-v="'+i+'">Valider</button>';
+    c.innerHTML=h;v.appendChild(c);
+  });
+  v.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{
+    cb.closest(".o").classList.toggle("sel",cb.checked);
+  }));
+  v.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>validate(+b.dataset.v));
+  $("vall").onclick=()=>items.forEach(([,i])=>validate(i));
+  $("rall").onclick=()=>{items.forEach(([,i])=>state[i]={done:false,score:0});renderTabs();renderView();update()};
+  items.forEach(([,i])=>{if(state[i].done)apply(i,true)});
+}
+function selected(i){return [...document.querySelectorAll('input[data-q="'+i+'"]')].map(c=>c.checked)}
+function validate(i){
+  if(state[i].done)return;
+  const sel=selected(i);
+  const d=DATA[i], good=d.o.filter(o=>o[1]).length;
+  let g=0,b=0;
+  d.o.forEach((o,j)=>{if(sel[j]){o[1]?g++:b++}});
+  const exact=d.o.every((o,j)=>sel[j]===o[1]);
+  state[i]={done:true,sel,score:exact?1:Math.max(0,(g-b)/good),exact};
+  apply(i);renderTabs();update();
+}
+function apply(i,restore){
+  const d=DATA[i],s=state[i];
+  document.getElementById("q"+i).classList.add("done");
+  d.o.forEach((o,j)=>{
+    const el=document.getElementById("o"+i+"_"+j);
+    const inp=el.querySelector("input");
+    if(restore)inp.checked=s.sel[j];
+    inp.disabled=true;
+    el.classList.remove("sel");
+    if(o[1]&&s.sel[j])el.classList.add("good");
+    else if(!o[1]&&s.sel[j])el.classList.add("bad");
+    else if(o[1]&&!s.sel[j])el.classList.add("miss");
+  });
+  const r=document.getElementById("r"+i);
+  const pts=Math.round(s.score*100)/100;
+  r.className="res "+(s.exact?"p":(s.score>0?"m":"f"));
+  r.textContent=s.exact?"✔ Parfait : sélection exacte (1 point)":(s.score>0?"◐ Partiel : "+pts+" point – propositions vertes : justes cochées, rouges : fausses cochées, orange : justes oubliées":"✘ Incorrect (0 point) – propositions rouges : fausses cochées, orange : justes oubliées");
+  const bt=document.querySelector('button[data-v="'+i+'"]');if(bt)bt.style.display="none";
+}
+function update(){
+  const done=DATA.filter((d,i)=>state[i].done).length;
+  const sc=DATA.reduce((a,d,i)=>a+(state[i].done?state[i].score:0),0);
+  $("sc").textContent="Score : "+(Math.round(sc*100)/100)+" / "+done;
+  $("cnt").textContent=done+" / "+DATA.length+" validées";
+  $("pg").style.width=(done/DATA.length*100)+"%";
+  const f=$("fin");
+  if(done===DATA.length){
+    const pct=Math.round(sc/DATA.length*100);
+    f.style.display="block";
+    $("finTxt").innerHTML="Score final : <b>"+(Math.round(sc*100)/100)+" / "+DATA.length+"</b> ("+pct+" %)<br><br><button class='btn' onclick='resetAll()'>Tout recommencer</button>";
+  }else f.style.display="none";
+}
+function resetAll(){DATA.forEach((d,i)=>state[i]={done:false,score:0});renderTabs();renderView();update();window.scrollTo({top:0})}
+renderTabs();renderView();update();
+</script>
+</body>
+</html>

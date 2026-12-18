@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauvais Virage – Quiz de survie : La chaîne transfusionnelle</title>
+<style>
+:root{--bg:#070b07;--card:#0f160f;--card2:#141c12;--tx:#d8dccf;--mut:#8b947f;--blood:#b3121c;--blood2:#ff3b3b;--sign:#f2b705;--ok:#6fcf7a;--okbg:#10260f;--ko:#ff5a5a;--kobg:#2a0c0c;--mi:#f2b705;--mibg:#2a2208;--bd:#26331f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,'Times New Roman',serif;min-height:100vh;position:relative;overflow-x:hidden}
+/* forêt : arbres + brouillard */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+radial-gradient(ellipse at 50% 120%,#1a2a14 0,transparent 60%),
+repeating-linear-gradient(90deg,transparent 0 38px,#0b120a 38px 46px,transparent 46px 90px,#0d160c 90px 95px,transparent 95px 160px),
+linear-gradient(#050805,#0a110a 60%,#050805)}
+.fog{position:fixed;left:-50%;width:200%;height:40vh;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#9fb09a22 0,transparent 65%);animation:drift 38s linear infinite}
+.fog.a{top:15vh}.fog.b{top:55vh;animation-duration:55s;animation-direction:reverse;opacity:.8}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000d 100%)}
+header{position:sticky;top:0;z-index:10;background:#050805ee;border-bottom:2px solid var(--blood);padding:10px 14px;backdrop-filter:blur(3px)}
+.brand{display:flex;gap:10px;align-items:center}
+.sign{flex:none;width:38px;height:38px;background:var(--sign);transform:rotate(45deg);border:3px solid #111;display:grid;place-items:center;margin:4px;box-shadow:0 0 12px #f2b70555}
+.sign span{transform:rotate(-45deg);font:900 20px/1 Arial;color:#111}
+h1{margin:0;font:700 17px/1.2 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blood2);text-shadow:0 0 8px #b3121c;animation:flick 6s infinite}
+h1 small{display:block;color:var(--mut);font-size:11px;letter-spacing:.12em;text-shadow:none}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.5}97%{opacity:1}}
+.bar{display:flex;gap:10px;align-items:center;margin-top:8px;font:12px 'Courier New',monospace;color:var(--mut);flex-wrap:wrap}
+.hp{flex:1;min-width:110px;height:9px;background:#1c1010;border:1px solid #3a1a1a;border-radius:5px;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#6b0a10,var(--blood2));transition:width .5s}
+main{max-width:860px;margin:0 auto;padding:12px 12px 50px}
+.info{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--sign);border-radius:6px;padding:10px 14px;font-size:14px;color:var(--mut)}
+.info b{color:var(--sign)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:4px;padding:6px 10px;font:12.5px 'Courier New',monospace;cursor:pointer}
+.tab.on{background:var(--blood);border-color:var(--blood2);color:#fff;box-shadow:0 0 10px #b3121c88}
+.tab small{opacity:.8}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ph h2{margin:0;font:700 17px 'Courier New',monospace;color:var(--sign);text-transform:uppercase;letter-spacing:.06em}
+.btn{border:1px solid var(--blood2);border-radius:4px;padding:9px 14px;font:700 13px 'Courier New',monospace;cursor:pointer;background:var(--blood);color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.btn.s{background:transparent;color:var(--blood2)}
+.btn:active{transform:translateY(1px)}
+.q{background:linear-gradient(var(--card),var(--card2));border:1px solid var(--bd);border-radius:6px;padding:14px;margin:14px 0;position:relative;box-shadow:0 4px 18px #000a}
+.q::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--blood);border-radius:3px 0 0 3px}
+.qn{font:11px 'Courier New',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.qs{font-weight:700;margin:5px 0 10px;color:#f1f3ea}
+.o{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:5px;padding:9px 10px;margin:7px 0;cursor:pointer;background:#0b110b}
+.o input{margin-top:5px;accent-color:var(--blood2);width:18px;height:18px;flex:none}
+.o b{flex:none;color:var(--sign);width:18px;font-family:'Courier New',monospace}
+.o.sel{border-color:var(--blood2);background:#1f0d0d}
+.o.good{border-color:var(--ok);background:var(--okbg)}
+.o.bad{border-color:var(--ko);background:var(--kobg)}
+.o.miss{border-color:var(--mi);background:var(--mibg)}
+.ex{display:none;font-size:13.5px;margin-top:6px;color:#c9cfbf}
+.tag{display:inline-block;font:700 10px 'Courier New',monospace;border-radius:3px;padding:1px 6px;margin-right:6px}
+.tv{background:var(--ok);color:#041}.tf{background:var(--ko);color:#200}
+.done .ex{display:block}
+.o .t{flex:1}
+.res{display:none;margin-top:8px;padding:8px 10px;border-radius:5px;font:600 13px 'Courier New',monospace}
+.done .res{display:block}
+.res.p{background:var(--okbg);color:var(--ok)}.res.m{background:var(--mibg);color:var(--mi)}.res.f{background:var(--kobg);color:var(--ko);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.q.hurt::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,var(--blood) 0 14px,transparent 14px 22px);border-radius:6px 6px 0 0;box-shadow:0 6px 8px #b3121c66}
+.fin{display:none;text-align:center;padding:20px;background:#120707;border:2px solid var(--blood);border-radius:8px;margin:18px 0;box-shadow:0 0 30px #b3121c55}
+.fin h3{margin:0 0 6px;font:700 22px 'Courier New',monospace;color:var(--blood2);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="fog a"></div><div class="fog b"></div>
+<header>
+  <div class="brand">
+    <div class="sign"><span>!</span></div>
+    <h1>Mauvais Virage<small>Quiz de survie · La chaîne transfusionnelle</small></h1>
+  </div>
+  <div class="bar"><span id="sc">Score : 0 / 0</span><span>SANTÉ</span><div class="hp"><i id="pg"></i></div><span id="cnt">0 / 0 sentiers franchis</span></div>
+</header>
+<main>
+  <div class="info"><b>Tu as pris le mauvais virage…</b> La route s'arrête en pleine forêt et seule ta maîtrise du cours te ramènera vivant. Chaque question propose les propositions <b>A à E</b> avec <b>une ou plusieurs réponses exactes</b> (de 1 à 5). Coche toutes les vraies, puis « Valider » : chaque proposition est justifiée. Notation : 1 point si la sélection est exacte, sinon crédit partiel = (bonnes cochées − fausses cochées) / nombre de bonnes (minimum 0). Ta jauge de <b>santé</b> reflète ton score.</div>
+  
+  <div id="view"></div>
+  <div class="fin" id="fin"><h3 id="finT"></h3><div id="finTxt"></div></div>
+</main>
+
+<script>
+const T=true,F=false;
+const Q=(p,s,o)=>({p,s,o});
+const DATA=[
+/* ===== 2-3 Objectifs, plan ===== */
+Q("2-3","Objectifs du cours et plan :",[
+["Connaître les principes du don de sang et les différents types de don.",T,"Premier objectif cité."],
+["Connaître les paramètres de la qualification biologique.",T,"Deuxième objectif cité."],
+["Savoir le principe de la transformation et de la conservation des produits sanguins.",T,"Troisième objectif cité."],
+["Connaître les règles de prescription et les principaux risques.",T,"Quatrième objectif cité."],
+["Le plan place la qualification biologique après la prescription et la distribution.",F,"Plan : Introduction, Don, <b>Qualification</b>, Transformation/stockage, Complications, Suivi (hémovigilance), Conclusion. La qualification est avant la transformation."]
+]),
+/* ===== 4 ===== */
+Q("4","Introduction – la chaîne transfusionnelle :",[
+["Elle est constituée d'un ensemble de maillons : don, qualification, transformation/stockage, prescription, distribution, acte transfusionnel, suivi post-transfusionnel.",T,"Liste complète des maillons."],
+["Elle implique le CNTS et l'établissement de santé en charge du patient.",T,"Deux acteurs cités."],
+["La solidité de la chaîne dépend de la solidité du maillon le plus faible.",T,"Phrase clé du cours (reprise en conclusion)."],
+["Elle ne concerne que le centre de transfusion, jamais l'établissement de santé.",F,"Les deux sont impliqués."],
+["La solidité de la chaîne dépend de la solidité du maillon le plus solide.",F,"C'est le maillon le plus <b>faible</b> qui limite la chaîne."]
+]),
+/* ===== 5-6 ===== */
+Q("5-6","Le CNTS et les maillons du schéma :",[
+["Le CNTS est un établissement public de l'État.",T,"Statut indiqué."],
+["Il est l'opérateur unique en charge des prélèvements et traitements des dons de sang.",T,"« Opérateur unique »."],
+["Il détient le monopole des prélèvements / traitements des dons de sang.",T,"Monopole indiqué."],
+["Le schéma comprend 7 maillons : don, transformation/stockage, qualification, prescription, distribution, acte transfusionnel, suivi post-transfusionnel.",T,"Les 7 cases du schéma (7 maillons, comme dans la liste de l'introduction)."],
+["Le CNTS est un établissement privé à but lucratif.",F,"Établissement public."]
+]),
+/* ===== 7 ===== */
+Q("7","Principes du don de sang :",[
+["Le don repose sur deux principes : ne pas nuire au donneur et ne pas nuire au receveur.",T,"Principes du cours."],
+["Le don de sang total est autorisé entre 18 et 65 ans pour les sujets sains.",T,"Tranche d'âge du cours."],
+["La limite est de 4 dons par an pour les hommes.",T,"Donnée du cours."],
+["La limite est de 3 dons par an pour les femmes.",T,"Donnée du cours."],
+["La limite est de 3 dons par an pour les hommes et 4 pour les femmes.",F,"Inversé : hommes 4, femmes 3."]
+]),
+Q("7","Protection du receveur – critères d'exclusion :",[
+["Les critères d'exclusion sont très nombreux.",T,"« Très nombreux critères d'exclusion »."],
+["Ils sont recherchés lors de l'entretien médical précédant le don.",T,"Moment de recherche."],
+["Un antécédent de transfusion fait partie des exemples cités.",T,"Exemple du cours."],
+["L'homosexualité ou la bisexualité est citée comme exemple de critère d'exclusion dans le cours.",T,"Exemple cité dans le cours ; énoncé tel que formulé dans le support."],
+["Ils sont recherchés uniquement après le prélèvement, par des tests de laboratoire.",F,"Ils sont recherchés lors de l'entretien <b>avant</b> le don (la qualification biologique est un autre maillon)."]
+]),
+/* ===== 8 ===== */
+Q("8","Don de sang total :",[
+["Le volume prélevé est de 400 à 500 mL.",T,"Donnée du cours."],
+["Le prélèvement se fait dans un système clos « multipoches ».",T,"Donnée du cours."],
+["Il dure environ 10 min.",T,"Donnée du cours."],
+["Il permet d'obtenir un CGR, un CSP et du PFC.",T,"Les trois produits issus du sang total."],
+["Il permet d'obtenir un concentré de plaquettes d'aphérèse (CPA).",F,"Le CPA vient de l'aphérèse de plaquettes."]
+]),
+/* ===== 9 ===== */
+Q("9","Plasmaphérèse et aphérèse de plaquettes :",[
+["La plasmaphérèse utilise une machine et dure environ 30-45 min.",T,"Donnée du cours."],
+["Elle permet d'obtenir 600 cc de plasma, soit 3 unités de PFC.",T,"Donnée du cours."],
+["L'aphérèse de plaquettes utilise un séparateur de cellules et dure environ 90 min.",T,"Donnée du cours."],
+["Elle aboutit à un Concentré de Plaquettes d'Aphérèse (CPA).",T,"Donnée du cours."],
+["La plasmaphérèse dure environ 10 min comme le don de sang total.",F,"10 min = sang total ; plasmaphérèse 30-45 min."]
+]),
+Q("9","Comparaison des trois types de don (calculs et déductions) :",[
+["Le don de sang total est le plus court des trois types.",T,"10 min contre 30-45 min et 90 min."],
+["L'aphérèse de plaquettes est le plus long des trois types.",T,"90 min."],
+["Un volume de plasma de 600 cc donne 3 unités de PFC, soit environ 200 cc par unité.",T,"600 / 3 = 200."],
+["Le sang total est collecté avec une machine (séparateur de cellules).",F,"Il est collecté dans un système clos multipoches ; les machines servent aux aphérèses."],
+["La plasmaphérèse peut procéder par centrifugation ou filtration.",T,"Précision donnée dans le cours."]
+]),
+/* ===== 10 ===== */
+Q("10","Durées de conservation selon le texte :",[
+["Le CGR se conserve 21-42 jours.",T,"Donnée du cours."],
+["Le CSP se conserve 5 jours à 20 °C.",T,"Donnée du cours."],
+["Le PFC se conserve 1 an à −80 °C selon le texte du cours.",T,"Température écrite dans le texte."],
+["Le CSP se conserve 5 jours à +4 °C.",F,"Les plaquettes se conservent à 20 °C."],
+["Le CGR se conserve 1 an.",F,"21-42 jours ; c'est le PFC qui se conserve 1 an."]
+]),
+/* ===== 11-12 ===== */
+Q("11-12","Illustrations du cours (Hématologie – CHU de Tours) :",[
+["sang total 400-500 mL, plasmaphérèse 30-45 min (600 cc → 3 PFC), aphérèse de plaquettes 90 min (CPA).",T,"Résumé de l'illustration."],
+["PFC issu de plasmaphérèse, CGR issu du don de sang, CPA issu de l'aphérèse de plaquettes.",T,"Les trois poches sont associées à leur mode de don."],
+["CGR conservé 42 jours à +4 °C.",T,"Légende de la photo."],
+["CPA conservé 5 jours à +20 °C.",T,"Légende de la photo."],
+["PFC conservé 1 an à −30 °C, alors que le texte du cours indique −80 °C ; il existe donc une divergence entre le texte et l'illustration.",T,"Piège : −30 °C (photo) contre −80 °C (texte). À signaler comme incohérence du support."]
+]),
+/* ===== 13 ===== */
+Q("13","Qualification biologique du don – paramètres :",[
+["Groupe ABO et Rh.",T,"Paramètre cité."],
+["Phénotype Rh et Kell.",T,"Paramètre cité."],
+["Recherche d'agglutinines irrégulières (RAI).",T,"Paramètre cité."],
+["Recherche d'infection : VDRL-TPHA, sérologies VIH, VHC, AgHBs.",T,"Liste du cours."],
+["Recherche de paludisme par frottis systématique.",F,"Non cité dans la qualification du cours."]
+]),
+Q("13","Précisions sur la qualification :",[
+["La qualification porte sur la détermination du groupe ABO et Rh du <b>don</b>.",T,"Il s'agit de la qualification du don."],
+["VDRL-TPHA correspondent à la recherche de syphilis.",T,"Tests sérologiques de la syphilis (précision du dépistage)."],
+["L'AgHBs correspond au dépistage de l'hépatite B.",T,"Antigène HBs = marqueur du VHB."],
+["La sérologie VHC correspond au dépistage de l'hépatite A.",F,"VHC = virus de l'hépatite C."],
+["Le phénotype Kell fait partie des paramètres de qualification.",T,"« Phénotype Rh et Kell » cité."]
+]),
+/* ===== 14-15 ===== */
+Q("14","Transformation : produits issus du sang total :",[
+["À partir d'un don de sang total, on prépare un CGR.",T,"Produit 1."],
+["Un concentré standard de plaquettes (CSP).",T,"Produit 2."],
+["Du plasma frais congelé (PFC).",T,"Produit 3."],
+["Un concentré de plaquettes d'aphérèse (CPA).",F,"Le CPA vient de l'aphérèse."],
+["Des médicaments dérivés du sang prêts à l'emploi.",F,"Les MDS résultent du fractionnement plasmatique par le LFB."]
+]),
+Q("15","Produits issus des aphérèses et rôle du CNTS :",[
+["Le CPA, issu de l'aphérèse de plaquettes, est destiné à un seul receveur.",T,"Donnée du cours."],
+["La plasmaphérèse donne du PFC pour un seul receveur ou du plasma pour fractionnement.",T,"Deux destinations possibles."],
+["Le CNTS est en charge des produits sanguins labiles (PSL) : CGR, CSP et PFC.",T,"Liste du cours."],
+["Le CNTS gère l'albumine et les immunoglobulines.",F,"C'est le LFB (médicaments dérivés du sang)."],
+["Le CPA est destiné à plusieurs receveurs.",F,"Un seul receveur."]
+]),
+/* ===== 16 ===== */
+Q("16","LFB et PSL :",[
+["Le LFB est en charge des médicaments dérivés du sang (MDS).",T,"Rôle du LFB."],
+["Les MDS comprennent albumine, immunoglobulines et facteurs de coagulation.",T,"Liste du cours."],
+["Les PSL relèvent de l'hémovigilance.",T,"Système de surveillance des PSL."],
+["Les PSL présentent des contraintes immuno-hématologiques et une courte durée de conservation.",T,"Caractéristiques du cours."],
+["Les PSL relèvent de la pharmacovigilance.",F,"Ce sont les MDS qui relèvent de la pharmacovigilance."]
+]),
+Q("16","Déleucocytation :",[
+["Elle diminue l'incidence des syndromes frissons-hyperthermie.",T,"Objectif du cours."],
+["Elle diminue le risque de transmission d'agents intra-leucocytaires.",T,"Objectif du cours."],
+["Les agents cités sont CMV, HTLV-I et ATNC.",T,"Liste du cours."],
+["Elle est présentée comme la technique (1) appliquée aux PSL, les autres techniques étant choisies selon les besoins du receveur.",T,"Structure du cours : « (1) La déleucocytation » puis « (2) en fonction des besoins du receveur »."],
+["Elle supprime le risque de transmission du VIH libre dans le plasma.",F,"Elle vise les agents intra-leucocytaires ; le texte ne dit pas qu'elle supprime tout risque viral."]
+]),
+/* ===== 17 ===== */
+Q("17","Transformations selon les besoins du receveur :",[
+["La déplasmatisation et l'irradiation.",T,"Cités."],
+["La congélation et la réduction du volume.",T,"Cités."],
+["Le phénotypage et la compatibilisation.",T,"Cités."],
+["La qualification « CMV négatif ».",T,"Cité."],
+["La pasteurisation à chaud du plasma.",F,"Non citée dans la liste."]
+]),
+/* ===== 18-19 ===== */
+Q("18-19","Médicaments dérivés du sang (MDS) :",[
+["Ils sont issus du fractionnement plasmatique réalisé par le LFB.",T,"Les MDS proviennent du fractionnement du plasma par le LFB."],
+["Ils ont le statut de médicament et sont délivrés par les pharmacies.",T,"Les MDS ont le statut de médicament, délivrés par les pharmacies."],
+["Leur système de surveillance est la pharmacovigilance.",T,"Les MDS relèvent de la pharmacovigilance."],
+["Ils ne présentent pas de contrainte immuno-hématologique.",T,"Les MDS n'ont pas de contrainte immuno-hématologique."],
+["Leur durée de conservation est courte.",F,"Elle est longue."]
+]),
+Q("18-19","Opposition PSL / MDS :",[
+["PSL : hémovigilance ; MDS : pharmacovigilance.",T,"Systèmes de surveillance différents."],
+["PSL : contraintes immuno-hématologiques ; MDS : aucune.",T,"Différence majeure."],
+["PSL : conservation courte ; MDS : conservation longue.",T,"Différence de durée."],
+["PSL : préparés par le CNTS ; MDS : issus du fractionnement par le LFB.",T,"Acteurs différents."],
+["Les MDS sont délivrés exclusivement par le CNTS.",F,"Ils sont délivrés par les pharmacies."]
+]),
+/* ===== 20 ===== */
+Q("20","Risque d'erreur d'attribution :",[
+["En France en 2004, le risque d'erreur d'attribution est de 1/30 000.",T,"Donnée du cours."],
+["Cela correspond en moyenne à 25 accidents déclarés par an.",T,"Donnée du cours."],
+["La prescription des examens immuno-hématologiques et des PSL est réglementée (2003).",T,"Mesure pour minimiser le risque."],
+["Le risque d'erreur d'attribution est de 1/12 000.",F,"1/12 000 est le risque d'apparition d'Ac irréguliers."],
+["Le risque est de 1/135 000.",F,"1/135 000 = risque d'infection bactérienne."]
+]),
+/* ===== 21 ===== */
+Q("21","Identification du malade et examens immuno-hématologiques :",[
+["L'identification doit comporter le nom de naissance et le prénom.",T,"Critère cité."],
+["Le sexe et la date de naissance.",T,"Critères cités."],
+["Examens : groupage ABO-RH1.",T,"Examen cité."],
+["Examens : phénotypage RH-KEL1 et recherche d'anticorps anti-érythrocytaires (RAI).",T,"Examens cités."],
+["Le nom d'usage (marital) suffit comme nom d'identification.",F,"Le cours exige le <b>nom de naissance</b>."]
+]),
+Q("21","Conduite en cas de RAI positive ou d'allo-immunisation :",[
+["En cas de positivité de la RAI : épreuve directe de compatibilité au laboratoire.",T,"Conduite du cours."],
+["En cas de contexte d'allo-immunisation complexe : phénotypage érythrocytaire étendu.",T,"Conduite du cours."],
+["En cas de RAI positive, on peut se contenter du groupage ABO seul.",F,"Une épreuve directe de compatibilité est nécessaire."],
+["Le phénotypage étendu est systématique pour tout patient.",F,"Il est réservé à l'allo-immunisation complexe."],
+["La RAI recherche des anticorps anti-érythrocytaires.",T,"Définition donnée."]
+]),
+/* ===== 22 ===== */
+Q("22","Règles de détermination du groupage du receveur :",[
+["Deux préleveurs différents (si possible).",T,"Règle 1."],
+["Deux actes de prélèvement différents.",T,"Règle 2."],
+["Deux déterminations de groupage sanguin.",T,"Règle 3."],
+["Ces règles s'appliquent au groupage ABO-RH1, au phénotype RH-KEL1 et si nécessaire au phénotype étendu.",T,"Périmètre indiqué."],
+["Un seul prélèvement avec deux tubes suffit.",F,"Deux actes de prélèvement différents sont exigés."]
+]),
+/* ===== 23-24 ===== */
+Q("23-24","Contrôle ultime pré-transfusionnel :",[
+["Il vérifie la concordance de l'identité du receveur.",T,"Premier élément."],
+["Il vérifie l'étiquette, le groupe ABO et Rh et le phénotype Rh-Kell du PSL.",T,"Deuxième élément."],
+["Il vérifie les documents : prescription médicale, fiche de distribution nominative, dossier transfusionnel (groupage, RAI).",T,"Troisième élément."],
+["La compatibilité patient / culot globulaire est vérifiée dans le système ABO avec une carte nominative de contrôle ultime.",T,"Contrôle de la compatibilité ABO par la carte nominative de contrôle ultime."],
+["Il ne concerne que l'aspect visuel du PSL.",F,"Il contrôle surtout des <b>concordances</b> ; l'aspect est vérifié à part."]
+]),
+Q("24","Qualité du PSL à vérifier avant la transfusion :",[
+["L'aspect.",T,"Critère cité."],
+["L'intégrité de la poche.",T,"Critère cité."],
+["La date de péremption.",T,"Critère cité."],
+["La couleur du bouchon de la poche.",F,"Non cité."],
+["La qualité du PSL est vérifiée avec la carte de contrôle ultime.",F,"La carte concerne la compatibilité ABO ; la qualité est vérifiée séparément (aspect, intégrité, péremption)."]
+]),
+/* ===== 25 ===== */
+Q("25","Complications immunologiques :",[
+["Incompatibilité érythrocytaire.",T,"Type cité."],
+["Incompatibilité leuco-plaquettaire.",T,"Type cité."],
+["Réaction de type allergique.",T,"Type cité."],
+["En 2004, le risque d'apparition d'Ac irréguliers est de 1/12 000 transfusions.",T,"Donnée du cours."],
+["Le risque d'Ac irréguliers est de 1/135 000.",F,"1/135 000 = infection bactérienne."]
+]),
+/* ===== 26 ===== */
+Q("26","Complications infectieuses et surcharge :",[
+["Les infections peuvent être bactériennes, virales, parasitaires ou dues aux ATNC.",T,"Classification du cours."],
+["Risque bactérien 2004 : 1/135 000.",T,"Donnée du cours."],
+["Risque VIH : 1/2 500 000.",T,"Donnée du cours."],
+["Risque VHB : 1/400 000 ; risque VHC : 1/6 650 000.",T,"Données du cours."],
+["Les surcharges comprennent la surcharge volémique et l'hémochromatose.",T,"Troisième type."]
+]),
+Q("26","Interprétation des risques résiduels 2004 :",[
+["Le risque VHB (1/400 000) est plus élevé que le risque VIH (1/2 500 000).",T,"400 000 &lt; 2 500 000 : risque plus fréquent."],
+["Le risque VHC est le plus faible des trois virus (1/6 650 000).",T,"Dénominateur le plus grand."],
+["Le risque bactérien (1/135 000) est plus fréquent que chacun des risques VIH, VHB et VHC.",T,"135 000 est le plus petit dénominateur."],
+["Le risque le plus fréquent du schéma est l'erreur d'attribution (1/30 000).",T,"30 000 est le plus petit dénominateur de tout le schéma."],
+["Le risque VIH (1/2 500 000) est plus faible que le risque VHC (1/6 650 000).",F,"Inverse : 1/6 650 000 est plus rare que 1/2 500 000, donc le risque VHC est le plus faible des trois."]
+]),
+/* ===== 27 ===== */
+Q("27","Complications immédiates :",[
+["En France, une dizaine de décès sont rapportés chaque année.",T,"Donnée du cours."],
+["Les premiers symptômes orientent vers le type de complication et imposent une surveillance stricte dans les premières minutes.",T,"Principe du cours."],
+["L'angoisse est très fréquente.",T,"Symptôme cité."],
+["Un syndrome frissons-hyperthermie peut faire craindre une incompatibilité immunologique ou un choc septique.",T,"Forme grave du syndrome."],
+["Le syndrome frissons-hyperthermie est le plus souvent grave.",F,"La forme « simple » est la plus fréquente (+++)."]
+]),
+/* ===== 28 ===== */
+Q("28","Réaction allergique et toux :",[
+["La réaction allergique est le plus souvent une urticaire.",T,"Forme fréquente."],
+["Elle peut aussi être un œdème de Quincke ou un choc anaphylactique.",T,"Formes graves."],
+["Une toux doit faire craindre un début d'œdème aigu du poumon.",T,"Forme grave de la toux."],
+["La toux est le plus souvent simple.",T,"Schéma. : « simple +++ »."],
+["Une toux pendant la transfusion est toujours bénigne.",F,"Il faut penser à l'œdème aigu du poumon."]
+]),
+/* ===== 29 ===== */
+Q("29","Complications retardées :",[
+["Inefficacité transfusionnelle.",T,"Complication citée."],
+["Contamination infectieuse, essentiellement VHB, VHC, VIH.",T,"Complication citée."],
+["Hémochromatose secondaire.",T,"Complication citée."],
+["Choc anaphylactique.",F,"C'est une complication immédiate."],
+["Œdème aigu du poumon.",F,"Complication immédiate (toux)."]
+]),
+/* ===== 30 ===== */
+Q("30","Hémovigilance :",[
+["C'est l'ensemble des procédures de surveillance organisées depuis la collecte du sang jusqu'au suivi des receveurs.",T,"Définition du cours."],
+["Elle recueille et évalue les informations sur les effets inattendus ou indésirables des PSL.",T,"But du cours."],
+["Elle vise aussi à prévenir l'apparition de ces effets.",T,"Dernière partie de la définition."],
+["Elle est organisée en 3 niveaux, dont un niveau local (correspondant) et un niveau régional (coordinateur régional).",T,"Niveaux cités dans le texte."],
+["Elle concerne les médicaments dérivés du sang.",F,"Les MDS relèvent de la pharmacovigilance."]
+]),
+/* ===== 31 ===== */
+Q("31","Schéma du risque résiduel en 2004 :",[
+["Trois branches : erreur d'attribution, immunologique, infectieux.",T,"Schéma."],
+["Erreur d'attribution : 1/30 000, environ 25 accidents déclarés/an.",T,"Schéma."],
+["Immunologique : 1/12 000 apparitions d'Ac irréguliers.",T,"Schéma."],
+["Infectieux : bactérien 1/135 000 ; VIH 1/2 500 000 ; VHB 1/400 000 ; VHC 1/6 650 000.",T,"Schéma."],
+["VHB 1/6 650 000 et VHC 1/400 000.",F,"Inversion : VHB 1/400 000, VHC 1/6 650 000."]
+]),
+/* ===== 32 ===== */
+Q("32","Classification physiopathologique des complications :",[
+["Immunologiques : incompatibilité érythrocytaire, incompatibilité leuco-plaquettaire, réaction allergique.",T,"Schéma."],
+["Infectieuses : bactériennes, virales, parasitaires, autres (ATNC).",T,"Schéma."],
+["Surcharge : volémique, hémochromatose.",T,"Schéma."],
+["L'hémochromatose est une complication immunologique.",F,"Complication par surcharge."],
+["Les ATNC sont classés dans les complications par surcharge.",F,"Complications infectieuses (autres)."]
+]),
+/* ===== 33 ===== */
+Q("33","Schéma des complications immédiates :",[
+["Environ 10 décès par an en France.",T,"Schéma."],
+["Frissons-hyperthermie : forme simple +++ ; sinon incompatibilité immunologique ou choc septique.",T,"Schéma."],
+["Réaction allergique : urticaire +++ ; sinon œdème de Quincke ou choc anaphylactique.",T,"Schéma."],
+["Toux : simple +++ ; sinon œdème aigu du poumon.",T,"Schéma."],
+["Ces signes apparaissent le plus souvent après plusieurs semaines.",F,"Ils surviennent dans les premières minutes (surveillance +++)."]
+]),
+/* ===== 34 ===== */
+Q("34","Complications retardées – inefficacité et contamination :",[
+["Inefficacité érythrocytaire : 1 à 5 jours après la transfusion.",T,"Schéma."],
+["Inefficacité plaquettaire : 1 jour après la transfusion.",T,"Schéma."],
+["Virémie de courte durée précédant les signes cliniques : exemple hépatite A (exception).",T,"Schéma."],
+["Virémie prolongée ou chronique sans signes cliniques : VIH, VHB, VHC.",T,"Schéma."],
+["Virus latents dans les leucocytes : CMV, EBV, HTLV-I, VIH.",T,"Schéma."]
+]),
+Q("34","Autres contaminations et contexte français :",[
+["Parasitoses et autres : paludisme, maladie de Chagas.",T,"Schéma."],
+["Maladie de Creutzfeldt-Jakob (point d'interrogation sur le schéma) et brucellose.",T,"Schéma."],
+["En France métropolitaine, les plus importantes : VHB, VHC, VIH, CMV (+++).",T,"Schéma."],
+["L'hémochromatose secondaire est aussi mentionnée parmi les complications retardées.",T,"Schéma."],
+["L'hépatite A est l'exemple type de virémie chronique.",F,"C'est l'<b>exception</b> : virémie de courte durée."]
+]),
+/* ===== 35 ===== */
+Q("35","Conclusion :",[
+["La chaîne est formée du don de sang, de la qualification biologique, de la transformation et du stockage, de la prescription et distribution, de l'hémovigilance.",T,"Conclusion."],
+["La solidité de la chaîne dépend de la solidité de chaque maillon.",T,"Conclusion."],
+["Un maillon faible peut compromettre toute la chaîne.",T,"Même idée que l'introduction."],
+["L'acte transfusionnel n'est pas un maillon de la chaîne.",F,"Il fait partie des maillons cités (introduction et schéma)."],
+["La conclusion énumère les maillons sans mentionner l'hémovigilance.",F,"L'hémovigilance est citée."]
+]),
+/* ===== SYNTHÈSE ===== */
+Q("S","Cas 1 : un patient transfusé présente en 5 minutes frissons, fièvre et angoisse. Quelles affirmations sont justes ?",[
+["Il s'agit d'une complication immédiate imposant une surveillance stricte.",T,"Premières minutes : surveillance +++."],
+["La forme simple est la plus fréquente.",T,"« Simple +++ »."],
+["Il faut craindre une incompatibilité immunologique ou un choc septique.",T,"Formes graves du syndrome."],
+["Une cause d'inefficacité transfusionnelle est la plus probable.",F,"L'inefficacité est une complication retardée."],
+["L'hémochromatose secondaire explique ce tableau.",F,"Complication retardée par surcharge."]
+]),
+Q("S","Cas 2 : transfuser un CGR à un patient dont la RAI est positive :",[
+["Une épreuve directe de compatibilité au laboratoire est nécessaire.",T,"Conduite du cours."],
+["Le contrôle ultime vérifie la concordance entre receveur, PSL et documents.",T,"Le contrôle ultime vérifie les concordances receveur / PSL / documents."],
+["La compatibilité ABO est contrôlée avec la carte nominative de contrôle ultime.",T,"La carte de contrôle ultime vérifie la compatibilité ABO."],
+["Un phénotypage étendu est justifié si le contexte d'allo-immunisation est complexe.",T,"Le phénotypage étendu est prévu en cas d'allo-immunisation complexe."],
+["On peut ignorer la vérification de la date de péremption si le groupe est compatible.",F,"La qualité du PSL (aspect, intégrité, péremption) est toujours vérifiée."]
+]),
+Q("S","Cas 3 : choisir le bon produit et la bonne structure :",[
+["Plasma pour fractionnement : issu de plasmaphérèse, puis traité par le LFB.",T,"Plasmaphérèse : plasma pour fractionnement, traité ensuite par le LFB."],
+["Albumine : médicament dérivé du sang, pharmacovigilance, conservation longue.",T,"L'albumine est un MDS : pharmacovigilance, conservation longue."],
+["CGR : PSL du CNTS, hémovigilance, conservation 21-42 jours.",T,"Le CGR est un PSL du CNTS : hémovigilance, conservation 21-42 jours."],
+["CPA : issu d'une aphérèse, destiné à un seul receveur, conservé 5 jours à 20 °C (selon l'illustration).",T,"Voir les schémas du cours sur le CPA et le CNTS."],
+["Facteurs de coagulation : PSL gérés par le CNTS.",F,"Ce sont des MDS gérés par le LFB."]
+])
+];
+
+/* ====== MOTEUR ====== */
+const LET="ABCDE";
+const pages=[...new Set(DATA.map(d=>d.p))];
+let cur=pages[0];
+const state={};
+DATA.forEach((d,i)=>state[i]={done:false,score:0});
+const $=id=>document.getElementById(id);
+const label=p=>p==="S"?"Épreuve finale":"Sentier "+p;
+
+function renderTabs(){}
+function renderView(){
+  const v=$("view");
+  const items=DATA.map((d,i)=>[d,i]);
+  v.innerHTML='<div class="ph"><h2>Questions</h2><div><button class="btn s" id="vall">Tout valider</button> <button class="btn s" id="rall">Recommencer</button></div></div>';
+  items.forEach(([d,i],k)=>{
+    const c=document.createElement("div");c.className="q"+(state[i].done?" done":"");c.id="q"+i;
+    let h='<div class="qn">Question '+(k+1)+' · '+label(d.p)+' · plusieurs réponses possibles</div><div class="qs">'+d.s+'</div>';
+    d.o.forEach((o,j)=>{
+      h+='<label class="o" id="o'+i+'_'+j+'"><input type="checkbox" data-q="'+i+'" data-o="'+j+'"><b>'+LET[j]+'</b><span class="t">'+o[0]+'<div class="ex"><span class="tag '+(o[1]?'tv':'tf')+'">'+(o[1]?'VRAI':'FAUX')+'</span>'+o[2]+'</div></span></label>';
+    });
+    h+='<div class="res" id="r'+i+'"></div><div style="margin-top:10px"><button class="btn" data-v="'+i+'">Valider</button></div>';
+    c.innerHTML=h;v.appendChild(c);
+  });
+  v.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.closest(".o").classList.toggle("sel",cb.checked)));
+  v.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>validate(+b.dataset.v));
+  $("vall").onclick=()=>items.forEach(([,i])=>validate(i));
+  $("rall").onclick=()=>{items.forEach(([,i])=>state[i]={done:false,score:0});renderTabs();renderView();update()};
+  items.forEach(([,i])=>{if(state[i].done)apply(i,true)});
+}
+function validate(i){
+  if(state[i].done)return;
+  const sel=[...document.querySelectorAll('input[data-q="'+i+'"]')].map(c=>c.checked);
+  const d=DATA[i],good=d.o.filter(o=>o[1]).length;
+  let g=0,b=0;d.o.forEach((o,j)=>{if(sel[j]){o[1]?g++:b++}});
+  const exact=d.o.every((o,j)=>sel[j]===o[1]);
+  state[i]={done:true,sel,score:exact?1:Math.max(0,(g-b)/good),exact};
+  apply(i);renderTabs();update();
+}
+function apply(i,restore){
+  const d=DATA[i],s=state[i];
+  const q=document.getElementById("q"+i);q.classList.add("done");
+  if(!s.exact)q.classList.add("hurt");
+  d.o.forEach((o,j)=>{
+    const el=document.getElementById("o"+i+"_"+j),inp=el.querySelector("input");
+    if(restore)inp.checked=s.sel[j];
+    inp.disabled=true;el.classList.remove("sel");
+    if(o[1]&&s.sel[j])el.classList.add("good");
+    else if(!o[1]&&s.sel[j])el.classList.add("bad");
+    else if(o[1]&&!s.sel[j])el.classList.add("miss");
+  });
+  const r=document.getElementById("r"+i),pts=Math.round(s.score*100)/100;
+  r.className="res "+(s.exact?"p":(s.score>0?"m":"f"));
+  r.textContent=s.exact?"✔ Tu as évité le piège : sélection exacte (1 point)":(s.score>0?"◐ Blessé mais debout : "+pts+" point. Vert : justes cochées · rouge : fausses cochées · orange : justes oubliées":"☠ La forêt t'a griffé : 0 point. Rouge : fausses cochées · orange : justes oubliées");
+  const bt=document.querySelector('button[data-v="'+i+'"]');if(bt)bt.style.display="none";
+}
+function update(){
+  const done=DATA.filter((d,i)=>state[i].done).length;
+  const sc=DATA.reduce((a,d,i)=>a+(state[i].done?state[i].score:0),0);
+  const lost=DATA.reduce((a,d,i)=>a+(state[i].done?1-state[i].score:0),0);
+  $("sc").textContent="Score : "+(Math.round(sc*100)/100)+" / "+done;
+  $("cnt").textContent=done+" / "+DATA.length+" franchies";
+  $("pg").style.width=Math.max(0,100-lost/DATA.length*100*2.2)+"%";
+  const f=$("fin");
+  if(done===DATA.length){
+    const pct=Math.round(sc/DATA.length*100);
+    f.style.display="block";
+    $("finT").textContent=pct>=80?"Tu es sorti de la forêt vivant":pct>=50?"Tu t'en sors, mais blessé":"La forêt t'a avalé";
+    $("finTxt").innerHTML="Score final : <b>"+(Math.round(sc*100)/100)+" / "+DATA.length+"</b> ("+pct+" %)<br><br><button class='btn' onclick='resetAll()'>Retenter la traversée</button>";
+  }else f.style.display="none";
+}
+function resetAll(){DATA.forEach((d,i)=>state[i]={done:false,score:0});renderTabs();renderView();update();window.scrollTo({top:0})}
+renderTabs();renderView();update();
+</script>
+</body>
+</html>

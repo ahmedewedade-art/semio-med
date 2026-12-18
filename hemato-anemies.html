@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traversée de l'Atlantique – Quiz expert : Les anémies</title>
+<style>
+:root{--bg:#06111f;--card:#f6ecd4;--card2:#efe1bf;--tx:#2a2216;--mut:#7a6a4a;--gold:#c9a24b;--gold2:#e8cf8a;--navy:#0b2340;--navy2:#123a66;--ok:#1f6b3a;--okbg:#dff0d6;--ko:#8d1c1c;--kobg:#f3d6d2;--mi:#8a5a00;--mibg:#f6e3b4;--bd:#c9b27a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font:16px/1.55 Georgia,'Palatino Linotype',serif;min-height:100vh;background:linear-gradient(#030a14 0,#0a1c33 45%,#0d2a4a 75%,#123a5e 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+/* étoiles */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radial-gradient(1.5px 1.5px at 10% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 25%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 55% 8%,#fff 50%,transparent),radial-gradient(1px 1px at 75% 20%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 90% 10%,#fff 50%,transparent),radial-gradient(1px 1px at 20% 40%,#fff 50%,transparent),radial-gradient(1px 1px at 65% 35%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 85% 45%,#fff 50%,transparent);animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.6}to{opacity:1}}
+/* vagues */
+.wave{position:fixed;left:-5%;width:110%;height:90px;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50px 24px at 25px 100%,#0b2d52 98%,transparent) 0 0/100px 48px repeat-x;opacity:.9;animation:wv 7s linear infinite}
+.wave.b{bottom:-14px;opacity:.7;animation-duration:11s;animation-direction:reverse;background-color:transparent}
+@keyframes wv{to{background-position:100px 0}}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(var(--navy),#08182e);border-bottom:3px double var(--gold);padding:10px 14px;box-shadow:0 4px 18px #000a}
+h1{margin:0;font:700 18px 'Palatino Linotype',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+h1 small{display:block;font:italic 12px Georgia,serif;letter-spacing:.06em;color:#a9b8cc;text-transform:none}
+.bar{display:flex;gap:10px;align-items:center;margin-top:6px;font:12px Georgia,serif;color:#a9b8cc;flex-wrap:wrap}
+.hp{flex:1;min-width:100px;height:9px;background:#14253b;border:1px solid var(--gold);border-radius:5px;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8a6d2b,var(--gold2));transition:width .5s}
+.route{position:relative;height:26px;margin-top:6px;border-bottom:2px dashed #3d5878}
+.route .ship{position:absolute;bottom:-3px;left:0;font-size:22px;transition:left .6s;transform:translateX(-50%)}
+.route .ice{position:absolute;right:0;bottom:-2px;font-size:18px}
+.route .ny{position:absolute;left:0;bottom:-2px;font-size:11px;color:#a9b8cc}
+main{max-width:860px;margin:0 auto;padding:14px 12px 70px}
+.info{background:linear-gradient(var(--card),var(--card2));border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;border-radius:4px;padding:14px 16px;font-size:14px;color:#4b3f27}
+.info b{color:var(--navy2)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.ph h2{margin:0;font:700 18px 'Palatino Linotype',Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.btn{border:1px solid var(--gold);border-radius:3px;padding:9px 16px;font:700 13px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:linear-gradient(var(--navy2),var(--navy));color:var(--gold2)}
+.btn.s{background:transparent;color:var(--gold2)}
+.btn:active{transform:translateY(1px)}
+/* billet */
+.q{background:linear-gradient(var(--card),var(--card2));border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;border-radius:4px;padding:18px 16px 14px;margin:18px 0;position:relative;box-shadow:0 8px 22px #000a}
+.q::before,.q::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#0a1c33;border:2px solid var(--gold);transform:translateY(-50%)}
+.q::before{left:-11px}.q::after{right:-11px}
+.qn{font:700 11px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:var(--navy);display:inline-block;padding:2px 10px;border-radius:2px}
+.qs{font-weight:700;margin:8px 0 10px;color:var(--navy)}
+.o{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:3px;padding:9px 10px;margin:7px 0;cursor:pointer;background:#fbf4e1}
+.o input{margin-top:5px;accent-color:var(--navy2);width:18px;height:18px;flex:none}
+.o b{flex:none;color:var(--gold);background:var(--navy);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.o.sel{border-color:var(--navy2);background:#e6ecf4}
+.o.good{border-color:var(--ok);background:var(--okbg)}
+.o.bad{border-color:var(--ko);background:var(--kobg)}
+.o.miss{border-color:var(--mi);background:var(--mibg)}
+.ex{display:none;font-size:13.5px;margin-top:6px;color:#3a301d}
+.tag{display:inline-block;font:700 10px Georgia,serif;border-radius:2px;padding:1px 6px;margin-right:6px;letter-spacing:.08em}
+.tv{background:var(--ok);color:#fff}.tf{background:var(--ko);color:#fff}
+.done .ex{display:block}
+.o .t{flex:1}
+.res{display:none;margin-top:8px;padding:8px 10px;border-radius:3px;font:700 13px Georgia,serif}
+.done .res{display:block}
+.res.p{background:var(--okbg);color:var(--ok)}.res.m{background:var(--mibg);color:var(--mi)}.res.f{background:var(--kobg);color:var(--ko)}
+.q.hurt{animation:roll .6s}
+@keyframes roll{25%{transform:rotate(-.6deg)}75%{transform:rotate(.6deg)}}
+.fin{display:none;text-align:center;padding:22px;background:linear-gradient(var(--card),var(--card2));border:3px double var(--gold);border-radius:4px;margin:20px 0;box-shadow:0 0 30px #c9a24b55}
+.fin h3{margin:0 0 6px;font:700 22px 'Palatino Linotype',Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wave"></div><div class="wave b"></div>
+<header>
+  <h1>⚓ La traversée<small>Quiz expert · Les anémies (DCEM1)</small></h1>
+  <div class="route"><span class="ny">Départ</span><span class="ship" id="ship">🚢</span><span class="ice">🧊</span></div>
+  <div class="bar"><span id="sc">Score : 0 / 0</span><span>COQUE</span><div class="hp"><i id="pg"></i></div><span id="cnt">0 / 0 milles</span></div>
+</header>
+<main>
+  <div class="info"><b>Bienvenue à bord, Capitaine.</b> Le paquebot quitte le port à l'aube ; seule votre maîtrise du cours le mènera à bon port, loin des icebergs. Chaque question propose les propositions <b>A à E</b> avec <b>une ou plusieurs réponses exactes</b> (de 1 à 5). Cochez toutes les vraies puis « Valider » : chaque proposition est justifiée. Notation : 1 point si la sélection est exacte, sinon crédit partiel = (bonnes cochées − fausses cochées) / nombre de bonnes (minimum 0). L'intégrité de la <b>coque</b> reflète votre score.</div>
+  <div id="view"></div>
+  <div class="fin" id="fin"><h3 id="finT"></h3><div id="finTxt"></div></div>
+</main>
+
+<script>
+const T=true,F=false;
+const Q=(s,o)=>({p:0,s,o});
+const DATA=[
+Q("Définition de l'anémie et seuils d'hémoglobine :",[
+["L'anémie est une diminution de l'hémoglobine au-dessous des valeurs de référence à l'hémogramme.",T,"Définition du cours."],
+["Hb &lt; 14 g/dL chez le nouveau-né.",T,"Seuil du cours."],
+["Hb &lt; 12 g/dL chez la femme et l'enfant.",T,"Seuil du cours."],
+["Hb &lt; 13 g/dL chez l'homme.",T,"Seuil du cours."],
+["Hb &lt; 12 g/dL chez l'homme adulte définit l'anémie.",F,"Le seuil chez l'homme est 13 g/dL."]
+]),
+Q("Application des seuils d'Hb du cours : Hb = 12,5 g/dL. Qui est anémique ?",[
+["Un nouveau-né.",T,"12,5 &lt; 14."],
+["Un homme adulte.",T,"12,5 &lt; 13."],
+["Une femme adulte n'est pas anémique.",T,"12,5 &gt; 12."],
+["Un enfant n'est pas anémique.",T,"12,5 &gt; 12 (seuil enfant)."],
+["Un homme adulte n'est pas anémique.",F,"12,5 &lt; 13 : anémie."]
+]),
+Q("Pièges du diagnostic positif :",[
+["Devant toute anémie, il faut écarter une hémodilution.",T,"Une dilution du plasma abaisse artificiellement l'Hb."],
+["Devant toute polyglobulie, il faut écarter une hémoconcentration.",T,"Une hémoconcentration élève artificiellement l'Hb."],
+["L'hémoglobine normale varie en fonction du sexe chez l'adulte.",T,"Rappel du cours."],
+["L'hémodilution est une cause de polyglobulie vraie.",F,"Elle donne une fausse anémie."],
+["Le diagnostic positif d'anémie ne dépend d'aucun critère de référence.",F,"Il dépend des valeurs de référence (sexe, âge)."]
+]),
+Q("Syndrome anémique :",[
+["Pâleur cutanéo-muqueuse constante.",T,"Signe constant."],
+["Signes d'adaptation : dyspnée d'effort puis de repos, polypnée, tachycardie.",T,"Adaptation à la diminution des transporteurs d'O<sub>2</sub>."],
+["Hypoxie myocardique : angor jusqu'aux signes d'infarcissement, souffle cardiaque fonctionnel.",T,"Atteinte du myocarde."],
+["Hypoxie du SNC : asthénie, ralentissement, malaise lipothymique, vertige, céphalées.",T,"Atteinte du système nerveux central."],
+["La dyspnée est un signe de repos d'emblée, jamais d'effort.",F,"Dyspnée d'effort, <b>puis</b> de repos."]
+]),
+Q("Signes de gravité :",[
+["Choc hypovolémique : tachycardie, hypotension, marbrures, polypnée, oligurie.",T,"Tableau du cours."],
+["Décompensation ou aggravation d'un angor, d'une claudication intermittente ou d'une insuffisance cardiaque.",T,"Atteinte cardio-vasculaire."],
+["Décompensation d'une insuffisance respiratoire.",T,"Atteinte respiratoire."],
+["Signes neurosensoriels : vertiges, acouphènes, céphalées, crises convulsives.",T,"Atteinte neurosensorielle."],
+["Le choc hypovolémique se manifeste par une hypertension et une polyurie.",F,"Hypotension et oligurie."]
+]),
+Q("Indications de transfusion :",[
+["Transfusion si Hb &lt; 7 g/dL chez une personne sans antécédent particulier.",T,"Seuil du cours."],
+["Seuil de 8-9 g/dL chez les personnes ayant des antécédents cardiovasculaires.",T,"Seuil plus élevé en cas de cardiopathie."],
+["Le seuil est plus élevé chez le patient cardiovasculaire car sa tolérance à l'hypoxie est moindre.",T,"Justification clinique du seuil majoré."],
+["Le seuil est le même (&lt; 7 g/dL) quel que soit le terrain.",F,"Il est de 8-9 g/dL en cas d'antécédent cardiovasculaire."],
+["Une Hb de 7,5 g/dL chez un sujet sans antécédent impose toujours une transfusion selon le seuil du cours.",F,"Le seuil du cours est &lt; 7 g/dL."]
+]),
+Q("Valeurs usuelles de l'hémogramme (cours) :",[
+["VGM : normocytaire entre 85 et 95 µm³ (fL).",T,"Bornes du cours."],
+["CCMH : 31-35 %.",T,"Valeurs du cours."],
+["TCMH : 28-32 pg (normochrome).",T,"Valeurs du cours."],
+["Réticulocytes : 0,5-2,5 % ou 25-100 G/L.",T,"Valeurs usuelles du cours."],
+["VGM normocytaire entre 80 et 98 fL selon ce cours.",F,"Dans ce cours : 85-95 fL."]
+]),
+Q("Classement régénérative / arégénérative :",[
+["En cas d'anémie, réticulocytes &gt; 120 G/L : anémie régénérative.",T,"Seuil du cours."],
+["Réticulocytes &lt; 120 G/L : anémie arégénérative.",T,"Seuil du cours."],
+["Une anémie à 60 G/L de réticulocytes est arégénérative.",T,"60 &lt; 120."],
+["Une anémie à 200 G/L de réticulocytes est régénérative.",T,"200 &gt; 120."],
+["Une anémie à 150 G/L de réticulocytes est arégénérative.",F,"150 &gt; 120 : régénérative."]
+]),
+Q("Anémie hypochrome ou microcytaire – mécanismes :",[
+["Une anémie microcytaire est souvent hypochrome.",T,"Énoncé du cours."],
+["Elle traduit une anomalie de synthèse de l'hémoglobine.",T,"Mécanisme général."],
+["Carence en fer (ferriprive, sidéropénique) : défaut de synthèse de l'hémoglobine.",T,"Cause 1."],
+["Syndromes thalassémiques : anomalie de synthèse de la globine.",T,"Cause 3."],
+["Anémie sidéroblastique : défaut d'utilisation du fer par les érythroblastes.",T,"Cause 4."]
+]),
+Q("Anémie inflammatoire et conduite à tenir devant une microcytose :",[
+["Anémie inflammatoire : défaut d'utilisation du fer dû à sa séquestration dans les macrophages.",T,"Mécanisme du cours."],
+["Causes de microcytose : carence en fer, réactions inflammatoires chroniques, syndromes thalassémiques, anémie sidéroblastique (rare).",T,"Liste du cours."],
+["Conduite à tenir : ferritine, ou fer sérique + CTF (donc CST).",T,"Bilan martial."],
+["La CST est le coefficient de saturation de la sidérophiline (transferrine).",T,"Définition du cours."],
+["L'anémie sidéroblastique est la cause la plus fréquente de microcytose.",F,"Elle est rare."]
+]),
+Q("Fiche « Anémie microcytaire » (schéma de synthèse) :",[
+["Définition : anémie avec VGM &lt; 80 fL et hypochromie.",T,"Définition du schéma."],
+["Profil de la carence martiale : VGM ↓, TCMH ↓ (&lt; 27 pg), fer sérique ↓, ferritine ↓, CST ↓, CRP normale.",T,"Profil biologique du schéma."],
+["Thalassémie : ferritine normale ou ↑, CST normale ou ↑, électrophorèse de l'Hb avec ↑ HbA<sub>2</sub>.",T,"Diagnostic différentiel du schéma."],
+["Carence martiale : capacité totale de fixation (TIBC) augmentée.",T,"Signe du schéma."],
+["Carence martiale : ferritine normale ou élevée avec CST normale.",F,"Elle est caractérisée par ferritine ↓ et CST ↓."]
+]),
+Q("Fiche « Anémie microcytaire » – causes et prise en charge :",[
+["Autres causes : anémie inflammatoire, syndromes myélodysplasiques, intoxication au plomb, sidéroblastique.",T,"Schéma."],
+["Carence martiale : supplémentation en fer (100-200 mg/j de fer élément).",T,"Schéma."],
+["Carence martiale : traiter la cause (saignement…) et contrôler Hb et ferritine.",T,"Schéma."],
+["Thalassémie : pas de fer (sauf carence associée), conseil génétique, transfusions si besoin.",T,"Schéma."],
+["Thalassémie : supplémentation systématique en fer à forte dose.",F,"Pas de fer sauf carence associée."]
+]),
+Q("Anémie par carence en fer – généralités :",[
+["C'est la cause la plus fréquente des anémies.",T,"Énoncé du cours."],
+["Selon le cours, 80 % des habitants de milieux ruraux ont une anémie par carence martiale.",T,"Chiffre du cours."],
+["L'organisme contient 3-5 g de fer.",T,"Valeur du cours."],
+["Les besoins quotidiens sont de 1-2 mg/j, couverts par l'absorption duodénale de 1-2 mg/j.",T,"Absorption compensant les pertes."],
+["Les besoins quotidiens en fer sont de 1-2 g/j.",F,"1-2 <b>mg</b>/j."]
+]),
+Q("Réserves en fer et hepcidine :",[
+["Les réserves en fer sont la ferritine (hépatocytes, érythroblastes, macrophages) et l'hémosidérine.",T,"Énoncé du cours."],
+["Une baisse de la ferritine est le premier stade de la carence en fer.",T,"Énoncé du cours."],
+["L'hepcidine bloque l'absorption intestinale du fer et inhibe son relargage des stocks.",T,"Rôle de l'hepcidine."],
+["L'hepcidine est diminuée par l'anémie.",T,"Précision du cours."],
+["Chez le sujet âgé ou en cas d'insuffisance rénale chronique ou cardiaque, la limite inférieure de la ferritinémie est relevée (&lt; 100).",T,"Le cours indique une limite à 100 dans ces situations."]
+]),
+Q("Schéma du métabolisme du fer – absorption et transport :",[
+["Apports alimentaires en fer : environ 10-20 mg/j.",T,"Schéma."],
+["Le fer héminique (viande) est absorbé par HCP1 ; le fer non héminique (Fe<sup>3+</sup>) entre par DMT1.",T,"Deux voies d'entrée duodénales."],
+["Le fer sort de l'entérocyte par la ferroportine (FPN1), aidée par l'héphaestine (céruloplasmine).",T,"Schéma."],
+["Le fer circule dans le plasma lié à la transferrine et entre dans les cellules par le récepteur de la transferrine (TfR1) via un endosome.",T,"Schéma."],
+["La ferritine est la forme de transport plasmatique du fer.",F,"La ferritine est la forme de stockage ; le transport se fait par la transferrine."]
+]),
+Q("Schéma du métabolisme du fer – régulation et bilan :",[
+["La charge en fer et l'inflammation (IL-6) stimulent la production d'hepcidine par le foie.",T,"Schéma."],
+["L'hepcidine se fixe sur la ferroportine : internalisation et dégradation.",T,"Mécanisme."],
+["Conséquence : diminution de l'absorption intestinale et de la libération de fer par les macrophages.",T,"Mécanisme (explique l'anémie inflammatoire)."],
+["Bilan global : absorption 1-2 mg/j, recyclage 20-25 mg/j, pertes 1-2 mg/j.",T,"Schéma."],
+["Le recyclage du fer des GR sénescents par les macrophages est négligeable par rapport à l'absorption.",F,"20-25 mg/j contre 1-2 mg/j."]
+]),
+Q("Carence en fer – diagnostic positif :",[
+["Le syndrome anémique est très bien toléré du fait d'une installation très progressive.",T,"Énoncé du cours."],
+["Koïlonychie (ongles dont la courbure s'inverse).",T,"Signe de profondeur et d'ancienneté."],
+["Cheveux secs et cassants ; fissures des commissures labiales (perlèches).",T,"Signes du cours."],
+["Exceptionnellement : stomatite, glossite avec atrophie des papilles, dysphagie (syndrome de Plummer-Vinson).",T,"Signes rares."],
+["Chronologie biologique : la ferritine baisse d'abord, puis la CST, et enfin l'Hb.",T,"Énoncé du cours."]
+]),
+Q("NFS dans la carence martiale :",[
+["Anémie normochrome ou hypochrome (CCMH &lt; 32 g/dL).",T,"Énoncé du cours."],
+["Thrombocytose réactionnelle : plaquettes &gt; 450 000/mm³.",T,"Énoncé du cours."],
+["Une leuconeutropénie est possible.",T,"Énoncé du cours."],
+["La thrombocytose s'explique par une activation croisée de la production de plaquettes.",T,"Explication du cours."],
+["La carence martiale s'accompagne d'une thrombopénie constante.",F,"Thrombocytose réactionnelle."]
+]),
+Q("Bilan pratique et interprétation de la ferritine :",[
+["En pratique : ferritinémie + CRP.",T,"Bilan du cours."],
+["En pratique : fer sérique + transferrine, ou fer sérique + CST.",T,"Bilan du cours."],
+["La ferritine peut être augmentée en cas de syndrome inflammatoire.",T,"Cause citée dans le cours."],
+["La ferritine peut être augmentée en cas de cytolyse hépatique, d'hyperthyroïdie ou d'alcoolisme.",T,"Causes du cours."],
+["Une ferritine élevée exclut toujours une carence en fer.",F,"L'inflammation peut masquer une carence (carence mixte)."]
+]),
+Q("Arbre décisionnel de la carence martiale (ferritinémie, CST, CRP) :",[
+["Ferritinémie &lt; 30 ng/mL : carence martiale absolue.",T,"Branche de gauche."],
+["Ferritinémie 30-100 avec CST &lt; 20 % et CRP &lt; 6 : carence martiale absolue.",T,"Branche centrale, CRP basse."],
+["Ferritinémie 30-100 avec CST &lt; 20 % et CRP ≥ 6 : carence martiale mixte.",T,"Branche centrale, CRP élevée."],
+["Ferritinémie ≥ 100 avec CST &lt; 20 % : carence martiale mixte.",T,"Branche de droite."],
+["Ferritinémie &lt; 30 impose de mesurer la CRP pour conclure à une carence absolue.",F,"Dans l'arbre, &lt; 30 conclut directement à une carence absolue."]
+]),
+Q("Étiologies de la carence en fer :",[
+["Hémorragies chroniques : saignements gynécologiques, pertes digestives.",T,"Cause 1."],
+["Malabsorption : certaines parasitoses digestives, MICI, gastrectomies.",T,"Cause 2."],
+["Défauts d'apports : régimes, précarité, anorexie mentale.",T,"Cause 3."],
+["Un patient à ferritine basse doit être exploré à la recherche d'un saignement occulte (digestif ou gynécologique).",T,"Étiologie la plus fréquente : saignement chronique (recherche de saignement occulte dans les selles)."],
+["La carence en fer est le plus souvent due à un excès d'apport.",F,"Elle est due à des pertes, une malabsorption ou des apports insuffisants."]
+]),
+Q("Traitement de la carence en fer :",[
+["Le sel de fer de référence per os est le sulfate de fer.",T,"Énoncé du cours."],
+["Fumafer<sup>®</sup> 1-2 cp/j ; Tardyferon<sup>®</sup> 80 1-2 cp/j.",T,"Posologies du cours."],
+["Fer injectable : fer sucrose (Veinofer) ou fer carboxymaltose (Ferinject).",T,"Formes injectables."],
+["Préventif : alimentation riche en protéines animales, surtout en viandes.",T,"Mesure préventive."],
+["Supplémentation systématique à partir du 4<sup>e</sup> mois de grossesse et après chaque don de sang.",T,"Prévention ciblée."]
+]),
+Q("Anémies macrocytaires – généralités :",[
+["La macrocytose concerne 2 à 4 % des sujets hospitalisés.",T,"Chiffre du cours."],
+["Seulement la moitié des macrocytoses s'accompagnent d'une anémie.",T,"Énoncé du cours."],
+["Une macrocytose isolée sans baisse de l'Hb relève de la même démarche diagnostique.",T,"Énoncé du cours."],
+["Une macrocytose est toujours associée à une anémie.",F,"Seulement la moitié des cas."],
+["La macrocytose est définie dans le cours par un VGM &lt; 80 fL.",F,"Microcytose : &lt; 80 fL. La macrocytose est un VGM élevé."]
+]),
+Q("Conséquences des carences en vitamine B12 / B9 :",[
+["Asynchronisme de maturation nucléo-cytoplasmique : les mitoses des érythroblastes sont ralenties alors que la maturation du cytoplasme est normale.",T,"Mécanisme central."],
+["Érythropoïèse inefficace : hémolyse intra-médullaire (avortement intramédullaire).",T,"Conséquence du cours."],
+["Atteinte neurologique : accumulation d'acide méthylmalonique, défaut de méthylation des gaines de myéline et toxicité sur celles-ci.",T,"Mécanisme neuro (B12)."],
+["Les cellules deviennent grandes car le cytoplasme se développe pendant que le noyau retarde sa division.",T,"Explication de la macrocytose (déduction)."],
+["Les mitoses sont accélérées dans ces carences.",F,"Elles sont ralenties."]
+]),
+Q("Clinique de l'anémie par carence en B12 / B9 :",[
+["Anémie chronique souvent bien tolérée : anémie pernicieuse.",T,"Énoncé du cours."],
+["Grande pâleur, parfois subictère, coloration jaune paille des téguments.",T,"Signes cutanés."],
+["VGM pouvant dépasser 110-120 µm³, anémie arégénérative.",T,"Hémogramme."],
+["Les lignées neutrophiles et plaquettaires peuvent être abaissées.",T,"Atteinte possible des autres lignées."],
+["L'anémie est régénérative avec réticulocytes élevés.",F,"Elle est arégénérative."]
+]),
+Q("Manifestations neurologiques et extra-hématologiques de la carence en B12 :",[
+["Atteinte des nerfs crâniens, irritabilité, troubles mnésiques, troubles du comportement (surtout sujets âgés).",T,"Forme cérébrale (rare)."],
+["Polynévrites sensitives, ataxie.",T,"Autres atteintes."],
+["Les signes neurologiques peuvent être au premier plan, voire évoluer sans anémie.",T,"Précision du cours."],
+["Glossite de Hunter : langue lisse, vernissée, rouge ; stomatite ulcéreuse possible.",T,"Signe digestif."],
+["Atrophie des villosités intestinales avec signes de malabsorption latents ; sécheresse vaginale et cutanée.",T,"Autres signes extra-hématologiques."]
+]),
+Q("Exploration des vitamines B12 et B9 :",[
+["Vitamine B12 : valeurs usuelles 200-900 pg/mL.",T,"Valeur du cours."],
+["Acide folique : taux sérique 5-15 ng/mL, avec dosage intra-érythrocytaire (++).",T,"Valeur du cours."],
+["Bilan associé : TSH us (hypothyroïdie) et bilan hépatique (intoxication éthylique, insuffisance hépatique).",T,"Causes de macrocytose à rechercher."],
+["Le myélogramme (mégaloblastose, dysmyélopoïèse, envahissement…) est facultatif (+/−).",T,"Non indispensable au diagnostic des macrocytoses carentielles."],
+["Le myélogramme est indispensable au diagnostic de toute anémie macrocytaire carentielle.",F,"Il n'est pas indispensable."]
+]),
+Q("Fiche « Exploration de la vitamine B12 » :",[
+["B12 normale (200-900 pg/mL) : rechercher une autre cause de l'anémie ou des signes.",T,"Interprétation du schéma."],
+["B12 basse (&lt; 200 pg/mL) : carence en B12.",T,"Interprétation du schéma."],
+["B12 limite (200-300 pg/mL) : confirmer par acide méthylmalonique ↑ et homocystéine ↑.",T,"Interprétation du schéma."],
+["Frottis : macrocytose, mégalocytes, hypersegmentation des PNN.",T,"Signes au frottis."],
+["Recherche d'étiologie : anti-facteur intrinsèque (anémie pernicieuse), anticorps anti-cellules pariétales, bilan gastrique.",T,"Étiologie."]
+]),
+Q("Métabolisme de la vitamine B12 et des folates :",[
+["Sources : B12 dans les produits animaux ; folates dans les légumes verts.",T,"Apports alimentaires."],
+["La B12 est absorbée au niveau iléal, liée au facteur intrinsèque, via le récepteur cubiline-amnionless.",T,"Absorption iléale."],
+["La B12 est transportée par la transcobalamine II ; les folates par l'albumine.",T,"Transport sanguin."],
+["Stockage hépatique : B12 environ 2-5 mg ; folates environ 5-20 mg.",T,"Stockage."],
+["Les folates sont absorbés au niveau iléal grâce au facteur intrinsèque.",F,"Les folates utilisent des transporteurs (PCFT, RFC) ; le facteur intrinsèque concerne la B12."]
+]),
+Q("Rôles métaboliques et conséquences des carences (schéma) :",[
+["La méthionine synthase (B12 dépendante) transforme l'homocystéine en méthionine (avec le cycle des folates).",T,"Schéma."],
+["La méthylmalonyl-CoA mutase (B12 dépendante) transforme le méthylmalonyl-CoA en succinyl-CoA.",T,"Schéma."],
+["Carence en B12 : anémie mégaloblastique et atteintes neurologiques (ataxie, neuropathie).",T,"Schéma."],
+["Carence en folates : anémie mégaloblastique sans atteinte neurologique ; risque de spina bifida chez la femme enceinte.",T,"Schéma."],
+["Dans la carence en folates, l'acide méthylmalonique est le marqueur fonctionnel augmenté.",F,"L'AMM augmente surtout dans la carence en B12 (avec l'homocystéine)."]
+]),
+Q("Cycle entéro-hépatique et élimination (schéma) :",[
+["La bile excrète environ 1-5 µg/j de B12, réabsorbée à l'iléon avec le facteur intrinsèque.",T,"Cycle entéro-hépatique."],
+["L'élimination de B12 est très faible (environ 1 µg/j).",T,"Schéma."],
+["Les folates sont éliminés par les urines (environ 50-200 µg/j).",T,"Schéma."],
+["Le stock hépatique de B12 est donc important par rapport à la perte quotidienne, ce qui explique le délai d'apparition d'une carence.",T,"Déduction : 2-5 mg de stock pour ~1 µg/j de perte."],
+["Les folates ont des réserves hépatiques plus importantes que la B12 au regard de leurs pertes quotidiennes.",F,"Réserves de folates 5-20 mg pour 50-200 µg/j de pertes, donc plus brèves en proportion."]
+]),
+Q("Étiologies des carences en B12 :",[
+["Anémie de Biermer : 20 %.",T,"Chiffre du cours."],
+["Syndrome de non-dissociation de la B12 des protéines alimentaires : 60-70 %.",T,"Cause la plus fréquente."],
+["Maladie d'Imerslund-Najman-Gräsbeck : absence de récepteurs de la B12 sur la bordure en brosse des entérocytes du grêle.",T,"Cause rare."],
+["Déficit en transcobalamine II : trouble du transport.",T,"Cause rare."],
+["La carence d'apport est la première cause (régime végétarien très fréquent).",F,"Carence d'apport exceptionnelle (régime végétarien)."]
+]),
+Q("Étiologies des carences en folates :",[
+["Insuffisances nutritionnelles : précarité alimentaire, alcool.",T,"Cause du cours."],
+["Médicaments : méthotrexate, chimiothérapies (cyclophosphamide), sulfamides (cotrimoxazole), colchicine.",T,"Liste du cours."],
+["Accroissement des besoins : grossesse (2<sup>e</sup> et 3<sup>e</sup> trimestres).",T,"Cause du cours."],
+["Troubles d'utilisation de l'acide folique.",T,"Cause du cours."],
+["La grossesse n'augmente pas les besoins en folates.",F,"Besoins accrus aux 2<sup>e</sup> et 3<sup>e</sup> trimestres."]
+]),
+Q("Traitement curatif des carences :",[
+["B12 parentérale (IM/SC ou IV) à vie.",T,"Énoncé du cours."],
+["Schéma : 1000 à 5000 µg/j pendant 15 jours, puis une injection mensuelle.",T,"Schéma du cours."],
+["Possibilité de voie per os (100-250 selon le cours).",T,"Mentionné dans le cours."],
+["Folates : acide folique en comprimés à 0,5 mg (1 cp/j) et 5 mg (1 cp/semaine) per os.",T,"Posologies du cours."],
+["La carence en B12 se traite par un traitement de 15 jours sans suite.",F,"Traitement à vie (injection mensuelle après la phase d'attaque)."]
+]),
+Q("Syndrome myélodysplasique (SMD) – définition et hémogramme :",[
+["Groupe hétérogène d'hémopathies acquises par atteinte clonale de cellules souches myéloïdes.",T,"Définition du cours."],
+["Anémie macrocytaire ou normocytaire, normochrome, arégénérative.",T,"Hémogramme."],
+["Cytopénie associée dans environ 30 % des cas.",T,"Chiffre du cours."],
+["Neutropénie modérée (0,7 à 1,0 G/L, parfois plus sévère) ; thrombopénie modérée (souvent &gt; 50 000/mm³).",T,"Données du cours."],
+["L'anémie du SMD est hautement régénérative.",F,"Arégénérative."]
+]),
+Q("SMD – frottis et myélogramme :",[
+["Frottis : anomalies morphologiques des 3 lignées (dysérythropoïèse, dysgranulopoïèse).",T,"Énoncé du cours."],
+["Le myélogramme est la clé du diagnostic.",T,"Énoncé du cours."],
+["Moelle de cellularité normale ou augmentée, rarement hypoplasique.",T,"Cellularité."],
+["Pourcentage de blastes variable, toujours &lt; 20 % (seuil diagnostique de leucémie aiguë).",T,"Seuil du cours."],
+["Coloration de Perls : sidéroblastes en couronne.",T,"Signe du cours."]
+]),
+Q("Anémies hémolytiques – cliniquement :",[
+["Hémolyse chronique intratissulaire : pâleur, ictère (subictère), splénomégalie (3-4 cm à volumineuse).",T,"Tableau du cours."],
+["Hémolyse intravasculaire aiguë : ictère et splénomégalie tardifs et inconstants, tableau bruyant.",T,"Tableau du cours."],
+["Signes d'hémolyse aiguë : choc avec collapsus, oligurie, urines foncées (rouge porto), douleurs lombaires, voire coma par hypoxie cérébrale.",T,"Tableau du cours."],
+["Conséquences à long terme : splénomégalie, déformations osseuses, retard staturo-pondéral et pubertaire, ulcère de jambe.",T,"Complications du cours."],
+["Dans l'hémolyse intravasculaire aiguë, l'ictère et la splénomégalie sont constants et précoces.",F,"Ils sont tardifs et inconstants."]
+]),
+Q("Signes biologiques d'hémolyse :",[
+["Anémie normocytaire (normochrome) ou fausse macrocytose.",T,"Aspect VGM."],
+["Réticulocytes élevés (régénérative).",T,"Signe du cours."],
+["Haptoglobine diminuée (&lt; 0,2 g/L), LDH augmentées, bilirubine non conjuguée augmentée.",T,"Marqueurs biologiques."],
+["Hémoglobinémie plasmatique, hémoglobinurie.",T,"Signes d'hémolyse intravasculaire."],
+["Avant toute transfusion : test de Coombs, frottis sanguin, électrophorèse de l'Hb.",T,"Bilan pré-transfusionnel du cours."]
+]),
+Q("Schémas physiopathologiques de l'hémolyse :",[
+["Hémolyse extravasculaire : phagocytose par les macrophages (rate, foie) ; sphérocytes, ± splénomégalie, ± ictère.",T,"Schéma."],
+["Hémolyse intravasculaire : lyse des GR dans le sang ; hémoglobinémie, hémoglobinurie, hémosidérinurie.",T,"Schéma."],
+["L'hème est catabolisé par l'hème oxygénase en biliverdine puis en bilirubine non conjuguée, transportée par l'albumine vers le foie.",T,"Schéma."],
+["L'hémoglobine libre est fixée par l'haptoglobine : le complexe est éliminé par le foie, d'où une haptoglobine diminuée.",T,"Schéma."],
+["Frottis selon la cause : sphérocytes, drépanocytes, schizocytes, bite cells.",T,"Schéma général."]
+]),
+Q("Causes corpusculaires des hémolyses :",[
+["Membrane : maladie de Minkowski-Chauffard (sphérocytose héréditaire), acanthocytose, elliptocytose.",T,"Schéma."],
+["Hémoglobine : thalassémies, drépanocytose, hémoglobinoses C, D, E.",T,"Schéma."],
+["Enzymes : déficit en G6PD (favisme), déficit en pyruvate kinase.",T,"Schéma et cours."],
+["Causes corpusculaires acquises : HPN, acanthocytose.",T,"Schéma."],
+["L'elliptocytose héréditaire est autosomique dominante, souvent latente, de même fréquence que la sphérocytose.",T,"Cours : race noire, splénectomie."]
+]),
+Q("Causes extra-corpusculaires des hémolyses :",[
+["Non immunologiques mécaniques : valve, prothèses valvulaires mécaniques, microangiopathie thrombotique (PTT), métastases.",T,"Cours et schéma."],
+["Infectieuses et parasitaires : Clostridium perfringens, paludisme.",T,"Cours et schéma."],
+["Toxiques : venin de serpent, plomb (saturnisme), médicaments.",T,"Cours et schéma."],
+["Immunologiques : auto-immune (test de Coombs direct), allo-immune (nouveau-né, transfusion), immuno-allergique (médicaments).",T,"Schéma."],
+["Médicaments incriminés : pénicilline, quinine, céphalosporine, rifampicine, diclofénac, ibuprofène, furosémide.",T,"Liste du cours."]
+]),
+Q("Hémolyse immunologique :",[
+["Auto-immune : examen clé = test de Coombs direct (test direct à l'antiglobuline, TDA).",T,"Énoncé du cours."],
+["Allo-immunisation : l'incompatibilité fœto-maternelle provient d'un anticorps maternel ayant traversé le placenta.",T,"Maladie hémolytique du nouveau-né."],
+["Le test de Coombs direct met en évidence des anticorps fixés sur les hématies du patient.",T,"Principe du test (déduction)."],
+["L'allo-immunisation survient aussi en cas de transfusion.",T,"Schéma."],
+["L'incompatibilité fœto-maternelle concerne un anticorps du père.",F,"Un anticorps <b>maternel</b>."]
+]),
+Q("Cas 1 : Hb 7,5 g/dL, VGM 68 fL, TCMH 21 pg, ferritine 10 ng/mL, CST 8 %, CRP normale, réticulocytes 40 G/L.",[
+["Il s'agit d'une anémie microcytaire hypochrome.",T,"VGM &lt; 80 et TCMH &lt; 27."],
+["Elle est arégénérative.",T,"40 &lt; 120 G/L."],
+["Le profil est celui d'une carence martiale absolue (ferritine &lt; 30).",T,"Arbre décisionnel."],
+["Il faut rechercher une cause (saignement digestif ou gynécologique, malabsorption, apports insuffisants).",T,"Étiologies du cours."],
+["Le traitement de choix est la vitamine B12 parentérale.",F,"Traitement par le fer ; la B12 traite les macrocytoses carentielles."]
+]),
+Q("Cas 2 : Hb 8 g/dL, VGM 112 fL, réticulocytes 30 G/L, neutrophiles et plaquettes abaissés, glossite, paresthésies.",[
+["Il s'agit d'une anémie macrocytaire arégénérative.",T,"VGM &gt; 100, réticulocytes &lt; 120."],
+["La carence en vitamine B12 est probable (signes neurologiques et glossite).",T,"Cours."],
+["Il faut doser la B12 et l'acide folique, et rechercher des causes (anti-facteur intrinsèque, gastrique).",T,"Exploration du cours."],
+["Le myélogramme n'est pas indispensable au diagnostic d'une anémie macrocytaire carentielle.",T,"Cours."],
+["On peut débuter un traitement par fer seul.",F,"Le fer ne corrige pas une carence en B12."]
+]),
+Q("Cas 3 : Hb 6,8 g/dL, réticulocytes 280 G/L, haptoglobine 0,05 g/L, LDH augmentées, subictère, urines foncées.",[
+["Il s'agit d'une anémie régénérative.",T,"280 &gt; 120 G/L."],
+["Le tableau évoque une hémolyse (haptoglobine effondrée, LDH et bilirubine non conjuguée augmentées)."
+,T,"Marqueurs d'hémolyse."],
+["Avant toute transfusion : test de Coombs, frottis, électrophorèse de l'Hb.",T,"Cours."],
+["Une transfusion est indiquée selon le seuil du cours pour un sujet sans antécédent (Hb &lt; 7 g/dL).",T,"6,8 &lt; 7."],
+["Une carence en fer est la cause la plus probable.",F,"Réticulocytes très élevés et haptoglobine effondrée : hémolyse."]
+])
+];
+
+/* ====== MOTEUR ====== */
+const LET="ABCDE";
+const pages=[...new Set(DATA.map(d=>d.p))];
+let cur=pages[0];
+const state={};
+DATA.forEach((d,i)=>state[i]={done:false,score:0});
+const $=id=>document.getElementById(id);
+const label=p=>p==="S"?"Épreuve finale":"Sentier "+p;
+
+function renderTabs(){}
+function renderView(){
+  const v=$("view");
+  const items=DATA.map((d,i)=>[d,i]);
+  v.innerHTML='<div class="ph"><h2>Questions</h2><div><button class="btn s" id="vall">Tout valider</button> <button class="btn s" id="rall">Recommencer</button></div></div>';
+  items.forEach(([d,i],k)=>{
+    const c=document.createElement("div");c.className="q"+(state[i].done?" done":"");c.id="q"+i;
+    let h='<div class="qn">Question '+(k+1)+' · '+label(d.p)+' · plusieurs réponses possibles</div><div class="qs">'+d.s+'</div>';
+    d.o.forEach((o,j)=>{
+      h+='<label class="o" id="o'+i+'_'+j+'"><input type="checkbox" data-q="'+i+'" data-o="'+j+'"><b>'+LET[j]+'</b><span class="t">'+o[0]+'<div class="ex"><span class="tag '+(o[1]?'tv':'tf')+'">'+(o[1]?'VRAI':'FAUX')+'</span>'+o[2]+'</div></span></label>';
+    });
+    h+='<div class="res" id="r'+i+'"></div><div style="margin-top:10px"><button class="btn" data-v="'+i+'">Valider</button></div>';
+    c.innerHTML=h;v.appendChild(c);
+  });
+  v.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.closest(".o").classList.toggle("sel",cb.checked)));
+  v.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>validate(+b.dataset.v));
+  $("vall").onclick=()=>items.forEach(([,i])=>validate(i));
+  $("rall").onclick=()=>{items.forEach(([,i])=>state[i]={done:false,score:0});renderTabs();renderView();update()};
+  items.forEach(([,i])=>{if(state[i].done)apply(i,true)});
+}
+function validate(i){
+  if(state[i].done)return;
+  const sel=[...document.querySelectorAll('input[data-q="'+i+'"]')].map(c=>c.checked);
+  const d=DATA[i],good=d.o.filter(o=>o[1]).length;
+  let g=0,b=0;d.o.forEach((o,j)=>{if(sel[j]){o[1]?g++:b++}});
+  const exact=d.o.every((o,j)=>sel[j]===o[1]);
+  state[i]={done:true,sel,score:exact?1:Math.max(0,(g-b)/good),exact};
+  apply(i);renderTabs();update();
+}
+function apply(i,restore){
+  const d=DATA[i],s=state[i];
+  const q=document.getElementById("q"+i);q.classList.add("done");
+  if(!s.exact)q.classList.add("hurt");
+  d.o.forEach((o,j)=>{
+    const el=document.getElementById("o"+i+"_"+j),inp=el.querySelector("input");
+    if(restore)inp.checked=s.sel[j];
+    inp.disabled=true;el.classList.remove("sel");
+    if(o[1]&&s.sel[j])el.classList.add("good");
+    else if(!o[1]&&s.sel[j])el.classList.add("bad");
+    else if(o[1]&&!s.sel[j])el.classList.add("miss");
+  });
+  const r=document.getElementById("r"+i),pts=Math.round(s.score*100)/100;
+  r.className="res "+(s.exact?"p":(s.score>0?"m":"f"));
+  r.textContent=s.exact?"⚓ Cap parfait : sélection exacte (1 point)":(s.score>0?"🧭 Légère avarie : "+pts+" point. Vert : justes cochées · rouge : fausses cochées · orange : justes oubliées":"🧊 Iceberg en vue : 0 point. Rouge : fausses cochées · orange : justes oubliées");
+  const bt=document.querySelector('button[data-v="'+i+'"]');if(bt)bt.style.display="none";
+}
+function update(){
+  const done=DATA.filter((d,i)=>state[i].done).length;
+  const sc=DATA.reduce((a,d,i)=>a+(state[i].done?state[i].score:0),0);
+  const lost=DATA.reduce((a,d,i)=>a+(state[i].done?1-state[i].score:0),0);
+  $("sc").textContent="Score : "+(Math.round(sc*100)/100)+" / "+done;
+  $("cnt").textContent=done+" / "+DATA.length+" milles";
+  $("pg").style.width=Math.max(0,100-lost/DATA.length*100*2.2)+"%";
+  const f=$("fin");
+  if(done===DATA.length){
+    const pct=Math.round(sc/DATA.length*100);
+    f.style.display="block";
+    $("finT").textContent=pct>=80?"⚓ Arrivée à bon port : félicitations, Capitaine !":pct>=50?"🛟 Coque endommagée, mais vous êtes sauf":"🌊 Naufrage… reprenez la barre et repartez !";
+    $("finTxt").innerHTML="Score final : <b>"+(Math.round(sc*100)/100)+" / "+DATA.length+"</b> ("+pct+" %)<br><br><button class='btn' onclick='resetAll()'>Reprendre la traversée</button>";
+  }else f.style.display="none";
+}
+function resetAll(){DATA.forEach((d,i)=>state[i]={done:false,score:0});renderTabs();renderView();update();window.scrollTo({top:0})}
+renderTabs();renderView();update();
+
+const _u=update;update=function(){_u();const d=DATA.filter((x,i)=>state[i].done).length;document.getElementById('ship').style.left=(d/DATA.length*92+4)+'%'};update();
+</script>
+</body>
+</html>
