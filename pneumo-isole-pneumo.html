@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards QROC</title>
+<style>
+:root{--red:#c62828;--red-dark:#8e1b1b;--soft:#fdeeee;--line:#f0c9c9}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--red);font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 14px}
+h1{font-size:1.2rem;margin:0 0 4px;letter-spacing:.5px}
+#counter{font-size:.95rem;color:var(--red-dark);margin-bottom:12px}
+#bar{width:100%;max-width:720px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:16px}
+#fill{height:100%;background:var(--red);width:0;transition:width .3s}
+.scene{width:100%;max-width:720px;perspective:1400px}
+.card{position:relative;width:100%;min-height:420px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--red);border-radius:18px;background:#fff;padding:22px;overflow-y:auto;box-shadow:0 6px 18px rgba(198,40,40,.12)}
+.back{transform:rotateY(180deg)}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--red);border-radius:20px;padding:2px 12px;margin-bottom:14px;color:var(--red-dark);background:var(--soft)}
+.q{font-size:1.35rem;line-height:1.5;font-weight:bold;margin-top:40px;text-align:center}
+.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#d98a8a}
+.back h3{margin:14px 0 6px;font-size:1rem;color:var(--red-dark);border-bottom:1px solid var(--line);padding-bottom:3px}
+.back p{margin:6px 0;line-height:1.5}
+.back ul{margin:4px 0 4px 18px;padding:0;line-height:1.55}
+.nav{display:flex;gap:12px;margin-top:20px}
+button{font-family:inherit;font-size:1rem;color:#fff;background:var(--red);border:none;border-radius:12px;padding:10px 24px;cursor:pointer}
+button.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+button:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<h1>Flashcards QROC</h1>
+<div id="counter"></div>
+<div id="bar"><div id="fill"></div></div>
+<div class="scene"><div class="card" id="card" onclick="flip()">
+  <div class="face front"><span class="tag" id="tagF"></span><div class="q" id="qtxt"></div><div class="hint">Cliquer pour voir la réponse</div></div>
+  <div class="face back"><span class="tag" id="tagB"></span><div id="atxt"></div></div>
+</div></div>
+<div class="nav">
+  <button class="alt" id="prev" onclick="go(-1)">← Précédent</button>
+  <button class="alt" onclick="flip()">Retourner</button>
+  <button id="next" onclick="go(1)">Suivant →</button>
+</div>
+<script>
+const cards=[
+{t:"Hémoptysie",n:"a",q:"Définition de l’hémoptysie.",a:`
+<p>Expectoration de sang d’origine sous-glottique au cours d’un effort de toux.</p>
+<p>Le sang est souvent rouge et aéré.</p>`},
+{t:"Hémoptysie",n:"b",q:"Citer deux éléments à rechercher pour apprécier la gravité d’une hémoptysie.",a:`
+<ul><li>Signes de détresse respiratoire</li><li>Heure de début et abondance (la mesure de la quantité permet d’apprécier la gravité)</li></ul>
+<h3>Abondance</h3>
+<ul><li>Faible abondance : moins de 50 ml en 24 h</li><li>Moyenne abondance : 50 à 200 ml en 24 h</li><li>Grande abondance : plus de 200 ml en 24 h ou plus de 50 ml en une heure chez l’insuffisant respiratoire chronique</li></ul>`},
+{t:"Hémoptysie",n:"c",q:"Citer trois principales étiologies de l’hémoptysie.",a:`
+<ul><li>Cancer bronchopulmonaire (CBP)</li><li>Tuberculose pulmonaire</li><li>Dilatation des bronches (DDB)</li></ul>`},
+{t:"Hémoptysie",n:"d",q:"Donner au moins quatre étiologies d’une hémoptysie.",a:`
+<h3>Les 3 principales causes</h3>
+<ul><li>Cancer bronchopulmonaire (CBP)</li><li>Tuberculose pulmonaire</li><li>Dilatation des bronches (DDB)</li></ul>
+<h3>Autres causes</h3>
+<ul><li>Bronchite aiguë</li><li>EP</li><li>OAP</li><li>Pneumopathies</li><li>RM</li></ul>`},
+{t:"Hémoptysie",n:"e",q:"Décrire les principaux signes cliniques d’une hémoptysie de grande abondance.",a:`
+<ul><li>Grande abondance : plus de 200 ml en 24 h ou plus de 50 ml en une heure chez l’insuffisant respiratoire chronique</li><li>Signes de détresse respiratoire</li><li>L’hémoptysie ne tue pas par l’anémie, mais par l’inondation de l’arbre bronchique avec asphyxie</li></ul>
+<p>L’abondance est très variable : de l’expectoration hémoptoïque à l’hémoptysie abondante et foudroyante.</p>`},
+{t:"Hémoptysie",n:"f",q:"Hémoptysie : Définition, Étiologie, Dg différentiel.",a:`
+<h3>Définition</h3>
+<p>Expectoration de sang d’origine sous-glottique au cours d’un effort de toux. Le sang est souvent rouge et aéré.</p>
+<h3>Étiologie</h3>
+<ul><li>Principales : CBP, tuberculose pulmonaire, DDB</li><li>Autres : bronchite aiguë, EP, OAP, pneumopathies, RM</li></ul>
+<h3>Diagnostic différentiel</h3>
+<p>L’effort de toux affirme l’origine sous-glottique et élimine les autres saignements extériorisés par la bouche :</p>
+<ul><li>Hématémèse</li><li>Épistaxis déglutie</li><li>Saignement d’origine buccale</li></ul>`},
+{t:"Épanchement pleural",n:"1",q:"Syndrome d’épanchement pleural droit de grande abondance : signes cliniques, radiologiques et biologiques (liquide de ponction).",a:`
+<h3>Signes cliniques</h3>
+<ul><li>Douleur pleurale progressive en fonction du mode d’installation</li><li>Toux sèche positionnelle</li><li>Dyspnée dépendant de l’abondance de l’épanchement et de l’altération du parenchyme pulmonaire</li><li>Abolition des vibrations vocales (VV)</li><li>Matité déclive</li><li>Abolition du murmure vésiculaire (MV)</li><li>Autres anomalies auscultatoires possibles : frottement pleural et souffle pleurétique</li></ul>
+<h3>Signes radiologiques</h3>
+<ul><li>Radiographie thoracique : opacité homogène, déclive, à sommet axillaire et raccordement progressif à la plèvre (ligne de Damoiseau)</li><li>Comblement du cul-de-sac costodiaphragmatique latéral</li><li>Épanchement minime isolé de la scissure horizontale (poumon droit)</li><li>Scanner thoracique : confirme le diagnostic</li><li>Échographie thoracique</li></ul>
+<h3>Signes biologiques (liquide de ponction)</h3>
+<ul><li>Le liquide d’épanchement peut être clair, purulent, citrin, séro-hématique ou hématique (hémothorax)</li><li>La ponction pleurale est systématique si fièvre ou cause non évidente</li></ul>`},
+{t:"Épanchement pleural",n:"2",q:"Signes fonctionnels et signes physiques d’un épanchement pleural liquidien de grande abondance.",a:`
+<h3>Signes fonctionnels</h3>
+<ul><li>Douleur pleurale progressive en fonction du mode d’installation</li><li>Toux sèche positionnelle</li><li>Dyspnée dépendant de l’abondance de l’épanchement et de l’altération du parenchyme pulmonaire</li></ul>
+<h3>Signes physiques</h3>
+<p>Syndrome d’épanchement liquidien pleural :</p>
+<ul><li>Abolition des vibrations vocales (VV)</li><li>Matité déclive</li><li>Abolition du murmure vésiculaire (MV)</li><li>Autres anomalies auscultatoires possibles : frottement pleural et souffle pleurétique</li></ul>`},
+{t:"Pneumothorax",n:"1",q:"Signes cliniques et radiologiques d’un pneumothorax droit de grande abondance.",a:`
+<h3>Signes cliniques</h3>
+<ul><li>Facteur déclenchant (rare) : effort à glotte fermée (port de charge lourde, plongée…)</li><li>Douleur pleurale unilatérale, brutale, en coup de poignard</li><li>Toux positionnelle</li><li>Dyspnée variable selon l’importance du PNO</li><li>Abolition des VV</li><li>Tympanisme</li><li>Abolition du MV</li><li>Autres anomalies possibles : souffle amphorique</li><li>En cas d’hémothorax associé : matité de la base thoracique</li><li>Emphysème sous-cutané possible</li></ul>
+<h3>Signes radiologiques</h3>
+<ul><li>Radiographie thoracique : hyperclarté sans vaisseaux, périphérique, entre la paroi thoracique et le poumon, limitée par une ligne fine (plèvre viscérale)</li><li>Poumon rétracté vers le hile</li><li>Niveau hydroaérique si hémothorax associé</li><li>Médiastin refoulé si PNO compressif</li><li>Scanner thoracique</li></ul>`},
+{t:"Pneumothorax",n:"2",q:"PNEUMOTHORAX : signes cliniques et radiologiques.",a:`
+<h3>Signes cliniques</h3>
+<ul><li>Facteur déclenchant (rare) : effort à glotte fermée (port de charge lourde, plongée…)</li><li>Douleur pleurale unilatérale, brutale, en coup de poignard</li><li>Toux positionnelle</li><li>Dyspnée variable selon l’importance du PNO</li><li>Abolition des VV</li><li>Tympanisme</li><li>Abolition du MV</li><li>En cas de faible abondance, l’auscultation est normale</li><li>Autres anomalies possibles : souffle amphorique</li><li>En cas d’hémothorax associé : matité de la base thoracique</li><li>Emphysème sous-cutané possible</li></ul>
+<h3>Signes radiologiques</h3>
+<ul><li>Radiographie thoracique : hyperclarté sans vaisseaux, périphérique, entre la paroi thoracique et le poumon, limitée par une ligne fine (plèvre viscérale)</li><li>Poumon rétracté vers le hile</li><li>Niveau hydroaérique si hémothorax associé</li><li>Médiastin refoulé si PNO compressif</li><li>Scanner thoracique</li></ul>`}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+function render(){
+  const c=cards[i], label=c.t+" · Question "+c.n;
+  $("card").classList.remove("flipped");
+  $("tagF").textContent=label; $("tagB").textContent=label;
+  $("qtxt").textContent=c.q; $("atxt").innerHTML=c.a;
+  $("counter").textContent="Carte "+(i+1)+" / "+cards.length;
+  $("fill").style.width=((i+1)/cards.length*100)+"%";
+  $("prev").disabled=i===0; $("next").disabled=i===cards.length-1;
+  document.querySelectorAll(".face").forEach(f=>f.scrollTop=0);
+}
+function flip(){$("card").classList.toggle("flipped")}
+function go(d){const n=i+d;if(n>=0&&n<cards.length){i=n;render()}}
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key===" "){e.preventDefault();flip()}
+});
+render();
+</script>
+</body>
+</html>
