@@ -31,65 +31,63 @@
             </div>
         </div>
     </header>
-<!-- Compteur d'examen compact - SémioMed -->
-<section id="exam-alert-countdown" dir="rtl" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 mb-4">
-    <div class="rounded-xl border border-red-600 bg-red-50 px-3 py-2 shadow-sm">
-        <!-- شريط متحرك يروح لليسار ويرجع لليمين -->
-        <div class="overflow-hidden border-b border-red-200/80 pb-1.5 mb-2">
-            <div class="marquee-pingpong text-xs sm:text-sm font-black text-red-600 whitespace-nowrap">
-                بقدر الكدّ تُكتسب المعالي ✦ ومن طلب العُلى سهر الليالي — Lundi 01/02/2027 • 08:30
-            </div>
-        </div>
-
-        <!-- صف مضغوط للعداد -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-red-700">
-                <span class="inline-block w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-                <span>إنذار الامتحان</span>
-            </div>
-
-            <div id="countdown-grid" class="flex items-center gap-1.5 text-center" dir="ltr">
-                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
-                    <span id="cd-months" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-800 leading-none">M</span>
-                </div>
-                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
-                    <span id="cd-weeks" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-800 leading-none">W</span>
-                </div>
-                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
-                    <span id="cd-days" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-800 leading-none">D</span>
-                </div>
-                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
-                    <span id="cd-hours" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-800 leading-none">H</span>
-                </div>
-                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
-                    <span id="cd-minutes" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-800 leading-none">MIN</span>
-                </div>
-                <div class="px-2 py-1 rounded-md bg-red-600 border border-red-700 min-w-[44px] text-white">
-                    <span id="cd-seconds" class="text-xs sm:text-sm font-black tabular-nums">00</span>
-                    <span class="block text-[9px] font-bold text-red-100 leading-none">SEC</span>
-                </div>
-            </div>
-
-            <span id="cd-summary" class="text-[11px] font-bold text-red-700 hidden sm:inline"></span>
+<!-- Bandeau alerte examen - SémioMed -->
+<section id="exam-alert-banner" dir="rtl" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 mb-4">
+    <div class="overflow-hidden rounded-lg border border-red-600 bg-red-600 text-white py-2 px-3 shadow-sm">
+        <div id="exam-marquee-text" class="exam-marquee font-extrabold text-xs sm:text-sm whitespace-nowrap">
+            تنبيه: متبقي -- يوم على امتحان كلية الطب والصيدلة وطب الأسنان — الموعد: الاثنين 01/02/2027 الساعة 08:30
         </div>
     </div>
 </section>
 
 <style>
-    .marquee-pingpong {
+    .exam-marquee {
         display: inline-block;
-        animation: pingpongMove 8s ease-in-out infinite alternate;
+        animation: examSlidePingPong 12s linear infinite alternate;
+        will-change: transform;
     }
-    @keyframes pingpongMove {
-        0%   { transform: translateX(0); }
-        100% { transform: translateX(-28%); }
+    @keyframes examSlidePingPong {
+        0% {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        8% {
+            opacity: 1;
+        }
+        92% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
     }
 </style>
+
+<script>
+(function () {
+    const targetDate = new Date(2027, 1, 1, 8, 30, 0);
+    const bannerText = document.getElementById('exam-marquee-text');
+    if (!bannerText) return;
+
+    function renderExamBanner() {
+        const now = new Date();
+        const diffMs = targetDate - now;
+
+        if (diffMs <= 0) {
+            bannerText.textContent = 'تنبيه: حان موعد امتحان كلية الطب والصيدلة وطب الأسنان — الاثنين 01/02/2027 الساعة 08:30';
+            return;
+        }
+
+        const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        const dayWord = daysLeft === 1 ? 'يوم واحد' : (daysLeft <= 10 ? `${daysLeft} أيام` : `${daysLeft} يوماً`);
+        bannerText.textContent = `تنبيه: متبقي ${dayWord} على امتحان كلية الطب والصيدلة وطب الأسنان — الموعد: الاثنين 01/02/2027 الساعة 08:30`;
+    }
+
+    renderExamBanner();
+    setInterval(renderExamBanner, 60000);
+})();
+</script>
 
 
     <!-- Main Content -->
