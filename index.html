@@ -31,141 +31,65 @@
             </div>
         </div>
     </header>
-<!-- Compteur d'examen - SémioMed -->
-<section id="exam-alert-countdown" dir="rtl" class="max-w-5xl mx-auto px-4 sm:px-6 my-8">
-    <div class="relative overflow-hidden rounded-2xl border-2 border-red-600 bg-red-50/90 p-6 sm:p-8 shadow-[0_0_30px_rgba(220,38,38,0.28)]">
-        <!-- شريط علوي تحذيري -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-red-200 pb-4 mb-5">
-            <div class="flex items-center gap-2.5 text-red-700 font-extrabold text-sm sm:text-base">
-                <span class="inline-block w-3 h-3 rounded-full bg-red-600 animate-ping"></span>
-                <span>إنذار موعد الامتحان — كلية الطب والصيدلة وطب الأسنان</span>
-            </div>
-            <div class="text-xs sm:text-sm font-bold text-red-700 bg-red-100 border border-red-300 px-3 py-1 rounded-full" dir="ltr">
-                Lundi 01/02/2027 • 08:30
+<<!-- Compteur d'examen compact - SémioMed -->
+<section id="exam-alert-countdown" dir="rtl" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 mb-4">
+    <div class="rounded-xl border border-red-600 bg-red-50 px-3 py-2 shadow-sm">
+        <!-- شريط متحرك يروح لليسار ويرجع لليمين -->
+        <div class="overflow-hidden border-b border-red-200/80 pb-1.5 mb-2">
+            <div class="marquee-pingpong text-xs sm:text-sm font-black text-red-600 whitespace-nowrap">
+                بقدر الكدّ تُكتسب المعالي ✦ ومن طلب العُلى سهر الليالي — Lundi 01/02/2027 • 08:30
             </div>
         </div>
 
-        <!-- البيت الشعري بخط أحمر ساطع -->
-        <div class="text-center mb-6">
-            <p class="text-xl sm:text-2xl md:text-3xl font-black text-red-600 tracking-wide leading-relaxed drop-shadow-[0_1px_1px_rgba(153,27,27,0.2)]">
-                بقدر الكدّ تُكتسب المعالي <span class="mx-2 text-red-700">✦</span> ومن طلب العُلى سهر الليالي
-            </p>
-        </div>
+        <!-- صف مضغوط للعداد -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-red-700">
+                <span class="inline-block w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                <span>إنذار الامتحان</span>
+            </div>
 
-        <!-- شبكة العداد التنازلي -->
-        <div id="countdown-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-3 text-center">
-            <div class="rounded-xl bg-white border-2 border-red-600 p-3 sm:p-4">
-                <div id="cd-months" class="text-2xl sm:text-4xl font-black text-red-600 tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-800 mt-1">أشهر</div>
+            <div id="countdown-grid" class="flex items-center gap-1.5 text-center" dir="ltr">
+                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
+                    <span id="cd-months" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-800 leading-none">M</span>
+                </div>
+                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
+                    <span id="cd-weeks" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-800 leading-none">W</span>
+                </div>
+                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
+                    <span id="cd-days" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-800 leading-none">D</span>
+                </div>
+                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
+                    <span id="cd-hours" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-800 leading-none">H</span>
+                </div>
+                <div class="px-2 py-1 rounded-md bg-white border border-red-500 min-w-[44px]">
+                    <span id="cd-minutes" class="text-xs sm:text-sm font-black text-red-600 tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-800 leading-none">MIN</span>
+                </div>
+                <div class="px-2 py-1 rounded-md bg-red-600 border border-red-700 min-w-[44px] text-white">
+                    <span id="cd-seconds" class="text-xs sm:text-sm font-black tabular-nums">00</span>
+                    <span class="block text-[9px] font-bold text-red-100 leading-none">SEC</span>
+                </div>
             </div>
-            <div class="rounded-xl bg-white border-2 border-red-600 p-3 sm:p-4">
-                <div id="cd-weeks" class="text-2xl sm:text-4xl font-black text-red-600 tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-800 mt-1">أسابيع</div>
-            </div>
-            <div class="rounded-xl bg-white border-2 border-red-600 p-3 sm:p-4">
-                <div id="cd-days" class="text-2xl sm:text-4xl font-black text-red-600 tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-800 mt-1">أيام</div>
-            </div>
-            <div class="rounded-xl bg-white border-2 border-red-600 p-3 sm:p-4">
-                <div id="cd-hours" class="text-2xl sm:text-4xl font-black text-red-600 tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-800 mt-1">ساعات</div>
-            </div>
-            <div class="rounded-xl bg-white border-2 border-red-600 p-3 sm:p-4">
-                <div id="cd-minutes" class="text-2xl sm:text-4xl font-black text-red-600 tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-800 mt-1">دقائق</div>
-            </div>
-            <div class="rounded-xl bg-red-600 border-2 border-red-700 p-3 sm:p-4 text-white">
-                <div id="cd-seconds" class="text-2xl sm:text-4xl font-black tabular-nums">00</div>
-                <div class="text-xs font-bold text-red-100 mt-1">ثواني</div>
-            </div>
-        </div>
 
-        <!-- ملخص إجمالي إضافي -->
-        <p id="cd-summary" class="mt-4 text-center text-xs sm:text-sm font-bold text-red-700"></p>
+            <span id="cd-summary" class="text-[11px] font-bold text-red-700 hidden sm:inline"></span>
+        </div>
     </div>
 </section>
 
-<script>
-(function () {
-    // موعد الامتحان: 01/02/2027 الساعة 08:30 بالتوقيت المحلي للمستخدم
-    const targetDate = new Date(2027, 1, 1, 8, 30, 0);
-
-    const elMonths = document.getElementById('cd-months');
-    const elWeeks = document.getElementById('cd-weeks');
-    const elDays = document.getElementById('cd-days');
-    const elHours = document.getElementById('cd-hours');
-    const elMinutes = document.getElementById('cd-minutes');
-    const elSeconds = document.getElementById('cd-seconds');
-    const elSummary = document.getElementById('cd-summary');
-
-    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-
-    function addMonthsClamped(date, months) {
-        const d = new Date(date.getTime());
-        const targetMonth = d.getMonth() + months;
-        const day = d.getDate();
-        d.setDate(1);
-        d.setMonth(targetMonth);
-        const maxDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-        d.setDate(Math.min(day, maxDay));
-        return d;
+<style>
+    .marquee-pingpong {
+        display: inline-block;
+        animation: pingpongMove 8s ease-in-out infinite alternate;
     }
-
-    function updateCountdown() {
-        const now = new Date();
-        const diffMs = targetDate - now;
-
-        if (diffMs <= 0) {
-            elMonths.textContent = '00';
-            elWeeks.textContent = '00';
-            elDays.textContent = '00';
-            elHours.textContent = '00';
-            elMinutes.textContent = '00';
-            elSeconds.textContent = '00';
-            elSummary.textContent = 'بدأ وقت الامتحان — بالتوفيق يا دكتور!';
-            return;
-        }
-
-        // حساب الأشهر التقويمية بدقة ثم الباقي بالأسابيع والأيام والتوقيت
-        let months = (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth());
-        let anchor = addMonthsClamped(now, months);
-        if (anchor > targetDate) {
-            months--;
-            anchor = addMonthsClamped(now, months);
-        }
-
-        let remMs = targetDate - anchor;
-        const totalSeconds = Math.floor(diffMs / 1000);
-        const totalDays = Math.floor(totalSeconds / 86400);
-
-        const weeks = Math.floor(remMs / (7 * 86400 * 1000));
-        remMs -= weeks * 7 * 86400 * 1000;
-
-        const days = Math.floor(remMs / (86400 * 1000));
-        remMs -= days * 86400 * 1000;
-
-        const hours = Math.floor(remMs / (3600 * 1000));
-        remMs -= hours * 3600 * 1000;
-
-        const minutes = Math.floor(remMs / (60 * 1000));
-        remMs -= minutes * 60 * 1000;
-
-        const seconds = Math.floor(remMs / 1000);
-
-        elMonths.textContent = pad(months);
-        elWeeks.textContent = pad(weeks);
-        elDays.textContent = pad(days);
-        elHours.textContent = pad(hours);
-        elMinutes.textContent = pad(minutes);
-        elSeconds.textContent = pad(seconds);
-
-        elSummary.textContent = `المتبقي إجمالياً: ${totalDays} يوماً تقريباً حتى انطلاق الامتحان.`;
+    @keyframes pingpongMove {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-28%); }
     }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-})();
-</script>
+</style>
 
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow w-full">
