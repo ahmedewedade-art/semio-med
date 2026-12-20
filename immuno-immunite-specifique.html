@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz d'immunologie – Lymphocytes B et T</title>
+<meta name="claude:search" content="Quiz d'immunologie en français sur les lymphocytes B et T, à réponses multiples. On coche les bonnes propositions, on vérifie et on lit la justification avec le numéro de page du cours. Fond blanc et texte rouge. Aussi appelé QCM ou exercice d'immunologie fondamentale.">
+<style>
+:root{--red:#c4122f;--red-d:#8e0d22;--red-l:#fdecef;--red-m:#f6c4cc;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--red-d);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+header{padding:22px 16px 8px;text-align:center}
+header h1{margin:0;font-size:22px;color:var(--red);letter-spacing:.2px}
+header p{margin:6px auto 0;max-width:640px;font-size:13.5px;color:var(--red-d)}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--red);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.chip{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--red);color:#fff}
+.score{font-weight:700;color:var(--red);font-size:14px;margin-left:6px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 60px}
+.card{border:1.5px solid var(--red-m);border-radius:14px;padding:14px 14px 12px;margin:14px 0;background:#fff;box-shadow:0 2px 8px rgba(196,18,47,.07)}
+.qh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qt{font-weight:800;color:var(--red);font-size:16px}
+.src{font-size:12px;color:var(--red-d);opacity:.85;white-space:nowrap}
+.stem{margin:6px 0 10px;font-weight:600;color:var(--red-d)}
+.hint{font-size:12.5px;color:var(--red-d);opacity:.85;margin:-4px 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--red-m);background:#fff;color:var(--red-d);border-radius:10px;padding:9px 10px;margin:7px 0;font:inherit;cursor:pointer}
+.opt .L{flex:0 0 26px;height:26px;border-radius:6px;border:1.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt.sel{background:var(--red-l);border-color:var(--red)}
+.opt.sel .L{background:var(--red);color:#fff}
+.opt.locked{cursor:default}
+.opt.good{border-color:var(--red);background:var(--red-l)}
+.opt.good .L{background:var(--red);color:#fff}
+.opt.bad{border-style:dashed;border-color:var(--red-d)}
+.opt .tx{flex:1}
+.cbx{flex:0 0 24px;height:24px;border:2px solid var(--red);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;margin-top:1px}
+.opt.sel .cbx,.opt.good .cbx{background:var(--red)}
+.mark{font-weight:800;color:var(--red);white-space:nowrap;font-size:13px}
+.expl{margin:2px 0 6px 36px;padding:7px 10px;border-left:3px solid var(--red);background:#fff7f8;font-size:13.5px;border-radius:0 8px 8px 0}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--red);color:#fff;font-weight:700;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.res{margin-top:10px;padding:9px 12px;border-radius:10px;font-weight:800;border:1.5px solid var(--red)}
+.res.ok{background:var(--red);color:#fff}
+.res.ko{background:#fff;color:var(--red)}
+.flag{margin-top:8px;padding:8px 10px;border:1.5px dashed var(--red);border-radius:10px;font-size:13px;background:#fffafb}
+.row{border:1.5px solid var(--red-m);border-radius:10px;padding:8px 10px;margin:8px 0}
+.row .top{display:flex;gap:10px;align-items:flex-start}
+.row .tx{flex:1}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px 36px}
+.cb{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;cursor:pointer}
+.cb.on{background:var(--red);color:#fff}
+.cb.exp{outline:3px solid var(--red-m)}
+.cb.wrong{text-decoration:line-through}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:36px;padding:8px;border:1.5px dashed var(--red);border-radius:10px}
+.seq .p{background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:3px 11px}
+.missing{border-style:dashed;border-color:var(--red)}
+pre.o{white-space:pre-wrap;font:inherit;margin:0}
+footer{text-align:center;font-size:12px;color:var(--red-d);padding:20px 12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz d'immunologie · Lymphocytes B et T</h1>
+  <p>Questions à réponses multiples. Toutes les réponses et justifications proviennent exclusivement du cours « Immunologie fondamentale » (PCEM2, Faculté de médecine de Sfax, 2024-2025). Les numéros de page renvoient au cours.</p>
+</header>
+<div class="bar" id="bar"></div>
+<main id="main"></main>
+<footer>Une question est juste uniquement si <b>toutes</b> les bonnes propositions sont cochées et aucune mauvaise.</footer>
+
+<script>
+const SECS = [
+  {id:'G', name:'Immunité spécifique'},
+  {id:'B', name:'Lymphocytes B'},
+  {id:'T', name:'Lymphocytes T'}
+];
+const Q = [];
+const q = (sec,id,title,stem,opts,o={}) => Q.push(Object.assign({type:'qcm',sec,id,title,stem,opts},o));
+const m = (sec,id,title,stem,cats,opts,o={}) => Q.push(Object.assign({type:'match',sec,id,title,stem,cats,opts},o));
+const od = (sec,id,title,stem,items,answer,expl,o={}) => Q.push(Object.assign({type:'order',sec,id,title,stem,items,answer,expl},o));
+const x = (sec,id,title,stem,opts,note) => Q.push({type:'missing',sec,id,title,stem,opts,note});
+
+/* ===================== SECTION G : Exam immunité spécifique ===================== */
+q('G','G1','Question n°1','Parmi les propriétés suivantes, lesquelles caractérisent les lymphocytes :',[
+ ['A','Sont capables de prolifération en périphérie, une fois activés par l\'Ag',1,'Après reconnaissance de l\'Ag, les lymphocytes prolifèrent en périphérie par divisions successives (expansion clonale). (p.121)'],
+ ['B','Gardent la mémoire de l\'Ag',1,'Une partie des cellules filles se différencie en cellules mémoire à longue durée de vie. (p.122, p.193)'],
+ ['C','Action rapide sans délai avec effet immédiat',0,'Faux : la réponse spécifique exige reconnaissance de l\'Ag, activation, prolifération puis différenciation en cellules effectrices ; l\'action immédiate relève de l\'immunité non spécifique. (p.118, p.121)'],
+ ['D','Sont capables de phagocytose',0,'Faux : la phagocytose est une activité des cellules de l\'immunité non spécifique (cellules phagocytaires). (p.118)'],
+ ['E','Chaque cellule exprime des milliers de copies d\'un seul et même récepteur spécifique d\'Ag et différent d\'une cellule à l\'autre',1,'C\'est la distribution clonale des récepteurs : milliers de copies d\'un même récepteur (même combinaison VH-VL) par lymphocyte. (p.121)'],
+ ['F','La plupart sont des cellules mémoires à longue durée de vie',0,'Faux : 80 à 90 % des lymphocytes ont une durée de vie courte (1 à 3 semaines) ; seuls 10 à 20 % sont des cellules mémoire à longue durée de vie. (p.121)']
+],{src:'p.118–122'});
+
+q('G','G2','Question n°2','La molécule CD25 représente :',[
+ ['A','une molécule de costimulation',0,'Faux : les molécules de costimulation sont CD80 (B7-1), CD86 (B7-2) et leur récepteur CD28. (p.190)'],
+ ['B','le récepteur de C3b',0,'Faux : le récepteur de C3b est CR1 = CD35. (p.132)'],
+ ['C','le récepteur FcγRI',0,'Faux : CD25 n\'est pas un récepteur Fc (CD32 = FcγRII, CD23 = FcεRII, CD16 = FcγRIII). (p.132, p.243)'],
+ ['D','la chaîne α du récepteur de l\'IL2',1,'CD25 est la chaîne α du récepteur de l\'IL-2 ; avec β et γ elle donne le récepteur de forte affinité. (p.128, p.173)'],
+ ['E','un marqueur des lymphocytes T activés',1,'Après activation, le LT exprime HLA classe II, CD25 (IL2-R) et CD40-L. (p.142)'],
+ ['F','le récepteur de l\'IL2 (chaîne γ)',0,'Faux : CD25 est la chaîne α, pas la chaîne γ (β et γ sont exprimées de façon constitutive). (p.173)'],
+ ['G','le récepteur de C5a',0,'Faux : aucun lien avec CD25 dans le cours.'],
+ ['H','le récepteur de Fcε',0,'Faux : le récepteur de faible affinité pour Fcε est CD23 (FcεRII). (p.132)']
+],{src:'p.128, 142, 173'});
+
+q('G','G3','Question n°3','Au cours de la réponse immunitaire vis-à-vis d\'un antigène T dépendant, la coopération entre lymphocytes T et B se fait :',[
+ ['A','par contact cellulaire uniquement',0,'Faux : elle fait aussi intervenir des cytokines (IL-2, IL-4, IL-5, IL-6…). (p.200)'],
+ ['B','par contact cellulaire impliquant le TCR, le peptide antigénique et la molécule HLA',1,'Le LB présente le peptide associé au HLA classe II au LT CD4+ : reconnaissance par le TCR. (p.199–200)'],
+ ['C','par contact cellulaire impliquant des molécules d\'adhésion',1,'Molécules d\'adhérence ICAM-1, LFA-1, LFA-3 et interactions CD40/CD40-L, B7. (p.200)'],
+ ['D','directement ou par l\'intermédiaire des macrophages',0,'Non retrouvé : le cours décrit une interaction directe LT–LB (le LB se comporte en CPA) ; aucun passage ne mentionne un intermédiaire macrophagique pour cette coopération. (p.199–200)'],
+ ['E','par les interleukines et autres cytokines',1,'Le LT activé sécrète IL-2 (autocrine) et IL-4, IL-5, IL-6 (facteurs de croissance et de différenciation des LB). (p.200)']
+],{src:'p.199–200',flag:'L\'option D n\'est pas retrouvée dans le cours (considérée comme non correcte).'});
+
+/* ===================== SECTION B : Lymphocytes B ===================== */
+q('B','B1','Question n°1','Le lymphocyte B quiescent (au repos) :',[
+ ['A','Secrète des anticorps en grande quantité',0,'Faux : ce sont les plasmocytes qui sont spécialisés dans la production d\'Ac. (p.133)'],
+ ['B','Exprime une immunoglobuline de membrane',1,'L\'Ig membranaire est le récepteur spécifique de l\'Ag du LB. (p.131)'],
+ ['C','Exprime le marqueur CD19',1,'CD19 figure parmi les marqueurs du LB mature au repos (marqueur pan-B). (p.132)'],
+ ['D','Exprime le marqueur CD40',1,'Le LB mature au repos exprime CD40 (qui interagit avec CD40-L du LT). (p.132)'],
+ ['E','Exprime des antigènes HLA classe II',1,'Le LB mature au repos exprime les molécules HLA classe I et classe II. (p.132)']
+],{src:'p.131–133'});
+
+q('B','B2','Question n°2','Les cellules B immatures expriment :',[
+ ['A','Une IgM membranaire',1,'La cellule B immature est définie par l\'expression de l\'IgM membranaire. (p.128)'],
+ ['B','Le récepteur de l\'IL-7',0,'Faux : « La cellule B immature n\'exprime plus VpréB-λ5, CD25 ni l\'IL7-R ». (p.128)'],
+ ['C','Une IgD membranaire',0,'Faux : l\'IgD n\'apparaît qu\'au stade B mature (co-expression IgM/IgD par épissage alternatif). (p.130)'],
+ ['D','Les molécules HLA classe I',1,'Le cours cite HLA classe I parmi les marqueurs du LB mature (p.132) ; l\'immature n\'est pas détaillé. Clé de l\'enseignant sur le document : ADE.'],
+ ['E','Le marqueur CD19',1,'CD19 est exprimé tout au long de la maturation, dès le stade pro-B. (p.126)']
+],{src:'p.126–132',key:'ADE',flag:'D : non précisé explicitement pour le stade immature ; retenu d\'après la clé de l\'enseignant visible sur le document.'});
+
+q('B','B2.1','Question n°2.1','La cellule pro-B exprime :',[
+ ['A','L\'hétérodimère Igα-Igβ (CD79a/CD79b)',1,'Igα et Igβ sont exprimés tout au long de la maturation, dès le stade pro-B. (p.126)'],
+ ['B','Le récepteur de l\'interleukine 7 (IL7-R)',1,'La cellule pro-B exprime l\'IL7-R et c-kit. (p.126)'],
+ ['C','La TdT et les produits des gènes Rag1 et Rag2',1,'RAG1, RAG2 et TdT sont produites tout au long du stade pro-B. (p.126)'],
+ ['D','Une chaîne μ intracytoplasmique',0,'Faux : la chaîne μ intracytoplasmique est la caractéristique du stade suivant (pré-B). (p.126–127)'],
+ ['E','La chaîne α du récepteur de l\'IL2 (CD25)',0,'Faux : le c-kit est relayé par CD25 au stade pré-B. (p.128)']
+],{src:'p.126'});
+
+q('B','B3','Question n°3','La différenciation du lymphocyte B au niveau de la moelle osseuse :',[
+ ['A','est indépendante de l\'antigène étranger',1,'La différenciation initiale (maturation) est indépendante de l\'Ag et se déroule dans les organes lymphoïdes primaires. (p.123)'],
+ ['B','se traduit par l\'expression d\'un récepteur spécifique pour l\'antigène',1,'Elle aboutit, par réarrangement des gènes d\'Ig, à l\'expression de l\'IgM membranaire (BCR) puis IgM/IgD. (p.124–130)'],
+ ['C','s\'arrête chez l\'homme à l\'âge adulte',0,'Faux : chez l\'homme, le réarrangement et la production de LB sont permanents pendant toute la vie. (p.125)'],
+ ['D','nécessite l\'aide des lymphocytes T',0,'Faux : elle dépend du microenvironnement médullaire (cellules stromales, SCF, IL-7), pas des LT. (p.125–126)'],
+ ['E','s\'accompagne d\'une transformation lymphoblastique',0,'Faux : la transformation lymphoblastique est la conséquence de l\'activation du lymphocyte par l\'Ag. (p.121)']
+],{src:'p.121–126'});
+
+od('B','B4','Question n°4','Classer par ordre chronologique les évènements suivants de la différenciation des cellules B :',[
+ ['A','l\'expression d\'IgD de membrane'],['B','l\'expression d\'IgM de membrane'],['C','l\'expression de la chaîne μ intra-cytoplasmique'],
+ ['D','le réarrangement des gènes de la région variable des chaînes lourdes'],['E','la synthèse de chaînes légères'],['F','le réarrangement des gènes de la région variable des chaînes légères']
+],'DCFEBA',`Ordre exact : D → C → F → E → B → A.
+D : réarrangement D-JH puis VH-DJH des chaînes lourdes (stade pro-B).
+C : production de la chaîne μ intracytoplasmique (stade pré-B).
+F : réarrangement V-J des chaînes légères κ puis λ (petites cellules pré-B).
+E : synthèse de la chaîne légère κ ou λ.
+B : association μ + chaîne légère = IgM membranaire (cellule B immature).
+A : épissage alternatif, co-expression d'IgD (cellule B mature). (p.126–130)`,{src:'p.126–130'});
+
+q('B','B3.1','Question n°3.1','Le lymphocyte B activé exprime :',[
+ ['A','CD35',1,'CD35 (CR1) est un marqueur du LB mature ; le LB activé exprime « en plus de ces marqueurs » CD23, CD25, CD80, CD10. (p.132) — déduction.'],
+ ['B','CD25',1,'Le LB activé exprime CD25 (IL2-R). (p.132)'],
+ ['C','CD16',0,'Faux : CD16 (FcγRIII) n\'est pas cité parmi les marqueurs du LB ; il est porté par les PNN et les NK. (p.49, p.243)'],
+ ['D','IL4-R',1,'Le LB activé augmente l\'expression de récepteurs de cytokines (p.198) ; l\'IL-4 agit sur les LB (p.200) — déduction.'],
+ ['E','CD40L (ligand du CD40)',0,'Faux : CD40-L est exprimé par le LT activé, CD40 par le LB. (p.142, p.200)']
+],{src:'p.132, 198, 200',flag:'A et D : déduits du cours (non nommés explicitement pour le LB activé). B est explicite.'});
+
+q('B','B5','Question n°5','Parmi ces molécules exprimées à la surface du lymphocyte B, lesquelles sont des molécules de costimulation :',[
+ ['A','CD80 (B7-1)',1,'Famille B7 : molécule de costimulation, ligand de CD28. (p.132, p.190, p.200)'],
+ ['B','CD1',0,'Faux : CD1 est une molécule HLA I-like qui présente des Ag glycolipidiques. (p.146)'],
+ ['C','CD86 (B7-2)',1,'Famille B7 : molécule de costimulation reconnue par CD28. (p.190, p.198)'],
+ ['D','CD40',1,'L\'interaction CD40/CD40-L fait partie des signaux de costimulation T–B (elle renforce l\'expression de CD80/CD86). (p.190, p.200) — déduction.'],
+ ['E','HLA-DR',0,'Faux : HLA classe II présente le peptide (signal 1), ce n\'est pas une molécule de costimulation. (p.188, p.199)']
+],{src:'p.190, 198–200',flag:'D : CD40 est présenté dans le cours comme partenaire de CD40-L (signal T–B) ; classé costimulation par déduction.'});
+
+q('B','B6','Question n°6','La maturation de l\'affinité des Ac pour l\'antigène est le résultat de :',[
+ ['A','La réactivation des gènes codant pour RAG1 et RAG2 au niveau des lymphocytes B activés',0,'Faux : la maturation d\'affinité résulte de mutations somatiques, pas de RAG. (p.201)'],
+ ['B','De la modification des domaines constants de la chaîne lourde des Ig membranaires',0,'Faux : la modification de la région constante correspond à la commutation isotypique. (p.202)'],
+ ['C','De mutations somatiques touchant les gènes codant pour les domaines variables des Ig',1,'Hypermutations somatiques limitées aux gènes VH et VL, dans les centroblastes. (p.201)'],
+ ['D','La différenciation des lymphocytes B en plasmocytes sécréteurs d\'Ac.',1,'Non explicite dans le cours : après sélection, les centrocytes se différencient en plasmoblastes puis plasmocytes (p.201–202). Retenu d\'après la clé de l\'enseignant : CDE.'],
+ ['E','La sélection des lymphocytes B ayant un récepteur de haute affinité pour l\'antigène, par les cellules dendritiques folliculaires',1,'Les CDF sélectionnent les centrocytes de forte affinité, les autres meurent par apoptose. (p.201)']
+],{src:'p.201–202',key:'CDE',flag:'D : le cours attribue la maturation d\'affinité aux hypermutations (C) et à la sélection (E) ; D est retenu d\'après la clé visible sur le document.'});
+
+q('B','B7','Question n°7','La synthèse des anticorps peut être inhibée par :',[
+ ['A','les anticorps eux-mêmes',1,'Régulation isotypique : les Ac inhibent leur propre production (complexes immuns, co-ligation BCR/FcR). (p.242–243)'],
+ ['B','des macrophages suppresseurs',0,'Non retrouvé : le cours ne décrit pas de macrophages suppresseurs.'],
+ ['C','des lymphocytes T suppresseurs',1,'Les LT suppresseurs/régulateurs inhibent la production d\'Ac des LB. (p.246–247)'],
+ ['D','les antigènes eux-mêmes',0,'Non retrouvé comme tel : le cours dit que la dose et la nature de l\'Ag modulent la réponse et que l\'élimination de l\'Ag ramène les cellules au repos, sans décrire une inhibition directe de la synthèse d\'Ac par l\'Ag. (p.240)'],
+ ['E','les anticorps eux-mêmes',1,'Même proposition que A (répétée dans l\'énoncé). (p.242–243)'],
+ ['F','des cytokines telles que le TGFβ, l\'IL10, ou l\'INFγ',1,'TGFβ et IL-10 sont des cytokines inhibitrices (p.247) ; l\'IFNγ inhibe la production d\'IL-4 et donc des IgE (p.202).'],
+ ['G','des cytokines telles que l\'IL4, l\'IL6 et l\'IL13',0,'Faux : ce sont des facteurs de croissance/différenciation des LB et de la commutation vers IgE. (p.200, p.202)']
+],{src:'p.202, 240–247',flag:'B et D non retrouvées dans le cours.'});
+
+q('B','B7.1','Question n°7.1','Il existe chez l\'homme une sous-population minoritaire de lymphocytes B dont les principales caractéristiques sont :',[
+ ['A','La capacité d\'auto-renouvellement en périphérie notamment dans le péritoine où elles sont majoritaires',1,'Caractéristique des LB1 (B CD5+). (p.133)'],
+ ['B','L\'expression du marqueur CD5',1,'Les LB1 sont dits B CD5+. (p.133)'],
+ ['C','La production d\'anticorps de classe IgM qui sont généralement poly-spécifiques et de faible affinité',1,'(p.133)'],
+ ['D','La capacité de phagocytose',0,'Faux : non citée pour les LB1. (p.133)'],
+ ['E','La réponse faible aux Ag protéiques et bien meilleure aux Ag glucidiques',1,'Les LB1 répondent faiblement aux Ag protéiques et beaucoup mieux aux Ag glucidiques. (p.133)']
+],{src:'p.133'});
+
+q('B','B8','Question n°8','Il existe chez l\'homme une sous-population minoritaire de lymphocytes B dont les principales caractéristiques sont :',[
+ ['A','La capacité d\'auto-renouvellement en périphérie notamment dans le péritoine où elles sont majoritaires',1,'Caractéristique des LB1. (p.133)'],
+ ['B','L\'expression du marqueur CD25',0,'Faux : les LB1 expriment CD5, pas CD25. (p.133)'],
+ ['C','La production d\'anticorps de classe IgM qui sont généralement polyspécifiques et de faible affinité',1,'(p.133)'],
+ ['D','La capacité de phagocytose',0,'Faux : non citée pour les LB1. (p.133)'],
+ ['E','La réponse faible aux Ag protéiques et bien meilleure aux Ag glucidiques',1,'(p.133)']
+],{src:'p.133'});
+
+q('B','B8.1','Question n°8.1','La différenciation initiale (maturation) des lymphocytes B et T :',[
+ ['A','Est une phase indépendante de l\'antigène',1,'Première phase, indépendante de l\'Ag. (p.123)'],
+ ['B','A lieu dans les organes lymphoïdes secondaires',0,'Faux : elle a lieu dans les organes lymphoïdes primaires (moelle osseuse, thymus). (p.123)'],
+ ['C','Permet de produire des lymphocytes B et T matures mémoire',0,'Faux : elle produit des lymphocytes matures naïfs ; les cellules mémoire apparaissent après activation par l\'Ag. (p.123–124)'],
+ ['D','Permet l\'acquisition du répertoire de reconnaissance de l\'Ag',1,'Génère des lymphocytes matures « diversifiés » par réarrangement des gènes des récepteurs. (p.123)'],
+ ['E','Permet l\'apprentissage du soi et du non-soi',1,'Sélections positive/négative (T) et délétion/édition (B) = tolérance centrale. (p.229–230)']
+],{src:'p.123–124, 229–230'});
+
+q('B','B9','Question n°9','La différenciation initiale (maturation) des lymphocytes B et T :',[
+ ['A','Est une phase indépendante de l\'antigène',1,'(p.123)'],
+ ['B','A lieu dans les organes lymphoïdes secondaires',0,'Faux : organes lymphoïdes primaires ou centraux. (p.123)'],
+ ['C','Permet de générer, à partir des cellules souches lymphoïdes, des lymphocytes B et T matures naïfs',1,'Texte du cours : génère à partir des cellules souches lymphoïdes des LB et LT matures diversifiés (naïfs). (p.123–124)'],
+ ['D','Permet l\'acquisition du répertoire de reconnaissance de l\'Ag',1,'(p.123)'],
+ ['E','Permet l\'apprentissage du soi et du non-soi',1,'(p.229–230)']
+],{src:'p.123–124, 229–230'});
+
+/* ===================== SECTION T : Lymphocytes T ===================== */
+q('T','T1','Question n°1','Le taux des lymphocytes T dans le sang périphérique représente environ :',[
+ ['A','20 % des lymphocytes totaux',0,'Faux : les LT représentent 70 à 85 % des lymphocytes circulants. (p.120)'],
+ ['B','80 % des lymphocytes totaux',1,'70 à 85 % des lymphocytes circulants. (p.120)'],
+ ['C','50 % des lymphocytes totaux',0,'Faux (70–85 %). (p.120)'],
+ ['D','30 % des lymphocytes totaux',0,'Faux (70–85 %). (p.120)'],
+ ['E','10 % des lymphocytes totaux',0,'Faux (70–85 %). (p.120)']
+],{src:'p.120'});
+
+q('T','T2','Question n°2','Quelles propositions, parmi les suivantes, s\'appliquent à la molécule CD4 ?',[
+ ['A','Elle est le ligand des molécules de classe I du CMH',0,'Faux : CD4 reconnaît la portion monomorphe des molécules HLA classe II (CD8 pour la classe I). (p.111, p.188)'],
+ ['B','Elle définit une sous-population de lymphocytes T',1,'Les LT CD4+ (60–65 %) constituent une sous-population, les LT auxiliaires. (p.142)'],
+ ['C','Elle est exprimée par les lymphocytes Treg',1,'Les Treg sont habituellement CD4+ CD25+ FoxP3+. (p.144)'],
+ ['D','Elle joue un rôle dans l\'interaction des lymphocytes T avec les cellules présentant l\'antigène',1,'CD4 stabilise la liaison TCR–HLA II–peptide sur la CPA. (p.111, p.188)'],
+ ['E','Elle est libérée sous forme soluble par les lymphocytes activés',0,'Non retrouvé dans le cours : aucune forme soluble de CD4 n\'est décrite.']
+],{src:'p.111, 142, 144, 188'});
+
+q('T','T3','Question n°3','La tolérance immunitaire s\'établit par le(s) mécanisme(s) suivant(s) :',[
+ ['A','Cellules T suppressives',1,'Suppression immunitaire par les Treg (tolérance périphérique). (p.235)'],
+ ['B','Délétion clonale',1,'Principal mécanisme de tolérance centrale des LT. (p.230)'],
+ ['C','Sélection positive',0,'Faux : elle établit la restriction allogénique, pas la tolérance au soi. (p.230)'],
+ ['D','Allergie',0,'Faux : l\'allergie est une conséquence de la rupture de tolérance. (p.237–238)'],
+ ['E','Anergie',1,'Tolérance périphérique par inactivation fonctionnelle. (p.232)']
+],{src:'p.230–235'});
+
+q('T','T4','Question n°4','La sélection thymique positive :',[
+ ['A','Permet d\'obtenir des lymphocytes T restreints aux molécules HLA du soi',1,'Elle adapte le répertoire TCR à l\'haplotype HLA : restriction allogénique. (p.136, p.230)'],
+ ['B','Est l\'un des mécanismes de régulation de la réponse immunitaire',0,'Faux : c\'est un mécanisme de sélection du répertoire dans le thymus, absent des mécanismes de régulation décrits. (p.230, p.239–252)'],
+ ['C','Permet d\'éliminer les thymocytes ayant des récepteurs de haute affinité pour les complexes HLA-peptide du soi',0,'Faux : c\'est la sélection négative. (p.138, p.230)'],
+ ['D','Survient au contact des molécules HLA des cellules épithéliales thymiques corticales',1,'Interaction avec les HLA des cellules épithéliales du cortex. (p.136)'],
+ ['E','Survient au stade de lymphocytes pré-T ou doubles positifs CD4+ CD8+',1,'Elle s\'applique aux petits thymocytes doubles positifs CD4+CD8+ exprimant un TCR αβ. (p.136)']
+],{src:'p.136–138',key:'ADE'});
+
+q('T','T4.1','Question n°4.1','Lors de la reconnaissance de l\'antigène par le lymphocyte T, l\'absence d\'un signal de costimulation induit :',[
+ ['A','La prolifération du lymphocyte T',0,'Faux : sans costimulation, le TCR seul ne peut pas activer le LT. (p.190)'],
+ ['B','L\'anergie du lymphocyte T',1,'Absence de réponse durable (anergie). (p.190, p.232)'],
+ ['C','L\'apoptose de la cellule présentatrice d\'antigène',0,'Faux : c\'est le LT qui est affecté. (p.232)'],
+ ['D','La perte d\'expression du TCR par le lymphocyte T',0,'Faux : non décrit. (p.232)'],
+ ['E','Un état d\'inactivation fonctionnelle permanente du lymphocyte T',1,'Définition de l\'anergie. (p.232)']
+],{src:'p.190, 232'});
+
+q('T','T5','Question n°5','Lors de la reconnaissance de l\'antigène par le lymphocyte T, l\'absence d\'un signal de costimulation induit :',[
+ ['A','La prolifération du lymphocyte T',0,'Faux. (p.190)'],
+ ['B','L\'anergie du lymphocyte T',1,'(p.190, p.232)'],
+ ['C','L\'apoptose de la cellule présentatrice d\'antigène',0,'Faux. (p.232)'],
+ ['D','La perte d\'expression du TCR par le lymphocyte T',0,'Faux. (p.232)'],
+ ['E','L\'expression de récepteurs de cytokines par le lymphocyte T',0,'Faux : l\'expression de la chaîne CD25 est induite après une activation complète (Ag + costimulation). (p.191, p.173)']
+],{src:'p.190–191, 232'});
+
+q('T','T6','Question n°6','Au cours de la différenciation des lymphocytes T dans le thymus :',[
+ ['A','Les thymocytes débutent leur maturation par une prolifération intense',0,'Faux : la maturation débute par l\'expression de c-kit, de la TdT et du CD3, puis par le réarrangement des gènes β ; la prolifération intense suit l\'expression du pré-TCR. (p.134–135)'],
+ ['B','L\'évènement majeur est un réarrangement d\'un récepteur spécifique pour l\'antigène',1,'Le principal événement est le réarrangement des gènes du TCR. (p.134)'],
+ ['C','Les thymocytes débutent leur maturation avec un phénotype double négatif et terminent double positif pour la plupart d\'entre eux',0,'Faux : ils débutent double négatifs mais les thymocytes qui réussissent la sélection quittent le thymus sous forme de LT matures simples positifs CD4+ ou CD8+. (p.134, p.138)'],
+ ['D','Les thymocytes à TCR γδ quittent le thymus sans subir la double sélection',1,'Les LT γδ dérivent directement des précurseurs DN et quittent le thymus DN ; les sélections positive/négative décrites concernent les thymocytes αβ doubles positifs. (p.134–136) — déduction.'],
+ ['E','La stimulation antigénique exogène est importante pour la maturation des thymocytes',0,'Faux : la maturation est indépendante de l\'Ag ; le thymus est à l\'écart des voies de circulation. (p.14, p.123)']
+],{src:'p.13–14, 123, 134–138',flag:'D est déduit du cours (les sélections ne sont décrites que pour les thymocytes αβ). A et C : la formulation de l\'énoncé est ambiguë, réponse retenue selon le texte du cours.'});
+
+q('T','T7','Question n°7','La différenciation des lymphocytes T dans le thymus se fait :',[
+ ['A','sous la dépendance des cytokines produites par les macrophages, les cellules interdigitées, les cellules épithéliales thymiques et les thymocytes eux-mêmes',1,'Réseau de cytokines (IL-1, IL-6, GM-CSF… des macrophages et cellules épithéliales ; IL-2, IL-3, IL-4, IFNγ des thymocytes) contrôlant la différenciation. (p.13–14)'],
+ ['B','sous la dépendance des hormones thymiques sécrétées par les cellules épithéliales thymiques',1,'Thymuline, thymopoïétine, thymosine-α1 sécrétées par les cellules épithéliales. (p.13–14)'],
+ ['C','sous la dépendance des stimulations antigéniques extérieures',0,'Faux : phase indépendante de l\'Ag. (p.123)'],
+ ['D','par contact et interactions cellulaires impliquant le TCR, les molécules HLA, les molécules d\'adhésion et les auto-Ag exprimés dans le thymus',1,'Interactions TCR / HLA du stroma / peptides du soi. (p.14)'],
+ ['E','sous la dépendance des cytokines et plus particulièrement des interleukines 1, 2 et 7',1,'Prolifération induite par IL-1 et IL-7 (stroma), IL-2 et IL-3 (thymocytes). (p.134)']
+],{src:'p.13–14, 134'});
+
+od('T','T8','Question n°8','Classer par ordre chronologique les évènements suivants de la différenciation intrathymique des lymphocytes T α/β :',[
+ ['A','réarrangement des gènes α (V-J)'],['B','expression de la TdT et des protéines RAG1 et RAG2'],['C','réarrangement des gènes β (D-J, puis V-DJ)'],
+ ['D','expression du pré-TCR (β-pTα-CD3)'],['E','expression du TCR α/β en faible densité sur les petits thymocytes doubles positifs CD4+ CD8+']
+],'BCDAE',`Ordre exact : B → C → D → A → E.
+B : la cellule pro-T DN exprime TdT, puis RAG1/RAG2.
+C : réarrangement des gènes β (D-J puis V-DJ).
+D : la chaîne β s'associe à pTα et CD3 : pré-TCR.
+A : chez les petits thymocytes doubles positifs, RAG est relancé et les gènes α se réarrangent (V-J).
+E : expression du TCR α/β à faible densité, prêt pour la sélection positive. (p.134–136)`,{src:'p.134–136'});
+
+q('T','T9','Question n°9','',[
+ ['A','plus de 80 % des thymocytes immatures meurent par apoptose à la jonction corticomédullaire',1,'Le cours indique « plus de 90 % » des thymocytes meurent par apoptose, donc plus de 80 % est cohérent ; la localisation précise (jonction corticomédullaire) n\'est pas mentionnée dans le cours. (p.138)'],
+ ['B','la différenciation intrathymique des lymphocytes T se fait uniquement par interaction cellulaire',0,'Faux : elle dépend aussi des cytokines et des hormones thymiques. (p.13–14, p.134)'],
+ ['C','la sélection positive favorise la différenciation des thymocytes dont le TCR reconnaît l\'Ag dans le contexte des molécules HLA du soi',1,'(p.136)'],
+ ['D','la sélection négative élimine les thymocytes dont le TCR reconnaît avec une forte affinité les molécules HLA du soi et/ou les auto Ag exprimés dans le thymus',1,'Délétion clonale. (p.138, p.230)'],
+ ['E','les thymocytes qui après les réarrangements V.J et VDJ sur les gènes γ/δ et α/β n\'arrivent pas à exprimer un TCR fonctionnel meurent par apoptose',1,'Mort par apoptose en l\'absence de réarrangement productif. (p.138)']
+],{src:'p.134–138',flag:'A : « plus de 80 % » est compatible avec « plus de 90 % » du cours ; la jonction corticomédullaire n\'est pas citée.'});
+
+q('T','T10','Question n°10','Concernant la tolérance centrale des lymphocytes T :',[
+ ['A','Elle se met en place dans le thymus',1,'(p.229–230)'],
+ ['B','Elle induit la délétion des lymphocytes auto-réactifs de haute affinité',1,'Délétion clonale par sélection négative. (p.230)'],
+ ['C','Les cellules dendritiques thymiques jouent un rôle central dans la présentation d\'antigènes du soi aux lymphocytes T',1,'Les antigènes du soi sont présentés par les macrophages et les cellules interdigitées (= cellules dendritiques) du stroma thymique. (p.138, p.230) — déduction.'],
+ ['D','En cas de reconnaissance d\'un antigène du soi, les lymphocytes T peuvent modifier les gènes des régions variables des chaînes légères de leur TCR (édition du récepteur)',0,'Faux : l\'édition du récepteur (changement de chaîne légère) est propre aux lymphocytes B ; le TCR n\'a pas de chaîne légère. (p.236)'],
+ ['E','Elle implique le gène « AIRE » permettant l\'expression d\'antigènes spécifiques de tissus par les cellules épithéliales médullaires thymiques',1,'(p.138, p.231–232)']
+],{src:'p.138, 229–236',flag:'C : les « cellules interdigitées » du cours sont des cellules dendritiques (déduction).'});
+
+q('T','T11','Question n°11','Les lymphocytes T naïfs peuvent rencontrer pour la première fois l\'antigène bactérien :',[
+ ['A','Dans le thymus',0,'Faux : le thymus est à l\'écart des voies de circulation des lymphocytes. (p.14)'],
+ ['B','en périphérie (porte d\'entrée de la bactérie)',0,'Faux : les LT naïfs rencontrent l\'Ag dans les organes lymphoïdes périphériques, pas dans le tissu non lymphoïde de la porte d\'entrée. (p.187)'],
+ ['C','dans les ganglions lymphatiques',1,'Organe lymphoïde secondaire (cortex profond = zone d\'initiation de la réponse T). (p.21, p.187)'],
+ ['D','dans la rate',1,'Organe lymphoïde secondaire répondant aux Ag apportés par le sang. (p.17, p.187)'],
+ ['E','dans la moelle osseuse',0,'Faux : organe lymphoïde primaire, siège de la maturation des B. (p.123)']
+],{src:'p.17, 21, 187',flag:'B, C, D : l\'énoncé n\'est pas repris tel quel dans le cours ; réponse déduite de « organes lymphoïdes périphériques » (p.187).'});
+
+q('T','T12','Question n°12','La cytotoxicité spécifique par les lymphocytes T nécessite :',[
+ ['A','la présence de complément',0,'Faux : mécanismes propres aux Tc (perforine/granzymes, Fas, TNF). (p.193)'],
+ ['B','la fixation préalable d\'anticorps spécifiques sur la cellule cible',0,'Faux : c\'est l\'ADCC, pas la cytotoxicité T. (p.193)'],
+ ['C','la production de lymphokines par les lymphocytes T helper sensibilisés',0,'Faux à ce stade : le cours dit que l\'activation des CD8+ « peut nécessiter » l\'aide des CD4+ (p.192, p.194), mais que les Tc effecteurs ne nécessitent plus de coopération avec les LT CD4+ (p.193).'],
+ ['D','la production d\'anticorps cytotoxiques',0,'Faux. (p.193)'],
+ ['E','la libération de perforines et de granzymes par la cellule cytotoxique',1,'Dégranulation : perforine + granzymes A et B. (p.193)']
+],{src:'p.192–194',flag:'C : proposition ambiguë ; retenue fausse car le cours dit que l\'aide des CD4+ est seulement possible pour la différenciation.'});
+
+q('T','T13','Question n°13','Les cellules T cytotoxiques se différencient :',[
+ ['A','à partir de cellules T pré-cytotoxiques activées par l\'interféron gamma (INFγ)',1,'Les Th aident les pré-CTL (p.143) et l\'IFNγ des Th1 active les Tc (p.192) — déduction.'],
+ ['B','à partir de lymphocytes T CD4+ sous l\'action d\'interleukines',0,'Faux : les Tc dérivent des LT CD8+. (p.192)'],
+ ['C','à partir des lymphocytes TH1 activés',0,'Faux : les Th1 aident les CTL mais n\'en sont pas la source. (p.143)'],
+ ['D','à partir des lymphocytes TCD8+ sous l\'action de l\'Il2 et l\'IL4',0,'Les CD8+ sont bien la source et l\'IL-2 stimule leur prolifération (p.172, p.192), mais l\'IL-4 n\'est pas citée dans la différenciation des Tc (p.173). Non retenu.'],
+ ['E','à partir des macrophages activés par l\'INFγ et le GM-CSF',0,'Faux. (p.192)']
+],{src:'p.143, 172–173, 192',flag:'A : déduit des passages cités ; D : partiellement vrai, IL-4 non citée.'});
+
+q('T','T14','Question n°14','Le lymphocyte T cytotoxique exprime les marqueurs de différenciation suivants :',[
+ ['A','CD4',0,'Faux : les Tc sont de phénotype CD8+. (p.142)'],
+ ['B','CD3',1,'Tous les LT expriment le complexe TCR/CD3. (p.141)'],
+ ['C','CD8',1,'(p.142)'],
+ ['D','CD20',0,'Faux : marqueur B. (p.132)'],
+ ['E','CD19',0,'Faux : marqueur pan-B. (p.132)'],
+ ['F','CD2',1,'CD2 est exprimé par les lymphocytes T. (p.141)']
+],{src:'p.141–142'});
+
+q('T','T15','Question n°15','Les cellules T cytotoxiques agissent par les mécanismes suivants :',[
+ ['A','les perforines',1,'(p.193)'],
+ ['B','les granzymes B',1,'(p.193)'],
+ ['C','la voie d\'apoptose via le TNF',1,'Engagement du TNFα-R ou de Fas/Fas-L. (p.193)'],
+ ['D','le complexe d\'attaque membranaire',0,'Faux : propre au complément. (p.193)'],
+ ['E','le complexe de la NADPH oxydase',0,'Faux : mécanisme microbicide des phagocytes. (p.193)'],
+ ['F','le monoxyde d\'azote',0,'Faux : non cité pour les Tc. (p.193)']
+],{src:'p.193'});
+
+q('T','T16','Question n°16','Le lymphocyte T cytotoxique est une cellule :',[
+ ['A','à longue durée de vie',0,'Faux : les cellules à longue durée de vie sont les cellules mémoire. (p.121, p.193)'],
+ ['B','effectrice de l\'immunité humorale',0,'Faux : le LT cytotoxique est effecteur de l\'immunité cellulaire. (p.142)'],
+ ['C','effectrice qui a perdu l\'expression du récepteur spécifique pour l\'antigène',0,'Faux : le Tc reconnaît spécifiquement les peptides-HLA I. (p.193)'],
+ ['D','capable de délivrer le signal de mort à des cellules infectées par un virus',1,'(p.142, p.193)'],
+ ['E','présentatrice de l\'antigène',0,'Faux. (p.142)']
+],{src:'p.142, 193'});
+
+q('T','T17','Question n°17','Les cellules T cytotoxiques agissent par les mécanismes suivants :',[
+ ['A','les perforines',1,'(p.193)'],
+ ['B','les granzymes B',1,'(p.193)'],
+ ['C','la voie d\'apoptose via le TNF',1,'(p.193)'],
+ ['D','le complexe d\'attaque membranaire',0,'Faux : propre au complément. (p.193)'],
+ ['E','le complexe de la NADPH oxydase',0,'Faux : propre aux phagocytes. (p.193)']
+],{src:'p.193'});
+
+q('T','T18','Question n°18','À propos des lymphocytes T régulateurs :',[
+ ['A','ils agissent aussi bien sur les lymphocytes B que les lymphocytes T autoréactifs',1,'Ils inhibent les LT et les LB (prolifération, production d\'Ac, commutation). (p.235, p.247)'],
+ ['B','les lymphocytes T reg induits sont de phénotype CD4+ CD25+ Fox p3+',1,'Les Treg (naturels ou induits) sont généralement CD4+CD25+FOXP3+. (p.235)'],
+ ['C','les lymphocytes Th3 peuvent assurer leur fonction suppressive par contact direct avec les cellules auto-réactives',0,'Faux : les Th3/Tr1 agissent surtout par sécrétion de cytokines (TGFβ, IL-10). (p.248)'],
+ ['D','ils secrètent l\'IL10 et/ou le TGFβ',1,'(p.235, p.247)'],
+ ['E','leur présence est indispensable pour prévenir les maladies auto-immunes',1,'Déficit en Foxp3 → syndrome IPEX. (p.235, p.247)']
+],{src:'p.235, 247–248',flag:'B : le cours dit « généralement » CD4+CD25+FOXP3+.'});
+
+q('T','T19','Question n°19','Les lymphocytes T régulateurs naturels ont les propriétés suivantes :',[
+ ['A','Ils sont inductibles par des antigènes exogènes',0,'Faux : ce sont les Treg inductibles (Th3, Tr1) qui le sont. (p.248)'],
+ ['B','Sont de phénotype CD4+ CD25+ Foxp3+',1,'(p.247)'],
+ ['C','Sont éduqués en dehors du Thymus',0,'Faux : les nTreg sont produits dans le thymus. (p.247)'],
+ ['D','Ils secrètent l\'IL-10 et/ou le TGFB',1,'(p.235, p.247)'],
+ ['E','Leur présence est indispensable pour prévenir les maladies auto-immunes',1,'(p.235)']
+],{src:'p.235, 247–248',key:'BDE'});
+
+q('T','T20','Question n°20','Les lymphocytes T régulateurs naturels sont :',[
+ ['A','Majoritaires dans le sang circulant',0,'Faux : sous-population minoritaire de LT CD4+. (p.247)'],
+ ['B','Assimilables à des LT suppresseurs',1,'Les LT suppresseurs sont produits dans le thymus (Treg naturels). (p.235)'],
+ ['C','Responsables en grande partie de la tolérance dite centrale',0,'Faux : la tolérance centrale repose surtout sur la délétion clonale ; les Treg relèvent de la tolérance périphérique. (p.230, p.235)'],
+ ['D','En général caractérisés par l\'expression intra cellulaire de foxp3',1,'Foxp3 est un facteur de transcription. (p.247)'],
+ ['E','Expriment en grandes quantités la molécule CD25',1,'CD4+CD25high. (p.247)']
+],{src:'p.230, 235, 247'});
+
+q('T','T21','Question n°21','À propos des lymphocytes T helper :',[
+ ['A','Ils représentent le stade ultime de la différentiation des lymphocytes T CD4+ suite à la stimulation antigénique',1,'Différenciation terminale des CD4+ activés. (p.192, p.251)'],
+ ['B','L\'identification des différentes sous populations de lymphocytes T helper repose sur la nature des cytokines sécrétées',1,'Th1, Th2, Th17 sont définis par leur profil de cytokines. (p.143, p.248–250)'],
+ ['C','Les lymphocytes Th17 sont caractérisés par la sécrétion d\'INFγ',0,'Faux : ils sécrètent IL-17 et IL-22. (p.250)'],
+ ['D','Le TGFβ en association avec l\'IL-6 oriente la différenciation vers la voie Th17',1,'(p.172, p.250)'],
+ ['E','L\'IL-4 est une cytokine essentielle pour la différenciation en lymphocytes Th1',0,'Faux : l\'IL-12 oriente vers Th1, l\'IL-4 vers Th2. (p.172, p.249)']
+],{src:'p.143, 172, 248–251',key:'ABD'});
+
+q('T','T21.1','Question n°21.1','La sous-population de lymphocyte de type T helper Th2 :',[
+ ['A','Dérive de l\'activation et la différenciation du lymphocyte T CD4+',1,'(p.192, p.249)'],
+ ['B','Apparaît en présence de TGFß et d\'IL6',0,'Faux : c\'est la voie Th17. (p.250)'],
+ ['C','Produit un panel de cytokines incluant IL4, IL10 et IL13',1,'Th2 : IL-4, IL-5, IL-6, IL-10, IL-13. (p.144)'],
+ ['D','Participe à la réponse immune à médiation humorale',1,'Les Th2 coopèrent avec les LB. (p.144)'],
+ ['E','Secrète de l\'IL17',0,'Faux : propre aux Th17. (p.250)']
+],{src:'p.144, 249–250'});
+
+q('T','T22','Question n°22','Un lymphocyte T mémoire :',[
+ ['A','est issu de la différenciation d\'un lymphocyte T cytotoxique',0,'Faux : les cellules mémoire dérivent des LT activés par l\'Ag, non d\'un Tc effecteur. (p.193)'],
+ ['B','a une durée de vie plus longue qu\'un lymphocyte T naïf',1,'Cellules mémoire à longue durée de vie (mois à années) ; sans Ag, les lymphocytes ordinaires meurent en 1 à 3 semaines. (p.121, p.193)'],
+ ['C','se localise sélectivement dans le type de tissu où il a rencontré pour la première fois l\'antigène',1,'(p.184)'],
+ ['D','est plus réactif qu\'un lymphocyte T naïf',0,'Non retrouvé explicitement dans le cours pour les LT mémoire. Non retenu.'],
+ ['E','n\'exprime plus le TCR',0,'Faux : il garde son récepteur spécifique. (p.193)']
+],{src:'p.121, 184, 193',flag:'D : non retrouvé dans le cours.'});
+
+x('T','T23','Question N°23','La culture mixte lymphocytaire :',[
+ ['A','explore la sous-région HLA classe I'],['B','est indispensable avant toute transplantation d\'organe'],['C','est recommandée avant toute greffe de moelle osseuse'],
+ ['D','est une culture de lymphocytes en présence d\'un mitogène'],['E','est une culture mettant en présence des lymphocytes provenant de deux individus']
+],'Réponse non trouvée dans le cours : la « culture mixte lymphocytaire » n\'est décrite nulle part dans le document de l\'enseignant (recherche effectuée sur tout le texte). La question est laissée sans solution.');
+
+m('T','T24','Question n°24','Associer chaque proposition au(x) type(s) de lymphocytes :',[['1','Lymphocytes B'],['2','Lymphocytes T']],[
+ ['A','se différencient dans le thymus','2','Les LT se différencient dans le thymus. (p.133–134)'],
+ ['B','se différencient dans la moelle osseuse','1','Chez l\'homme, la lymphopoïèse B se déroule dans la moelle osseuse. (p.124)'],
+ ['C','se logent dans la zone corticale des ganglions lymphatiques','1','Le cortex périphérique est riche en LB (follicules). (p.21)'],
+ ['D','se logent dans la zone para-corticale des ganglions lymphatiques','2','Le cortex profond (paracortex) est riche en LT. (p.21)'],
+ ['E','occupent la partie interne du manchon lymphoïde péri-artériolaire de la rate','2','La partie interne est peuplée de LT, la partie externe de LB. (p.18)']
+],{src:'p.18, 21, 124, 134'});
+
+m('T','T25','Question n°25','Lymphocytes B (1) et lymphocytes T (2) sont préférentiellement logés (« homing ») au niveau de :',[['1','Lymphocytes B'],['2','Lymphocytes T']],[
+ ['A','partie interne du manchon lymphoïde péri-artériel de la pulpe blanche','2','Partie interne = LT. (p.18)'],
+ ['B','cortex externe des ganglions lymphatiques','1','Cortex externe : follicules riches en LB. (p.21)'],
+ ['C','zone paracorticale des ganglions lymphatiques','2','Cortex profond riche en LT. (p.21)'],
+ ['D','follicules lymphoïdes','1','Les follicules sont constitués de LB. (p.18, p.21)'],
+ ['E','partie externe du manchon lymphoïde péri-artériel de la pulpe blanche de la rate','1','Partie externe = LB. (p.18)']
+],{src:'p.18, 21'});
+
+m('T','T26','Question n°26','Lymphocytes B (1) et lymphocytes T (2) :',[['1','Lymphocytes B'],['2','Lymphocytes T']],[
+ ['A','représentent 10 à 15 % des lymphocytes circulants','1','Le cours donne 5 à 15 % pour les LB (la fourchette 10–15 % s\'y inscrit). (p.120)'],
+ ['B','représentent 70 à 80 % des lymphocytes circulants','2','LT : 70 à 85 %. (p.120)'],
+ ['C','reconnaissent un antigène apprêté présenté par une molécule HLA','2','Le TCR reconnaît un peptide associé à une molécule HLA. (p.141)'],
+ ['D','reconnaissent directement l\'antigène natif','1','Le LB reconnaît l\'Ag natif, sans restriction HLA. (p.131)'],
+ ['E','se différencient en plasmocytes','1','(p.133)']
+],{src:'p.120, 131, 141',flag:'A : 10–15 % attribué aux LB car le cours donne 5–15 % (le seul autre groupe cité à 10–15 % est celui des LGL/NK).'});
+
+m('T','T27','Question n°27','Les marqueurs membranaires suivants sont exprimés par :',[['1','LT matures au repos'],['2','LT activés'],['3','LB matures au repos'],['4','LB activés']],[
+ ['A','CD23, CD10, CD80','4','Le LB activé exprime CD23, CD25, CD80 et CD10 « en plus » des marqueurs du LB au repos. (p.132)'],
+ ['B','TCR/CD3, CD2, CD4 ou CD8','12','Marqueurs du LT au repos, conservés après activation. (p.141–142)'],
+ ['C','CD25, CD40-L','2','Nouveaux marqueurs du LT après activation. (p.142)'],
+ ['D','Ig membranaires, CD19, CD20','34','Marqueurs du LB mature, conservés par le LB activé. (p.132)'],
+ ['E','HLA classe II','234','HLA II : LT après activation (p.142) ; LB au repos (p.132), conservé après activation.']
+],{src:'p.132, 141–142'});
+
+m('T','T28','Question n°28','Stades thymiques :',[['1','Prothymocytes'],['2','Thymocytes communs'],['3','Thymocytes matures']],[
+ ['A','Cellules simple positives CD4+ ou CD8+','3','Les LT matures quittent le thymus simples positifs. (p.138)'],
+ ['B','Cellules double positives CD4+ et CD8+','2','Les thymocytes communs sont doubles positifs. (p.135)'],
+ ['C','Cellules double négatives CD4- et CD8-','1','Cellules pro-T doubles négatives. (p.134)'],
+ ['D','Expriment la TdT et les produits des gènes Rag1 et Rag2','12','Stade DN : TdT, RAG1/2 ; stade DP : RAG relancé et TdT poursuivie. (p.134–136)'],
+ ['E','Sont localisées au niveau de la zone médullaire','3','Les simples positifs sont retrouvés dans la médullaire. (p.138)'],
+ ['F','cellules en prolifération active dont la majorité meurent sur place par apoptose','2','Les thymocytes (communs) prolifèrent ; plus de 90 % meurent par apoptose. (p.135, p.138)'],
+ ['G','stade où commence le réarrangement des gènes VJ et VDJ du TCR','1','Le réarrangement commence au stade DN (D-J puis V-DJ). (p.135)']
+],{src:'p.134–138',flag:'F et G : attribution déduite du texte (F : stade DP ; G : début au stade DN).'});
+
+m('T','T29','Question n°29','Lymphocytes T helper :',[['1','TH1'],['2','TH2']],[
+ ['A','Produisent les cytokines IL2, INFγ, TNFβ','1','(p.143)'],
+ ['B','Produisent les cytokines IL4, IL5, IL6, IL10, IL13','2','(p.144)'],
+ ['C','Produisent les cytokines IL3, GM-CSF et TNFα','12','Les deux types sécrètent IL-3, GM-CSF et TNFα. (p.144)'],
+ ['D','Interviennent dans l\'immunité humorale : aident les lymphocytes B','2','(p.144)'],
+ ['E','Interviennent dans l\'immunité à médiation cellulaire : aident les lymphocytes T cytotoxiques et les macrophages','1','(p.143–144)']
+],{src:'p.143–144'});
+
+m('T','T30','Question n°30','Produisent les cytokines suivantes :',[['1','TH1'],['2','TH2'],['3','Macrophages']],[
+ ['A','IL4','2','Th2. (p.144)'],
+ ['B','IL6','23','Th2 (p.144) et macrophages (p.46).'],
+ ['C','IL2','1','Th1. (p.143)'],
+ ['D','IL3','12','Les deux Th sécrètent IL-3. (p.144)'],
+ ['E','IL12','3','Produite par macrophages et cellules dendritiques. (p.192)']
+],{src:'p.46, 143–144, 192'});
+
+m('T','T31','Question n°31','Marqueurs :',[['1','Lymphocytes T'],['2','Lymphocytes B']],[
+ ['A','CD19','2','Marqueur pan-B. (p.132)'],
+ ['B','CD2','1','LT (p.141).'],
+ ['C','CD3','1','Complexe TCR/CD3 des LT. (p.141)'],
+ ['D','CD40','2','Exprimé par le LB. (p.132)'],
+ ['E','CD5','1','Marqueur du LT au repos (p.141) ; le LB1 est CD5+ mais minoritaire (p.133).']
+],{src:'p.132–133, 141',flag:'E : CD5 aussi exprimé par la sous-population B1 (minoritaire).'});
+
+m('T','T32','Question n°32','Cytokines :',[['1','TH1'],['2','TH2']],[
+ ['A','IL4, IL6, IL10','2','(p.144)'],
+ ['B','TNFβ','1','(p.143)'],
+ ['C','IL2, INFγ','1','(p.143)'],
+ ['D','IL3, GM-CSF','12','(p.144)'],
+ ['E','TNFα','12','Sécrété par les deux types. (p.144)']
+],{src:'p.143–144'});
+
+m('T','T33','Question n°33','Marqueurs :',[['1','Lymphocytes B'],['2','Lymphocytes T'],['3','Cellules NK']],[
+ ['A','CD40','1','(p.132)'],
+ ['B','CD3','2','Les NK n\'ont ni TCR ni CD3. (p.49, p.141)'],
+ ['C','CD16 = FcγRIII et/ou CD56 = NKH1','3','(p.49)'],
+ ['D','CD19 et CD20','1','Les NK n\'expriment ni CD19 ni CD20. (p.49, p.132)'],
+ ['E','CD4 ou CD8','2','(p.142)'],
+ ['F','CD2','23','La majorité des NK expriment CD2 comme les LT. (p.49, p.141)']
+],{src:'p.49, 132, 141–142'});
+
+m('T','T34','Question n°34','Cytokines sécrétées par :',[['1','Th1'],['2','Th2']],[
+ ['A','IL-2','1','(p.143)'],
+ ['B','IL-3','12','(p.144)'],
+ ['C','IL-4','2','(p.144)'],
+ ['D','IFNγ','1','(p.143)'],
+ ['E','IL-10','2','(p.144)']
+],{src:'p.143–144'});
+
+m('T','T35','Question n°35','Marqueur pan-B (1) / pan-T (2) :',[['1','Marqueur pan-B'],['2','Marqueur pan-T']],[
+ ['A','CD4','','CD4 n\'est porté que par une sous-population de LT (60–65 %). (p.142)'],
+ ['B','CD3','2','Complexe TCR/CD3 propre aux LT (absent des NK et des B). (p.49, p.141)'],
+ ['C','CD19','1','« Seul CD19 est spécifique de la lignée B et exprimé par tous les LB matures : marqueur pan-B ». (p.132)'],
+ ['D','CD2','','Non retenu : CD2 est aussi exprimé par la majorité des cellules NK. (p.49) — le cours ne le désigne pas comme pan-T.'],
+ ['E','CD20','','Non retenu : le cours précise que seul CD19 est le marqueur pan-B. (p.132)']
+],{src:'p.49, 132, 141–142',flag:'D et E : le cours ne les désigne pas comme pan-T / pan-B (il cite CD19 seul pour les B). À confirmer avec l\'enseignant si votre corrigé diffère.'});
+
+q('T','T35.1','Question n°35.1','À propos de la différenciation intra-thymique des LT, la sélection positive :',[
+ ['A','Permet d\'éliminer les lymphocytes T dont le TCR agit avec une forte affinité avec les Ag du soi exprimés dans le thymus',0,'Faux : c\'est la sélection négative. (p.138, p.230)'],
+ ['B','Permet de retenir les LT dont le TCR est capable d\'interagir avec une ou l\'autre des molécules HLA classe I ou classe II du soi exprimées dans le thymus',1,'(p.136, p.230)'],
+ ['C','Constitue le principal mécanisme de tolérance centrale des lymphocytes T',0,'Faux : c\'est la délétion clonale (sélection négative). (p.230)'],
+ ['D','Permet d\'installer la restriction allogénique',1,'(p.136, p.230)'],
+ ['E','Se déroule après la sélection négative',0,'Faux : la sélection positive précède la négative. (p.230)']
+],{src:'p.136, 230'});
+
+m('T','T36','Question n°36','Différenciation intrathymique des lymphocytes T :',[['1','Sélection positive'],['2','Sélection négative']],[
+ ['A','permet d\'éliminer les lymphocytes T dont le TCR agit avec une forte affinité avec les Ag du soi exprimés dans le thymus','2','(p.138, p.230)'],
+ ['B','permet de retenir les lymphocytes T dont le TCR est capable d\'interagir avec l\'une ou l\'autre des molécules HLA classe I ou classe II du soi','1','(p.136, p.230)'],
+ ['C','principal mécanisme de tolérance centrale des lymphocytes T','2','(p.230)'],
+ ['D','permet d\'installer la restriction allogénique','1','(p.136)'],
+ ['E','se déroule en premier (précède l\'autre mécanisme)','1','(p.230)']
+],{src:'p.136–138, 230'});
+
+m('T','T37','Question n°37','Stades B :',[['1','Cellule pré-B'],['2','Cellule B immature']],[
+ ['A','exprime les marqueurs CD19 et CD20','12','CD19 est exprimé tout au long de la maturation (p.126) ; CD20 n\'est pas précisé par stade dans le cours.'],
+ ['B','exprime une IgM membranaire','2','Définit la cellule B immature. (p.128)'],
+ ['C','exprime la TdT et les produits des gènes Rag1 et Rag2','','D\'après le schéma du cours : au stade pré-B, RAG est présent mais la TdT est absente ; au stade immature RAG et TdT sont absents. (p.128–129)'],
+ ['D','produit une chaîne μ intracytoplasmique','1','Caractéristique du stade pré-B. (p.126–127)'],
+ ['E','exprime une IgD membranaire','','IgD n\'apparaît qu\'au stade B mature. (p.130)']
+],{src:'p.126–130',flag:'A (CD20 non détaillé par stade) et C (TdT absente au stade pré-B selon le schéma p.129) : à confirmer avec l\'enseignant.'});
+
+m('T','T38','Question n°38','Expriment :',[['1','Cellules pro-B'],['2','Cellules B immatures'],['3','Cellules pré-B']],[
+ ['A','IgM membranaire','2','(p.128)'],
+ ['B','TdT et produits des gènes Rag1 et Rag2','1','TdT et RAG produits tout au long du stade pro-B ; au stade pré-B la TdT disparaît (schéma). (p.126, p.129)'],
+ ['C','Chaîne μ intracytoplasmique','3','(p.126–127)'],
+ ['D','IgD membranaire','','Stade B mature uniquement. (p.130)'],
+ ['E','CD19, CD20','123','CD19 est présent dès le stade pro-B et tout au long de la maturation (p.126) ; CD20 non détaillé par stade.']
+],{src:'p.126–130',flag:'E : CD20 non détaillé par stade dans le cours.'});
+
+m('T','T39','Question n°39','Lymphocytes :',[['1','LT reg naturel'],['2','LT TR1']],[
+ ['A','se développent dans le thymus','1','nTreg produits dans le thymus. (p.247)'],
+ ['B','inductibles en périphérie','2','Treg éduqués en périphérie (Th3, Tr1). (p.248)'],
+ ['C','Fox P3 +','1','Les nTreg expriment FOX-P3. (p.247) Le cours ne le précise pas pour Tr1.'],
+ ['D','agissent par contact direct','1','Contact cellulaire (CTLA-4, Fas-L) pour les Treg. (p.247)'],
+ ['E','agissent par l\'intermédiaire de cytokines : IL10, TGFβ…','2','Les Treg inductibles agissent surtout par TGFβ et IL-10. (p.248)']
+],{src:'p.235, 247–248',flag:'C, D, E : le cours décrit contact et cytokines pour les Treg en général ; attribution selon « surtout » (p.248).'});
+
+q('T','T39.1','Question n°39.1','Le lymphocyte T naïf au repos exprime :',[
+ ['A','CD25',0,'Faux : CD25 apparaît après activation. (p.142)'],
+ ['B','CD2',1,'(p.141)'],
+ ['C','CD5',1,'(p.141)'],
+ ['D','CD3',1,'(p.141)'],
+ ['E','CD40-Ligand',0,'Faux : exprimé après activation. (p.142)']
+],{src:'p.141–142'});
+
+m('T','T40','Question n°40','Produisent :',[['1','Cellules épithéliales thymiques'],['2','Macrophages'],['3','Thymocytes']],[
+ ['A','IL1, IL6, GM-CSF','12','Cellules épithéliales ET macrophages sécrètent IL-1, IL-6, GM-CSF. (p.13)'],
+ ['B','IL7','1','Cellules épithéliales. (p.13, p.134)'],
+ ['C','IL3','13','Cellules épithéliales (p.13) et thymocytes (p.13–14, p.134).'],
+ ['D','IL4, INFγ','3','Thymocytes. (p.14)'],
+ ['E','Hormones thymiques','1','Cellules épithéliales. (p.13)']
+],{src:'p.13–14, 134'});
+
+m('T','T41','Question n°41','Expriment :',[['1','LT naïfs au repos'],['2','LT activés'],['3','Cellules NK']],[
+ ['A','CD25','2','Après activation. (p.142)'],
+ ['B','CD2','123','LT (p.141) et majorité des NK (p.49).'],
+ ['C','CD3','12','Complexe TCR/CD3 des LT ; absent des NK. (p.49, p.141)'],
+ ['D','CD56 et/ou CD16','3','(p.49)'],
+ ['E','CD40-L (ligand)','2','Après activation. (p.142)']
+],{src:'p.49, 141–142'});
+
+m('T','T26b','Question n°26 (bis)','Lymphocytes T helper :',[['1','TH1'],['2','TH2']],[
+ ['A','Produisent les cytokines IL2, INFγ, TNFβ','1','(p.143)'],
+ ['B','Produisent les cytokines IL4, IL5, IL6, IL10, IL13','2','(p.144)'],
+ ['C','Produisent les cytokines IL3, GM-CSF et TNFα','12','(p.144)'],
+ ['D','Leur différenciation est induite par l\'IL 4','2','L\'IL-4 est essentielle à la différenciation Th2. (p.172, p.249)'],
+ ['E','Leur différenciation est induite par l\'IL 12','1','L\'IL-12 est le principal facteur de la voie Th1. (p.172, p.249)']
+],{src:'p.143–144, 172, 249'});
+
+</script>
+<script>
+const state={}; // id -> {sel:Set|obj|array, done:bool, ok:bool}
+let curSec='G';
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function getSt(q){
+  if(!state[q.id]){
+    state[q.id]={sel:q.type==='match'?{}:(q.type==='order'?[]:new Set()),done:false,ok:false};
+  }
+  return state[q.id];
+}
+function renderBar(){
+  const bar=document.getElementById('bar');
+  bar.innerHTML='';
+  SECS.forEach(s=>{
+    const n=Q.filter(q=>q.sec===s.id).length;
+    const b=document.createElement('button');
+    b.className='chip'+(curSec===s.id?' on':'');
+    b.textContent=s.name+' ('+n+')';
+    b.onclick=()=>{curSec=s.id;renderAll();window.scrollTo({top:0,behavior:'instant'})};
+    bar.appendChild(b);
+  });
+  const gradable=Q.filter(q=>q.type!=='missing');
+  const done=gradable.filter(q=>state[q.id]&&state[q.id].done);
+  const ok=done.filter(q=>state[q.id].ok).length;
+  const sc=document.createElement('span');sc.className='score';
+  sc.textContent='Score : '+ok+' / '+done.length+' corrigées';
+  bar.appendChild(sc);
+}
+function resultBox(ok){
+  return `<div class="res ${ok?'ok':'ko'}">${ok?'✔ Réponse exacte':'✘ Réponse incorrecte – voir la correction ci-dessous'}</div>`;
+}
+function flagBox(q){return q.flag?`<div class="flag">⚠ <b>Remarque :</b> ${esc(q.flag)}</div>`:''}
+function keyBox(q){return q.key?`<div class="flag">ℹ Clé de l'enseignant visible sur le document : <b>${esc(q.key)}</b></div>`:''}
+
+function renderQcm(q,box){
+  const st=getSt(q);
+  let h=`<div class="hint">☑ Plusieurs réponses correctes possibles — cochez TOUTES les bonnes propositions (cases à cocher).</div>`;
+  q.opts.forEach(o=>{
+    const [L,t,c,e]=o;
+    const sel=st.sel.has(L);
+    let cls='opt'+(sel?' sel':'');
+    let mark='';
+    if(st.done){cls+=' locked '+(c?'good':(sel?'bad':''));mark=c?'<span class="mark">✔ Correct</span>':(sel?'<span class="mark">✘ Faux</span>':'<span class="mark">Faux</span>');}
+    h+=`<button class="${cls}" data-l="${L}" ${st.done?'disabled':''}><span class="cbx">${(sel||(st.done&&c))?'✓':''}</span><span class="L">${L}</span><span class="tx">${esc(t)}</span>${mark}</button>`;
+    if(st.done)h+=`<div class="expl">${esc(e)}</div>`;
+  });
+  box.insertAdjacentHTML('beforeend',h);
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(st.done)return;const L=b.dataset.l;
+    st.sel.has(L)?st.sel.delete(L):st.sel.add(L);renderAll(true);
+  });
+}
+function renderMatch(q,box){
+  const st=getSt(q);
+  let h=`<div class="hint">Pour chaque proposition, cochez le ou les groupes concernés (aucun, un seul ou plusieurs).</div>`;
+  q.opts.forEach(o=>{
+    const [L,t,ans,e]=o;
+    const cur=st.sel[L]||new Set();
+    h+=`<div class="row"><div class="top"><span class="L" style="flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">${L}</span><span class="tx">${esc(t)}</span></div><div class="cats">`;
+    q.cats.forEach(([k,n])=>{
+      const on=cur.has(k);const shouldBe=ans.includes(k);
+      let cls='cb'+(on?' on':'');
+      if(st.done){if(shouldBe)cls+=' exp';if(on&&!shouldBe)cls+=' wrong';}
+      h+=`<button class="${cls}" data-l="${L}" data-k="${k}" ${st.done?'disabled':''}>${k} · ${esc(n)}${st.done&&shouldBe?' ✔':''}</button>`;
+    });
+    h+=`</div>`;
+    if(st.done){
+      const names=ans?ans.split('').map(k=>q.cats.find(c=>c[0]===k)[1]).join(' + '):'Aucun des groupes proposés';
+      h+=`<div class="expl"><b>Réponse : ${esc(names)}.</b> ${esc(e)}</div>`;
+    }
+    h+=`</div>`;
+  });
+  box.insertAdjacentHTML('beforeend',h);
+  box.querySelectorAll('.cb').forEach(b=>b.onclick=()=>{
+    if(st.done)return;const L=b.dataset.l,k=b.dataset.k;
+    st.sel[L]=st.sel[L]||new Set();
+    st.sel[L].has(k)?st.sel[L].delete(k):st.sel[L].add(k);renderAll(true);
+  });
+}
+function renderOrder(q,box){
+  const st=getSt(q);
+  let h=`<div class="hint">Touchez les propositions dans l'ordre chronologique (de la première à la dernière).</div>`;
+  q.items.forEach(([L,t])=>{
+    const used=st.sel.includes(L);
+    const idx=st.sel.indexOf(L);
+    let cls='opt'+(used?' sel':'')+(st.done?' locked':'');
+    h+=`<button class="${cls}" data-l="${L}" ${(used||st.done)?'disabled':''}><span class="L">${L}</span><span class="tx">${esc(t)}</span>${used?`<span class="mark">${idx+1}</span>`:''}</button>`;
+  });
+  h+=`<div class="seq">${st.sel.length?st.sel.map(L=>`<span class="p">${L}</span>`).join('<span style="color:var(--red)">→</span>'):'<span style="opacity:.7">Votre ordre apparaîtra ici</span>'}</div>`;
+  if(!st.done)h+=`<div class="actions"><button class="btn alt" id="undo-${q.id}">Annuler le dernier</button><button class="btn alt" id="rst-${q.id}">Effacer</button></div>`;
+  box.insertAdjacentHTML('beforeend',h);
+  if(st.done)box.insertAdjacentHTML('beforeend',`<div class="expl" style="margin-left:0"><pre class="o">${esc(q.expl)}</pre></div>`);
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.done)return;st.sel.push(b.dataset.l);renderAll(true)});
+  const u=box.querySelector('#undo-'+CSS.escape(q.id));if(u)u.onclick=()=>{st.sel.pop();renderAll(true)};
+  const r=box.querySelector('#rst-'+CSS.escape(q.id));if(r)r.onclick=()=>{st.sel.length=0;renderAll(true)};
+}
+function renderMissing(q,box){
+  let h=`<div class="hint">Question non résolue : la réponse ne figure pas dans le cours.</div>`;
+  q.opts.forEach(([L,t])=>{h+=`<div class="opt locked"><span class="L">${L}</span><span class="tx">${esc(t)}</span></div>`});
+  h+=`<div class="flag">⛔ ${esc(q.note)}</div>`;
+  box.insertAdjacentHTML('beforeend',h);
+}
+function check(q){
+  const st=getSt(q);
+  if(q.type==='qcm'){
+    const good=q.opts.filter(o=>o[2]).map(o=>o[0]).sort().join('');
+    st.ok=[...st.sel].sort().join('')===good;
+  }else if(q.type==='match'){
+    st.ok=q.opts.every(o=>{const s=[...(st.sel[o[0]]||[])].sort().join('');return s===o[2].split('').sort().join('')});
+  }else if(q.type==='order'){
+    st.ok=st.sel.join('')===q.answer;
+  }
+  st.done=true;
+}
+function canCheck(q){
+  const st=getSt(q);
+  if(q.type==='qcm')return st.sel.size>0;
+  if(q.type==='order')return st.sel.length===q.items.length;
+  return true;
+}
+function renderAll(keepScroll){
+  const y=window.scrollY;
+  renderBar();
+  const main=document.getElementById('main');
+  main.style.minHeight=main.offsetHeight+'px';
+  main.innerHTML='';
+  Q.filter(q=>q.sec===curSec).forEach(q=>{
+    const st=getSt(q);
+    const box=document.createElement('section');
+    box.className='card'+(q.type==='missing'?' missing':'');
+    box.id='q-'+q.id;
+    box.innerHTML=`<div class="qh"><div class="qt">${esc(q.title)}</div><div class="src">${q.src?'Cours '+esc(q.src):''}</div></div>${q.stem?`<div class="stem">${esc(q.stem)}</div>`:''}`;
+    if(q.type==='qcm')renderQcm(q,box);
+    else if(q.type==='match')renderMatch(q,box);
+    else if(q.type==='order')renderOrder(q,box);
+    else renderMissing(q,box);
+    if(q.type!=='missing'){
+      if(st.done){
+        box.insertAdjacentHTML('beforeend',resultBox(st.ok)+flagBox(q)+keyBox(q));
+        box.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn alt" data-retry="${q.id}">Refaire</button></div>`);
+      }else{
+        box.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn" data-check="${q.id}" ${canCheck(q)?'':'disabled'}>Vérifier</button></div>`);
+      }
+    }
+    main.appendChild(box);
+  });
+  main.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{
+    const q=Q.find(x=>x.id===b.dataset.check);check(q);renderAll(true);
+    const el=document.getElementById('q-'+q.id);if(el)el.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  main.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{
+    delete state[b.dataset.retry];renderAll(true);
+  });
+  if(keepScroll===true)window.scrollTo({top:y,left:0,behavior:'instant'});
+  main.style.minHeight='';
+}
+renderAll();
+</script>
+</body>
+</html>

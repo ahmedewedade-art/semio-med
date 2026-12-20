@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Antigènes – Immunologie fondamentale</title>
+<meta name="claude:search" content="Quiz de révision en français sur les antigènes et la réaction antigène-anticorps : QCM à réponses multiples corrigés avec justification tirée du polycopié d’Immunologie fondamentale 2024. Fond blanc, texte rouge. Questions sans réponse dans le cours signalées.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#c1121f;font-family:Georgia,"Times New Roman",serif;line-height:1.45}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;text-align:center;margin:8px 0;border-bottom:3px solid #c1121f;padding-bottom:10px}
+.sc{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;text-align:center;font-weight:bold;padding:8px;border-bottom:1px solid #f4b4ba;z-index:5}
+.c{border:2px solid #f4b4ba;border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 2px 8px rgba(193,18,31,.08)}
+.c h3{margin:0 0 8px;font-size:1.05rem}
+.o,.r{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid #f4b4ba;border-radius:10px;cursor:pointer}
+.o.s{background:#ffe3e5;border-color:#c1121f}
+.o.ok{border:2px solid #1b7f3b;background:#eafaf0}.o.ko{border:2px solid #c1121f;background:#ffe3e5;text-decoration:line-through}
+.r{flex-direction:column;cursor:default}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.b button{font:inherit;color:#c1121f;background:#fff;border:1px solid #c1121f;border-radius:8px;padding:4px 10px}
+.b button.s{background:#c1121f;color:#fff}
+.b button.ok{background:#1b7f3b;color:#fff;border-color:#1b7f3b}.b button.ko{background:#fff;text-decoration:line-through}
+.v{font:inherit;font-weight:bold;color:#fff;background:#c1121f;border:0;border-radius:10px;padding:9px 18px;margin-top:8px}
+.e{margin-top:10px;padding:10px;background:#fff5f5;border-left:4px solid #c1121f;border-radius:6px;display:none}
+.e.on{display:block}.wn{font-style:italic;margin-top:6px}
+.nf{border:2px dashed #c1121f;border-radius:14px;padding:12px;margin:10px 0}
+.m{color:#b02a37;font-size:.9rem}
+</style></head><body><div class="w">
+<h1>Quiz Antigènes – Immunologie fondamentale</h1>
+<p class="m" style="text-align:center">Plusieurs réponses justes possibles. Source unique : polycopié « Immunologie fondamentale 2024 » (chapitres Les antigènes, p. 27-35, et La réaction antigène-anticorps, p. 253-257).</p>
+<div class="sc" id="sc">Score : 0 / 0</div>
+<div id="q"></div>
+<h2>Remarque sur les propositions « non trouvé »</h2>
+<div class="nf"><b>Non résolues (absentes du polycopié) :</b> Q17 (techniques de Mancini et d’Ouchterlony : non trouvées) et Q17.1 (acide sulfanilique / métanilique : non trouvés ; seul le couple glucoside/galactoside est traité, p. 30 : les Ac sont différents et ne se reconnaissent pas). Les propositions marquées « non trouvé dans le fichier » ne sont pas notées.</div>
+</div>
+<script>
+const L="ABCDEFG";
+const K4=["1","2","3","Aucun"];
+const Q=[
+{n:"Q0.1",t:"Un antigène est d’autant plus immunogène que :",o:["Il est phylogénétiquement proche de l’hôte","Il est injecté à de très fortes doses","Il a un poids moléculaire (PM) élevé","Sa structure et sa composition chimique sont complexes","Il contient plus de sucres"],c:"CD",e:"Plus le PM est élevé et plus la structure est complexe, plus l’Ag est immunogène (p. 28-29). Les Ag du soi (proches de l’hôte) sont peu immunogènes ; des doses trop élevées induisent une tolérance ; les sucres simples ne sont pas systématiquement immunogènes."},
+{n:"Q1",t:"Un immunogène est défini comme étant :",o:["Un antigène capable d’induire la synthèse d’Ac spécifiques","Un antigène généralement de faible poids moléculaire","Un antigène reconnu par des Ac spécifiques","Un haptène","Un antigène incapable d’induire la synthèse d’Ac spécifiques (sauf s’il est couplé à une protéine porteuse)"],c:"A",e:"Les Ag capables d’induire une réponse immunitaire sont dits immunogènes (p. 28). Un haptène est un Ag non immunogène sauf couplé à un porteur (p. 27-28)."},
+{n:"Q2",t:"Un haptène est :",o:["Un pro-antigène","Un antigène généralement de faible PM","Un antigène reconnu par des Ac spécifiques","Un immunogène","Un antigène incapable d’induire la synthèse d’Ac spécifiques (sauf couplé à une protéine porteuse)","Un antigène capable d’induire la synthèse d’Ac spécifiques","Un allergène"],c:"BCE",e:"Haptène : petite molécule organique non immunogène par elle-même, qui induit des Ac spécifiques une fois couplée à une protéine porteuse ; c’est un Ag non immunogène reconnu par des Ac (p. 27-28). Le pro-antigène est une autre notion (p. 30).",w:"B : le texte dit « petite molécule organique » (faible PM déduit)."},
+{n:"Q3",t:"Parmi les propositions suivantes :",o:["La plupart des antigènes induisent une réponse constituée de plus d’un clone","Un antigène constitué par une grosse protéine peut habituellement se combiner à plusieurs molécules d’anticorps différents","Un haptène peut stimuler la formation d’anticorps, mais il ne peut se combiner à des molécules d’anticorps","Tous les antigènes sont aussi des immunogènes","La valence d’un antigène comportant 3 épitopes est supérieure ou égale à 6"],c:"AB",e:"Une molécule d’Ag comporte un ou plusieurs déterminants ; la réponse donne en général une multiplicité d’Ac différents (p. 28, 257). Un haptène est reconnu par des Ac ; tous les Ag ne sont pas immunogènes ; valence < nombre de déterminants (p. 28)."},
+{n:"Q4",t:"La réaction antigène-anticorps :",o:["Est une liaison covalente","Est spécifique et réversible","Est irréversible dans une solution à pH neutre","Est exothermique","Met en jeu des liaisons de faible énergie"],c:"BDE",e:"Réaction spécifique, réversible, exothermique (2 à 40 kcal/mol), forces non covalentes de faible énergie (p. 253-256)."},
+{n:"Q5",t:"La réaction antigène-anticorps est :",o:["Irréversible","Exothermique","Spécifique","Plus stable en milieu acide","Le résultat de liaisons covalentes entre l’épitope et le paratope"],c:"BC",e:"Exothermique et spécifique (p. 253) ; réversible, dissociée par la baisse du pH (p. 254) ; forces non covalentes (p. 256)."},
+{n:"Q6",t:"À propos de la réaction Ag-Ac :",o:["La réaction Ag-Ac est une réaction spécifique et réversible","La réaction Ag-Ac implique des liaisons covalentes","L’affinité d’un Ac est appréciée par l’intensité de forces de liaison à l’Ag correspondant","L’avidité d’un Ac est estimée par la rapidité de l’apparition d’une réaction Ag-Ac observable","Pour qu’une précipitation s’opère, l’antigène et l’anticorps doivent être multivalents"],c:"ACDE",e:"Spécifique et réversible (p. 253) ; affinité = intensité des forces de liaison ; avidité = rapidité d’apparition d’une réaction observable (p. 254-255) ; forces non covalentes (p. 256). Précipitation = complexes insolubles selon la valence de l’Ag et des Ac (p. 256).",w:"E est déduit de la page 256 (valence de l’Ag et des Ac)."},
+{n:"Q7",t:"Les antigènes thymo-indépendants :",o:["Sont caractérisés par le caractère répétitif de leurs déterminants antigéniques","Donnent une réponse anticorps qui nécessite l’aide des lymphocytes T","Sont souvent des activateurs polyclonaux des lymphocytes B","Sont des antigènes synthétiques","Ont une dégradation lente"],c:"ACE",e:"Ag thymo-indépendants : déterminants répétitifs, dégradation lente, souvent activateurs polyclonaux des LB ; réponse anticorps sans aide des T (p. 34).",w:"D : seuls certains polymères d’aa D sont cités ; exemples majoritaires = LPS, polysaccharide du pneumocoque, flagelline, dextrane (p. 34-35)."},
+{n:"Q8",t:"Les antigènes thymo-indépendants :",o:["Donnent une réponse anticorps qui ne nécessite pas l’aide des lymphocytes T","Sont caractérisés par le caractère répétitif de leurs déterminants antigéniques et leur dégradation lente","Sont souvent des activateurs polyclonaux des lymphocytes B","Sont des antigènes synthétiques","Ce terme désigne tous les Ag qui ne sont pas exprimés dans le thymus","Sont des antigènes tolérogènes"],c:"ABC",e:"Définition des Ag thymo-indépendants (p. 34). Le terme ne désigne pas les Ag non exprimés dans le thymus ; la notion d’Ag tolérogène n’est pas liée à ces Ag dans le polycopié."},
+{n:"Q9",t:"Les antigènes thymo-dépendants :",o:["Sont caractérisés par le caractère répétitif de leurs déterminants antigéniques et leur dégradation lente","Donnent une réponse anticorps qui ne nécessite pas l’aide des lymphocytes T","Sont souvent des activateurs polyclonaux des lymphocytes B","Sont le plus souvent des antigènes du soi","Ce terme désigne tous les Ag qui sont exprimés dans le thymus"],c:"",e:"Aucune proposition exacte : A, B et C décrivent les Ag thymo-indépendants (p. 34) ; les Ag du soi sont habituellement peu ou pas immunogènes (p. 28) ; le terme ne désigne pas les Ag exprimés dans le thymus. Les Ag thymo-dépendants nécessitent la coopération des T helper (p. 34)."},
+{n:"Q10",t:"La voie de présentation des antigènes endogènes :",o:["Est assurée par les molécules HLA classe II","Est une voie qui nécessite les transporteurs TAP1 et TAP2","Met en jeu le système protéasome d’apprêtement","Utilise les enzymes cathepsines lysosomales d’apprêtement","Est empruntée par les antigènes viraux","Est assurée par les molécules HLA classe I"],c:"BCEF",e:"Voie endogène (exocytose) : HLA classe I, protéasome (LMP2/7), pompes TAP1/TAP2 ; Ag endogènes ou d’origine virale (p. 150). La classe II suit la voie de l’endocytose (p. 152-153).",w:"Les cathepsines lysosomales ne sont pas citées pour la voie de présentation dans le polycopié."},
+{n:"Q11",t:"L’avidité d’un anticorps spécifique d’un antigène donné dépend de :",o:["La constante d’association intrinsèque de la réaction antigène-anticorps","La valence de l’anticorps","La valence de l’antigène","Le pH du milieu de la réaction","La concentration de l’antigène"],c:"ABCD",e:"L’avidité dépend de la constante d’association, de la valence de l’Ac et de l’Ag, de la température, du pH et de la force ionique (p. 255). La concentration de l’Ag n’est pas citée."},
+{n:"Q11.1",t:"À propos du déterminant antigénique :",o:["C’est la portion de la molécule antigénique qui détermine son immunogénicité","C’est la petite portion de la molécule antigénique sur laquelle se fixe l’anticorps (Ac) spécifique","Il est aussi appelé paratope","Le nombre total de déterminants antigéniques présents sur une molécule d’antigène correspond à sa valence","Il est de type séquentiel sur les protéines fibreuses"],c:"BE",e:"L’Ac reconnaît une petite portion de l’Ag : déterminant ou épitope (p. 28) ; le paratope est le site de l’Ac (p. 256) ; valence < nombre de déterminants ; protéines fibreuses : déterminants séquentiels (p. 32)."},
+{n:"Q12",t:"La valence d’un antigène correspond à :",o:["Nombre maximum de molécules d’Ac pouvant s’y fixer en même temps","Nombre total de déterminants antigéniques","½ du nombre total d’épitopes","Taille du plus grand déterminant antigénique","Son aptitude ou non à induire une réponse anticorps"],c:"A",e:"La valence est exprimée par le nombre maximum de molécules d’Ac qu’une molécule d’Ag peut fixer (valence < nombre de déterminants) (p. 28)."},
+{n:"Q12.1",t:"Les allergènes :",o:["Sont des antigènes parasitaires","Sont des antigènes banaux et inoffensifs de l’environnement","Peuvent induire des réactions d’hypersensibilité de type I chez des sujets atopiques","Ne peuvent entrer dans l’organisme que par inhalation","Induisent une sensibilisation après un premier contact"],c:"BC",e:"Allergènes : Ag non parasitaires, banaux de l’environnement, habituellement inoffensifs, responsables de l’HSI (IgE) ; voies respiratoire, digestive, injection ou piqûre (p. 211-212).",w:"E (sensibilisation après un premier contact) n’est pas dans les pages lues du polycopié : non vérifiable."},
+{n:"Q13",m:1,t:"Associer chaque type d’antigène à sa dénomination.",k:["A. Allo-antigènes","B. Hétéro-antigènes","C. Auto-antigènes","D. Xéno-antigènes","B et D"],r:[["1. Ag appartenant à des individus différents de la même espèce","A. Allo-antigènes"],["2. Ag appartenant à l’individu lui-même","C. Auto-antigènes"],["3. Ag appartenant à des individus d’espèce différente","B et D"]],e:"Hétéro-Ag = xéno-Ag (espèces différentes) ; allo-Ag = individus différents de la même espèce ; auto-Ag = individu lui-même (p. 33)."},
+{n:"Q14",m:1,t:"1. Haptène ; 2. Antigène ; 3. Immunogène.",k:K4,r:[["A. Substance toxique",null],["B. Molécule caractérisée par ses interactions spécifiques avec des anticorps","2"],["C. Antigène incapable à lui seul d’induire la production d’anticorps spécifiques","1"],["D. Antigène capable d’induire la production d’anticorps spécifiques","3"],["E. Antigène pouvant induire la production d’anticorps spécifiques après fixation sur une protéine porteuse","1"],["F. Substance antigénique obtenue après immunisation",null]],e:"Antigène : espèce moléculaire caractérisée par ses interactions spécifiques avec Ac, Ig, TCR (p. 27) ; immunogène : capable d’induire une réponse (p. 28) ; haptène : non immunogène sauf couplé à un porteur (p. 27-28)."},
+{n:"Q15",m:1,t:"1. Antigènes thymo-dépendants ; 2. Antigènes thymo-indépendants. La réponse humorale est caractérisée par et/ou implique :",k:["1","2","1 et 2","Aucun"],r:[["A. Sécrétion exclusive d’IgM","2"],["B. Mémoire immunitaire","1"],["C. Coopération des lymphocytes B avec les lymphocytes T helper","1"],["D. Différenciation plasmocytaire","1 et 2"],["E. Maturation de l’affinité de l’Ig membranaire pour l’antigène","1"]],e:"Les Ag TI n’induisent ni commutation de classe, ni maturation d’affinité, ni cellules B mémoire : ces phénomènes nécessitent les T helper (Ag thymo-dépendants) (p. 34).",w:"D est déduit (production d’Ac dans les deux cas) ; le texte ne cite pas explicitement la différenciation plasmocytaire."},
+{n:"Q16",m:1,t:"1. Haptène ; 2. Pro-antigène.",k:["1","2","Aucun"],r:[["A. Chrome","2"],["B. DNCB : dinitrochlorobenzène","2"],["C. Acide para-aminophénylglucosidique",null],["D. Induit une réponse à médiation cellulaire (hypersensibilité retardée)","2"],["E. Induit une réponse anticorps","1"],["F. Induit une réponse anticorps de classe IgE (hypersensibilité immédiate)",null]],e:"Pro-antigènes : Ag de faible PM immunogènes après fixation sur une protéine autologue, surtout HSR (DNCB, chrome, nickel…) (p. 30). Haptène : induit des Ac après couplage à un porteur (p. 28)."},
+{n:"Q18",m:1,t:"1. Pro-antigène ; 2. Haptène ; 3. Immunogène.",k:["1","2","3"],r:[["A. Acide sulfanilique",null],["B. DNCB","1"],["C. Chrome","1"],["D. LPS","3"],["E. Para-aminophénylglucoside",null]],e:"DNCB et chrome : pro-antigènes (p. 30) ; protéines et lipopolysaccharides : puissants immunogènes (p. 28).",w:"Acide sulfanilique : non trouvé ; para-aminophénylglucoside : cité comme Ag (p. 30), mais non classé comme haptène dans le polycopié."}
+];
+const st=[];let tot=0,ok=0;
+const q=document.getElementById("q");
+Q.forEach((x,i)=>{
+ const d=document.createElement("div");d.className="c";
+ let h=`<h3>${x.n} – ${x.t}</h3>`;
+ if(x.m){x.r.forEach((r,j)=>{h+=`<div class="r"><div>${r[0]}${r[1]===null?' <b>(non trouvé dans le fichier)</b>':''}</div><div class="b">${x.k.map(k=>`<button data-i="${i}" data-j="${j}" data-k="${k}">${k}</button>`).join("")}</div></div>`})}
+ else{x.o.forEach((o,j)=>{h+=`<div class="o" data-i="${i}" data-j="${j}"><b>${L[j]}.</b><span>${o}</span></div>`})}
+ h+=`<button class="v" data-v="${i}">Vérifier</button><div class="e" id="e${i}"></div>`;
+ d.innerHTML=h;q.appendChild(d);st[i]=x.m?{}:new Set();
+});
+q.addEventListener("click",ev=>{
+ const t=ev.target.closest("[data-i],[data-v]");if(!t)return;
+ if(t.dataset.v!==undefined){return chk(+t.dataset.v,t)}
+ const i=+t.dataset.i,x=Q[i];if(t.disabled||t.dataset.done)return;
+ if(x.m){const j=t.dataset.j;st[i][j]=t.dataset.k;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("s",b===t))}
+ else{const j=+t.dataset.j;st[i].has(j)?st[i].delete(j):st[i].add(j);t.classList.toggle("s")}
+});
+function chk(i,btn){
+ const x=Q[i],c=document.querySelector(`#q .c:nth-child(${i+1})`);let good=true,graded=true;
+ if(btn.dataset.done)return;btn.dataset.done=1;btn.disabled=true;
+ if(x.m){c.querySelectorAll(".b").forEach((b,j)=>{const a=x.r[j][1];b.querySelectorAll("button").forEach(bt=>{bt.dataset.done=1;if(a!==null){if(bt.dataset.k===a)bt.classList.add("ok");else if(bt.classList.contains("s"))bt.classList.add("ko")}});if(a!==null&&st[i][j]!==a)good=false})}
+ else{const cor=new Set([...x.c].map(l=>L.indexOf(l)));c.querySelectorAll(".o").forEach((o,j)=>{o.dataset.done=1;if(cor.has(j))o.classList.add("ok");else if(st[i].has(j))o.classList.add("ko")});good=cor.size===st[i].size&&[...cor].every(j=>st[i].has(j))}
+ const ans=x.m?"":`<b>Réponse(s) correcte(s) : ${(x.c?[...x.c].join(", "):"aucune")}</b><br>`;
+ const e=document.getElementById("e"+i);e.innerHTML=`${good?"✔ Correct.":"✘ Incorrect."}<br>${ans}${x.e}${x.w?`<div class="wn">⚠ ${x.w}</div>`:""}`;e.classList.add("on");
+ tot++;if(good)ok++;document.getElementById("sc").textContent=`Score : ${ok} / ${tot}`;
+}
+
+</script></body></html>

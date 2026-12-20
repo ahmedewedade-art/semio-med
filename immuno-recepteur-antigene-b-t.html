@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>QCM Récepteurs pour l’antigène LB et LT – Immunologie fondamentale</title>
+<meta name="claude:search" content="Quiz interactif de révision en français sur les récepteurs pour l’antigène des lymphocytes B et T : BCR, TCR et CD3 (immunologie), avec plusieurs réponses justes par question et une justification tirée du cours. Fond blanc, textes rouges. Ressemble à un QCM de médecine corrigé.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--r:#c1121f;--soft:#fdeeee;--ok:#1b8a3a;--okbg:#e9f7ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--r);font:16px/1.5 Georgia,'Times New Roman',serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px;text-align:center}
+.sub{text-align:center;font-size:.9rem;margin-bottom:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;border-bottom:2px solid var(--r);padding:8px 0;z-index:5;display:flex;justify-content:space-between;font-weight:bold}
+.card{border:2px solid var(--r);border-radius:14px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(193,18,31,.12)}
+.card h2{margin:0 0 6px;font-size:1.05rem}
+.t{margin:0 0 10px;font-weight:bold}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--r);border:1.5px solid var(--r);border-radius:10px;padding:9px 11px;margin:6px 0;font:inherit;cursor:pointer}
+.o b{min-width:1.3em}
+.o.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--r)}
+.o.st{cursor:default;border-color:#e7b4b8}
+.o.good{background:var(--okbg);border-color:var(--ok)}
+.o.miss{border-style:dashed;border-color:var(--ok);background:var(--okbg)}
+.o.bad{background:#fff;text-decoration:line-through;border-color:var(--r)}
+.it{margin:10px 0 4px;font-weight:bold}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.c{min-width:42px;padding:7px 10px;border:1.5px solid var(--r);background:#fff;color:var(--r);border-radius:999px;font:inherit;font-weight:bold;cursor:pointer}
+.c.on{background:var(--r);color:#fff}
+.c.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.c.miss{border:2px dashed var(--ok);color:var(--ok)}
+.c.bad{text-decoration:line-through;background:#fff;color:var(--r)}
+.v{margin-top:10px;background:var(--r);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.v:disabled{opacity:.4}
+.ex{margin-top:12px;border-top:1px dashed var(--r);padding-top:10px;font-size:.93rem}
+.ex p{margin:4px 0}
+.res{font-weight:bold;margin-top:8px}
+.nf{background:var(--soft);border-radius:8px;padding:6px 10px;margin:8px 0;font-weight:bold}
+.fin{text-align:center;font-size:1.2rem;font-weight:bold;border:2px solid var(--r);border-radius:14px;padding:18px;margin:20px 0}
+</style></head><body><div class="w">
+<h1>QCM – Récepteur pour l’antigène des LB et LT</h1>
+<div class="sub">Corrigé établi uniquement à partir du cours (Immunologie fondamentale 2024) · BCR, TCR et CD3</div>
+<div class="bar"><span id="p">Questions validées : 0</span><span id="s">Score : 0</span></div>
+<div id="q"></div><div id="f"></div>
+</div>
+<script>
+const L='ABCDEFG';
+const Q=[
+{n:'1',t:'Le récepteur spécifique à l’antigène du lymphocyte T :',o:['Est formé de 2 chaînes lourdes transmembranaires associées à 2 chaînes légères','Reconnaît l’antigène natif','A une structure en domaines','Appartient à la superfamille des immunoglobulines','Subit des mutations somatiques au cours de la prolifération des lymphocytes T au niveau des organes lymphoïdes secondaires'],k:'CD',
+e:'C ✔ : chaque chaîne comporte une région V et une région C, correspondant chacune à un domaine d’une centaine d’aa avec un pont disulfure interne (p.109).|D ✔ : le TCR fait partie de la superfamille des Ig (p.82).|A ✘ : le TCR est un hétérodimère de 2 chaînes (α/β ou γ/δ) (p.109).|B ✘ : il ne reconnaît pas l’Ag natif mais un peptide présenté par une molécule HLA (p.111, 116).|E ✘ : les mutations somatiques n’interviennent pas au niveau des TCR (p.115).'},
+{n:'2',t:'Question n°2',o:['Le TCR est constitué de 4 chaînes polypeptidiques : γ, δ, ε et ζ','Le TCR est constitué de 2 chaînes polypeptidiques : α/β ou γ/δ','Comme les anticorps, le TCR comporte 2 sites de reconnaissance de l’antigène','Les gènes du TCR sont portés par les chromosomes 7 et 14','Les gènes δ sont intégrés dans le locus α'],k:'BDE',
+e:'B ✔ (p.109). D ✔ : chromosome 7 (β et γ) et chromosome 14 (α et δ) (p.113). E ✔ : les gènes δ sont intégrés dans le locus α (p.113).|A ✘ : γ, δ, ε, ζ sont les chaînes du CD3 (p.110).|C ✘ : contrairement à l’Ig membranaire, le TCR n’a qu’un seul site de reconnaissance (p.110, 116).'},
+{n:'3',t:'Quels sont parmi les mécanismes suivants, ceux qui participent à la diversité des TCR :',o:['Associations VH et VL','Mutations somatiques','Familles multigéniques des gènes V','Recombinaisons génétiques','Variation allotypique'],k:'CD',
+nf:'Proposition A : le cours cite la diversité associative (entre chaînes α et β) ; l’énoncé parle de VH et VL, qui désignent les chaînes des Ig (non cochée).',
+e:'Les mécanismes sont identiques à ceux des Ig, sauf les mutations somatiques : diversité germinale (familles multigéniques de gènes V), combinatoire (recombinaisons), jonctionnelle et associative (p.114-115).|B ✘ : pas de mutations somatiques pour les TCR (p.115). E ✘ : non cité.'},
+{n:'4',t:'Le CD3 :',o:['Est constitué de 2 chaînes transmembranaires α/β ou γ/δ','Est un complexe formé de 4 types de chaînes polypeptidiques γ, δ, ε et ζ','La portion intracytoplasmique de chaque chaîne comporte 1 à 3 copies d’un domaine fonctionnel de 20 aa contenant la séquence consensus (YXXL/I)2','Assure la transmission du signal d’activation au lymphocyte T','Est exprimé aussi sur 20 à 30 % des cellules NK'],k:'BD',
+nf:'Proposition C : le cours dit « au moins une copie » d’un domaine ITAM d’une vingtaine d’aa ; la précision « 1 à 3 » n’est pas écrite (non cochée).',
+e:'B ✔ : 4 types de chaînes γ, δ, ε, ζ (p.109-110). D ✔ : les fonctions de couplage et la transmission du signal sont assurées par le CD3 (p.109, 112).|A ✘ : α/β ou γ/δ = chaînes du TCR.|E ✘ : les cellules NK n’ont ni TCR ni CD3 (chapitre Immunité innée).'},
+{n:'4.1',t:'Le rôle des molécules CD3 dans la synapse immunologique est de :',o:['Délivrer un signal de costimulation aux lymphocytes T','Renforcer l’interaction du lymphocyte T avec la cellule présentatrice de l’antigène','Stabiliser l’interaction du lymphocyte T avec la cellule présentatrice de l’antigène','Augmenter l’expression des molécules HLA classe II par la cellule présentatrice de l’antigène','Assurer la transduction du signal d’activation du lymphocyte T','Induire la sécrétion de cytokines par le lymphocyte T'],k:'EF',
+e:'E ✔ : la signalisation est effectuée par les portions intracellulaires des chaînes du CD3 (p.112, 188).|F ✔ : le signal aboutit à l’activation du gène de l’IL-2, puis à l’expression de gènes de cytokines (p.113, 188).|A ✘ : la costimulation vient de CD28 / B7 (p.190). B ✘ C ✘ : stabilisation assurée par LFA-1/ICAM-1 et par les corécepteurs CD4/CD8 (p.188-190). D ✘ : non décrit.'},
+{n:'5',t:'Question n°5',o:['La cellule T utilise le même groupe de segments géniques V, D et J que la cellule B','Le TCR α/β est bivalent (deux sites de liaison de l’antigène)','Chaque cellule T exprime un seul type de TCR : soit α/β soit γ/δ','Les mécanismes de création de la diversité des TCR sont globalement identiques à ceux utilisés par les Ig','L’hétérodimère Igα/Igβ et le CD3 ont des fonctions analogues dans le récepteur des cellules B et celui des cellules T'],k:'CDE',
+e:'C ✔ : chaque lymphocyte T exprime un seul type de TCR, soit α/β soit γ/δ (p.109). D ✔ : mécanismes identiques à ceux des Ig sauf les mutations somatiques (p.115). E ✔ : Igα/Igβ (CD79a/b) assure la transmission du signal dans le BCR, comme le CD3 dans le TCR (p.102, 110, 197).|A ✘ : les gènes du TCR sont portés par les chromosomes 7 et 14 (loci distincts) (p.113). B ✘ : un seul site (p.110).'},
+{n:'6',t:'Parmi ces molécules, lesquelles participent à la formation du récepteur spécifique à l’antigène du lymphocyte B :',o:['CD40','IgM (ou IgD) membranaire','CD79a et CD79b (Igα et Igβ)','ICAM-1','CD80 et CD86 (B7-1 et B7-2)'],k:'BC',
+e:'Le BCR comprend une Ig de membrane (IgM ou IgD) associée à l’hétérodimère Igα/Igβ (CD79a/CD79b) (p.131, 197).|A ✘ : CD40 interagit avec CD40L des cellules T (p.132). D ✘ : ICAM-1 est une molécule d’adhésion (p.200). E ✘ : CD80/CD86 sont des molécules de costimulation (p.190, 200).'},
+{n:'9',t:'Concernant le BCR (B-Cell Receptor) :',o:['Reconnaît les épitopes conformationnels et/ou séquentiels','Il est associé à des protéines de transduction du signal appelées CD79a (Igα) et CD79b (Igβ)','Exprimé durant la différenciation des lymphocytes B dans la moelle osseuse','Reconnaît les antigènes présentés par les molécules de CMH','Exprimé à la surface des plasmocytes'],k:'ABC',
+nf:'Proposition A : le cours précise que le LB reconnaît des épitopes « souvent de type conformationnel » (p.196, 200), ce qui n’exclut pas les épitopes séquentiels. Proposition E : non retrouvée (non cochée).',
+e:'B ✔ (p.131, 197). C ✔ : pré-BCR au stade pré-B, puis IgM membranaire au stade B immature dans la moelle osseuse (p.127-128).|D ✘ : le LB reconnaît l’Ag natif, sans restriction HLA (p.131).|E : le cours indique que le plasmocyte sécrète les Ac ; l’expression du BCR à sa surface n’est pas citée.'},
+{n:'10',t:'Quel est le nombre de sites de fixation potentiels pour l’antigène présents sur une IgM sécrétoire ?',o:['1','2','5','6','10'],k:'E',
+e:'L’IgM sérique est un pentamère (L2H2)5 avec chaîne J (p.78, 86) ; chaque monomère L2H2 porte 2 sites Ac (un par fragment Fab) (p.77) : 5 × 2 = 10 sites (déduction à partir du cours).'}
+];
+const st={},done={};let score=0,count=0,total=Q.filter(q=>q.m?q.m.every(i=>i[1]):q.k).length;
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const root=document.getElementById('q');
+Q.forEach((q,qi)=>{
+ const items=q.m||[['',q.k]];st[qi]=items.map(()=>new Set());
+ const card=el('div','card');card.appendChild(el('h2','','Question n°'+q.n));
+ if(q.t!=='Question n°'+q.n)card.appendChild(el('p','t',q.t));
+ if(q.m){q.o.forEach((o,i)=>card.appendChild(el('div','o st','<b>'+L[i]+'.</b><span>'+o+'</span>')))}
+ const nodes=[];
+ items.forEach((it,ii)=>{
+  if(q.m){card.appendChild(el('div','it',it[0]));const ch=el('div','ch');nodes[ii]=[];
+   q.o.forEach((o,i)=>{const b=el('button','c',L[i]);b.onclick=()=>{if(done[qi])return;st[qi][ii].has(L[i])?st[qi][ii].delete(L[i]):st[qi][ii].add(L[i]);b.classList.toggle('on')};ch.appendChild(b);nodes[ii][i]=b});card.appendChild(ch)}
+  else{nodes[ii]=[];q.o.forEach((o,i)=>{const b=el('button','o','<b>'+L[i]+'.</b><span>'+o+'</span>');b.onclick=()=>{if(done[qi])return;st[qi][0].has(L[i])?st[qi][0].delete(L[i]):st[qi][0].add(L[i]);b.classList.toggle('on')};card.appendChild(b);nodes[ii][i]=b})}
+ });
+ const v=el('button','v','Valider');const ex=el('div','');
+ v.onclick=()=>{if(done[qi])return;done[qi]=1;v.disabled=true;let all=true,res=true;
+  items.forEach((it,ii)=>{if(it[1]===null||!it[1]&&q.m===undefined&&!q.k){res=false;return}
+   const ok=new Set(it[1].split(''));nodes[ii].forEach((b,i)=>{const l=L[i],s=st[qi][ii].has(l),g=ok.has(l);b.classList.remove('on');
+    if(s&&g)b.classList.add('good');else if(s&&!g)b.classList.add('bad');else if(g)b.classList.add('miss')});
+   if(ok.size!==st[qi][ii].size||[...ok].some(x=>!st[qi][ii].has(x)))all=false});
+  let h='';
+  if(res&&(q.m||q.k)){if(all)score++;count++;h+='<div class="res">'+(all?'✔ Réponse exacte':'✘ Réponse incomplète ou incorrecte')+'</div>'}
+  else h+='<div class="nf">⚠ Non trouvé dans le cours : '+(q.m?'une partie de la question reste sans solution.':'question laissée sans solution.')+'</div>';
+  if(q.nf)h+='<div class="nf">'+q.nf+'</div>';
+  h+='<div class="ex"><b>Justification (d’après le cours) :</b>'+q.e.split('|').map(x=>'<p>'+x+'</p>').join('')+'</div>';
+  ex.innerHTML=h;document.getElementById('p').textContent='Questions validées : '+Object.keys(done).length+' / '+Q.length;
+  document.getElementById('s').textContent='Score : '+score+' / '+count;
+  if(Object.keys(done).length===Q.length)document.getElementById('f').innerHTML='<div class="fin">Quiz terminé : '+score+' / '+count+' questions entièrement justes</div>'};
+ card.appendChild(v);card.appendChild(ex);root.appendChild(card)});
+</script></body></html>

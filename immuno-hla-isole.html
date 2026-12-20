@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz HLA – Immunologie fondamentale</title>
+<meta name="claude:search" content="Quiz de révision en français sur le système HLA (CMH) : QCM à réponses multiples corrigés avec justification tirée du polycopié d’Immunologie fondamentale 2024. Fond blanc, texte rouge. Questions sans réponse dans le cours signalées.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#c1121f;font-family:Georgia,"Times New Roman",serif;line-height:1.45}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;text-align:center;margin:8px 0;border-bottom:3px solid #c1121f;padding-bottom:10px}
+.sc{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;text-align:center;font-weight:bold;padding:8px;border-bottom:1px solid #f4b4ba;z-index:5}
+.c{border:2px solid #f4b4ba;border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 2px 8px rgba(193,18,31,.08)}
+.c h3{margin:0 0 8px;font-size:1.05rem}
+.o,.r{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid #f4b4ba;border-radius:10px;cursor:pointer}
+.o.s{background:#ffe3e5;border-color:#c1121f}
+.o.ok{border:2px solid #1b7f3b;background:#eafaf0}.o.ko{border:2px solid #c1121f;background:#ffe3e5;text-decoration:line-through}
+.r{flex-direction:column;cursor:default}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.b button{font:inherit;color:#c1121f;background:#fff;border:1px solid #c1121f;border-radius:8px;padding:4px 10px}
+.b button.s{background:#c1121f;color:#fff}
+.b button.ok{background:#1b7f3b;color:#fff;border-color:#1b7f3b}.b button.ko{background:#fff;text-decoration:line-through}
+.v{font:inherit;font-weight:bold;color:#fff;background:#c1121f;border:0;border-radius:10px;padding:9px 18px;margin-top:8px}
+.e{margin-top:10px;padding:10px;background:#fff5f5;border-left:4px solid #c1121f;border-radius:6px;display:none}
+.e.on{display:block}.wn{font-style:italic;margin-top:6px}
+.nf{border:2px dashed #c1121f;border-radius:14px;padding:12px;margin:10px 0}
+.m{color:#b02a37;font-size:.9rem}
+</style></head><body><div class="w">
+<h1>Quiz HLA – Immunologie fondamentale</h1>
+<p class="m" style="text-align:center">Plusieurs réponses justes possibles. Source unique : polycopié « Immunologie fondamentale 2024 » (chapitre Le système HLA, p. 147-161).</p>
+<div class="sc" id="sc">Score : 0 / 0</div>
+<div id="q"></div>
+<h2>Questions non résolues (réponse absente du polycopié)</h2>
+<div id="nf"></div>
+</div>
+<script>
+const L="ABCDEF";
+const Q=[
+{n:"Q1",t:"Parmi ces cellules, lesquelles expriment les molécules HLA classe I ?",o:["Les globules rouges","Les spermatozoïdes","Les lymphocytes T au repos","Les plaquettes","Les neurones"],c:"CD",e:"La classe I est exprimée sur la quasi-totalité des cellules nucléées, sauf neurones, spermatozoïdes, trophoblaste et tubules rénaux. Les érythrocytes (anucléés) ne l’expriment pas ; les plaquettes, si. (p. 149)"},
+{n:"Q2",t:"Les molécules HLA classe II sont exprimées à la surface des :",o:["Cellules B","Cellules T activées","Globules rouges","Cellules dendritiques","Cellules nerveuses"],c:"ABD",e:"Classe II : cellules présentatrices d’Ag (monocytes-macrophages, cellules dendritiques, lymphocytes B, lymphocytes T activés, cellules épithéliales thymiques). (p. 151)"},
+{n:"Q3",t:"Les molécules HLA classe II sont exprimées à la surface des :",o:["Cellules B au repos","Macrophages et cellules dendritiques","Cellules T au repos","Cellules épithéliales et cellules endothéliales","Cellules nerveuses"],c:"AB",e:"Lymphocytes B, macrophages et cellules dendritiques figurent parmi les CPA. Les T n’expriment la classe II qu’une fois activés. Seules les cellules épithéliales thymiques sont citées. (p. 151)",w:"Le polycopié ne précise pas « au repos » pour les lymphocytes B : il cite simplement les lymphocytes B."},
+{n:"Q3.1",t:"Les molécules HLA classe II :",o:["Sont composées de 2 chaînes transmembranaires α et β","Sont codées par des gènes localisés sur le bras court du chromosome 6","Comportent une chaîne monomorphe et non glycosylée : β2 microglobuline","Sont exprimées sur la plupart des cellules nucléées","Présentent l’antigène aux lymphocytes T CD4+"],c:"ABE",e:"Classe II = 2 chaînes α et β transmembranaires, gènes sur le bras court du chr. 6, présentation aux T CD4+. La β2-microglobuline est propre à la classe I et la distribution de la classe II est restreinte aux CPA. (p. 151, 153, 154)"},
+{n:"Q5.1",t:"À propos des molécules HLA classe I :",o:["Les gènes des chaînes alpha (α) et bêta (β) sont sur le chromosome 6","Elles ne sont pas exprimées sur les plaquettes","Elles présentent les antigènes exogènes","La présentation des antigènes suit la voie de l’exocytose","Les 2 chaînes alpha (α) et bêta (β) sont transmembranaires"],c:"D",e:"Synthèse de la classe I par la voie de l’exocytose (Ag endogènes). Le gène de la β2m est sur le chr. 15 ; la β2m est extracellulaire ; les plaquettes expriment la classe I. (p. 149, 150, 154)"},
+{n:"Q6",t:"Les molécules HLA classe I :",o:["Sont composées de 3 chaînes polypeptidiques","Comportent une chaîne lourde α transmembranaire polymorphe et glycosylée","Comportent une chaîne légère extracellulaire monomorphe et non glycosylée : la β2 microglobuline","Sont exprimées sur les globules rouges","Sont exprimées sur les plaquettes"],c:"BCE",e:"Classe I = 2 chaînes (α lourde de 43 kDa polymorphe, glycosylée dans le Golgi + β2m de 12,5 kDa monomorphe, non glycosylée). Absente des érythrocytes, présente sur les plaquettes. (p. 148-150)"},
+{n:"Q7",t:"Les molécules HLA classe I :",o:["Sont composées de 3 chaînes polypeptidiques","Comportent une chaîne lourde α transmembranaire polymorphe et glycosylée","Comportent une chaîne légère extracellulaire monomorphe et non glycosylée : la β2 microglobuline","Sont exprimées sur la plupart des cellules nucléées","Présentent l’antigène aux lymphocytes T CD4+"],c:"BCD",e:"Classe I : 2 chaînes, α polymorphe glycosylée + β2m, quasi-totalité des cellules nucléées ; présentation aux T CD8+ (et non CD4+). (p. 148-150)"},
+{n:"Q8",t:"Les molécules HLA classe II :",o:["Comportent une chaîne α de 31 à 34 KDa","Comportent une chaîne invariante Ii","Comportent une chaîne β de 26 à 29 KDa","Sont constituées de 2 chaînes polypeptidiques transmembranaires, polymorphes et glycosylées","Présentent l’antigène aux lymphocytes T CD8+"],c:"ACD",e:"Classe II : chaîne α de 31-34 kDa, chaîne β de 26-29 kDa, transmembranaires, glycosylées et polymorphes ; présentation aux T CD4+. (p. 151, 153)",w:"La chaîne invariante Ii s’associe aux chaînes α et β dans le RE puis est dissociée et dégradée dans l’endolysosome : elle ne fait pas partie de la molécule mature (p. 153)."},
+{n:"Q9",t:"Le polymorphisme génétique du système HLA s’explique par :",o:["La variation idiotypique","Le polymorphisme haplotypique (locus DR)","Le polymorphisme isotypique (3 loci classe I et 6 loci classe II)","Les mutations somatiques","Le polymorphisme allélique"],c:"BCE",e:"Le polymorphisme est isotypique (duplication de gènes : 3 loci classe I, 3 paires classe II), allélique (très grand nombre d’allèles) et haplotypique (sous-région DR). (p. 156-157)"},
+{n:"Q10",t:"Quels mécanismes interviennent dans le polymorphisme HLA ?",o:["Variation isotypique","Variation idiotypique","Variation allélique","Polymorphisme haplotypique (HLA-DR)","Recombinaisons génétiques"],c:"ACD",e:"Isotypique, allélique et haplotypique (DR). Le taux de recombinaison de 1 % concerne la transmission en bloc, pas les mécanismes du polymorphisme listés dans le cours. (p. 156-158)"},
+{n:"Q11",t:"Les gènes HLA :",o:["Sont portés par le bras court du chromosome 6","Sont transmis en bloc de parents à enfants dans 99 % des cas","S’expriment de façon codominante","S’étalent sur une région chromosomique de 14 000 kilobases","Codent pour des glycoprotéines membranaires qui présentent l’antigène aux lymphocytes B"],c:"ABC",e:"Région HLA de 4000 kb (et non 14 000) sur le bras court du chr. 6 ; transmission en bloc 99 % ; expression codominante. Présentation aux lymphocytes T (non B). (p. 148, 154, 158)"},
+{n:"Q12",t:"À propos des gènes du système HLA :",o:["Portés par le bras court du chromosome 6 (sauf le gène de la β2 microglobuline)","Transmis en bloc de parents à enfants dans 99 % des cas","S’expriment de façon dominante","Le gène de la β2 microglobuline est porté par le chromosome 15","Portés par le chromosome 9"],c:"ABD",e:"Seules la β2m (chr. 15) et la chaîne invariante Ii (chr. 5) sont codées hors de la région HLA ; l’expression est codominante, non dominante. (p. 154, 158)"},
+{n:"Q13",t:"Parmi ces fonctions, lesquelles peuvent être attribuées aux molécules HLA ?",o:["Activation du complément","Sélection du répertoire des lymphocytes T","Présentation d’antigènes aux lymphocytes T","Opsonisation et stimulation de la phagocytose de bactéries pathogènes","Neutralisation des toxines bactériennes"],c:"BC",e:"Fonctions HLA : présentation de l’Ag aux T, sélection du répertoire T dans le thymus, contrôle génétique de la réponse immunitaire. (p. 158-160)"},
+{n:"Q15",t:"Lesquelles de ces affections sont des maladies liées au système HLA ?",o:["Spondylarthrite ankylosante","Maladie de Behçet","Hémochromatose idiopathique","Rétinopathie de Birdshot","Insuffisance surrénalienne congénitale","Déficit congénital en facteur C2 ou C4 du complément"],c:"CEF",e:"Sont « liées » les maladies dont le gène responsable est dans la région HLA : hémochromatose idiopathique, insuffisance surrénalienne (déficit en 21-OH), déficits en C2 et C4. La spondylarthrite est seulement associée à HLA-B27. (p. 160-161)",w:"Behçet et Birdshot ne sont pas mentionnées dans le polycopié."},
+{n:"Q21",t:"L’antigène HLA-B27 est souvent retrouvé dans :",o:["Le syndrome de Fiessinger-Leroy-Reiter","La maladie de Behçet","La narcolepsie","La spondylarthrite ankylosante","La maladie de Basedow"],c:"D",e:"La spondylarthrite ankylosante est associée à HLA-B27 (risque relatif de 88). (p. 161)",w:"Les autres propositions (Reiter, Behçet, narcolepsie, Basedow) ne sont pas dans le polycopié : non vérifiables."},
+{n:"Q23",t:"Quelles affections sont des maladies associées au système HLA ?",o:["Spondylarthrite ankylosante","Maladie de Behçet","Déficit congénital en facteurs C2 ou C4 du complément","Rétinopathie de Birdshot","Insuffisance surrénalienne congénitale","Insuffisance surrénalienne congénitale (doublon)"],c:"A",e:"Spondylarthrite ankylosante : associée à HLA-B27. Les déficits C2/C4 et l’insuffisance surrénalienne sont des maladies liées (gène dans la région HLA). (p. 160-161)",w:"Behçet et Birdshot ne figurent pas dans le polycopié : non vérifiables."},
+{n:"Q24",t:"Le polymorphisme génétique du système HLA s’explique par :",o:["Le polymorphisme haplotypique (locus DR)","Le polymorphisme allélique","La variation idiotypique","Le polymorphisme isotypique (3 loci classe I et 6 loci classe II)","Les mutations somatiques"],c:"ABD",e:"Isotypique + allélique + haplotypique (DR). Idiotypie et mutations somatiques concernent les Ig/TCR. (p. 156-157)"},
+{n:"Q25",t:"Les gènes qui codent pour les molécules HLA classe II (DR, DQ, DP) :",o:["Sont sujets au polymorphisme biochimique (complémentation en cis et en trans)","Sont portés par le bras court du chromosome 16","Certains sont sujets au polymorphisme haplotypique","S’expriment de façon dominante","Codent pour des glycoprotéines qui présentent l’antigène endogène aux T CD8"],c:"AC",e:"Complémentation en cis/trans (molécules hybrides) et polymorphisme haplotypique de la sous-région DR. Gènes sur le chr. 6, expression codominante ; la classe II présente aux T CD4+. (p. 154, 157, 158)"},
+{n:"Q27",m:1,t:"1. HLA classe I ; 2. HLA classe II. À quoi correspond chaque proposition ?",k:["1","2","1 et 2","Aucun"],r:[["A. HLA-A, HLA-B, HLA-C","1"],["B. Exprimés à la surface de la quasi-totalité des cellules nucléées","1"],["C. Reconnus par les lymphocytes T CD4+","2"],["D. Gènes localisés sur le bras court du chromosome 6","1 et 2"],["E. Expression autosomique codominante","1 et 2"]],e:"Classe I = A, B, C, quasi-totalité des cellules nucléées, T CD8+. Classe II = DR, DQ, DP, T CD4+. Les deux : chr. 6 (bras court), codominance. (p. 148-158)"},
+{n:"Q28",m:1,t:"1. HLA-DR3 ; 2. HLA-DR4 ; 3. HLA-B27. Associer les maladies.",k:["1","2","3"],r:[["A. Polyarthrite rhumatoïde",null],["B. Lupus érythémateux systémique",null],["C. Spondylarthrite ankylosante","3"],["D. Sclérose en plaques",null],["E. Diabète de type 1",null]],e:"Seule l’association HLA-B27 / spondylarthrite ankylosante figure dans le polycopié. (p. 161)"},
+{n:"Q29",m:1,t:"1. Molécules HLA classe I ; 2. Molécules HLA classe II.",k:["1","2","1 et 2","Aucun"],r:[["A. Synthétisées selon la voie de l’endocytose","2"],["B. Synthétisées selon la voie de l’exocytose","1"],["C. Présentent des antigènes du soi et d’origine virale","1"],["D. Présentent des antigènes exogènes","2"],["E. DR, DQ, DP","2"]],e:"Classe I : exocytose, peptides du soi/virus/cancer. Classe II : endocytose, peptides exogènes ; ce sont DR, DQ, DP. (p. 148, 150, 152)"},
+{n:"Q30",m:1,t:"1. Chromosome 7 ; 2. Chromosome 14 ; 3. Chromosome 2 ; 4. Chromosome 22.",k:["1","2","3","4","Aucun"],r:[["A. Gènes des chaînes lourdes des Ig (H)","2"],["B. Gènes des chaînes légères kappa (κ)","3"],["C. Gènes des chaînes légères lambda (λ)","4"],["D. Gènes des chaînes β et γ du TCR","1"],["E. Gènes des chaînes δ et α du TCR","2"],["F. Complexe majeur d’histocompatibilité","Aucun"]],e:"Ig : κ chr. 2, λ chr. 22, chaîne lourde chr. 14 (p. 92). TCR : β et γ chr. 7 ; α et δ chr. 14 (p. 113). CMH : chr. 6, donc aucune des propositions."},
+{n:"Q31",m:1,t:"1. Molécules HLA classe I ; 2. Molécules HLA classe II.",k:["1","2","1 et 2","Aucun"],r:[["A. Biosynthèse suit la voie de l’exocytose","1"],["B. Présentent des antigènes exogènes","2"],["C. Présentent des antigènes endogènes","1"],["D. Biosynthèse suit la voie de l’endocytose","2"],["E. Sont synthétisées dans l’endolysosome","Aucun"]],e:"Les chaînes sont synthétisées et assemblées dans le réticulum endoplasmique ; seul le chargement du peptide de la classe II se fait dans l’endolysosome. (p. 150, 152-153)"},
+{n:"Q24 (bis)",m:1,t:"1. Hypersensibilité type III ; 2. Hypersensibilité type IV.",k:["1","2","1 et 2","Aucun"],r:[["A. Polynucléaires éosinophiles",null],["B. Lymphocytes T helper","2"],["C. Macrophages","2"],["D. Complément","1"],["E. IgG et IgM","1"]],e:"Type III : complexes immuns IgG/IgM, activation du complément (p. 222). Type IV : lymphocytes T helper effecteurs de l’HSR qui activent les macrophages (p. 142-143, 225).",w:"Les éosinophiles ne sont pas cités pour ces types dans le polycopié."},
+{n:"Q25 (bis)",m:1,t:"Associer chaque gène à son chromosome.",k:["A. Chr. 7","B. Chr. 14","C. Chr. 2","D. Chr. 6","E. Chr. 22"],r:[["1. Gènes HLA","D. Chr. 6"],["2. Gènes des chaînes lourdes des Ig","B. Chr. 14"],["3. Gènes des chaînes α et δ du TCR","B. Chr. 14"]],e:"HLA : bras court du chr. 6 (p. 154). Chaîne lourde des Ig : chr. 14 (p. 92). TCR α et δ : chr. 14 (p. 113)."}
+];
+const NF=[
+["Q4 / Q20","Méthode classique de détermination des antigènes HLA-DW (culture lymphocytaire mixte, cytotoxicité, rosettes…) : non trouvée dans le polycopié."],
+["Q5 / Q19","Méthode qui détecte HLA-DR : non trouvée dans le polycopié."],
+["Q14","Maladies associées à HLA-DR4 : non trouvé."],
+["Q16","Défaut congénital d’expression des molécules HLA : le polycopié dit seulement « déficit immunitaire profond » (syndrome des lymphocytes dénudés, p. 148). Aucune des propositions n’est citée telle quelle : non résolu."],
+["Q17","Défaut d’expression des molécules HLA classe II : non trouvé en détail (voir p. 148)."],
+["Q18","Intérêt du typage HLA dans les maladies liées au HLA : non trouvé."],
+["Q22","Maladies associées à l’haplotype A1-B8-DR3 : non trouvé (seul le déséquilibre de liaison A1-B8 / B8-DR3 est cité, p. 158)."],
+["Q26","Maladies associées à HLA-DR3 : non trouvé."]];
+const st=[];let tot=0,ok=0;
+const q=document.getElementById("q");
+Q.forEach((x,i)=>{
+ const d=document.createElement("div");d.className="c";
+ let h=`<h3>${x.n} – ${x.t}</h3>`;
+ if(x.m){x.r.forEach((r,j)=>{h+=`<div class="r"><div>${r[0]}${r[1]===null?' <b>(non trouvé dans le fichier)</b>':''}</div><div class="b">${x.k.map(k=>`<button data-i="${i}" data-j="${j}" data-k="${k}">${k}</button>`).join("")}</div></div>`})}
+ else{x.o.forEach((o,j)=>{h+=`<div class="o" data-i="${i}" data-j="${j}"><b>${L[j]}.</b><span>${o}</span></div>`})}
+ h+=`<button class="v" data-v="${i}">Vérifier</button><div class="e" id="e${i}"></div>`;
+ d.innerHTML=h;q.appendChild(d);st[i]=x.m?{}:new Set();
+});
+q.addEventListener("click",ev=>{
+ const t=ev.target.closest("[data-i],[data-v]");if(!t)return;
+ if(t.dataset.v!==undefined){return chk(+t.dataset.v,t)}
+ const i=+t.dataset.i,x=Q[i];if(t.disabled||t.dataset.done)return;
+ if(x.m){const j=t.dataset.j;st[i][j]=t.dataset.k;t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("s",b===t))}
+ else{const j=+t.dataset.j;st[i].has(j)?st[i].delete(j):st[i].add(j);t.classList.toggle("s")}
+});
+function chk(i,btn){
+ const x=Q[i],c=document.querySelector(`#q .c:nth-child(${i+1})`);let good=true,graded=true;
+ if(btn.dataset.done)return;btn.dataset.done=1;btn.disabled=true;
+ if(x.m){c.querySelectorAll(".b").forEach((b,j)=>{const a=x.r[j][1];b.querySelectorAll("button").forEach(bt=>{bt.dataset.done=1;if(a!==null){if(bt.dataset.k===a)bt.classList.add("ok");else if(bt.classList.contains("s"))bt.classList.add("ko")}});if(a!==null&&st[i][j]!==a)good=false})}
+ else{const cor=new Set([...x.c].map(l=>L.indexOf(l)));c.querySelectorAll(".o").forEach((o,j)=>{o.dataset.done=1;if(cor.has(j))o.classList.add("ok");else if(st[i].has(j))o.classList.add("ko")});good=cor.size===st[i].size&&[...cor].every(j=>st[i].has(j))}
+ const ans=x.m?"":`<b>Réponse(s) correcte(s) : ${[...x.c].join(", ")}</b><br>`;
+ const e=document.getElementById("e"+i);e.innerHTML=`${good?"✔ Correct.":"✘ Incorrect."}<br>${ans}${x.e}${x.w?`<div class="wn">⚠ ${x.w}</div>`:""}`;e.classList.add("on");
+ tot++;if(good)ok++;document.getElementById("sc").textContent=`Score : ${ok} / ${tot}`;
+}
+document.getElementById("nf").innerHTML=NF.map(n=>`<div class="nf"><b>${n[0]}</b> – ${n[1]}</div>`).join("");
+</script></body></html>

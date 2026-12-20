@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>QCM Complément – Immunologie fondamentale</title>
+<meta name="claude:search" content="Quiz interactif de révision en français sur le système du complément (immunologie), avec plusieurs réponses justes par question et une justification tirée du cours. Fond blanc, textes rouges. Ressemble à un QCM de médecine corrigé.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--r:#c1121f;--soft:#fdeeee;--ok:#1b8a3a;--okbg:#e9f7ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--r);font:16px/1.5 Georgia,'Times New Roman',serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px;text-align:center}
+.sub{text-align:center;font-size:.9rem;margin-bottom:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;border-bottom:2px solid var(--r);padding:8px 0;z-index:5;display:flex;justify-content:space-between;font-weight:bold}
+.card{border:2px solid var(--r);border-radius:14px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(193,18,31,.12)}
+.card h2{margin:0 0 6px;font-size:1.05rem}
+.t{margin:0 0 10px;font-weight:bold}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--r);border:1.5px solid var(--r);border-radius:10px;padding:9px 11px;margin:6px 0;font:inherit;cursor:pointer}
+.o b{min-width:1.3em}
+.o.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--r)}
+.o.st{cursor:default;border-color:#e7b4b8}
+.o.good{background:var(--okbg);border-color:var(--ok)}
+.o.miss{border-style:dashed;border-color:var(--ok);background:var(--okbg)}
+.o.bad{background:#fff;text-decoration:line-through;border-color:var(--r)}
+.it{margin:10px 0 4px;font-weight:bold}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.c{min-width:42px;padding:7px 10px;border:1.5px solid var(--r);background:#fff;color:var(--r);border-radius:999px;font:inherit;font-weight:bold;cursor:pointer}
+.c.on{background:var(--r);color:#fff}
+.c.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.c.miss{border:2px dashed var(--ok);color:var(--ok)}
+.c.bad{text-decoration:line-through;background:#fff;color:var(--r)}
+.v{margin-top:10px;background:var(--r);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.v:disabled{opacity:.4}
+.ex{margin-top:12px;border-top:1px dashed var(--r);padding-top:10px;font-size:.93rem}
+.ex p{margin:4px 0}
+.res{font-weight:bold;margin-top:8px}
+.nf{background:var(--soft);border-radius:8px;padding:6px 10px;margin:8px 0;font-weight:bold}
+.fin{text-align:center;font-size:1.2rem;font-weight:bold;border:2px solid var(--r);border-radius:14px;padding:18px;margin:20px 0}
+</style></head><body><div class="w">
+<h1>QCM – Le complément</h1>
+<div class="sub">Corrigé établi uniquement à partir du cours (Immunologie fondamentale 2024)</div>
+<div class="bar"><span id="p">Questions validées : 0</span><span id="s">Score : 0</span></div>
+<div id="q"></div><div id="f"></div>
+</div>
+<script>
+const L='ABCDEFG';
+const Q=[
+{n:'1',t:'A propos du complément :',o:['La voie classique est principalement activée par les fragments Fab des immunoglobulines','Le dépôt de C3b à la surface d’un microbe permet son opsonisation et facilite sa phagocytose','Les fragments de clivage de C3 peuvent interagir avec plusieurs récepteurs cellulaires','Les anaphylatoxines C3a et C5a sont des acteurs importants de l’inflammation locale','L’activité cytotoxique est assurée par le complexe C5b-9'],k:'BCDE',
+e:'A ✘ : le site de fixation de C1q est situé sur le fragment Fc (CH2 des IgG, CH4 des IgM) (p.60).|B ✔ : C3b se dépose sur la bactérie et favorise l’adhésion des phagocytes, 1re étape de la phagocytose (p.72).|C ✔ : C3b→CR1, iC3b→CR3/CR4, C3d→CR2, C3a→C3a/C4a-R (p.67-68).|D ✔ : C3a, C4a et surtout C5a déclenchent l’inflammation locale (p.72).|E ✔ : le MAC C5b-9 creuse un tunnel transmembranaire et provoque la lyse osmotique (p.66).'},
+{n:'2',t:'Parmi les composants du complément faisant partie de la région HLA classe III, certains interviennent dans :',o:['La présentation de peptides aux lymphocytes T','La solubilisation de complexes immuns','Le contrôle plasmatique de la voie classique du complément','L’opsonisation de bactéries','La formation de la C3 convertase alterne'],k:'BDE',
+e:'La région HLA classe III contient les gènes C4A, C4B, BF (facteur B) et C2 (p.154).|A ✘ : la présentation des peptides relève des molécules HLA de classe I et II (p.153).|B ✔ : C4b (comme C3b) solubilise les complexes immuns (p.73).|C ✘ : le contrôle plasmatique de la voie classique est assuré par C1-Inh et C4bp, qui ne sont pas cités dans la classe III (p.68-69, 154).|D ✔ : C4b est une opsonine (p.72).|E ✔ : BF = facteur B, qui forme la C3 convertase alterne C3bBb (p.63-64).'},
+{n:'3',t:'Les protéines du complément :',o:['Interviennent dans la réaction pro-inflammatoire','Peuvent être activées par les cytokines','Circulent toutes dans le sang sous forme inactive','Sont thermolabiles','Peuvent interagir avec des récepteurs cellulaires'],k:'ADE',
+nf:'Proposition B : non retrouvée dans le cours (non cochée).',
+e:'A ✔ : anaphylatoxines, C2b, C5b-9 (p.72).|B : aucune activation du complément par les cytokines n’est mentionnée dans le cours.|C ✘ : exception du facteur D, qui circule sous forme active (p.59).|D ✔ : le complément est thermolabile (détruit par chauffage à 56 °C) (p.58).|E ✔ : la plupart des activités biologiques dépendent de l’interaction avec des récepteurs cellulaires (p.59).'},
+{n:'4',t:'Parmi ces facteurs du complément, lesquels agissent comme des opsonines :',o:['C3a','C4b','C3bi','C4a','C3b'],k:'BCE',
+e:'C3b, C4b et C3bi se déposent sur les bactéries et permettent aux phagocytes (CR1, CR3, CR4) d’y adhérer (p.72).|C3a et C4a sont des anaphylatoxines, pas des opsonines.'},
+{n:'5',t:'Quels sont les composants impliqués dans l’initiation de l’activation du complément ?',o:['C1q','C9','Mannose binding lectine (MBL)','CR2','C5'],k:'AC',
+e:'C1q initie la voie classique (p.61) et la MBL initie la voie des lectines (p.64).|C9 et C5 appartiennent à la voie terminale (MAC) ; CR2 est un récepteur.'},
+{n:'6',t:'Parmi ces facteurs du complément, lesquels agissent comme des anaphylatoxines :',o:['C3a','C4b','C3c','C5a','C3b'],k:'AD',
+e:'Les anaphylatoxines sont C3a, C4a et C5a (p.72). C4b, C3c et C3b ne sont pas des anaphylatoxines.'},
+{n:'7',t:'L’épuration des complexes immuns est due aux fractions du complément :',o:['C5a','C3b','C2b','C4b','C1q'],k:'BD',
+e:'Les complexes immuns opsonisés par C3b ou C4b se lient au CR1 des érythrocytes, qui les transportent vers le foie et la rate (p.73).|C5a, C2b et C1q ne sont pas impliqués.'},
+{n:'8',t:'L’action pro-inflammatoire du complément est sous la dépendance des facteurs suivants :',o:['C1q','C3b','C3a','C5a','Complexe d’attaque membranaire (CAM)'],k:'CDE',
+e:'C ✔ D ✔ : l’effet est essentiellement dû aux anaphylatoxines C4a, C3a et surtout C5a (p.72).|E ✔ : le C5b-9 participe aussi à l’inflammation (activation de la phospholipase A2 → leucotriènes, prostaglandines) (p.72). Rôle secondaire mais cité dans le cours.|A ✘ : C1q initie la voie classique. B ✘ : C3b est une opsonine.'},
+{n:'9',t:'Le C1q :',o:['Intervient dans la solubilisation des complexes immuns','Est exprimé par les cellules phagocytaires','Est le premier composant activé dans la voie alterne du complément','Est le ligand de CR1 (CD35)','Son déficit est associé à des maladies à complexes immuns'],k:null,
+e:'A ✘ : la solubilisation est due à C3b et C4b (p.73).|C ✘ : C1q initie la voie classique, pas la voie alterne (p.61).|D ✘ : CR1 lie C3b (et C4b) (p.67).|B et E : non retrouvées dans le cours (seuls les déficits en C2 et C4 sont cités, p.160). Aucune proposition ne peut donc être confirmée.'},
+{n:'10',t:'Les anaphylatoxines sont des fragments de clivage du complément qui possèdent les effets biologiques suivants :',o:['Contraction musculaire lisse','Augmentation de la perméabilité vasculaire','Chimiotactisme des polynucléaires neutrophiles','Lyse osmotique de la membrane cellulaire','Effet opsonisant','Diminution de la contraction musculaire lisse'],k:'ABC',
+e:'Effets des anaphylatoxines : contraction du muscle lisse, augmentation de la perméabilité capillaire, libération d’histamine, chimiotactisme et activation des polynucléaires et monocytes (p.72-73).|D ✘ : lyse = C5b-9. E ✘ : opsonisation = C3b/C4b/C3bi. F ✘ : c’est une contraction, pas une diminution.'},
+{n:'11',t:'Les principaux effets pro-inflammatoires des anaphylatoxines C3a et C5a sont :',o:['Vasodilatation et augmentation de la perméabilité capillaire','Libération d’histamine par les PNB et les mastocytes','Opsonisation et stimulation de la phagocytose','Chimiotactisme et activation des PNB et des mastocytes','Chimiotactisme et activation des polynucléaires et des monocytes'],k:'BE',
+e:'B ✔ et E ✔ (p.73).|A ✘ : le cours décrit une vasoconstriction des veinules post-capillaires avec augmentation de la perméabilité, pas une vasodilatation (p.73).|C ✘ : opsonisation = C3b/C4b/C3bi.|D ✘ : le chimiotactisme concerne les polynucléaires et monocytes ; PNB et mastocytes sont concernés par la dégranulation et l’histamine.'},
+{n:'12',t:'Les principaux effets pro-inflammatoires des anaphylatoxines C5a et C3a sont :',o:['Activation des lymphocytes T cytotoxiques','Libération d’histamine par les PNB et les mastocytes','Libération de médiateurs de l’inflammation aiguë dérivés de l’acide arachidonique','Chimiotactisme et activation des cellules NK','Lyse des bactéries recouvertes d’anticorps de classe IgG ou IgM'],k:'B',
+e:'B ✔ : libération d’histamine par les PNB et les mastocytes (p.73).|C ✘ : les médiateurs dérivés de l’acide arachidonique sont libérés sous l’effet du complexe C5b-9 (PLA2), pas des anaphylatoxines (p.72).|A, D ✘ : non décrits. E ✘ : la lyse est due au C5b-9.'},
+{n:'13',t:'Les principaux effets pro-inflammatoires des anaphylatoxines C5a et C3a sont :',o:['Activation des lymphocytes T Helper','Libération d’histamine par les PNB et les mastocytes','Vasoconstriction avec augmentation de la perméabilité capillaire','Chimiotactisme et activation des polynucléaires et des monocytes','Opsonisation et stimulation de la phagocytose'],k:'BCD',
+e:'B ✔ D ✔ C ✔ : contraction du muscle lisse = vasoconstriction des veinules post-capillaires avec augmentation de la perméabilité capillaire ; histamine ; chimiotactisme et activation des polynucléaires et monocytes (p.73).|A ✘ : non décrit. E ✘ : opsonisation = C3b/C4b/C3bi.'},
+{n:'14',t:'Question n°14',o:['Les gènes codant pour les facteurs B, C2 et C4 sont portés par le chromosome 6','Les gènes codant pour les facteurs B, C2 et C4 font partie des gènes de classe III du système HLA','Les gènes du complément sont en règle générale transmis selon le mode autosomique dominant','Les cellules somatiques humaines comportent chacune 4 gènes C4','Le polymorphisme des gènes B, C2, C3, C4 et C6 peut être utilisé dans les études de paternité'],k:'ABD',
+nf:'Proposition E : non retrouvée dans le cours (non cochée).',
+e:'A ✔ B ✔ : la région HLA est portée par le chromosome 6 et sa sous-région classe III comprend C4A, C4B, BF et C2 (p.154).|C ✘ : le cours décrit une transmission en bloc et une expression autosomique codominante pour les gènes HLA (p.158, 161), pas dominante.|D ✔ (déduction) : 2 gènes C4 (C4A et C4B) par chromosome 6 × 2 chromosomes = 4 gènes C4 par cellule (p.154).|E : le cours cite pour la paternité les groupes sanguins et l’haplotype HLA (p.161) ; C3 et C6 ne sont pas cités.'},
+{n:'15',t:'Question n°15',o:['L’instabilité intrinsèque de la C3-convertase classique est accélérée par la C4bp et le DAF','L’instabilité intrinsèque de C3bBb est accélérée par la properdine','L’instabilité intrinsèque de la C3-convertase alterne est tempérée par le facteur H','Le facteur I clive C4b en C4c et C4d','Le facteur I inactive C3b en C3bi, puis clive C3bi en C3c et C3dg'],k:'ADE',
+e:'A ✔ : C4bp et DAF accélèrent la dissociation de C4b2a (p.69-70).|B ✘ et C ✘ : l’instabilité de la C3 convertase alterne est tempérée par la properdine et accélérée par le facteur H (p.69).|D ✔ et E ✔ : le facteur I clive C4b en C4c et C4d, et C3b en C3bi puis en C3c et C3dg (p.69).'},
+{n:'16',t:'Quel(s) est (sont) le(s) récepteur(s) membranaire(s) du macrophage impliqués dans le phénomène d’opsonisation ?',o:['Récepteur pour le C3b du complément = C3b-R = CD35','Récepteur pour l’interleukine 1 = IL1-R','Récepteur pour le fragment Fc des IgG = FcγR','Récepteur pour les lectines des parois bactériennes','Récepteur pour le C3a du complément = C3a-R','Récepteur pour le C3bi du complément = iC3b-R','Récepteur pour la transferrine'],k:'ACF',
+e:'A ✔ : CR1 (CD35) lie C3b → opsonisation (p.67, 72).|C ✔ : les phagocytes expriment les FcγR pour l’opsonisation par les IgG (chapitre Immunoglobulines).|F ✔ : CR3 et CR4 lient iC3b (C3bi) (p.67, 72).|E ✘ : le C3a-R induit dégranulation et signal chimiotactique, pas opsonisation (p.67).|B, D, G ✘ : non cités comme récepteurs d’opsonisation.'},
+{n:'18',t:'Question n°18',o:['Les facteurs du complément circulent dans le sang sous forme native','Seul le facteur D se trouve sous forme active dans le sang circulant','Le C5 est le composant du complément le plus fortement représenté dans le plasma (≈ 1 g/l)','L’activation de la voie alterne commence par la transformation de C3 en C3b-like (= C3H2O)','Dans la voie alterne, le facteur B activé clive le facteur D en Da et Db'],k:'ABD',
+e:'A ✔ B ✔ : état natif sauf le facteur D, sérine-estérase présente sous forme active (p.59, 63).|C ✘ : le composant le plus représenté est C3 (≈ 1 g/l) (p.63).|D ✔ : C3b-like = C3(H2O), issu de l’hydrolyse du pont thiol-ester (p.63).|E ✘ : c’est le facteur D qui clive le facteur B en Ba et Bb (p.64).'},
+{n:'19',t:'Question n°19',o:['L’activation de la voie classique commence par le clivage de C1 en C1q, C1r et C1s','Les facteurs C1, C2 et C4 interviennent uniquement dans la voie classique','Les facteurs C3 et C5 interviennent uniquement dans la voie classique','Les facteurs B, D et P interviennent uniquement dans la voie alterne','Le C3 est le composant du complément le plus fortement représenté dans le plasma (≈ 1 g/l)'],k:'DE',
+e:'D ✔ : B, D et P sont propres à la voie alterne (p.63). E ✔ : C3 ≈ 1 g/l (p.63).|A ✘ : C1 est un complexe C1q-C1r2-C1s2 ; l’activation est déclenchée par la liaison de C1q (p.61).|B ✘ : C2 et C4 sont aussi clivés par MASP-1/2 dans la voie des lectines (p.64).|C ✘ : C3 et C5 appartiennent aussi à la voie alterne et à la voie commune.'},
+{n:'19.1',t:'A propos de la régulation de la voie classique du complément :',o:['La C4bp (binding protein) dissocie le complexe de la C3 convertase','Le CD55 accélère la dissociation du complexe C3bBb','En se fixant au C4b, la C4bp le rend accessible à la lyse par le facteur I','Le facteur I clive C5 en C5a et C5b','En se fixant au C4b, la MCP (membrane cofactor protein) le rend accessible à la lyse par le facteur I'],k:'ABCE',
+e:'A ✔ : la C4bp chasse C2a de C4b2a (p.69).|B ✔ : le DAF (CD55) accélère la dissociation de C4b2a et, à un moindre degré, de C3bBb (p.70).|C ✔ E ✔ : C4bp et MCP rendent C4b accessible à l’action du facteur I (« lyse » = clivage) (p.69-70).|D ✘ : C5 est clivé par la C5 convertase ; le facteur I clive C4b et C3b.'},
+{n:'20',t:'Concernant la régulation extrinsèque du système complémentaire :',o:['C4bp et DAF accélèrent la dissociation de la C3 convertase classique','Le facteur I inactive C3b en C3bi, puis clive C3bi en C3c et C3dg','La properdine accélère la dissociation de la C3 convertase alterne','Le C1inh bloque l’activité sérine-estérase de C1r et C1s','Le HRF est un facteur membranaire de régulation de la voie commune d’activation du complément'],k:'ABDE',
+e:'A ✔ (p.69-70). B ✔ (p.69). D ✔ : C1-Inh se lie à C1r et C1s activés (p.68). E ✔ : le HRF régule le complexe terminal (p.70).|C ✘ : la properdine stabilise C3bBb et allonge sa durée de vie (p.69).'},
+{n:'21',t:'A propos du facteur D du complément :',o:['Intervient dans la voie des lectines','Intervient dans la voie alterne','Est une sérine-estérase','Est le seul facteur du complément présent dans le sang sous forme active','Clive le facteur B en Ba et Bb'],k:'BCDE',
+e:'Le facteur D est une sérine-estérase de 24 kDa, présente sous forme active dans le plasma, propre à la voie alterne, qui clive B en Ba et Bb (p.59, 63-64).|A ✘ : la voie des lectines utilise MBL et MASP.'},
+{n:'21.1',t:'Le complexe C4b2a :',o:['Est la C3 convertase classique','Clive C4 en C4a et C4b','A une tendance spontanée à la dissociation','Peut assurer le clivage de C5 en C5a et C5b','Peut être issu de la voie des lectines','Sa tendance spontanée à la dissociation est accélérée par C4bp et CD55'],k:'ACEF',
+e:'A ✔ (p.61). C ✔ : C2a se dissocie spontanément (p.68). E ✔ : MASP-1/2 forment la même C3 convertase C4b2a (p.64). F ✔ (p.69-70).|B ✘ : C4 est clivé par C1s (ou MASP), pas par C4b2a, qui clive C3.|D ✘ : la C5 convertase classique est C4b2a(3b)n, pas C4b2a seul (p.62).'},
+{n:'21.2',t:'La voie alterne du complément :',o:['Activée essentiellement par les complexes immuns','Comprend deux C3 convertases (initiale et amplificatrice)','Peut être activée par IgA agrégés et composants microbiens','Implique lors de son activation C3, P, D, B','Aboutit à la formation de la C5 convertase (C3bBbC3bn)'],k:'BCDE',
+e:'B ✔ (p.63-64). C ✔ : IgA agrégées, LPS, bactéries, levures… (p.62). D ✔ (p.63). E ✔ : C3bBb(C3b)n (p.64).|A ✘ : elle est activée en l’absence de complexe Ag-Ac (p.62).'},
+{n:'21.3',t:'Le complexe C3bBb :',o:['Est la C3 convertase alterne initiale','Clive C3 en C3a et C3b','A une tendance spontanée à la dissociation','Est la C3 convertase alterne amplificatrice','Est stabilisé par le facteur H'],k:'BCD',
+e:'B ✔ D ✔ : C3bBb est la C3 convertase amplificatrice, qui clive C3 en C3a et C3b (p.63-64). C ✔ : Bb se dissocie spontanément (p.68).|A ✘ : l’initiale est formée de C3b-like, B et D (p.63).|E ✘ : il est stabilisé par la properdine ; le facteur H le dissocie (p.69).'},
+{n:'22',t:'Associez :',o:['C3b - Bb','C3b like - B - D - P','C4b2a (C3b) n','C4a3b','C4b2a'],m:[['1. C3-convertase classique','E'],['2. C3-convertase alterne (amplificatrice)','A'],['3. C5-convertase classique','C'],['4. C3-convertase alterne initiale','B']],
+e:'1 → C4b2a (p.61). 2 → C3bBb (p.64). 3 → C4b2a(3b)n (p.62).|4 → C3b-like + B + D (p.63) ; la properdine (P) stabilise les convertases alternes (p.63). Réponse retenue par élimination : « C4a3b » n’existe pas.'},
+{n:'23',t:'Associez chaque récepteur à ses désignations :',o:['CD21 = EBV-R','CD35','C3bi - R','CD11b – CD18','C3b / C4b - R'],m:[['1. CR1','BE'],['2. CR2','A'],['3. CR3','CD']],
+e:'CR1 = C3b-R = CD35, lie aussi C4b (p.67). CR2 = CD21, récepteur du virus EBV (p.67). CR3 = CD11b/CD18, lie iC3b (C3bi) (p.67).'},
+{n:'24',t:'Associez chaque récepteur aux cellules qui l’expriment :',o:['PNN','Monocytes-Mφ','GR','Lymphocytes B','Cellules NK'],m:[['1. CR1','ABCD'],['2. CR2','D'],['3. CR3','ABE'],['4. CR4','ABE']],
+e:'CR1 : PNN, monocytes-Mφ, globules rouges (p.67) ; le tableau 1 ajoute les cellules B (p.68).|CR2 : lymphocytes B (p.67).|CR3 : monocytes-Mφ, PNN, cellules NK (p.67).|CR4 : principalement les macrophages tissulaires, accessoirement PNN, monocytes et NK (p.67).'},
+{n:'25',t:'Associez chaque élément à ses fonctions :',o:['Augmentation de la perméabilité capillaire','Solubilisation et épuration des complexes immuns','Lyse des bactéries, des virus et des cellules infectées par des virus','Opsonisation et stimulation de la phagocytose','Chimiotactisme et activation des polynucléaires et des monocytes'],m:[['1. C3b / C4b','BD'],['2. C5a / C3a','AE'],['3. C5b-9','C']],
+e:'C3b/C4b : opsonisation, solubilisation et épuration des complexes immuns (p.72-73).|C5a/C3a : augmentation de la perméabilité capillaire, chimiotactisme et activation (p.73).|C5b-9 : lyse des bactéries, virus et cellules infectées (p.71-72).'},
+{n:'26',t:'Associez :',o:['Vitronectine ou protéine S','HRF (« homologous restriction factor »)','Tendance spontanée à la dissociation des complexes','Properdine ou facteur P','Durée de vie limitée des composants activés'],m:[['1. Régulation endogène de l’activité du complément','CE'],['2. Régulation exogène du tronc commun final d’activation','AB']],
+e:'Endogène : durée de vie très courte et tendance spontanée à la dissociation (p.68).|Exogène du tronc commun : protéine S (vitronectine) et HRF (p.69-70).|La properdine régule la voie alterne, pas le tronc commun.'},
+{n:'27',t:'Associez :',o:['C1-Inh, C4 bp','H, P','I','CR1, DAF, MCP','Durée de vie limitée des composants activés et tendance spontanée à la dissociation des complexes'],m:[['1. Régulation exogène de la voie classique','ACD'],['2. Régulation exogène de la voie alterne','BCD']],
+e:'Classique : C1-Inh, C4bp (p.68-69). Alterne : H, P (p.69).|Le facteur I et CR1, DAF, MCP agissent sur les voies classique et alterne (tableau 2, p.71 ; p.70).|E ✘ : c’est la régulation endogène.'},
+{n:'28',t:'Associez :',o:['C1-Inh, C4 bp','H, P','I, CR1, DAF, MCP','HRF, protéine S','Durée de vie limitée des composants activés et tendance spontanée à la dissociation des complexes'],m:[['1. Régulation exogène de la voie classique','AC'],['2. Régulation exogène de la voie alterne','BC'],['3. Régulation endogène de l’activité du complément','E'],['4. Régulation de la voie lytique (tronc commun)','D']],
+e:'Classique : C1-Inh, C4bp ; alterne : H, P ; le facteur I, CR1, DAF et MCP agissent sur les deux voies (tableau 2, p.71).|Endogène : durée de vie courte et dissociation spontanée (p.68).|Voie lytique : HRF et protéine S (p.69-70).'},
+{n:'29',t:'Associez :',o:['C1q','C5b-b9','C3b','C2a','C4b','C5a'],m:[['1. Neutralisation virale','ACE'],['2. Virolyse','B']],
+e:'Neutralisation virale : C1q, C4 et C3 activés (C4b, C3b) se déposent sur le virus et l’empêchent de s’attacher à la cellule cible (p.72).|Virolyse : due au complexe C5b-9 (p.71).'},
+{n:'30',t:'Associez :',o:['Expression autosomique codominante','Transmission en bloc de parents à enfants','Expression régulée par l’exclusion allélique','Variation allotypique','Expression autosomique récessive'],m:[['1. Facteurs du complément',null],['2. Antigènes HLA','ABD']],
+e:'HLA : transmission en bloc (99 %), expression codominante (p.158) ; polymorphisme allotypique (p.156-157).|C ✘ : l’exclusion allélique concerne les gènes d’immunoglobulines (p.97, chapitre Immunoglobulines). E ✘ : l’expression HLA est codominante.|Pour 1 (facteurs du complément) : aucune information sur leur mode d’expression dans le cours → non résolu.'}
+];
+const st={},done={};let score=0,count=0,total=Q.filter(q=>q.m?q.m.every(i=>i[1]):q.k).length;
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const root=document.getElementById('q');
+Q.forEach((q,qi)=>{
+ const items=q.m||[['',q.k]];st[qi]=items.map(()=>new Set());
+ const card=el('div','card');card.appendChild(el('h2','','Question n°'+q.n));
+ if(q.t!=='Question n°'+q.n)card.appendChild(el('p','t',q.t));
+ if(q.m){q.o.forEach((o,i)=>card.appendChild(el('div','o st','<b>'+L[i]+'.</b><span>'+o+'</span>')))}
+ const nodes=[];
+ items.forEach((it,ii)=>{
+  if(q.m){card.appendChild(el('div','it',it[0]));const ch=el('div','ch');nodes[ii]=[];
+   q.o.forEach((o,i)=>{const b=el('button','c',L[i]);b.onclick=()=>{if(done[qi])return;st[qi][ii].has(L[i])?st[qi][ii].delete(L[i]):st[qi][ii].add(L[i]);b.classList.toggle('on')};ch.appendChild(b);nodes[ii][i]=b});card.appendChild(ch)}
+  else{nodes[ii]=[];q.o.forEach((o,i)=>{const b=el('button','o','<b>'+L[i]+'.</b><span>'+o+'</span>');b.onclick=()=>{if(done[qi])return;st[qi][0].has(L[i])?st[qi][0].delete(L[i]):st[qi][0].add(L[i]);b.classList.toggle('on')};card.appendChild(b);nodes[ii][i]=b})}
+ });
+ const v=el('button','v','Valider');const ex=el('div','');
+ v.onclick=()=>{if(done[qi])return;done[qi]=1;v.disabled=true;let all=true,res=true;
+  items.forEach((it,ii)=>{if(it[1]===null||!it[1]&&q.m===undefined&&!q.k){res=false;return}
+   const ok=new Set(it[1].split(''));nodes[ii].forEach((b,i)=>{const l=L[i],s=st[qi][ii].has(l),g=ok.has(l);b.classList.remove('on');
+    if(s&&g)b.classList.add('good');else if(s&&!g)b.classList.add('bad');else if(g)b.classList.add('miss')});
+   if(ok.size!==st[qi][ii].size||[...ok].some(x=>!st[qi][ii].has(x)))all=false});
+  let h='';
+  if(res&&(q.m||q.k)){if(all)score++;count++;h+='<div class="res">'+(all?'✔ Réponse exacte':'✘ Réponse incomplète ou incorrecte')+'</div>'}
+  else h+='<div class="nf">⚠ Non trouvé dans le cours : '+(q.m?'une partie de la question reste sans solution.':'question laissée sans solution.')+'</div>';
+  if(q.nf)h+='<div class="nf">'+q.nf+'</div>';
+  h+='<div class="ex"><b>Justification (d’après le cours) :</b>'+q.e.split('|').map(x=>'<p>'+x+'</p>').join('')+'</div>';
+  ex.innerHTML=h;document.getElementById('p').textContent='Questions validées : '+Object.keys(done).length+' / '+Q.length;
+  document.getElementById('s').textContent='Score : '+score+' / '+count;
+  if(Object.keys(done).length===Q.length)document.getElementById('f').innerHTML='<div class="fin">Quiz terminé : '+score+' / '+count+' questions entièrement justes</div>'};
+ card.appendChild(v);card.appendChild(ex);root.appendChild(card)});
+</script></body></html>
