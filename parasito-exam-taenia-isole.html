@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quiz Taenia</title>
+<meta name="claude:search" content="Quiz QCM en français sur Taenia saginata, Taenia solium, Hymenolepis nana et la cysticercose, avec plusieurs réponses justes et corrigé justifié d’après le cours de parasitologie. Fond blanc, texte bordeaux. Les questions absentes du cours sont affichées sans corrigé.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#6d1a36;--ink2:#8a2a49;--soft:#fbf3f5;--line:#e6cdd4;--ok:#1f7a4d;--ko:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff;--ink:#6d1a36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+header{text-align:center;padding:28px 16px 12px;border-bottom:3px double var(--ink)}
+h1{margin:0;font-size:1.6rem;letter-spacing:.04em}header p{margin:6px 0 0;font-style:italic;color:var(--ink2);font-size:.9rem}
+#score{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);text-align:center;padding:8px;border-bottom:1px solid var(--line);font-weight:bold;z-index:5}
+main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+.q{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(109,26,54,.07)}
+.q h3{margin:0 0 4px;font-size:1rem}.tag{font-size:.75rem;color:var(--ink2);font-style:italic}
+label,.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;font-size:.95rem}
+label{cursor:pointer}label input{margin-top:4px;accent-color:var(--ink)}label b,.opt b{min-width:1.2em}
+label.ok{background:#e9f6ef;border-color:var(--ok)}label.ko{background:#fdeceb;border-color:var(--ko)}label.miss{border:2px dashed var(--ok)}
+button{background:var(--ink);color:#fff;border:0;padding:9px 18px;border-radius:6px;font-family:inherit;font-size:.95rem;margin-top:6px;cursor:pointer}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ex{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:6px;font-size:.9rem}
+.ex p{margin:4px 0}.res{font-weight:bold}
+.nf{display:inline-block;margin:6px 0;padding:3px 10px;border:1px solid var(--ink);border-radius:20px;font-size:.8rem;font-weight:bold}
+</style></head><body>
+<header><h1>QCM · Taenia &amp; Cestodes</h1><p>Plusieurs réponses justes possibles · corrigé d’après le cours (pages du PDF)</p></header>
+<div id="score">Score : 0 / 0</div><main id="m"></main>
+<script>
+var Q=[
+["1","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Le Tania saginata est un ver rond, de grande taille.","Les œufs du Tania saginata ne sont pas embryonnés à la ponte.","Les anneaux du Tania saginata sont émis activement dans le milieu extérieur.","L’homme est le seul réservoir parasite du Tania saginata"],"CD","C : p.2. D : l’homme est le seul hôte définitif (p.2). A fausse : ver plat (cestode) (p.2). B fausse : les œufs (embryophores) renferment déjà un embryon hexacanthe (p.2)."],
+["2","Le tænia saginata est",["un ver rond, de grande taille","un ver solitaire.","un ver de sexe séparé","un ver dont les œufs résistent 8 mois dans le sol"],"BD","B : généralement solitaire (p.2). D : les œufs résistent plus de 6 mois dans le sol (p.2), donc 8 mois est cohérent. A fausse : ver plat. C fausse : chaque anneau porte un appareil génital mâle et femelle (p.1)."],
+["3","Parmi les propositions suivantes, la ou les quelles sont exacts :",["L’utérus des proglottis du T.saginata est très développé et ramifié.","Les œufs du Tania saginata ne sont pas embryonnés à la ponte.","Le ténia est fixé par son scolex au niveau du jéjunum.","Les anneaux du Tania saginata sont émis activement dans le milieu extérieur.","A + B"],"ACD","A, D : p.2. C : p.2. B fausse (œufs embryonnés). E = A+B fausse."],
+["4","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Les anneaux (proglottis) du Tania saginata sont émis activement dans le milieu extérieur.","L’homme s’infeste en mangeant de la salade contaminée par les œufs du Tænia saginata.","Le Tænia saginata est fixé par son scolex au niveau du jéjunum","Le médecin peut parfois réaliser le diagnostic de certitude du téniasis à Tænia saginata."],"ACD","A, C : p.2. D : l’observation des anneaux permet le diagnostic ; le médecin doit demander à les voir (p.5). B fausse : l’homme se contamine en mangeant de la viande crue ou mal cuite (p.3)."],
+["5","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Le Praziquantel 600mg permet de traiter le Téniasis à Tænia saginata.","Il existe une possibilité de cycle indirect occasionnel chez l’Hymenolepis nana.","Les œufs ovalaires de l’Hymenolepis nana possèdent 2 coques et un embryon hexacanthe.","L’homme s’infeste en mangeant du couscous souillé par des œufs de l’Hymenolepis nana"],"ABCD","A : le praziquantel traite le téniasis (p.6-7) ; « 600 mg » correspond au comprimé cité dans le cours Bilharziose (p.13). B : p.8. C : p.9. D : œufs véhiculés par les mains sales, objets ou aliments portés à la bouche (p.8)."],
+["6","Les facteurs favorisant la transmission du téniasis à tænia saginata sont :",["Immunodépression","Niveau hygiène bas avec souillure du sol par les matières fécales","voyages en zone endémique","habitudes culinaire","les rapports sexuels","les piqûres de moustiques"],"BD","B et D : facteurs favorisants du cours (p.4). Les autres ne sont pas cités."],
+["8","Parmi les propositions suivantes, la ou les quelles sont exacts :",["L’homme s’infeste en mangeant crue ou insuffisamment cuite la viande de bœuf non porteurs de cysticerque vivant.","L’homme s’infeste en mangeant de la salade contaminée par les œufs du Tania saginata.","L’homme s’infeste en mangeant la viande du bœuf insuffisamment cuite porteurs de cysticerque vivant.","L’homme s’infeste en mangeant crue la viande de bœuf porteurs des œufs du Tænia"],"C","C : l’homme s’infeste en mangeant la viande de bœuf crue ou insuffisamment cuite porteuse de cysticerque vivant (p.3). A : sans cysticerque vivant, pas d’infestation. B et D : la forme infestante est le cysticerque, pas l’œuf."],
+["9","Le Tania saginata est :",["transmis par la consommation de la viande du bœuf mal cuite","transmis lors des rapports sexuels","un ver plat","un ver à sexe séparé"],"AC","A : p.3. C : p.2. B et D fausses (hermaphrodite : appareil mâle et femelle dans chaque segment, p.1)."],
+["9.1","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Le Tania saginata est fixé par son scolex grâce à ses crochets au niveau du jejunum.","L’homme est le seul réservoir du Taenia saginata.","Le Praziquantel (Biltricide) peut être utilisé dans le traitement du Téniasis à T.saginata.","A+B"],"BC","B : p.2. C : praziquantel 5-10 mg/kg en prise unique (p.6). A fausse : le scolex de T. saginata est dépourvu de crochets (ténia inerme) (p.2). D = A+B fausse."],
+["9.2","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Le Taenia saginata est fixé par son scolex grâce à ses crochets au niveau du jejunum.","Le niveau d’hygiène bas avec souillure du sol par les matières fécales favorise le téniasis à Tania saginata.","Le diagnostic biologique du Téniasis à T.saginata peut être réalisé en cas de prurit anal","A + B"],"BC","B : p.4. C : le prurit anal accompagne le passage d’un anneau (p.5) et le scotch test de Graham permet d’observer les œufs de la marge anale (p.5). A fausse (pas de crochets). D fausse."],
+["10","Au cours de la teniase à Ténia saginata la phase d’état est caractérisée par",["Prurit anal au moment de la sortie des segments","Troubles neuro végétatifs","Boulimie","Manifestations allergiques"],"AC","A et C : prurit anal lors du passage d’un anneau ; signes digestifs : boulimie ou anorexie, nausées, troubles du transit (p.5). Troubles neuro-végétatifs et manifestations allergiques : non cités."],
+["11","Le diagnostic de la ténias à Ténia saginata repose sur :",["Numération formule sanguine","Sérologie","Scotch test","Examen des selles"],"CD","Diagnostic parasitologique : identification des anneaux, recherche des œufs ou embryophores dans les selles, scotch test de Graham (p.5). La NFS n’est qu’un signe d’orientation (p.5) ; la sérologie est sans intérêt dans les cestodoses intestinales (p.11)."],
+["12","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Hymenolepis nana est le plus petit cestode de l’intestin humain.","Le kyste hydatique est caractérisé par des localisations pulmonaires.","Les œufs de Hymenolepis nana émis dans les selles sont directement infestant.","La cysticercose musculaire cardiaque est caractérisée par des douleurs thoraciques."],"AC","A : p.8. C : p.8. B et D : le kyste hydatique et la symptomatologie de la cysticercose musculaire ne sont pas détaillés dans le cours fourni, donc non retenus."],
+["12.1","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Chez Hymenolepis nana, l’Examen des selles (EPS) ne permet de trouver que les œufs.","Le cycle évolutif de H.nana peut être indirect en comportant un hôte intermédiaire.","Des troubles digestifs sévères avec diarrhées peuvent être observé avec H.nana.","La technique de Ritchie peut permettre de trouver les œufs de H.nana."],"ABC","A : les anneaux gravides se désintègrent, on ne retrouve que les œufs (p.8). B : p.8. C : p.9. D : la technique de Ritchie n’est pas mentionnée dans le cours."],
+["13","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Les anneaux gravides de l’Hymenolepis nana se désintègrent avant de se séparer du corps.","L’H.nana pourrait être à l’origine de retard staturo-pondéral chez l’enfant.","Le Praziquantel (Biltricide) est actif dans le traitement de H.nana.","Les vers de farine jouent un rôle essentiel dans le cycle indirect occasionnel de H.nana"],"ABCD","A : p.8. B : p.9. C : praziquantel 25 mg/kg en prise unique (p.9). D : le ver de farine est l’hôte intermédiaire cité dans le cycle indirect occasionnel (p.8-9) ; « essentiel » est déduit."],
+["14","Parmi les propositions suivantes, la eu les quelles sont exacts :",["Il existe aussi une possibilité de cycle indirect occasionnel chez l’Hymenolepis nana.","L’Hymenolepis nana est l’helminthe le plus fréquemment rencontré dans les enquêtes épidémiologiques de parasitoses intestinales en Mauritanie.","L’Hymenolepis nana est le plus petit cestode de l’intestin humain.","Le Niclosamide (Trédémine) est efficace dans le traitement de Hymenolepis nana."],"ACD","A : p.8. C : p.8. D : Trédémine (p.9). B : le cours indique « beaucoup de cas en Mauritanie » (p.9) ; « le plus fréquent » est déduit."],
+["15","La cysticercose oculaire est caractérisée par :",["hypertension intracrânienne,","crises épileptiques focalisée,","céphalées et des formes pseudo-meningitiques.","manifestations allergiques"],"","Le cours fourni cite la cysticercose oculaire (p.2, p.6) mais ne décrit pas sa clinique.","Avis personnel (hors cours) : aucune proposition ne me semble caractéristique de l’atteinte oculaire. A, B et C évoquent plutôt une atteinte cérébrale."],
+["16","La cysticercose cérébrale est caractérisée par :",["hypertension intracrânienne.","crises épileptiques focalisée.","douleur thoracique.","refoulement l’œil."],"","Le cours fourni parle de la neurocysticercose uniquement pour le traitement (corticoïdes, antiépileptiques, p.7), sans décrire les signes cliniques.","Avis personnel (hors cours) : A et B me paraissent exactes ; C et D ne sont pas des signes cérébraux."],
+["17","Le diagnostic biologique du téniasis à Taenia saginata repose sur :",["L’identification des proglottis retrouvés sur le lit du malade","La recherche des œufs ou embryophores dans es selles","La découverte des cysticerques dans la viande du bœuf mal cuite","Le Scotch test de Graham (œufs sur la marge annale)","La recherche des anticorps spécifiques par ELISA"],"ABD","A, B, D : p.5. C fausse : ce n’est pas un diagnostic chez le patient. E fausse : le sérodiagnostic est sans intérêt dans les cestodoses intestinales (p.11)."],
+["18","Par quelle(s) ingestion(s) un patient porteur d’un Taenia saginata adulte a-t-il pu se contaminer ?",["d’œufs libérés des anneaux","d’une alimentation contaminée par des embryophores de Taenia saginata","de charcuterie « Halal »","d’une châtaigne d’eau","d’une viande de bœuf crue ou mal cuite"],"E","L’adulte s’acquiert en mangeant la viande de bœuf crue ou insuffisamment cuite porteuse de cysticerque vivant (p.3). Œufs ou embryophores : infestation larvaire (cysticercose pour T. solium), pas ténia adulte."],
+["19","Concernant la morphologie comparée de T. saginata et T. solium :",["Le scolex de T. saginata porte quatre ventouses sans crochets","Les proglottis de T. saginata sont plus longs que larges","Les anneaux de T. saginata sont éliminés activement","Les proglottis de T. solium sont éliminés passivement","T. saginata mesure rarement plus de 2 mètres"],"ABCD","A, B, C, D : p.2. E fausse : T. saginata mesure 4 à 12 mètres (p.2)."],
+["20","Concernant le diagnostic du téniasis intestinal :",["La découverte d’anneaux mobiles dans le linge est évocatrice de T. saginata","L’examen parasitologique des selles est toujours contributif","Le scotch-test de Graham est utile pour T. saginata","Le CoAg-ELISA est plus sensible que la microscopie","Le sérodiagnostic est systématique"],"ACD","A, C : p.5. D : le CoAg-ELISA détecte environ 2,5 fois plus de cas que la microscopie (p.6). B fausse : l’examen des selles est souvent inutile (p.5). E fausse (p.11)."]
+];
+var m=document.getElementById("m"),sc=document.getElementById("score"),done=0,good=0,L="ABCDEF";
+Q.forEach(function(q){
+ var d=document.createElement("div");d.className="q";
+ var un=q[3]==="";
+ var h='<h3>Q'+q[0]+'. '+q[1]+'</h3>';
+ if(un){h+='<span class="nf">Réponse non trouvée dans le cours</span>';
+  q[2].forEach(function(o,j){h+='<div class="opt"><b>'+L[j]+'.</b><span>'+o+'</span></div>'});
+  h+='<p style="font-size:.9rem;margin:6px 0">'+q[4]+'</p><button class="alt">Voir mon avis</button><div class="ex"></div>';
+  d.innerHTML=h;m.appendChild(d);
+  var bb=d.querySelector("button");
+  bb.onclick=function(){var e=d.querySelector(".ex");e.style.display="block";e.innerHTML='<p><i>'+q[5]+' Ce n’est pas la correction du cours.</i></p>';bb.style.display="none"};
+  return}
+ h+='<div class="tag">Cochez toutes les réponses justes</div>';
+ q[2].forEach(function(o,j){h+='<label><input type="checkbox" value="'+L[j]+'"><b>'+L[j]+'.</b><span>'+o+'</span></label>'});
+ h+='<button>Valider</button><div class="ex"></div>';d.innerHTML=h;m.appendChild(d);
+ var b=d.querySelector("button");
+ b.onclick=function(){
+  var sel="";
+  d.querySelectorAll("label").forEach(function(l,j){var c=l.querySelector("input"),r=q[3].indexOf(L[j])>-1;
+   if(c.checked)sel+=L[j];c.disabled=true;
+   if(c.checked&&r)l.className="ok";else if(c.checked)l.className="ko";else if(r)l.className="miss"});
+  var ok=sel===q[3];done++;if(ok)good++;
+  var e=d.querySelector(".ex");e.style.display="block";
+  e.innerHTML='<p class="res" style="color:var(--'+(ok?'ok':'ko')+')">'+(ok?'Réponse exacte ✔':'Réponse incorrecte ✘')+' — Bonnes réponses : '+q[3].split("").join(", ")+'</p><p><b>Justification :</b> '+q[4]+'</p>';
+  b.style.display="none";sc.textContent="Score : "+good+" / "+done;
+ };
+});
+</script></body></html>

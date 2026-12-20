@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quiz Anguillulose</title>
+<meta name="claude:search" content="Quiz QCM en français sur l’anguillulose (Strongyloides stercoralis) et l’ankylostomose, avec plusieurs réponses justes et corrigé justifié d’après le cours de parasitologie. Fond blanc, texte bordeaux.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#6d1a36;--ink2:#8a2a49;--soft:#fbf3f5;--line:#e6cdd4;--ok:#1f7a4d;--ko:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff;--ink:#6d1a36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+header{text-align:center;padding:28px 16px 12px;border-bottom:3px double var(--ink)}
+h1{margin:0;font-size:1.6rem;letter-spacing:.04em}header p{margin:6px 0 0;font-style:italic;color:var(--ink2);font-size:.9rem}
+#score{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);text-align:center;padding:8px;border-bottom:1px solid var(--line);font-weight:bold;z-index:5}
+main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+.q{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(109,26,54,.07)}
+.q h3{margin:0 0 4px;font-size:1rem}.tag{font-size:.75rem;color:var(--ink2);font-style:italic}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:.95rem}
+label input{margin-top:4px;accent-color:var(--ink)}label b{min-width:1.2em}
+label.ok{background:#e9f6ef;border-color:var(--ok)}label.ko{background:#fdeceb;border-color:var(--ko)}label.miss{border:2px dashed var(--ok)}
+button{background:var(--ink);color:#fff;border:0;padding:9px 18px;border-radius:6px;font-family:inherit;font-size:.95rem;margin-top:6px;cursor:pointer}
+.ex{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:6px;font-size:.9rem}
+.ex p{margin:4px 0}.res{font-weight:bold}
+</style></head><body>
+<header><h1>QCM · Anguillulose &amp; Ankylostomose</h1><p>Plusieurs réponses justes possibles · corrigé d’après le cours (pages du PDF)</p></header>
+<div id="score">Score : 0 / 0</div><main id="m"></main>
+<script>
+var Q=[
+["1","Parmi les propositions suivantes, laquelle est inexacte pour l’Anguillule.",["Dans l’intestin de l’homme on ne connait que la femelle dite parthénogénétique.","La larve rhabditoïde présente un seul renflement œsophagien..","Les œufs pondus dans l’intestin donnent naissance à des larves rhabditoïdes.","La clinique a une phase pulmonaire et pharyngée comprenant une toux sèche."],"B","B inexacte : la larve rhabditoïde a un œsophage à double renflement ; c’est la larve strongyloïde qui a un seul renflement (p.3). A : seule forme adulte connue dans l’intestin (p.2). C : p.3-4. D : la phase de migration larvaire s’accompagne de toux et dyspnée (p.6) ; le terme « pharyngée » n’est pas écrit littéralement."],
+["2","Parmi les propositions suivantes concernant l’anguillulose, deux sont exactes, lesquelles ?",["L’anguillule se reproduit chez l’homme et dans le milieu extérieur","L’anguillulose est cosmopolite","Les larves rhabditoïdes sont infestantes pour l’homme","Chez le sujet immunodéprimé, il existe des formes malignes"],"AD","A : parthénogenèse chez l’homme, reproduction sexuée des adultes libres dans le milieu extérieur (p.2, p.4). D : anguillulose maligne sous immunodépression (p.7). C fausse : la seule forme infestante est la larve strongyloïde (p.3). B : le cours la décrit surtout dans les régions chaudes et humides (p.6), non comme cosmopolite."],
+["3","Parmi les propositions suivantes, laquelle est inexacte pour l’Anguillule.",["Possède une forme maligne à dissémination multiviscéral chez les immunodéprimés.","Les œufs sont rarement retrouvés dans les selles.","Les œufs pondus dans l’intestin donnent naissance à des larves strongyloïdes.","La clinique a une phase pulmonaire et pharyngée comprenant une toux sèche."],"C","C inexacte : les œufs donnent des larves rhabditoïdes, émises dans les selles (p.3-4). A : p.7. B : p.3."],
+["4","Parmi les propositions suivantes, la ou les quelles sont exacts :",["La Technique de Kato katz assure le diagnostic de certitude de l’Ankylostomiase.","Larve strongyloïde enkystée d’Ankylostome est directement issue de l’éclosion des œufs.","Le catarrhe des gourmes caractérise la phase d’invasion larvaire de l’Ankylostome.","L’Anémie microcytaire, hypochrome est un élément d’orientation dans le diagnostic de l’Ankylostomiase."],"CD","C : p.13. D : NFS, anémie microcytaire hypochrome (p.13). B fausse : l’œuf donne une L1 rhabditoïde, puis L2, puis L3 strongyloïde enkystée (p.12). A : le cours indique l’examen des selles direct et par concentration ; la technique de Kato Katz n’y est pas citée."],
+["5","Concernant la femelle parasite de Strongyloides stercoralis :",["Elle est hématophage","Elle est parthénogénétique","Elle vit librement dans le sol","Elle est enchâssée dans la muqueuse duodéno-jéjunale","Elle mesure plus de 1 cm"],"BD","B, D : p.2. A fausse : non hématophage (p.4). C fausse : ce sont les adultes libres qui vivent dans le milieu extérieur (p.2). E fausse : 2 à 3 mm (p.2)."],
+["6","Dans le cadre de l’Anguillulose, la méthode de Baermann :",["Recherche les œufs","Exploite le thermotropisme","Nécessite des selles fraîches","Extrait les larves vivantes","Est une technique de concentration"],"BCDE","B, C, D : p.8 (thermotropisme et hydrotropisme, selles fraîches, larves vivantes). E : les larves se concentrent au fond dans un petit volume (p.8) ; le cours la nomme « méthode extractive » (p.2). A fausse : on cherche des larves, pas des œufs."],
+["7","La phase d’invasion larvaire de l’Ankylostomose se manifeste par :",["Toux","Catarrhe","Dyspnée","Hémoptysie fréquente","Irritation des voies aériennes supérieures"],"ABE","Irritation des voies aériennes supérieures, toux, dysphonie (« catarrhe des gourmes ») (p.13). Dyspnée et hémoptysie fréquente ne sont pas citées."],
+["8","La marche pieds nus favorise :",["Ankylostomose","Anguillulose","Téniasis","Ascaridiose","Géohelminthiases"],"ABE","Les deux parasitoses à pénétration transcutanée lors de la marche pieds nus (p.1, p.4, p.10) ; ce sont des géohelminthiases (p.2). Le téniasis (viande) et l’ascaridiose (voie orale) ne s’acquièrent pas ainsi (p.1)."]
+];
+var m=document.getElementById("m"),sc=document.getElementById("score"),done=0,good=0,L="ABCDE";
+Q.forEach(function(q){
+ var d=document.createElement("div");d.className="q";
+ var h='<h3>Q'+q[0]+'. '+q[1]+'</h3><div class="tag">Cochez toutes les réponses justes</div>';
+ q[2].forEach(function(o,j){h+='<label><input type="checkbox" value="'+L[j]+'"><b>'+L[j]+'.</b><span>'+o+'</span></label>'});
+ h+='<button>Valider</button><div class="ex"></div>';d.innerHTML=h;m.appendChild(d);
+ var b=d.querySelector("button");
+ b.onclick=function(){
+  var sel="";
+  d.querySelectorAll("label").forEach(function(l,j){var c=l.querySelector("input"),r=q[3].indexOf(L[j])>-1;
+   if(c.checked)sel+=L[j];c.disabled=true;
+   if(c.checked&&r)l.className="ok";else if(c.checked)l.className="ko";else if(r)l.className="miss"});
+  var ok=sel===q[3];done++;if(ok)good++;
+  var e=d.querySelector(".ex");e.style.display="block";
+  e.innerHTML='<p class="res" style="color:var(--'+(ok?'ok':'ko')+')">'+(ok?'Réponse exacte ✔':'Réponse incorrecte ✘')+' — Bonnes réponses : '+q[3].split("").join(", ")+'</p><p><b>Justification :</b> '+q[4]+'</p>';
+  b.style.display="none";sc.textContent="Score : "+good+" / "+done;
+ };
+});
+</script></body></html>

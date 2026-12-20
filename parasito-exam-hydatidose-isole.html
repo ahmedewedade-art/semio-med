@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quiz Hydatidose</title>
+<meta name="claude:search" content="Quiz QCM en français sur l’hydatidose (échinococcose kystique, Echinococcus granulosus), avec plusieurs réponses justes et corrigé justifié d’après le cours de parasitologie. Fond blanc, texte bordeaux.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#6d1a36;--ink2:#8a2a49;--soft:#fbf3f5;--line:#e6cdd4;--ok:#1f7a4d;--ko:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff;--ink:#6d1a36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+header{text-align:center;padding:28px 16px 12px;border-bottom:3px double var(--ink)}
+h1{margin:0;font-size:1.6rem;letter-spacing:.04em}header p{margin:6px 0 0;font-style:italic;color:var(--ink2);font-size:.9rem}
+#score{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);text-align:center;padding:8px;border-bottom:1px solid var(--line);font-weight:bold;z-index:5}
+main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+.q{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(109,26,54,.07)}
+.q h3{margin:0 0 4px;font-size:1rem}.tag{font-size:.75rem;color:var(--ink2);font-style:italic}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:.95rem}
+label input{margin-top:4px;accent-color:var(--ink)}label b{min-width:1.2em}
+label.ok{background:#e9f6ef;border-color:var(--ok)}label.ko{background:#fdeceb;border-color:var(--ko)}label.miss{border:2px dashed var(--ok)}
+button{background:var(--ink);color:#fff;border:0;padding:9px 18px;border-radius:6px;font-family:inherit;font-size:.95rem;margin-top:6px;cursor:pointer}
+.ex{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:6px;font-size:.9rem}
+.ex p{margin:4px 0}.res{font-weight:bold}
+</style></head><body>
+<header><h1>QCM · Hydatidose</h1><p>Plusieurs réponses justes possibles · corrigé d’après le cours (pages du PDF)</p></header>
+<div id="score">Score : 0 / 0</div><main id="m"></main>
+<script>
+var Q=[
+["1","L’échinococcose hydatique",["Se développe chez l’homme sous forme de larve appelée cysticerque.","Se développe chez l’homme sous forme de larve appelée hydatide.","Se contracte en mangeant du poisson de mer insuffisamment cuit.","Se traite habituellement par la chirurgie."],"BD","B : le kyste hydatique résulte du développement de la larve ou hydatide (p.1). D : traitement essentiellement chirurgical (p.8). A : le cysticerque concerne le ténia. C : contamination par ingestion d’embryophores (p.3)."],
+["2","Parmi les propositions suivantes, quelles sont celles qui s’appliquent au kyste Hydatique du foie ?",["C’est une impasse parasitaire chez l’homme","Ses protoscolex se transforment en adultes chez l’hôte définitif","Le mouton héberge le plus souvent la forme larvaire du parasite","L’examen parasitologique des selles de l’homme permet de retrouver des formes végétatives"],"ABC","A : impasse parasitaire évolutive (p.3). B : chaque scolex dévoré par un canidé donne un ténia adulte dans son intestin grêle (p.4). C : le mouton est le principal hôte intermédiaire (p.3). D fausse : le kyste est tissulaire, rien n’est éliminé dans les selles de l’homme."],
+["3","Parmi les propositions suivantes, la ou les quelles sont exacts :",["Echinococcus granulosus est un petit tænia du chien ne comportant que 3 à 4 anneaux","Le kyste hydatique est caractérisé par des localisations pulmonaires.","L’homme se contamine par l’ingestion d’embryophores de l’E. granulosus recueillis sur le pelage du chien","La sérologie est l’élément clé du diagnostic de l’hydatidose et de son suivi"],"ABCD","A : p.2. B : localisation pulmonaire dans 30 à 40 % des cas, après le foie (p.3, p.6). C : embryophores présents sur le pelage des chiens (p.3). D : p.7."],
+["4","Le kyste hydatique se développe chez l’homme après :",["ingestion des embryophores éliminés par le chien.","ingestion de la viande contaminée par les larves du ténia.","inhalation des œufs de tænia échinocoque.","A+C"],"A","L’homme s’infeste par ingestion des œufs embryonnés (embryophores) éliminés par le chien (p.3). Pas de contamination par la viande ni par inhalation."],
+["5","L’hydatidose secondaire est caractérisée par des kystes :",["stériles.","hyper fertiles.","calcifiés.","B+C."],"B","La rupture libère des scolex et des vésicules qui génèrent d’autres kystes hydatiques secondaires (p.6) : kystes fertiles. La calcification de l’adventice se produit parfois (p.6) mais ne caractérise pas l’hydatidose secondaire."],
+["7","L’hydatidose secondaire d’origine hépatique est caractérisée par :",["des kystes stériles","Des kystes fertiles","des kystes calcifiés","des localisations péritonéales."],"BD","B : p.6. D : la rupture d’un kyste hépatique entraîne une échinococcose secondaire locale, loco-régionale ou générale (p.6) ; la localisation péritonéale est déduite."],
+["8","Le kyste hydatique est caractérisé par des localisations :",["hépatiques.","Pulmonaires","variables selon la souche parasitaire.","B+C"],"AB","Le foie est la localisation la plus fréquente (50-70 %), puis le poumon (30-40 %) (p.3, p.6). « Selon la souche parasitaire » n’est pas dans le cours, donc C et D sont écartées."],
+["9","L’hydatidose secondaire est provoquée par la rupture d’un :",["kyste hydatique pulmonaire.","kyste hydatique hépatique.","kyste hydatique rénale.","B+C."],"B","Le cours décrit la rupture du kyste hépatique avec choc anaphylactique et échinococcose secondaire (p.6). La rupture pulmonaire est décrite comme vomique hydatique ; le rein n’est pas cité."],
+["10","L’hydatidose secondaire est caractérisée par des localisations (1 point) :",["Hépatiques","pulmonaires","variables selon la souche parasitaire","péritonéales."],"D","La rupture disperse scolex et vésicules dans la cavité (échinococcose secondaire locale, loco-régionale ou générale) (p.6) ; la localisation péritonéale est déduite. « Selon la souche » n’est pas dans le cours."],
+["11","L’hydatidose péritonéale est provoquée par la rupture d’un kyste hydatique :",["pulmonaire.","hépatique.","rénale.","B+C."],"B","Le foie est la localisation la plus fréquente (70 %) et la rupture du kyste hépatique donne l’échinococcose secondaire (p.6)."],
+["12","Quels examens prescrivez-vous devant une suspicion de kyste hydatique de localisation hépatique",["numération formule sanguine","sérologie","ponction du kyste pour examen parasitologique direct du liquide de ponction","échographie et scanner abdominaux"],"BD","B : élément clé du diagnostic (p.7). D : échographie complétée par scanner (p.7). C fausse : il est dangereux de ponctionner un kyste suspect pour un diagnostic parasitologique (p.8). A : la NFS (hyperéosinophilie) est un signe non spécifique (p.7), non retenue comme examen diagnostique."],
+["13","Pour confirmer le diagnostic du kyste hydatique du foie, votre bilan devra comprendre :",["Une échographie abdominale.","Une sérologie de l’hydatidose par exemple : Hémagglutination indirecte.","Une détection de l’arc 5 spécifique d’Echinococcus granulosus.","Un examen parasitologique des selles"],"ABC","A : p.7. B : l’hémagglutination est une technique quantitative (p.7). C : immunoélectrophorèse (arc 5) (p.7). D fausse : le kyste est tissulaire."],
+["14","La rupture d’un kyste hydatique fertile est capable de conduire à :",["Choc anaphylactique","Hydatidose secondaire au bout de 8 mois à 2 ans","Hydatidose secondaire au bout de quelques semaines","A + B"],"A","A : choc anaphylactique immédiat, souvent mortel (p.6). Le cours dit que l’échinococcose secondaire survient « plus tardivement » sans préciser le délai : B, C et D ne sont donc pas confirmées."],
+["15","Parmi les propositions suivantes, quelles sont celles qui s’appliquent au kyste hydatique du foie ?",["C’est une anthropozoonose cosmopolite, sévissant en zone d’élevage.","Le développement du kyste hydatique se traduit par une hépatomégalie isolée, indolore.","L’hydatide possède une membrane proligère germinative cellulaire, donnant naissance à des vésicules contenant des scolex invaginés.","L’examen parasitologique des selles de l’homme permet de retrouver des œufs matures d’Echinococcus granulosus."],"ABC","A : p.1. B : p.6. C : p.2. D fausse : les œufs sont éliminés par le chien, pas par l’homme (impasse parasitaire, p.3)."],
+["16","Parmi les propositions suivantes, quelles sont celles qui s’appliquent au kyste hydatique du foie ?",["C’est une anthropozoonose cosmopolite, sévissant en zone d’élevage.","Les enzymes hépatiques (ALAT - ASAT) ne sont pas perturbées lors de l’hydatidose hépatique.","La pratique de l’élevage extensif favorise la transmission de l’hydatidose","L’examen parasitologique des selles de l’homme permet de retrouver des œufs matures d’Echinococcus granulosus."],"ABC","A : p.1. B : p.7. C : p.5. D fausse (p.3)."],
+["17","Sur quoi repose la prévention de l’hydatidose ?",["Le déparasitage des chiens","La réduction de la promiscuité hommes/chiens","L’hygiène des habitats et des écoles","L’établissement d’abattoirs officiels contrôlés","La surveillance des cressonnières"],"ABD","A, B, D : p.9. C : non citée dans la prévention du cours. E : les cressonnières concernent une autre parasitose, pas l’hydatidose."],
+["18","À propos de l’hydatidose (une ou plusieurs propositions exactes) :",["la latence clinique est courte en cas d’hydatidose hépatique","une surinfection du kyste est possible","la découverte est souvent fortuite lors d’un examen radiologique","tous les organes peuvent être atteints","un résultat sérologique négatif permet d’exclure une hydatidose"],"BCD","B : p.5-6. C : p.6. D : p.6. A fausse : la latence clinique est longue (plusieurs années) (p.6). E fausse : un résultat négatif ne permet jamais d’exclure une hydatidose (p.7)."],
+["19","Quels sont des facteurs favorisants de l’hydatidose humaine ?",["Élevage extensif avec promiscuité chien-mouton","Traitement régulier des chiens par antihelminthiques","Abattage non contrôlé des animaux","Consommation d’aliments crus souillés","Résistance faible des œufs dans le milieu extérieur"],"ACD","A, C, D : p.5. B fausse : c’est l’absence de traitement des chiens qui favorise. E fausse : les embryophores résistent 18 mois à 2 ans (p.5)."],
+["20","Concernant le diagnostic de l’hydatidose, quelles propositions sont exactes ?",["La découverte peut être fortuite à l’imagerie","L’échographie est l’examen de première intention","La ponction diagnostique d’un kyste est anodine","Les localisations multiples sont possibles","L’IRM est inutile dans le bilan préopératoire"],"ABD","A, D : p.6. B : l’échographie est la technique à privilégier (p.7). C fausse : ponction dangereuse (p.8). E fausse : échographie, scanner et IRM fournissent le bilan préopératoire (p.7)."]
+];
+var m=document.getElementById("m"),sc=document.getElementById("score"),done=0,good=0,L="ABCDE";
+Q.forEach(function(q){
+ var d=document.createElement("div");d.className="q";
+ var h='<h3>Q'+q[0]+'. '+q[1]+'</h3><div class="tag">Cochez toutes les réponses justes</div>';
+ q[2].forEach(function(o,j){h+='<label><input type="checkbox" value="'+L[j]+'"><b>'+L[j]+'.</b><span>'+o+'</span></label>'});
+ h+='<button>Valider</button><div class="ex"></div>';d.innerHTML=h;m.appendChild(d);
+ var b=d.querySelector("button");
+ b.onclick=function(){
+  var sel="";
+  d.querySelectorAll("label").forEach(function(l,j){var c=l.querySelector("input"),r=q[3].indexOf(L[j])>-1;
+   if(c.checked)sel+=L[j];c.disabled=true;
+   if(c.checked&&r)l.className="ok";else if(c.checked)l.className="ko";else if(r)l.className="miss"});
+  var ok=sel===q[3];done++;if(ok)good++;
+  var e=d.querySelector(".ex");e.style.display="block";
+  e.innerHTML='<p class="res" style="color:var(--'+(ok?'ok':'ko')+')">'+(ok?'Réponse exacte ✔':'Réponse incorrecte ✘')+' — Bonnes réponses : '+q[3].split("").join(", ")+'</p><p><b>Justification :</b> '+q[4]+'</p>';
+  b.style.display="none";sc.textContent="Score : "+good+" / "+done;
+ };
+});
+</script></body></html>

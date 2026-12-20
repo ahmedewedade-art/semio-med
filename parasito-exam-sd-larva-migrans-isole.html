@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quiz Gale · Larva migrans</title>
+<meta name="claude:search" content="Quiz QCM en français sur la gale et le syndrome de larva migrans, avec plusieurs réponses justes et corrigé justifié d’après le cours de parasitologie. Fond blanc, texte bordeaux. Les questions absentes du cours sont affichées sans corrigé, avec un avis personnel facultatif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#6d1a36;--ink2:#8a2a49;--soft:#fbf3f5;--line:#e6cdd4;--ok:#1f7a4d;--ko:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff;--ink:#6d1a36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+header{text-align:center;padding:28px 16px 12px;border-bottom:3px double var(--ink)}
+h1{margin:0;font-size:1.5rem;letter-spacing:.04em}header p{margin:6px 0 0;font-style:italic;color:var(--ink2);font-size:.9rem}
+#score{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);text-align:center;padding:8px;border-bottom:1px solid var(--line);font-weight:bold;z-index:5}
+main{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+.q{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:14px;margin:16px 0;background:#fff;box-shadow:0 2px 8px rgba(109,26,54,.07)}
+.q h3{margin:0 0 4px;font-size:1rem}.tag{font-size:.75rem;color:var(--ink2);font-style:italic}
+label,.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;font-size:.95rem}
+label{cursor:pointer}label input{margin-top:4px;accent-color:var(--ink)}label b,.opt b{min-width:1.2em}
+label.ok{background:#e9f6ef;border-color:var(--ok)}label.ko{background:#fdeceb;border-color:var(--ko)}label.miss{border:2px dashed var(--ok)}
+button{background:var(--ink);color:#fff;border:0;padding:9px 18px;border-radius:6px;font-family:inherit;font-size:.95rem;margin-top:6px;cursor:pointer}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ex{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:6px;font-size:.9rem}
+.ex p{margin:4px 0}.res{font-weight:bold}
+.nf{display:inline-block;margin:6px 0;padding:3px 10px;border:1px solid var(--ink);border-radius:20px;font-size:.8rem;font-weight:bold}
+</style></head><body>
+<header><h1>QCM · Gale &amp; Larva migrans</h1><p>Plusieurs réponses justes possibles · corrigé d’après le cours (pages du PDF)</p></header>
+<div id="score">Score : 0 / 0</div><main id="m"></main>
+<script>
+var Q=[
+["1","Au cours de la gale, les lésions touchent :",["La tête","Le dos","Les espaces inter-digitaux","La face antérieure des poignets."],"CD","Le prurit est localisé au début aux espaces interdigitaux, puis s’étend aux poignets, coudes, aisselles, plis abdominaux, inguinaux, fessiers (p.7). Le visage et le dos sont habituellement épargnés (p.7). La précision « face antérieure » n’est pas écrite dans le cours."],
+["2","La gale est caractérisée par :",["un prurit le plus souvent nocturne, d’abord localisé puis généralisé","un prurit qui épargne souvent la tête, le cou et le dos","lésions contagieuses et prurigineuses","A + B + C"],"ABCD","A : prurit continu, plus intense la nuit, d’abord interdigital puis étendu (p.7). B : le visage et le dos sont habituellement épargnés (p.7) ; le « cou » n’est pas cité. C : dermatose prurigineuse et contagieuse (p.6). D = A+B+C."],
+["3","Le diagnostic de la gale est basée sur :",["l’observation de Sarcoptes scabiei.","la mise en évidence des sillons scabieux","le test Graham","A+B"],"ABD","A : grattage cutané et examen au microscope : acariens, œufs ou déjections (p.8). B : le sillon est la galerie creusée par la femelle dans la peau (p.6) ; son rôle diagnostique est déduit, non écrit littéralement. C fausse : le test de Graham concerne l’oxyurose. D = A+B."],
+["4","Le diagnostic de la gale est basée sur :",["Le prurit à caractère nocturne","la mise en évidence des sillons scabieux.","Le test d’imprégnation à l’encre.","La mise en évidence du chancre scabieux."],"ABD","A : p.7. B : sillon, p.6 (déduit). D : chancre scabieux au niveau du fourreau de la verge, cité dans la clinique (p.7). C : non mentionné dans le cours."],
+["5","La transmission de la gale est assurée par :",["Rapport sexuels","Linges ou de literies souillées","Contact direct","Vecteur"],"ABC","Contact cutané direct, ou plus rarement objets, vêtements, literie ; infection parfois sexuellement transmissible (p.6). Aucun vecteur n’est cité."],
+["6","La gale norvégienne",["survient avec prédilection chez les retardés mentaux.","Touche les sujets immunodéprimés et les personnes âgées.","elle se manifeste par des lésions croûteuses peu ou pas prurigineuses","A + C"],"BC","B et C : forme croûteuse ou hyperkératosique, chez la personne âgée et l’immunodéprimé, avec prurit souvent absent (p.7). A : les retardés mentaux ne sont pas cités dans le cours, donc D est faux aussi."],
+["7","Parmi les propositions suivantes la ou les quelles sont exacts :",["La méthode de Baermann assure le diagnostic de certitude de l’Anguillulose.","L’Ankylostoma duodénale peut être responsable d’une géohelminthiase.","La prévention individuelle l’Ankylostomiase repose sur la marche avec chaussures.","L’Ivermectine permet le traitement de l’Anguillulose réaligne."],"","Le cours fourni ne traite ni l’anguillulose, ni la méthode de Baermann, ni l’ankylostomiase humaine. Il parle seulement de la dermite ankylostomienne (larbish), contractée en marchant pieds nus, traitée par ivermectine ou albendazole (p.3-4).","Avis personnel (hors cours) : A, B, C et D me paraissent exactes d’après mes connaissances générales."],
+["8","Parmi les propositions suivantes, la ou les quelles sont exacts :",["L’homme malade est l’unique réservoir de Strongyloides stercoralis","La méthode extractive de Baermann permet de rechercher les larves d’anguillule","Le catarrhe des gourmes caractérise la phase d’invasion larvaire de l’Ankylostome.","Examen des selles doit être fait rapidement dans les 3 heures pour éviter la segmentation des œufs pouvant rendre impossible la différenciation entre les deux ankylostomes."],"","Le cours fourni ne traite pas de Strongyloides, ni de la méthode de Baermann, ni de l’ankylostomiase humaine (phase d’invasion, examen des selles).","Avis personnel (hors cours) : B, C et D me paraissent exactes. A me paraît fausse à cause du mot « unique »."]
+];
+var m=document.getElementById("m"),sc=document.getElementById("score"),done=0,good=0,L="ABCDE";
+Q.forEach(function(q){
+ var d=document.createElement("div");d.className="q";
+ var un=q[3]==="";
+ var h='<h3>Q'+q[0]+'. '+q[1]+'</h3>';
+ if(un){h+='<span class="nf">Réponse non trouvée dans le cours</span>';
+  q[2].forEach(function(o,j){h+='<div class="opt"><b>'+L[j]+'.</b><span>'+o+'</span></div>'});
+  h+='<p style="font-size:.9rem;margin:6px 0">'+q[4]+'</p><button class="alt">Voir mon avis</button><div class="ex"></div>';
+  d.innerHTML=h;m.appendChild(d);
+  var bb=d.querySelector("button");
+  bb.onclick=function(){var e=d.querySelector(".ex");e.style.display="block";e.innerHTML='<p><i>'+q[5]+' Ce n’est pas la correction du cours.</i></p>';bb.style.display="none"};
+  return}
+ h+='<div class="tag">Cochez toutes les réponses justes</div>';
+ q[2].forEach(function(o,j){h+='<label><input type="checkbox" value="'+L[j]+'"><b>'+L[j]+'.</b><span>'+o+'</span></label>'});
+ h+='<button>Valider</button><div class="ex"></div>';d.innerHTML=h;m.appendChild(d);
+ var b=d.querySelector("button");
+ b.onclick=function(){
+  var sel="";
+  d.querySelectorAll("label").forEach(function(l,j){var c=l.querySelector("input"),r=q[3].indexOf(L[j])>-1;
+   if(c.checked)sel+=L[j];c.disabled=true;
+   if(c.checked&&r)l.className="ok";else if(c.checked)l.className="ko";else if(r)l.className="miss"});
+  var ok=sel===q[3];done++;if(ok)good++;
+  var e=d.querySelector(".ex");e.style.display="block";
+  e.innerHTML='<p class="res" style="color:var(--'+(ok?'ok':'ko')+')">'+(ok?'Réponse exacte ✔':'Réponse incorrecte ✘')+' — Bonnes réponses : '+q[3].split("").join(", ")+'</p><p><b>Justification :</b> '+q[4]+'</p>';
+  b.style.display="none";sc.textContent="Score : "+good+" / "+done;
+ };
+});
+</script></body></html>
