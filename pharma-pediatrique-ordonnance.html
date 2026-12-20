@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QCM Pharmacologie pédiatrique et ordonnance</title>
+<meta name="claude:search" content="QCM en français, très difficile, sur la pharmacologie pédiatrique (pharmacocinétique, posologie) et l'ordonnance médicale (mentions, listes I, II, stupéfiants). Cinq choix A à E à réponses multiples avec justification et score. Fond bleu, texte blanc.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0a5cff;--card:rgba(255,255,255,.14);--ok:#7dffb3;--ko:#ffb0b0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 14px 90px}
+h1{font-size:1.5rem;margin:6px 0 4px;text-align:center}
+.sub{text-align:center;opacity:.9;margin:0 0 16px;font-size:.95rem}
+.q{background:var(--card);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:14px;margin:0 0 14px}
+.q h2{font-size:1.02rem;margin:0 0 4px}.tag{font-size:.78rem;opacity:.8;margin:0 0 8px}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o b{flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-size:.85rem}
+.o.s{background:rgba(255,255,255,.3);border-color:#fff}
+.o.r{border-color:var(--ok)}.o.w{border-color:var(--ko)}
+.why{display:none;font-size:.86rem;margin-top:4px;opacity:.95}
+.done .why{display:block}.o.r .why:before{content:"✓ Vrai – ";color:var(--ok)}.o.w .why:before{content:"✗ Faux – ";color:var(--ko)}
+.cb{display:block;margin:10px 0 2px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:#fff;color:var(--bg);cursor:pointer}.done .cb{display:none}.res{display:none;font-weight:700;margin-top:6px}.done .res{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;color:var(--bg);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:var(--bg);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM – Pharmacologie pédiatrique et ordonnance</h1>
+<p class="sub">Cours 6 · difficile · plusieurs réponses justes possibles (A à E)</p>
+<div id="qs"></div>
+</main>
+<div class="bar"><span id="sc"></span><span><button id="rs">Recommencer</button></span></div>
+<script>
+// [vrai?, texte, justification]
+const Q=[
+["Croissance et population pédiatrique","Diapos 2-3",[
+[1,"La croissance modifie la composition corporelle et la maturation fonctionnelle des organes et des récepteurs.","Processus dynamique."],
+[1,"Maladie, environnement, interactions médicamenteuses et variations génétiques interviennent aussi.","Autres facteurs."],
+[1,"Les prématurés sont nés avant la 37e semaine de gestation.","Cours."],
+[0,"Les nouveau-nés à terme correspondent à la tranche 28 j - 23 mois.","Nouveau-nés : 0-27 j ; nourrissons : 28 j - 23 mois."],
+[1,"Enfants : 2-11 ans ; adolescents : 12-16/18 ans.","Cours."]]],
+["Absorption par voie orale","Diapos 4",[
+[1,"Le pH gastrique reflète une achlorhydrie relative par immaturité des cellules pariétales.","Cours."],
+[0,"La vidange gastrique est rapide et régulière.","Elle est lente et irrégulière."],
+[1,"Le temps de transit est augmenté par la diminution du péristaltisme.","Cours."],
+[1,"L'immaturité de la muqueuse intestinale augmente la perméabilité membranaire.","Cours."],
+[0,"L'expression de certaines enzymes intestinales est augmentée, ce qui accroît la biodisponibilité.","Elle est diminuée, ce qui limite la biodisponibilité de certains médicaments."]]],
+["Absorption par les autres voies","Diapos 5",[
+[1,"Voie cutanée : absorption augmentée par une meilleure hydratation de l'épiderme.","Cours."],
+[1,"Elle l'est aussi par une meilleure perfusion cutanée et un rapport surface/poids plus élevé.","Cours."],
+[0,"L'absorption cutanée est diminuée chez l'enfant.","Elle est augmentée."],
+[1,"Voie rectale : biodisponibilité augmentée, selon la forme galénique.","Cours."],
+[0,"La voie rectale ne dépend pas de la forme galénique.","Elle en dépend."]]],
+["Distribution","Diapos 6, 9",[
+[1,"Elle varie avec l'âge : composition corporelle, liaison protéique, perméabilité membranaire.","Cours."],
+[1,"Le Vd des hydrosolubles augmente (pénicillines, aminosides, céphalosporines).","Cours."],
+[0,"Le Vd des liposolubles (diazépam) augmente.","Il diminue."],
+[1,"La liaison aux protéines plasmatiques baisse (albumine, alpha-glycoprotéine).","Concentrations plasmatiques diminuées."],
+[1,"L'augmentation du débit cardiaque et de la perfusion des organes intervient.","Autres facteurs."]]],
+["Métabolisation et élimination","Diapos 9-10",[
+[1,"La maturation des voies de biotransformation dépend de l'âge.","Cours."],
+[0,"Le profil de maturation est identique pour toutes les enzymes et tous les enfants.","Il est spécifique à chaque enzyme et à chaque individu (variabilité interindividuelle)."],
+[1,"En période postnatale immédiate, la filtration glomérulaire augmente.","Cours."],
+[1,"À la naissance, les tubules rénaux sont immatures sur le plan fonctionnel et anatomique.","Cours."],
+[0,"À la naissance, les tubules rénaux sont fonctionnellement matures.","Ils sont immatures."]]],
+["Pharmacodynamie et posologie","Diapos 7-8",[
+[1,"La relation concentration-effet varie selon l'âge (différence de magnitude).","Cours."],
+[1,"La susceptibilité aux effets secondaires varie selon l'âge.","Cours."],
+[1,"On rapporte la dose adulte au poids ou à la surface corporelle.","Deux approches."],
+[1,"Dose pédiatrique = dose adulte × poids de l'enfant / poids de l'adulte.","Formule du cours."],
+[0,"Dose pédiatrique = dose adulte × SC de l'adulte / SC de l'enfant.","C'est SC enfant / SC adulte."]]],
+["Ordonnance : définition et mentions","Diapos 11-13",[
+[1,"Document médicolégal traduisant un contrat entre un prescripteur habilité et un patient.","Cours."],
+[1,"Elle est définie légalement dans la loi pharmaceutique N°22.","Cours."],
+[1,"Mentions : identité, qualité et adresse du prescripteur ; identité, âge ou poids du patient.","Cours."],
+[1,"Produit : nom commercial ou DCI, dosage, dose, rythme ; puis date et signature.","Cours."],
+[0,"Seule la signature est obligatoire, la date ne l'est pas.","Date et signature sont obligatoires."]]],
+["Prescripteurs et information du patient","Diapos 14, 21",[
+[1,"Médecins généralistes ou spécialistes.","Prescripteurs autorisés."],
+[1,"Chirurgiens-dentistes pour les produits de leurs spécialités.","Cours."],
+[1,"Sages-femmes, selon une liste limitative.","Cours."],
+[0,"Internes et étudiants en fin de cycle prescrivent de façon autonome.","Ils prescrivent sous contrôle des chefs de service."],
+[1,"Le pharmacien explique l'utilisation, l'intérêt de l'observance et le risque de mésusage.","Le prescripteur : clarté de la prescription, explication au malade ou à l'entourage."]]],
+["Liste I (tableau A)","Diapos 15-16",[
+[1,"Médicaments à forte toxicité, effets secondaires ou risque d'interaction importants.","Cours."],
+[1,"Prescription non renouvelable sauf mention contraire.","Cours."],
+[1,"Quantités dispensées en une fois : 30 jours maximum.","Cours."],
+[0,"Prescription renouvelable sauf mention contraire.","C'est la règle de la liste II."],
+[0,"La liste I correspond au tableau C.","Tableau A ; le tableau C est la liste II."]]],
+["Liste II (tableau C)","Diapos 17-18",[
+[1,"Médicaments à faible toxicité, effets secondaires ou interactions moins importants.","Cours."],
+[1,"Prescription renouvelable sauf mention contraire.","Cours."],
+[1,"Quantités dispensées en une fois : 30 jours maximum.","Cours."],
+[0,"Prescription non renouvelable sauf mention contraire.","C'est la liste I."],
+[0,"La liste II correspond au tableau B.","Tableau C ; le tableau B concerne les stupéfiants."]]],
+["Stupéfiants (tableau B)","Diapos 19-20",[
+[1,"Substances toxicomanogènes induisant dépendance et tolérance.","Cours."],
+[1,"Rédaction en toutes lettres sur un carnet à souche.","Cours."],
+[1,"Durée de prescription limitée : 7 à 60 jours.","Cours."],
+[1,"Inscription à la délivrance sur un ordonnancier à l'officine.","Cours."],
+[0,"Durée illimitée et prescription renouvelable à volonté.","Durée limitée."]]],
+["Comparaison des listes","Diapos 15-20",[
+[1,"Liste I = tableau A, liste II = tableau C, stupéfiants = tableau B.","Classement du cours."],
+[0,"Seule la liste I limite la dispensation à 30 jours.","La liste II la limite aussi à 30 jours."],
+[1,"Le carnet à souche est propre aux stupéfiants.","Cours."],
+[0,"La liste II est non renouvelable sauf mention contraire.","Elle est renouvelable."],
+[1,"La durée de 7 à 60 jours caractérise les stupéfiants.","Cours."]]]
+];
+const L="ABCDE",qs=document.getElementById("qs");let pts=0,cor=0;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.dataset.i=i;
+d.innerHTML=`<h2>${i+1}. ${q[0]}</h2><p class="tag">${q[1]} · Plusieurs réponses possibles</p>`+
+q[2].map((o,j)=>`<button class="o" data-j="${j}"><b>${L[j]}</b><span>${o[1]}<span class="why">${o[2]}</span></span></button>`).join("")+`<button class="cb">Voir la correction</button><div class="res"></div>`;
+qs.appendChild(d)});
+function upd(){document.getElementById("sc").textContent=cor?"Score : "+pts+" / "+cor+" corrigée"+(cor>1?"s":"")+" · "+Q.length+" questions":Q.length+" questions"}
+qs.addEventListener("click",e=>{const box=e.target.closest(".q");if(!box||box.classList.contains("done"))return;
+if(e.target.closest(".cb")){const i=+box.dataset.i;let ok=true;
+box.querySelectorAll(".o").forEach((b,j)=>{const t=Q[i][2][j][0],s=b.classList.contains("s");b.classList.add(t?"r":"w");if(t!==!!s)ok=false});
+box.classList.add("done");box.querySelector(".res").textContent=ok?"✅ Question réussie":"❌ Non réussie : il faut toutes les bonnes réponses, et elles seules";
+cor++;if(ok)pts++;upd()}
+else{const b=e.target.closest(".o");if(b)b.classList.toggle("s")}});
+document.getElementById("rs").onclick=()=>{pts=cor=0;document.querySelectorAll(".q").forEach(q=>q.classList.remove("done"));document.querySelectorAll(".o").forEach(b=>b.classList.remove("s","r","w"));upd();window.scrollTo({top:0,behavior:"smooth"})};
+upd();
+</script>
+</body>
+</html>

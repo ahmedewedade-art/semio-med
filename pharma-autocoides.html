@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QCM Autacoïdes – Pharmacologie générale</title>
+<meta name="claude:search" content="QCM en français, très difficile, sur les autacoïdes (pharmacologie générale) : eicosanoïdes, NO, histamine, sérotonine, purines, kinines. Chaque question propose cinq choix A à E à réponses multiples, avec justification et score. Fond bleu vif, texte blanc.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0a5cff;--card:rgba(255,255,255,.14);--ok:#7dffb3;--ko:#ffb0b0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 14px 90px}
+h1{font-size:1.5rem;margin:6px 0 4px;text-align:center}
+.sub{text-align:center;opacity:.9;margin:0 0 16px;font-size:.95rem}
+.q{background:var(--card);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:14px;margin:0 0 14px}
+.q h2{font-size:1.02rem;margin:0 0 4px}.tag{font-size:.78rem;opacity:.8;margin:0 0 8px}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:10px;margin:6px 0;font:inherit;cursor:pointer}
+.o b{flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-size:.85rem}
+.o.s{background:rgba(255,255,255,.3);border-color:#fff}
+.o.r{border-color:var(--ok)}.o.w{border-color:var(--ko)}
+.why{display:none;font-size:.86rem;margin-top:4px;opacity:.95}
+.done .why{display:block}.o.r .why:before{content:"✓ Vrai – ";color:var(--ok)}.o.w .why:before{content:"✗ Faux – ";color:var(--ko)}
+.cb{display:block;margin:10px 0 2px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:#fff;color:var(--bg);cursor:pointer}.done .cb{display:none}.res{display:none;font-weight:700;margin-top:6px}.done .res{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;color:var(--bg);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:var(--bg);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>QCM – Autacoïdes</h1>
+<p class="sub">Pharmacologie générale · difficile · plusieurs réponses justes possibles (A à E)</p>
+<div id="qs"></div>
+</main>
+<div class="bar"><span id="sc"></span><span><button id="rs">Recommencer</button></span></div>
+<script>
+// [vrai?, texte, justification]
+const Q=[
+["Définition et classification des autacoïdes","Diapos 2-5",[
+[1,"Médiateurs chimiques naturels impliqués dans des processus physiologiques et physiopathologiques.","Définition du cours."],
+[0,"Ils agissent exclusivement comme hormones circulantes à distance.","Ils contrôlent localement les fonctions cellulaires et tissulaires."],
+[1,"Famille hétérogène : dérivés d'acides aminés, peptides, lipides et un gaz.","Histamine, sérotonine ; bradykinine ; acide arachidonique ; NO."],
+[1,"On distingue éicosanoïdes, NO, histamine, sérotonine, purines et kinines.","Plan du cours."],
+[0,"Les médicaments associés sont pour la plupart des agonistes de ces médiateurs.","Ce sont pour la plupart des antagonistes."]]],
+["Rôles généraux et éicosanoïdes","Diapos 4-6",[
+[1,"Ils modulent tonus musculaire, mobilité leucocytaire, perméabilité endothéliale et agrégation plaquettaire.","Rôle dans l'homéostasie CV et l'inflammation ; à long terme : prolifération, différenciation, mort cellulaire."],
+[1,"Histamine, sérotonine et NO peuvent être neurotransmetteurs.","Cités dans le cours."],
+[0,"Les éicosanoïdes ont une demi-vie longue.","T1/2 très court."],
+[0,"Les prostanoïdes dérivent de la voie de la lipo-oxygénase.","Prostanoïdes : cyclo-oxygénase ; leucotriènes : lipo-oxygénase."],
+[1,"Les éicosanoïdes dérivent de l'acide arachidonique.","Médiateurs lipidiques."]]],
+["Biosynthèse des éicosanoïdes","Diapos 7-9",[
+[1,"Les acides gras précurseurs sont estérifiés dans les phospholipides membranaires.","Ils ne sont pas libres."],
+[0,"L'acide arachidonique libre est stocké dans le cytosol.","Il est estérifié, puis libéré."],
+[1,"La phospholipase A2, activée par un stimulus hormonal, mécanique ou chimique, libère l'AA.","Première étape."],
+[1,"La voie COX aboutit à la PGH2, précurseur des prostanoïdes.","PGD2, PGE2, PGF2, PGI2, TXA2."],
+[0,"L'orientation COX/lipo-oxygénase est identique dans toutes les cellules.","Elle dépend de l'espèce, du type cellulaire, du phénotype, du stimulus."]]],
+["Rôles des prostanoïdes","Diapos 10",[
+[1,"PGD2, PGE2, PGF2 interviennent dans inflammation, douleur et gastroprotection.","Aussi vasorelaxation."],
+[1,"La prostacycline PGI2 est vasodilatatrice et inhibe l'agrégation plaquettaire.","Cours."],
+[0,"Le thromboxane A2 est vasodilatateur et antiagrégant.","Il est vasoconstricteur et pro-agrégant."],
+[1,"Le thromboxane A2 provoque vasoconstriction et activation plaquettaire.","Cours."],
+[0,"PGI2 et TXA2 ont des effets plaquettaires synergiques.","Effets opposés."]]],
+["COX-1, COX-2 et coxibs","Diapos 11-12",[
+[1,"COX-1 est ubiquitaire et assure la production basale de PG et de mucus.","Elle module aussi l'activité plaquettaire et le tonus vagal rénal."],
+[0,"COX-2 est constitutive et ubiquitaire.","Elle est induite par un stimulus et spécifique de certains tissus."],
+[1,"COX-2 intervient dans vasodilatation, natriurèse et contractions utérines.","Cours."],
+[1,"Rofécoxib, célécoxib, lumiracoxib, étoricoxib sont des inhibiteurs spécifiques de COX-2.","Les coxibs."],
+[0,"Les coxibs inhibent préférentiellement COX-1.","Ils ciblent COX-2."]]],
+["Voie de la lipo-oxygénase et leucotriènes","Diapos 13-14",[
+[1,"Le HPETE est le précurseur des leucotriènes LTA à LTE.","Cours."],
+[1,"Les leucotriènes sont surtout d'origine leucocytaire.","Cours."],
+[0,"LTB4 est responsable de l'œdème et de la douleur.","LTB4 : chimiotactisme ; C4, D4, E4 : œdème, douleur."],
+[1,"LTC4 et LTD4 participent à l'asthme ; LTB4 à la résorption osseuse.","Cours."],
+[1,"Le zileuton est un inhibiteur de la lipo-oxygénase.","Approche antiasthmatique."]]],
+["AINS et corticoïdes","Diapos 15-16",[
+[1,"Les AINS inhibent la cyclo-oxygénase (aspirine, diclofénac, ibuprofène).","Mécanisme d'action."],
+[1,"Le célécoxib (Celebrex) est un coxib.","Inhibiteur COX-2."],
+[0,"Les glucocorticoïdes inhibent directement la COX.","Ils induisent la lipocortine, qui inhibe la phospholipase A2."],
+[1,"Prednisone, prednisolone et hydrocortisone sont des anti-inflammatoires stéroïdiens.","Cours."],
+[0,"Les AINS inhibent la phospholipase A2.","Ils inhibent la COX."]]],
+["Monoxyde d'azote : généralités","Diapos 17-19",[
+[1,"Gaz libéré par les cellules endothéliales, synthétisé à la demande à partir de la L-arginine.","Molécule de l'année 1992, Nobel 1998."],
+[0,"Il est synthétisé à partir de la L-histidine.","L-arginine."],
+[1,"Vasodilatateur puissant, antithrombotique ; antiviral, bactéricide et antiparasitaire à forte concentration.","Cours."],
+[1,"Action à courte distance, catabolisé en 10-20 min en nitrites puis nitrates.","Transporté par l'hème."],
+[0,"Il agit à longue distance, avec une demi-vie de plusieurs heures.","Action de proximité, demi-vie brève."]]],
+["Médicaments du domaine du NO","Diapos 20",[
+[1,"Nitroprussiate de Na : IV, poussées hypertensives.","Donneur de NO."],
+[1,"Trinitrine : voie sublinguale, angine de poitrine.","Donneur de NO."],
+[1,"L'hydrocortisone inhibe la NO synthase et réduit la mortalité du choc septique.","Cours."],
+[0,"Le sildénafil est un inhibiteur de la NO synthase.","C'est un inhibiteur de PDE (IPDE) : dysfonction érectile."],
+[0,"Les corticoïdes sont des donneurs de NO.","Ce sont des inhibiteurs de la NO synthétase."]]],
+["Histamine : synthèse, stockage, récepteurs","Diapos 21-22",[
+[1,"Amine de bas poids moléculaire impliquée dans l'allergie et la sécrétion acide gastrique.","Cours."],
+[1,"Neurotransmetteur du SNC : éveil-sommeil, appétit, mémoire.","Cours."],
+[1,"Synthèse par décarboxylation de la L-histidine ; stockage dans basophiles et mastocytes.","Granules de sécrétion."],
+[0,"Les récepteurs H3 et H4 sont les cibles médicamenteuses actuelles.","Ce sont H1 et H2."],
+[0,"L'histamine dérive du tryptophane.","De la L-histidine."]]],
+["Histamine : effets et thérapeutique","Diapos 23-24",[
+[0,"Elle contracte la musculature lisse vasculaire.","Relâchement."],
+[1,"Elle contracte les muscles lisses non vasculaires, comme les bronches.","Cours."],
+[1,"Elle stimule directement les glandes exocrines.","Salivaire, lacrymale, gastrique, pancréatique."],
+[1,"Les antagonistes H1 (dexchlorphéniramine, cétirizine) traitent l'allergie.","Cours."],
+[0,"Cimétidine et ranitidine sont des antagonistes H1 antiallergiques.","Antagonistes H2 : hyperacidité."]]],
+["Sérotonine : généralités et biosynthèse","Diapos 25-26",[
+[1,"La sérotonine (5-hydroxytryptamine) intervient en santé mentale, appétit, tube digestif, CV et inflammation.","Cours."],
+[1,"Biosynthèse à partir du tryptophane : hydroxylation puis décarboxylation.","Cours."],
+[1,"90 % sont synthétisés dans la muqueuse gastrique ; stockage plaquettaire ; ne franchit pas la BHE.","Cellules entérochromaffines."],
+[0,"Sa principale voie d'inactivation est la lipo-oxygénase.","C'est la MAO."],
+[0,"Demi-vie de plus d'un mois dans les plaquettes.","Moins d'une semaine (plaquettes), quelques minutes (neurones)."]]],
+["Récepteurs de la sérotonine","Diapos 27-28",[
+[1,"Les 5HT1 neuronaux ont des effets sédatifs et anxiolytiques.","Cours."],
+[1,"5HT2 : élévation de l'humeur ; hyperstimulation psychotique ; douleur en périphérie.","Cours."],
+[1,"Contraction des muscles lisses viscéraux ; l'activation plaquettaire libère de la sérotonine et favorise le thrombus.","Cours."],
+[0,"Vasodilatation des artères rénales et cérébrales, vasoconstriction coronaire.","C'est l'inverse."],
+[1,"Les effets CV dépendent du lit vasculaire, de la dose et de l'état de l'endothélium.","Effets complexes."]]],
+["Sérotonine : approches thérapeutiques","Diapos 29",[
+[1,"Olanzapine et rispéridone : antagonistes sérotoninergiques, antipsychotiques.","Cours."],
+[1,"Fluoxétine (inhibiteur de recapture) et IMAO sont des sérotoninomimétiques.","Humoryl, Prozac."],
+[1,"Sumatriptan (migraine) et buspirone (anxiété) sont des agonistes.","Cours."],
+[1,"Les setrons sont des antinauséeux.","Cours."],
+[0,"Olanzapine et rispéridone sont des sérotoninomimétiques.","Ce sont des antagonistes."]]],
+["Purines","Diapos 30-33",[
+[1,"L'adénine phosphorylée entre dans le métabolisme énergétique ; l'AMPc est un second messager.","Cours."],
+[1,"L'adénosine est protectrice, anti-inflammatoire, médiateur de sauvetage augmenté en stress.","ATP : effets variables."],
+[1,"P1 : bloc AV, baisse de contractilité, antiagrégant, bronchoconstricteur, vasoconstricteur rénal, analgésique.","Utile dans certaines arythmies."],
+[0,"La stimulation des récepteurs P2 inhibe l'agrégation plaquettaire.","Elle la stimule."],
+[1,"Clopidogrel (Plavix) antagonise P2 ; l'acadésine inhibe le métabolisme de l'adénosine.","Antiplaquettaire ; protection cardiaque dans l'ischémie."]]],
+["Kinines : synthèse et récepteurs","Diapos 34-36",[
+[1,"Peptides de 8 à 10 AA issus du kininogène sous l'effet de la kallicréine.","Cours."],
+[1,"Kininogène de haut PM : bradykinine ; de faible PM : kallidine.","Cours."],
+[1,"Récepteurs B1 et B2 couplés aux protéines G : phospholipase, Ca2+, eicosanoïdes, protéine kinase.","Cours."],
+[0,"B1 est fortement exprimé dans les tissus sains.","Expression nulle ; induit en condition inflammatoire."],
+[1,"B2 : cellules endothéliales, musculaires, fibroblastes, neurones, leucocytes.","Cours."]]],
+["Kinines : rôles et effets","Diapos 35, 37-39",[
+[1,"L'effet dépend de la concentration, de l'organe et du type cellulaire.","Cours."],
+[0,"À faibles doses, effet pro-inflammatoire.","Pro-inflammatoire à fortes doses ; faibles doses : vasodilatation, antiprolifératif."],
+[1,"Antithrombotique via le NO ; inhibe la réabsorption du Na.","Module le volume urinaire."],
+[1,"Central : hypertenseur, hypoalgésique ; périphérique : hypotenseur, hyperalgique.","Cours."],
+[1,"Phase aiguë (B2) : vasoconstriction veineuse et vasodilatation artériolaire, d'où œdème.","NO et prostacycline ; pression hydrostatique."]]],
+["Kinines : cardiovasculaire, respiratoire, cibles","Diapos 40-42",[
+[1,"Baisse de la kallicréine urinaire chez les hypertendus : natriurèse réduite.","Cours."],
+[1,"Avec les antagonistes AT1, la concentration des kinines augmente.","Cours."],
+[1,"La toux des IEC vient de l'accumulation de kinines (inhibition de la kininase II).","Les kinines irritent aussi les voies respiratoires (asthme, rhinite)."],
+[1,"Les antagonistes B2 : angio-œdème héréditaire, accessoirement celui des IEC.","Cible thérapeutique."],
+[0,"La toux des IEC est due à l'accumulation d'histamine.","Elle est due aux kinines."]]]
+];
+const L="ABCDE",qs=document.getElementById("qs");let pts=0,cor=0;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.dataset.i=i;
+d.innerHTML=`<h2>${i+1}. ${q[0]}</h2><p class="tag">${q[1]} · Plusieurs réponses possibles</p>`+
+q[2].map((o,j)=>`<button class="o" data-j="${j}"><b>${L[j]}</b><span>${o[1]}<span class="why">${o[2]}</span></span></button>`).join("")+`<button class="cb">Voir la correction</button><div class="res"></div>`;
+qs.appendChild(d)});
+function upd(){document.getElementById("sc").textContent=cor?"Score : "+pts+" / "+cor+" corrigée"+(cor>1?"s":"")+" · "+Q.length+" questions":Q.length+" questions"}
+qs.addEventListener("click",e=>{const box=e.target.closest(".q");if(!box||box.classList.contains("done"))return;
+if(e.target.closest(".cb")){const i=+box.dataset.i;let ok=true;
+box.querySelectorAll(".o").forEach((b,j)=>{const t=Q[i][2][j][0],s=b.classList.contains("s");b.classList.add(t?"r":"w");if(t!==!!s)ok=false});
+box.classList.add("done");box.querySelector(".res").textContent=ok?"✅ Question réussie":"❌ Non réussie : il faut toutes les bonnes réponses, et elles seules";
+cor++;if(ok)pts++;upd()}
+else{const b=e.target.closest(".o");if(b)b.classList.toggle("s")}});
+document.getElementById("rs").onclick=()=>{pts=cor=0;document.querySelectorAll(".q").forEach(q=>q.classList.remove("done"));document.querySelectorAll(".o").forEach(b=>b.classList.remove("s","r","w"));upd();window.scrollTo({top:0,behavior:"smooth"})};
+upd();
+</script>
+</body>
+</html>
