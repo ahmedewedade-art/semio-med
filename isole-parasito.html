@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SémioMed - isole-parasito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-100 bg-white sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Retour aux modules</span>
+            </a>
+            <div class="font-bold text-lg tracking-tight text-slate-900">
+                Sémio<span class="text-emerald-600">Med</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-12 w-full">
+        <div class="mb-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 mb-3">
+                <i class="fa-solid fa-bug"></i> Parasitologie & Mycologie
+            </span>
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">isole-parasito</h1>
+            <p class="text-slate-500 mt-2 text-sm">Sélectionnez un chapitre pour commencer l'entraînement.</p>
+        </div>
+
+        <!-- Chapters Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- 1 : generalite-parasito -->
+            <a href="generalite-parasito.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-medical"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    generalite-parasito
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Généralités Parasito isolé — cycles parasitaires, diagnostic, prévention et bases générales.
+                </p>
+            </a>
+
+            <!-- 2 : Exam amibiase isolé -->
+            <a href="parasito-exam-amibiase-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-circle-dot"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam amibiase isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Entamoeba histolytica : amibiase intestinale, abcès hépatique, diagnostic et traitement.
+                </p>
+            </a>
+
+            <!-- 3 : Exam paludisme isolé -->
+            <a href="parasito-exam-paludisme-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-mosquito"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam paludisme isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Plasmodium, accès palustre, neuropaludisme, frottis/goutte épaisse et prise en charge.
+                </p>
+            </a>
+
+            <!-- 4 : Exam Toxoplasmose isolé -->
+            <a href="parasito-exam-toxoplasmose-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam Toxoplasmose isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Toxoplasma gondii : sérologie, grossesse, immunodéprimé et prévention.
+                </p>
+            </a>
+
+            <!-- 5 : Exam leishmaniose trypanosmose isolé -->
+            <a href="parasito-exam-leishmaniose-trypanosmose-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-dna"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam leishmaniose trypanosmose isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Leishmanioses cutanées/viscérales et trypanosomoses : vecteurs, clinique et diagnostic.
+                </p>
+            </a>
+
+            <!-- 6 : Exam Giardiase trichomonase isolé -->
+            <a href="parasito-exam-giardiase-trichomonase-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam Giardiase trichomonase isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Giardia intestinalis et Trichomonas vaginalis : tableaux cliniques, examens et traitement.
+                </p>
+            </a>
+
+            <!-- 7 : Exam ascaris-oxy-trich isolé -->
+            <a href="parasito-exam-ascaris-oxy-trich-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-worm"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam ascaris-oxy-trich isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Ascaridiose, oxyurose et trichocéphalose : cycles, complications et thérapeutique.
+                </p>
+            </a>
+
+            <!-- 8 : Exam sd larva migrans isolé -->
+            <a href="parasito-exam-sd-larva-migrans-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam sd larva migrans isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Larva migrans cutanée et viscérale : toxocarose, ankylostomes et diagnostic.
+                </p>
+            </a>
+
+            <!-- 9 : Exam Bilharziose isolé -->
+            <a href="parasito-exam-bilharziose-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam Bilharziose isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Schistosomoses urogénitale et digestive : œufs, complications et praziquantel.
+                </p>
+            </a>
+
+            <!-- 10 : Exam Tænia isolé -->
+            <a href="parasito-exam-taenia-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-ribbon"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam Tænia isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Taenia saginata, Taenia solium et cysticercose : diagnostic et prévention.
+                </p>
+            </a>
+
+            <!-- 11 : Exam hydatidose isolé -->
+            <a href="parasito-exam-hydatidose-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-circle"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam hydatidose isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Echinococcus granulosus : kyste hydatique, imagerie, sérologie et précautions.
+                </p>
+            </a>
+
+            <!-- 12 : Autres chapitres rares -->
+            <a href="parasito-autres-chapitres-rares.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Autres chapitres rares
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Parasitoses rares et questions transversales pour compléter la révision.
+                </p>
+            </a>
+
+            <!-- 13 : Exam myco isolé -->
+            <a href="parasito-exam-myco-isole.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-disease"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Exam myco isolé
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Mycologie médicale : levures, dermatophytes, moisissures et antifongiques.
+                </p>
+            </a>
+
+            <!-- 14 : QCM myco -->
+            <a href="parasito-qcm-myco.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    QCM myco
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Entraînement QCM ciblé en mycologie médicale.
+                </p>
+            </a>
+
+            <!-- 15 : Qroc myco -->
+            <a href="parasito-qroc-myco.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
+                    Qroc myco
+                </h2>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Questions à réponse ouverte et courte en mycologie médicale.
+                </p>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-100 py-6 text-center text-xs text-slate-400">
+        SémioMed — Plateforme d'entraînement en sémiologie médicale
+    </footer>
+
+</body>
+</html>
