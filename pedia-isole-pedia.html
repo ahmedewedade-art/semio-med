@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QROC sémiologie pédiatrique</title>
+<meta name="claude:search" content="Flashcards QROC de sémiologie pédiatrique en français. On touche une carte pour voir la réponse, puis on passe à la suivante ou on mélange. Fond blanc et couleurs vives.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#fff;color:#27315c;font:500 17px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}
+h1{font:600 24px Fredoka,system-ui,sans-serif;color:#1976d2;margin:4px 0 10px}
+.bar{height:10px;border-radius:9px;background:#e8f4ff;overflow:hidden}
+.bar i{display:block;height:100%;background:#2fbf8f}
+#card{margin:14px 0;min-height:360px;border:4px solid var(--c);border-radius:26px;padding:18px;cursor:pointer}
+#card h2{font:600 21px/1.35 Fredoka,system-ui,sans-serif;color:var(--t);margin:6px 0 14px}
+#n{font-weight:700;color:var(--t)}
+ul{padding-left:20px;margin:6px 0}li::marker{color:var(--c)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:2px solid #cfe6ff;padding:6px;text-align:left;vertical-align:top}th{background:#eef7ff}
+.no{background:#fff6d6;border-radius:14px;padding:12px;font-weight:700}
+.src{font-size:13px;color:#66709a;margin-top:14px}
+nav{display:flex;gap:8px}
+button{flex:1;font:600 16px Fredoka,system-ui,sans-serif;border:0;border-radius:16px;padding:14px 4px;background:#e8f4ff;color:#155fa8;cursor:pointer}
+#flip{background:#ffe3ef;color:#b0245f}
+button:focus-visible,#card:focus-visible{outline:3px solid #27315c}
+</style>
+</head>
+<body>
+<main>
+<h1>QROC sémiologie pédiatrique</h1>
+<div class="bar"><i id="p"></i></div>
+<div id="card" tabindex="0" aria-live="polite"></div>
+<nav><button id="prev">Précédent</button><button id="flip">Retourner</button><button id="next">Suivant</button></nav>
+<nav style="margin-top:8px"><button id="mix">Mélanger</button></nav>
+</main>
+<script>
+const L=(...a)=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const X='<p class="no">Réponse introuvable dans les fichiers fournis.</p>';
+const E='Source : Examen du nourrisson et de l’enfant', N='Source : Nouveau-né normal', D='Source : Développement psychomoteur';
+const C=[
+[1,'Citer et décrire les différentes étapes de l’examen clinique de l’enfant.','<b>Anamnèse</b>'+L('Motif de consultation : symptômes appareil par appareil, comportement, alimentation et appétit, douleurs, déglutition, vomissements, selles','Antécédents : contexte socio-familial, parents et fratrie, consanguinité, décès, maladies familiales, grossesse et accouchement, personnels, vaccinations')+'<b>Examen physique</b>'+L('Inspection : conscience, motilité, attitude, tonus, coloration, dysmorphie','Mesures de base : poids, taille, PC, température, pression artérielle','Examen systématique : peau et ganglions, tête et cou, respiratoire, cardiovasculaire, abdomen, neuromusculaire et orthopédique, DPM, douleur')+'<b>Conclusion</b> : synthèse = diagnostic, hypothèses, examens complémentaires éventuels, carnet de santé ou dossier.',E],
+[2,'Définir : prématurité, nouveau-né à terme, post-maturité.',L('<b>Prématurité</b> : &lt; 37 SA','<b>À terme</b> : 37 à 42 SA (&lt; 42 révolues), soit 259 à 293 jours depuis le 1er jour des dernières règles','<b>Post-mature</b> : &gt; 42 SA'),'Sources : feuille d’examen ; Nouveau-né normal (à terme)'],
+[3,'Citer les 5 troubles du langage.',X,''],
+[4,'Citer les troubles du sommeil.',X,''],
+[5,'Dans quelles circonstances demander des examens complémentaires chez un enfant ?',L('S’il est nécessaire pour établir le diagnostic ou les orientations diagnostiques','S’il permet un pronostic ou d’identifier une complication qui changerait le traitement','Si l’évolution nécessite de surveiller l’efficacité thérapeutique'),E],
+[6,'Nouveau-né normal à terme : poids, taille et périmètre crânien ?',L('<b>Poids</b> : 3300 g (2500 à 4000 g)','<b>Taille</b> : 50 cm (46 à 52 cm)','<b>PC</b> : 35 cm (32 à 36 cm)')+'<b>Conditions de l’examen</b> : rigueur, asepsie, méthode, environnement chaud, nouveau-né nu et calme.',N],
+[7,'Comparer dans un tableau les signes du marasme et du kwashiorkor.',X,''],
+[8,'Citer trois signes du marasme et trois signes du kwashiorkor.',X,''],
+[9,'Citer 6 réflexes archaïques.',L('Succion-déglutition','Moro','Points cardinaux','Grasping (préhension)','Marche automatique','Allongement croisé'),N+' ; Développement psychomoteur'],
+[10,'Décrire le réflexe de Moro.',L('Déclenché en créant une angulation nuque-tronc','Réponse des membres supérieurs : extension, abduction, ouverture des mains','Réflexe archaïque : de la naissance à 3-5 mois'),N+' ; Développement psychomoteur'],
+[11,'Citer deux manœuvres évaluant le tonus du nouveau-né.',L('Manœuvre du tiré-assis','Manœuvre du foulard')+'Figurent aussi : talon-oreille, angle poplité.',N],
+[12,'Score d’Apgar : variables et cotations.','<div class="wrap"><table><tr><th>Variable</th><th>0</th><th>1</th><th>2</th></tr><tr><th>FC</th><td>0</td><td>&lt; 100</td><td>&gt; 100</td></tr><tr><th>Respiration</th><td>0</td><td>Irrégulière</td><td>Régulière</td></tr><tr><th>Tonus</th><td>0</td><td>Léger tonus en flexion des extrémités</td><td>Bon tonus en flexion</td></tr><tr><th>Réactivité</th><td>0</td><td>Grimace ou léger mouvement</td><td>Cri</td></tr><tr><th>Coloration</th><td>Cyanose ou pâleur</td><td>Acrocyanose, corps rose</td><td>Totalement rose</td></tr></table></div><p>À 1, 5 et 10 min. Normal : 8 à 10. &lt; 7 : souffrance anoxique.</p>',N],
+[13,'Citer deux complications d’une fièvre élevée chez le nourrisson.',X,''],
+[14,'Citer trois malformations à dépister systématiquement chez le nouveau-né.',L('Atrésie des choanes','Atrésie de l’œsophage','Imperforation anale','Luxation congénitale de la hanche'),N],
+[15,'Citer trois interventions stratégiques réduisant la morbidité et la mortalité dans notre pays.',X,''],
+[16,'Citer trois signes de la déshydratation extracellulaire.',X,''],
+[17,'Hyperhydratation extracellulaire : définition et signes cliniques.',X,'']];
+const col=[['#4db5ff','#1565b0'],['#ff7fb0','#b0245f'],['#36c99a','#0f7a58'],['#a98bff','#5b3cc4'],['#ffaa4d','#a85400']];
+let d=C.slice(),i=0,b=false;const $=s=>document.getElementById(s);
+function show(){const c=d[i],k=col[i%5],e=$('card');e.style.setProperty('--c',k[0]);e.style.setProperty('--t',k[1]);
+e.innerHTML='<div id="n">Question '+c[0]+' ('+(i+1)+' / '+d.length+')</div><h2>'+c[1]+'</h2>'+(b?c[2]+'<div class="src">'+c[3]+'</div>':'<p class="src">Touchez la carte pour voir la réponse.</p>');
+$('p').style.width=(i+1)/d.length*100+'%'}
+const go=s=>{i=(i+s+d.length)%d.length;b=false;show()},flip=()=>{b=!b;show()};
+$('card').onclick=$('flip').onclick=flip;
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('mix').onclick=()=>{for(let j=d.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[d[j],d[r]]=[d[r],d[j]]}i=0;b=false;show()};
+show();
+</script>
+</body>
+</html>
