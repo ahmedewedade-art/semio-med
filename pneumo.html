@@ -1,113 +1,245 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pneumologie - SémioMed QCM</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pneumologie - SémioMed QCM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+
+    .pneumo-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .pneumo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pneumo-span-2 {
+        grid-column: span 2 / span 2;
+      }
+    }
+
+    .pneumo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(150deg, var(--tint, #f0f9ff) 0%, #ffffff 45%, #ffffff 100%);
+      border: 1px solid var(--line, #bae6fd);
+      border-radius: 20px;
+      padding: 22px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pneumo-card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 4px;
+      background: var(--accent, #0284c7);
+    }
+
+    .pneumo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, #0284c7);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    .pneumo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pneumo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: var(--badge-bg, #e0f2fe);
+      color: var(--accent, #0284c7);
+      flex-shrink: 0;
+    }
+
+    .pneumo-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg, #e0f2fe);
+      color: var(--pill-text, #0369a1);
+      white-space: nowrap;
+    }
+
+    .pneumo-title {
+      margin: 18px 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .pneumo-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #475569;
+    }
+
+    .pneumo-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent, #0284c7);
+    }
+
+    .pneumo-footer i {
+      transition: transform 0.2s ease;
+    }
+    .pneumo-card:hover .pneumo-footer i {
+      transform: translateX(4px);
+    }
+
+    @keyframes pneumoBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+    @keyframes pneumoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes pneumoAlert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+      50% { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
+    }
+
+    .pneumo-card:hover .anim-breath { animation: pneumoBreath 1.6s ease-in-out infinite; }
+    .pneumo-card:hover .anim-float  { animation: pneumoFloat 1.5s ease-in-out infinite; }
+    .anim-alert { animation: pneumoAlert 2.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pneumo-card, .pneumo-footer i, .pneumo-card:hover .anim-breath,
+      .pneumo-card:hover .anim-float, .anim-alert {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-    <!-- Header / Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 text-slate-700 hover:text-slate-900 transition-colors font-medium text-sm">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>Retour à l'accueil</span>
-            </a>
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pneumologie Module</span>
-            </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-sky-700 no-underline">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour à l'accueil</span>
+      </a>
+      <div class="flex items-center gap-2 text-xs font-bold tracking-wide text-sky-700 bg-sky-50 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+        <span>PNEUMOLOGIE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-8 text-center sm:text-left">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 text-xl mb-3 anim-breath">
+        <i class="fa-solid fa-lungs"></i>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pneumologie</h1>
+      <p class="text-sm text-slate-500 mt-1">Sélectionnez le sujet de sémiologie pour lancer vos séries de QCM d'entraînement.</p>
+    </div>
+
+    <div class="pneumo-grid">
+
+      <!-- 1. Épanchement pleural -->
+      <a href="pneumo-epanchement-pleural.html" class="pneumo-card"
+         style="--accent:#0284c7; --tint:#f0f9ff; --line:#bae6fd; --badge-bg:#e0f2fe; --pill-text:#0369a1;">
+        <div>
+          <div class="pneumo-top">
+            <div class="pneumo-icon anim-breath"><i class="fa-solid fa-lungs"></i></div>
+            <span class="pneumo-pill">Plèvre</span>
+          </div>
+          <h2 class="pneumo-title">Épanchement pleural</h2>
+          <p class="pneumo-desc">Sémiologie physique, syndrome d'épanchement liquidien et aérien.</p>
         </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-12 flex-grow w-full">
-        
-        <!-- Module Title Section -->
-        <div class="mb-10 text-center">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 mb-4 shadow-sm border border-sky-100/50">
-                <i class="fa-solid fa-lungs text-2xl"></i>
-            </div>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Pneumologie</h1>
-            <p class="mt-2 text-sm text-slate-500 max-w-md mx-auto">Sélectionnez le sujet de séméiologie pour lancer vos séries de QCM d'entraînement.</p>
+        <div class="pneumo-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </div>
+      </a>
 
-        <!-- Topics List Grid (Two Topics) -->
-        <div class="grid gap-4 max-w-2xl mx-auto">
-            
-            <!-- Topic Card 1: Épanchement pleural -->
-            <a href="pneumo-epanchement-pleural.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-600 flex items-center justify-center transition-colors font-semibold text-sm border border-slate-100">
-                        01
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-sky-600 transition-colors">Épanchement pleural</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Séméiologie physique, syndrome d'épanchement liquidien et aérien</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-
-            <!-- Topic Card 2: Hémoptysie -->
-            <a href="pneumo-hemoptysie.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-600 flex items-center justify-center transition-colors font-semibold text-sm border border-slate-100">
-                        02
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-sky-600 transition-colors">Hémoptysie</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Définition, diagnostic positif, différentiel et gravité</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-
+      <!-- 2. Hémoptysie -->
+      <a href="pneumo-hemoptysie.html" class="pneumo-card"
+         style="--accent:#e11d48; --tint:#fff1f2; --line:#fecdd3; --badge-bg:#ffe4e6; --pill-text:#be123c;">
+        <div>
+          <div class="pneumo-top">
+            <div class="pneumo-icon anim-alert"><i class="fa-solid fa-droplet"></i></div>
+            <span class="pneumo-pill">Urgence</span>
+          </div>
+          <h2 class="pneumo-title">Hémoptysie</h2>
+          <p class="pneumo-desc">Définition, diagnostic positif, différentiel et gravité.</p>
         </div>
-            <!-- Chapitre : isole-pneumo -->
-            <a href="pneumo-isole-pneumo.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-lungs"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    isole-pneumo
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Chapitre ciblé de pneumologie : révision sémiologique et entraînement aux QCM.
-                </p>
-            </a>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
-        <div class="max-w-5xl mx-auto px-6 text-center text-xs text-slate-400">
-            SémioMed QCM Portal &copy; 2026 &bull; Conçu pour l'excellence médicale
+        <div class="pneumo-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </div>
-    </footer>
+      </a>
+
+      <!-- 3. isole-pneumo -->
+      <a href="pneumo-isole-pneumo.html" class="pneumo-card pneumo-span-2"
+         style="--accent:#059669; --tint:#ecfdf5; --line:#a7f3d0; --badge-bg:#d1fae5; --pill-text:#047857;">
+        <div>
+          <div class="pneumo-top">
+            <div class="pneumo-icon anim-float"><i class="fa-solid fa-layer-group"></i></div>
+            <span class="pneumo-pill">Focus isolé</span>
+          </div>
+          <h2 class="pneumo-title">isole-pneumo</h2>
+          <p class="pneumo-desc">Chapitre ciblé de pneumologie : révision sémiologique et entraînement aux QCM.</p>
+        </div>
+        <div class="pneumo-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
+    SémioMed Portal © 2026 • Conçu pour l'excellence médicale
+  </footer>
 
 </body>
 </html>
