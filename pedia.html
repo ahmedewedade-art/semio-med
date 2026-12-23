@@ -1,129 +1,261 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pédiatrie - SémioMed QCM</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pédiatrie - SémioMed QCM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+
+    .pedia-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .pedia-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pedia-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(150deg, var(--tint, #ecfdf5) 0%, #ffffff 45%, #ffffff 100%);
+      border: 1px solid var(--line, #a7f3d0);
+      border-radius: 20px;
+      padding: 22px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pedia-card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 4px;
+      background: var(--accent, #059669);
+    }
+
+    .pedia-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, #059669);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    .pedia-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pedia-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: var(--badge-bg, #d1fae5);
+      color: var(--accent, #059669);
+      flex-shrink: 0;
+    }
+
+    .pedia-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg, #d1fae5);
+      color: var(--pill-text, #047857);
+      white-space: nowrap;
+    }
+
+    .pedia-title {
+      margin: 18px 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .pedia-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #475569;
+    }
+
+    .pedia-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent, #059669);
+    }
+
+    .pedia-footer i {
+      transition: transform 0.2s ease;
+    }
+    .pedia-card:hover .pedia-footer i {
+      transform: translateX(4px);
+    }
+
+    @keyframes pediaFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes pediaPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+    @keyframes pediaScan {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes pediaGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+    }
+
+    .pedia-card:hover .anim-float { animation: pediaFloat 1.5s ease-in-out infinite; }
+    .pedia-card:hover .anim-pulse { animation: pediaPulse 1.2s ease-in-out infinite; }
+    .pedia-card:hover .anim-scan  { animation: pediaScan 1.4s ease-in-out infinite; }
+    .anim-glow { animation: pediaGlow 2.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pedia-card, .pedia-footer i, .pedia-card:hover .anim-float,
+      .pedia-card:hover .anim-pulse, .pedia-card:hover .anim-scan, .anim-glow {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-    <!-- Header / Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 text-slate-700 hover:text-slate-900 transition-colors font-medium text-sm">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>Retour à l'accueil</span>
-            </a>
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pédiatrie Module</span>
-            </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 no-underline">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Retour à l'accueil</span>
+      </a>
+      <div class="flex items-center gap-2 text-xs font-bold tracking-wide text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span>PÉDIATRIE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-8">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pédiatrie</h1>
+      <p class="text-sm text-slate-500 mt-1">QCM d'entraînement — sélectionnez le sujet de sémiologie pour lancer vos séries.</p>
+    </div>
+
+    <div class="pedia-grid">
+
+      <!-- 1. Examen du nourrisson et de l'enfant -->
+      <a href="pedia-examen-nourrisson.html" class="pedia-card"
+         style="--accent:#0d9488; --tint:#f0fdfa; --line:#99f6e4; --badge-bg:#ccfbf1; --pill-text:#0f766e;">
+        <div>
+          <div class="pedia-top">
+            <div class="pedia-icon anim-scan"><i class="fa-solid fa-baby"></i></div>
+            <span class="pedia-pill">Croissance &amp; Constantes</span>
+          </div>
+          <h2 class="pedia-title">Examen du nourrisson et de l'enfant</h2>
+          <p class="pedia-desc">Paramètres anthropométriques, constantes et sémiologie clinique de base.</p>
         </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-12 flex-grow w-full">
-        
-        <!-- Module Title Section -->
-        <div class="mb-10 text-center">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 mb-4 shadow-sm border border-teal-100/50">
-                <i class="fa-solid fa-child text-2xl"></i>
-            </div>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Pédiatrie</h1>
-            <p class="mt-2 text-sm text-slate-500 max-w-md mx-auto">Sélectionnez le sujet de séméiologie pour lancer vos séries de QCM d'entraînement.</p>
+        <div class="pedia-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </div>
+      </a>
 
-        <!-- Topics List Grid (3 Topics with lively design) -->
-        <div class="grid gap-4 max-w-2xl mx-auto">
-            
-            <!-- Topic Card 1: Examen du nourrisson -->
-            <a href="pedia-examen-nourrisson.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-600 group-hover:bg-teal-50 group-hover:text-teal-600 flex items-center justify-center transition-colors font-semibold text-sm border border-slate-100">
-                        01
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">Examen du nourrisson et de l’enfant</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Paramètres anthropométriques, constantes et séméiologie clinique de base</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-
-            <!-- Topic Card 2: Developpement psychomoteur -->
-            <a href="pedia-dev-psychomoteur.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-600 group-hover:bg-teal-50 group-hover:text-teal-600 flex items-center justify-center transition-colors font-semibold text-sm border border-slate-100">
-                        02
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">Développement psychomoteur</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Acquisitions motrices, langage, socialisation et étapes clés de l'enfance</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-
-            <!-- Topic Card 3: Examen complementaire -->
-            <a href="pedia-examens-complementaires.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-600 group-hover:bg-teal-50 group-hover:text-teal-600 flex items-center justify-center transition-colors font-semibold text-sm border border-slate-100">
-                        03
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">Examen complémentaire en pédiatrie</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Biologie pédiatique, valeurs usuelles et explorations paracliniques</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-            <!-- Chapitre : isole.pedia -->
-            <a href="pedia-isole-pedia.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-baby"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    isole.pedia
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Chapitre ciblé de pédiatrie : révision sémiologique, cas cliniques et entraînement aux QCM.
-                </p>
-            </a>
-
+      <!-- 2. Développement psychomoteur -->
+      <a href="pedia-dev-psychomoteur.html" class="pedia-card"
+         style="--accent:#0284c7; --tint:#f0f9ff; --line:#bae6fd; --badge-bg:#e0f2fe; --pill-text:#0369a1;">
+        <div>
+          <div class="pedia-top">
+            <div class="pedia-icon anim-float"><i class="fa-solid fa-child-reaching"></i></div>
+            <span class="pedia-pill">Jalons</span>
+          </div>
+          <h2 class="pedia-title">Développement psychomoteur</h2>
+          <p class="pedia-desc">Acquisitions motrices, langage, socialisation et étapes clés de l'enfance.</p>
         </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
-        <div class="max-w-5xl mx-auto px-6 text-center text-xs text-slate-400">
-            SémioMed QCM Portal &copy; 2026 &bull; Conçu pour l'excellence médicale
+        <div class="pedia-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </div>
-    </footer>
+      </a>
+
+      <!-- 3. Examen complémentaire en pédiatrie -->
+      <a href="pedia-examen-complementaire.html" class="pedia-card"
+         style="--accent:#7c3aed; --tint:#f5f3ff; --line:#ddd6fe; --badge-bg:#ede9fe; --pill-text:#6d28d9;">
+        <div>
+          <div class="pedia-top">
+            <div class="pedia-icon anim-pulse"><i class="fa-solid fa-vial-virus"></i></div>
+            <span class="pedia-pill">Biologie &amp; Paraclinique</span>
+          </div>
+          <h2 class="pedia-title">Examen complémentaire en pédiatrie</h2>
+          <p class="pedia-desc">Biologie pédiatrique, valeurs usuelles et explorations paracliniques.</p>
+        </div>
+        <div class="pedia-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </a>
+
+      <!-- 4. isole.pedia -->
+      <a href="pedia-isole-pedia.html" class="pedia-card"
+         style="--accent:#059669; --tint:#ecfdf5; --line:#a7f3d0; --badge-bg:#d1fae5; --pill-text:#047857;">
+        <div>
+          <div class="pedia-top">
+            <div class="pedia-icon anim-glow"><i class="fa-solid fa-layer-group"></i></div>
+            <span class="pedia-pill">Focus isolé</span>
+          </div>
+          <h2 class="pedia-title">isole.pedia</h2>
+          <p class="pedia-desc">Chapitre ciblé de pédiatrie : révision sémiologique, cas cliniques et entraînement aux QCM.</p>
+        </div>
+        <div class="pedia-footer">
+          <span>Commencer</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
+    SémioMed Portal © 2026 • Conçu pour l'excellence médicale
+  </footer>
 
 </body>
 </html>
