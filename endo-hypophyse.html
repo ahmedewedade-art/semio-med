@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM difficile : sémiologie hypophysaire</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--tx:#182430;--line:#c9d5de;--ac:#5b3f8c;--ok:#14734a;--no:#b0293c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121920;--card:#1b242d;--tx:#e6edf2;--line:#354452;--ac:#b79df0;--ok:#62d3a0;--no:#ff8b98;color-scheme:dark}}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+h1{font:700 1.6rem/1.25 Georgia,serif;color:var(--ac)}
+section{background:var(--card);border-left:4px solid var(--ac);padding:14px;margin:16px 0}
+small{color:var(--ac)}
+label{display:flex;gap:10px;padding:9px;margin:6px 0;border:1px solid var(--line);border-radius:6px}
+.ok{border:2px solid var(--ok)}.no{border:2px solid var(--no)}
+button{font:inherit;padding:8px 18px;border:0;border-radius:6px;background:var(--ac);color:var(--card)}
+button:disabled{opacity:.4}
+#score{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Sémiologie de la glande hypophysaire</h1>
+<p>Plusieurs réponses possibles. Un point seulement si toutes les réponses exactes sont cochées, sans erreur. Corrigé selon le cours.</p>
+<div id="score"></div>
+<main id="quiz"></main>
+<button onclick="location.reload()">Recommencer</button>
+<script>
+// [page, question, propositions A à E, réponses exactes, justification]
+const Q=[
+[2,"Concernant la situation de l’hypophyse :",["Zone médiane de la selle turcique","Appartient à l’ethmoïde par sa loge","Entre les deux sinus caverneux","Au-dessus du chiasma optique","En dessous du chiasma optique"],"ACE","La selle turcique appartient au sphénoïde, et la glande est sous le chiasma."],
+[2,"Concernant sa constitution :",["Antéhypophyse et posthypophyse","Trois lobes : antérieur, médian, postérieur","Deux sinus glandulaires","Le lobe médian est le chiasma","Elle est formée de deux parties distinctes"],"ABE","Le chiasma est une voie optique ; les sinus caverneux sont latéraux."],
+[3,"Concernant la GH (STH) :",["Agit sur l’os, le muscle et le tissu conjonctif","Agit sur les métabolismes glucidique et lipidique","Est sécrétée par la neurohypophyse","Sa sécrétion est surtout nocturne","Est sans effet phosphocalcique"],"ABD","C’est une hormone antéhypophysaire avec action phosphocalcique."],
+[3,"Concernant l’ACTH :",["Agit surtout sur la médullosurrénale","Agit surtout sur le cortex surrénalien","Stimule la production de stéroïdes","Suit un rythme circadien","Le pic est matinal"],"BCDE","La cible est le cortex ; la note manuscrite indique le matin."],
+[3,"Sont des hormones antéhypophysaires :",["TSH","ADH","Prolactine","Ocytocine","LH"],"ACE","ADH et ocytocine sont libérées par la neurohypophyse."],
+[4,"Associations exactes :",["MSH : pigmentation cutanée","TSH : activité métabolique via la thyroïde","Prolactine : production lactée","FSH : sécrétion de mélanine","LH : contrôle du volume urinaire"],"ABC","FSH et LH agissent sur les gonades."],
+[4,"Concernant FSH et LH :",["Agissent sur les organes reproducteurs","Stimulent la reproduction","Stimulent les hormones sexuelles","LH signifie hormone lutéinisante","Sont stockées dans la posthypophyse"],"ABCD","Elles sont antéhypophysaires."],
+[5,"Les hormones de la neurohypophyse :",["Sont fabriquées par la neurohypophyse","Sont fabriquées par l’hypothalamus","Y sont stockées puis libérées","Sont au nombre de six","Comprennent la vasopressine"],"BCE","Deux hormones, synthétisées par des cellules neurosécrétoires hypothalamiques."],
+[5,"Concernant l’ocytocine et l’ADH :",["L’ocytocine contracte l’utérus","L’ocytocine intervient dans la sécrétion de lait","L’ADH est la vasopressine","L’ADH contrôle le volume urinaire","L’ADH stimule la montée laiteuse"],"ABCD","La lactation relève de la prolactine et de l’ocytocine, pas de l’ADH."],
+[6,"Le syndrome de Sheehan :",["Est une insuffisance antéhypophysaire globale","Suit une hémorragie sévère du post-partum","Comporte une nécrose hypophysaire","Débute brutalement, selon le cours","Se révèle par une absence de montée laiteuse"],"ABCE","Le début décrit est insidieux."],
+[6,"Signes génitaux à la période d’état chez la femme :",["Aménorrhée secondaire","Dyspareunie","Galactorrhée","Atrophie de l’utérus et du vagin","Régression de la pilosité pubienne et axillaire"],"ABDE","La prolactine manque : pas de galactorrhée."],
+[7,"La pâleur de l’insuffisance globale :",["Est due en partie à l’anémie","Est due aussi à la dépigmentation","Prédomine sur les aréoles et le scrotum","S’accompagne d’une mélanodermie","Peut orienter dès l’inspection"],"ABCE","Il y a dépigmentation, non mélanodermie."],
+[7,"L’infiltration myxœdémateuse ici :",["Est modérée","Donne un faciès arrondi et bouffi","Épaissit les paupières","S’accompagne d’une macroglossie","S’accompagne d’un prognathisme"],"ABCD","Le prognathisme évoque l’acromégalie."],
+[8,"Peau et phanères dans l’insuffisance globale :",["Peau fine","Petites rides péri-orbitaires et péribuccales","Aspect plus âgé","Cheveux rares et soyeux","Hirsutisme"],"ABCD","On observe une dépilation, non un hirsutisme."],
+[9,"Atteinte corticosurrénalienne :",["Asthénie profonde à l’effort","Tendance à l’hyperglycémie","Faiblesse musculaire","Hypotension artérielle","Coma hypoglycémique possible"],"ACDE","La tendance est à l’hypoglycémie."],
+[9,"Manifestations aiguës possibles :",["Douleurs abdominales","Vomissements","Diarrhée","Collapsus cardiovasculaire","Poussée hypertensive"],"ABCD","L’insuffisance corticotrope abaisse la tension."],
+[10,"L’insuffisance dite « gonadique » du cours associe :",["Obésité","Hypogénitalisme","Constipation opiniâtre","Frilosité","Hypertrophie génitale"],"ABCD","Les organes génitaux sont atrophiques."],
+[10,"L’infantilisme hypophysaire comporte :",["Déficit gonadotrope et somatotrope","Absence de puberté","Nanisme dysharmonieux","Cheveux abondants","Développement intellectuel normal"],"ABDE","Le nanisme est harmonieux."],
+[11,"Le diabète insipide :",["Est une insuffisance posthypophysaire","Débute de façon insidieuse","Donne une soif impérieuse jour et nuit","Altère précocement l’état général","Entraîne une polyuro-polydipsie"],"ABCE","L’état général est conservé."],
+[11,"Les urines du diabète insipide :",["10 à 15 litres par jour","Claires et limpides","Densité élevée","Osmolarité basse","Glycosurie massive"],"ABD","Urines diluées, de densité basse ; ce n’est pas un diabète sucré."],
+[12,"Hyperfonctionnement hypophysaire et acromégalie :",["Le syndrome tumoral dépend du volume","La tumeur est souvent bénigne","GH en excès après la croissance : acromégalie","Avant la fin de croissance : gigantisme","Le début de l’acromégalie est brutal"],"ABCD","Le début est insidieux."],
+[13,"Dysmorphie faciale de l’acromégalie :",["Allongement vertical de la face","Saillies osseuses exagérées","Rétrognathisme","Lèvres et langue épaisses","Protubérance occipitale saillante"],"ABDE","La mandibule est saillante : prognathisme."],
+[14,"Corps de l’acromégale :",["Mains en battoir","Pieds larges et épais","Cyphose dorsale et hyperlordose lombaire","Projection du sternum en avant","Voix aiguë"],"ABCD","L’hypertrophie laryngée donne une voix rauque."],
+[15,"Sur le schéma du faciès acromégale figurent :",["Majoration des bosses frontales","Ride du lion","Élargissement de la base du nez","Hypertrophie parotidienne","Exophtalmie bilatérale"],"ABCD","L’exophtalmie n’y figure pas."],
+[16,"Syndrome endocrinien de l’acromégalie :",["Thyroïde augmentée de volume","Euthyroïdie fréquente","Thyrotoxicose parfois","Hypertrophie des organes génitaux externes","Libido et puissance toujours augmentées"],"ABCD","Impuissance ou frigidité contrastent avec l’hypertrophie."],
+[17,"Métabolisme et rhumatologie dans l’acromégalie :",["Arthralgies","Hyperphosphatémie","Hypophosphatémie","Intolérance au glucose","Surrénales rarement hypertrophiées"],"ABDE","Le cours cite une hyperphosphatémie."],
+[17,"Complications citées :",["Cardiomyopathie","HTA","Diabète non insulinodépendant","Apnées du sommeil","Diabète insipide systématique"],"ABCD","Le diabète insipide relève d’un déficit en ADH."],
+[18,"L’hypersécrétion de TSH donne :",["Une hyperthyroïdie modérée","Un goitre diffus","Une exophtalmie","Un goitre uninodulaire","Une absence d’exophtalmie"],"ABE","Goitre diffus sans exophtalmie."],
+[18,"Hyperprolactinémie et gonadotrophines :",["Aménorrhée et galactorrhée","Gynécomastie et impuissance chez l’homme","Infertilité","L’excès gonadotrope est souvent asymptomatique","L’hyperstimulation ovarienne est habituelle"],"ABCD","L’hyperstimulation est exceptionnelle."],
+[19,"Syndrome de Cushing hypophysaire :",["Obésité facio-tronculaire","Bosse de bison","Amyotrophie des membres inférieurs","Vergetures pourpres","Dépilation généralisée"],"ABCD","Il y a un hirsutisme."],
+[19,"Également dans le Cushing :",["Ostéoporose","Aménorrhée","HTA","État paradiabétique","Évolution spontanée toujours favorable"],"ABCD","Sans traitement, l’évolution est mortelle."],
+[20,"Céphalées et troubles visuels tumoraux :",["Céphalées classiquement rétro-orbitaires","Nausées et vomissements","Voile visuel et photophobie","Amputation du champ visuel","Compression des voies auditives"],"ABCD","La compression porte sur les voies optiques."],
+[20,"Devant un syndrome tumoral hypophysaire :",["Rechercher une hypersécrétion","Rechercher une hyposécrétion","Les deux peuvent coexister","Réaliser une IRM hypophysaire","Une échographie suffit"],"ABCD","L’IRM est l’examen demandé."]
+];
+let done=0,pts=0;
+const L="ABCDE",box=document.getElementById("quiz"),sc=document.getElementById("score");
+const show=()=>sc.textContent=`Score : ${pts} / ${done} (${Q.length} questions)`;
+Q.forEach(([p,q,opts,ans,why],i)=>{
+  const s=document.createElement("section");
+  s.innerHTML=`<small>Page ${p}</small><p><b>${i+1}. ${q}</b></p>`+
+    opts.map((o,j)=>`<label><input type="checkbox" value="${L[j]}"><span>${L[j]}. ${o}</span></label>`).join("")+
+    `<button disabled>Valider</button><p hidden></p>`;
+  const b=s.querySelector("button"),inp=[...s.querySelectorAll("input")],r=s.querySelector("p[hidden]");
+  s.onchange=()=>b.disabled=!inp.some(x=>x.checked);
+  b.onclick=()=>{
+    const good=inp.filter(x=>x.checked).map(x=>x.value).join("")===ans;
+    done++;if(good)pts++;show();
+    inp.forEach(x=>{x.disabled=true;
+      if(ans.includes(x.value))x.parentNode.className="ok";
+      else if(x.checked)x.parentNode.className="no";});
+    b.hidden=true;r.hidden=false;
+    r.textContent=`${good?"✅ Juste.":"❌ Faux."} Réponses : ${[...ans].join(", ")}. ${why}`;
+  };
+  box.appendChild(s);
+});
+show();
+</script>
+</body>
+</html>

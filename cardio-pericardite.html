@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM expert : sémiologie des péricardites</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--mute:#444;--acc:#111;--line:#ddd;--sel:#f0f0f0;--ok:#e6f2e6;--okl:#4d8a57;--ko:#f6e0e0;--kol:#a8323f;--note:#f7f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.6rem;color:var(--acc);line-height:1.3}
+h2{font-size:1.15rem;color:var(--acc);border-bottom:2px solid var(--line);margin-top:34px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.q p{margin:0 0 10px;font-weight:bold}
+label{display:flex;gap:10px;padding:9px 11px;margin:7px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+label:has(:checked){background:var(--sel);border-color:var(--acc)}
+label.ok{background:var(--ok);border-color:var(--okl)}
+label.ko{background:var(--ko);border-color:var(--kol)}
+input{accent-color:var(--acc);width:18px;height:18px;margin-top:4px;flex:none}
+button{background:var(--acc);color:var(--card);border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}
+.fb{background:var(--note);border-radius:10px;padding:12px;margin-top:12px}
+#bar{max-width:688px;margin:28px auto;padding:18px 16px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:bold}
+#bar span:last-child{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+small{color:var(--mute)}
+h1{text-align:center;margin:12px 0}
+h1+p{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h2{margin:40px 0 18px;padding-bottom:8px;text-align:center}
+.q{padding:20px 16px;margin:20px 0;box-shadow:0 2px 8px #0000000d}
+.q small{display:block;margin-bottom:8px}
+.q p{font-size:1.06rem;line-height:1.5}
+label{align-items:flex-start;line-height:1.5}
+.q button{display:block;width:100%;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sémiologie des péricardites : QCM niveau expert</h1>
+<p>Chaque question a <b>plusieurs réponses exactes</b>. Un point seulement si la combinaison est parfaite. Réponses fondées sur le cours.</p>
+<div id="quiz"></div>
+</main>
+<div id="bar"><span id="score"></span><span><button id="all">Tout corriger</button> <button id="reset">Recommencer</button></span></div>
+<script>
+// [diapos, énoncé, [A..E], bonnes réponses, justification]
+const S={
+0:"Définition, anatomie et lésions",4:"Physiopathologie",7:"Signes généraux et fonctionnels",11:"Examen physique",14:"Radiologie et ECG",18:"Échographie, ponction, forme sèche",21:"Tamponnade",24:"Péricardite constrictive",28:"Causes, diagnostic différentiel, traitement",32:"Série complémentaire : détails du cours"};
+const Q=[
+["2","Concernant la définition des péricardites :",["L’atteinte est inflammatoire et exsudative","Un épanchement est obligatoire","L’évolution peut être subaiguë","La forme chronique est exclue","Une forme sans épanchement existe"],"ACE","La définition inclut les formes avec ou sans épanchement, aiguës, subaiguës ou chroniques."],
+["3","Anatomie et physiologie du péricarde :",["Le sac fibreux est l’enveloppe externe","Le feuillet viscéral tapisse le sac fibreux","Le feuillet pariétal est appliqué contre le sac fibreux","La séreuse comporte deux feuillets","Le liquide normal est de 100 à 150 ml"],"ACD","Le feuillet viscéral est contre le myocarde. Le volume normal est de 20 à 30 ml et permet le glissement."],
+["4-5","Anatomie pathologique :",["L’inflammation et l’exsudation sont constantes","Toutes les lésions sont indépendantes de l’étiologie","Le dépôt de fibrine donne l’aspect en « langue de chat »","L’extension à la plèvre explique une douleur liée à la respiration","L’épanchement ne dépasse jamais 500 ml"],"ACD","Certaines lésions dépendent de la cause. L’exsudat va du minime à plusieurs litres."],
+["4","Évolution et extension :",["La fibrose peut se faire avec ou sans calcification","La constriction résulte de la rigidité péricardique","La calcification est indispensable à la fibrose","L’atteinte myocardique se traduit à l’ECG","L’aspect poli du péricarde est conservé"],"ABD","La calcification est facultative. La fibrine fait perdre au péricarde son aspect poli."],
+["6","L’inflammation explique directement :",["La douleur de type pleural","Le frottement péricardique","Les anomalies de la repolarisation","L’adiastolie","La tolérance hémodynamique"],"ABC","L’adiastolie et la tolérance dépendent de l’épanchement."],
+["7","La mauvaise tolérance d’un épanchement :",["Dépend uniquement de son volume","Est favorisée par une constitution rapide","Peut survenir si l’épanchement est abondant","Résulte d’une pression cavitaire supérieure à la pression péricardique","Peut aboutir à une tamponnade"],"BCE","La vitesse de constitution est essentielle. La compression survient quand la pression péricardique dépasse la pression cavitaire."],
+["8","Conséquences de l’adiastolie :",["Elle touche surtout le ventricule droit","Les pressions veineuses systémiques s’élèvent","Le débit cardiaque augmente","La PA systolique baisse exagérément à l’inspiration","Le ventricule droit est touché car ses pressions sont plus élevées"],"ABD","Le ventricule droit est vulnérable car ses pressions sont basses. En aval, le débit et la PA chutent."],
+["9-11","Tableaux cliniques et signes généraux :",["La forme subaiguë avec épanchement évolue sur des jours ou semaines","La fièvre est constante","L’amaigrissement est possible","Les signes généraux varient selon l’étiologie","La forme subaiguë associe inflammation et épanchement"],"ACDE","Les signes généraux sont inconstants : fièvre, asthénie, anorexie, amaigrissement."],
+["12","La douleur péricardique :",["Est à type de brûlure ou de torsion","Est habituellement rétrosternale","Irradie typiquement vers la fosse iliaque droite","Peut irradier vers la pointe de l’omoplate gauche","Peut mimer un angor"],"ABDE","Les irradiations vont vers l’épaule ou la pointe de l’omoplate gauche. L’allure angineuse est plus rare."],
+["13","Modulation de la douleur :",["Aggravée par l’inspiration profonde","Calmée par le décubitus","Calmée en position assise penchée en avant","Calmée par la trinitrine","Calmée par les anti-inflammatoires"],"ACE","Le décubitus l’aggrave et elle est insensible à la trinitrine."],
+["14","Signes fonctionnels :",["La polypnée peut être liée à l’inhibition respiratoire douloureuse","Dysphagie : compression de l’œsophage","Dysphonie : compression du nerf phrénique","Hoquet : atteinte du nerf phrénique","Toux : compression trachéale"],"ABDE","La dysphonie est due au nerf récurrent."],
+["15","Palpation et percussion :",["Le choc de pointe est souvent non perçu","Signe de Rotch : matité parasternale droite","Signe de Gendrin : matité parasternale gauche haute","Syndrome de Pins : matité postérieure disparaissant penché en avant","L’aire de matité cardiaque diminue"],"ABD","Gendrin est une matité sous-apexienne. L’aire de matité augmente."],
+["16","Le frottement péricardique :",["Est un bruit superficiel","Irradie vers l’aisselle","Est mésocardiaque et « naît et meurt sur place »","Comporte typiquement deux temps en va-et-vient","Est immuable d’un examen à l’autre"],"ACD","Il n’irradie pas et varie avec le temps, la position et la pression du stéthoscope. Trois composantes sont possibles."],
+["16","À l’auscultation :",["L’assourdissement des bruits est dû à l’épanchement","Le frottement est dû à l’inflammation","Le timbre peut évoquer le cuir neuf","Le timbre peut évoquer le papier de soie","Le frottement est toujours rude"],"ABCD","Le timbre est variable : rude, râpeux ou doux."],
+["17-18","Radiographie et radioscopie :",["Un épanchement minime peut donner un cliché normal","Un épanchement modéré peut donner une rectitude du bord gauche","Le pédicule est allongé en cas d’épanchement important","L’aspect en carafe traduit un épanchement abondant","En radioscopie, le contour externe est immobile"],"ABDE","Le pédicule est court. Le double contour associe un contour interne battant et un externe immobile."],
+["19-21","Stades de Holzmann :",["Stade 1 : sus-décalage de ST concave vers le haut","Stade 2 : retour de ST à la ligne isoélectrique, T aplaties","Stade 3 : T géantes et positives","Stade 4 : retour à la normale en quelques minutes","Le sous-décalage de PQ traduit l’atteinte auriculaire"],"ABE","Au stade 3, les T sont négatives. La normalisation demande plusieurs semaines."],
+["19-22","Caractères des anomalies ECG :",["Elles sont diffuses","Elles sont concordantes","Elles comportent une image en miroir","Elles traduisent l’inflammation épicardique","Des T négatives évoquent le stade 3"],"ABDE","L’absence d’image en miroir oriente contre un infarctus."],
+["23-24","Signes ECG liés à l’épanchement :",["Bas voltage","Alternance électrique","Sus-décalage de ST","L’alternance touche surtout QRS","P et T peuvent aussi alterner, plus rarement"],"ABDE","Le sus-décalage relève de l’inflammation, non de l’épanchement."],
+["25-26","Échocardiographie :",["C’est l’examen clé","L’épanchement apparaît comme un espace clair","Elle évalue l’abondance et la tolérance","Le « swinging heart » évoque un épanchement minime","Elle peut montrer des feuillets épaissis"],"ABCE","Le swinging heart s’observe dans les épanchements majeurs. L’examen oriente aussi vers la cause."],
+["27","Ponction péricardique :",["Son intérêt diagnostique est aujourd’hui majeur et systématique","Elle est urgente en cas de tamponnade","Elle se fait de préférence sous échographie, en position demi-assise","Les voies principales sont sous-xiphoïdienne et parasternale","Elle permet des études cytologique, chimique et bactériologique"],"BCDE","Selon le cours, elle n’a pratiquement plus d’intérêt diagnostique. Anesthésie locale ; biopsie éventuelle."],
+["28","Péricardite aiguë sèche :",["Frottement possible","Bas voltage","Radiographie thoracique normale","Sous-décalage de PQ","Échographie : épaississement péricardique"],"ACDE","Sans épanchement, il n’y a pas de bas voltage."],
+["29-30","Tamponnade :",["C’est une insuffisance cardiaque aiguë par compression","Elle engage le pronostic vital","Elle survient seulement au-delà de 2 litres","L’installation rapide la favorise","Elle associe inflammation et épanchement"],"ABDE","Aucun seuil de volume : la rapidité de constitution compte beaucoup."],
+["31","Triade de Beck et signes associés selon le cours :",["Assourdissement des bruits du cœur","Turgescence jugulaire","Collapsus","Hypertension artérielle","Pouls paradoxal : chute de la PAS de plus de 10 mmHg à l’inspiration"],"ABCE","La triade : bruits assourdis, hyperpression veineuse, collapsus avec pouls rapide et filant."],
+["32-35","Examens et geste dans la tamponnade :",["L’alternance électrique est possible","La radiographie montre une cardiomégalie variable","L’échographie recherche les signes de mauvaise tolérance","Le geste d’urgence est la ponction ou le drainage chirurgical","Les diurétiques sont le geste de sauvetage"],"ABCD","Il faut évacuer l’épanchement en urgence."],
+["36-38","Constriction, physiopathologie :",["« Un cœur sous plâtre »","Le remplissage diastolique est gêné","L’épanchement et l’inflammation augmentent progressivement","Une insuffisance cardiaque droite chronique domine","Une insuffisance hépatocellulaire est possible"],"ABDE","Les signes inflammatoires et l’épanchement disparaissent progressivement."],
+["39-41","Clinique de la constriction :",["Dyspnée et hépatalgie","Vibrance péricardique protodiastolique","TA élevée et élargie","Syndrome de Pick pseudo-cirrhotique","Reflux hépatojugulaire, ascite et oligurie"],"ABDE","La TA est basse et pincée. La vibrance vient de l’arrêt brutal du remplissage."],
+["42","Radiographie et ECG de la constriction :",["Le cœur peut être de taille normale","Les calcifications en coquille d’œuf signent le diagnostic","Des troubles du rythme sont possibles","Le QRS est typiquement de haut voltage","Des anomalies de T sont possibles"],"ABCE","On observe un bas voltage de QRS. Les calcifications peuvent aussi être localisées."],
+["43-44","Imagerie et hémodynamique de la constriction :",["Scanner et IRM montrent épaississement et calcifications","Le cathétérisme montre un aspect en dip-plateau","Le remplissage est lent en protodiastole","Le plateau traduit l’arrêt du remplissage","L’échographie montre des signes de constriction"],"ABDE","Le remplissage est d’abord rapide (dip), puis s’arrête (plateau)."],
+["45","Causes citées dans le cours :",["Virales ou idiopathiques, et VIH","Tuberculeuses, purulentes, rhumatismales","Néoplasiques et maladies de système","Infarctus et chirurgie cardiaque","Insuffisance rénale"],"ABCDE","Toutes figurent dans la liste du cours."],
+["46","Diagnostic différentiel :",["L’insuffisance cardiaque gauche donne une stase pulmonaire","Le frottement pleural disparaît en apnée","Infarctus, embolie pulmonaire et dissection sont à discuter","L’hypothyroïdie donne un épanchement non inflammatoire","La cirrhose se discute devant une constriction"],"ABCDE","Citer aussi les cardiomyopathies, les souffles, les galops, la pneumopathie et la pleurésie."],
+["47","Traitement étiologique :",["Tuberculose : 3 à 4 antituberculeux","Purulente : colchicine seule","Rhumatismale ou collagénose : corticothérapie","Aiguë bénigne : AINS et colchicine","Dans la tuberculose, les corticoïdes sont interdits"],"ACD","La forme septique relève d’antibiotiques. Dans la tuberculose, les corticoïdes peuvent être associés ultérieurement."],
+["48","Traitement des complications :",["Tamponnade : ponction ou drainage urgent","Insuffisance droite : régime désodé et diurétique","Épanchement récidivant : fenestration pleuro-péricardique","Constriction : péricardectomie","Fenestration possible par vidéo-chirurgie"],"ABCDE","La fenestration se fait par thoracotomie ou vidéo-chirurgie."],
+["6","Physiopathologie de l’inflammation :",["La douleur est liée à l’irritation de la plèvre contiguë","Le frottement vient de feuillets ayant perdu leur aspect poli","La repolarisation anormale traduit une inflammation épicardique","Le frottement est dû à l’abondance du liquide","La douleur est d’origine coronaire"],"ABC","Ces signes relèvent de l’inflammation."],
+["8","En cas d’épanchement, on peut observer :",["Une matité cardiaque élargie","Une compression des organes de voisinage","Un gros cœur radiologique","Un bas voltage","Des bruits du cœur éclatants"],"ABCD","Les bruits sont assourdis."],
+["12","Siège et intensité de la douleur :",["Intensité variable, généralement forte","Siège apexien possible","Siège au bord sternal gauche possible","Siège rétrosternal habituel","Siège exclusivement épigastrique"],"ABCD","Le cours ne cite pas l’épigastre."],
+["14","La dyspnée :",["Peut être minime, à l’effort","Est accentuée par le décubitus dorsal","Est calmée assis penché en avant","Correspond alors au « signe de l’oreiller »","Est toujours une bradypnée"],"ABCD","Il s’agit d’une polypnée."],
+["16","Composantes possibles du frottement à trois temps :",["Remplissage rapide","Remplissage actif","Systole ventriculaire","Relaxation isovolumétrique","Contraction isovolumétrique"],"ABC","Typiquement, seuls deux temps sont entendus : systolique et diastolique."],
+["17","Gros épanchement à la radiographie :",["L’ombre cardiaque recouvre le hile","L’angle cardio-phrénique s’ouvre","Aspect en théière","Aspect en calebasse","Pédicule court"],"ABCDE","Tous ces signes sont cités, avec l’aspect en carafe."],
+["30-31","Signes d’amont et auscultation dans la tamponnade :",["Hépatomégalie","Ascite","Œdème des membres inférieurs","« Silence de cathédrale »","Vibrance péricardique"],"ABCD","La vibrance appartient à la constriction."],
+["39-40","Autres signes de la constriction :",["Altération de l’état général","Choc de pointe difficilement palpable","Bouffissure du visage avec subictère","Foie ferme et douloureux","Frottement comme signe principal"],"ABCD","Les signes inflammatoires disparaissent progressivement."],
+["46","Diagnostics différentiels supplémentaires :",["Cardiomyopathies","Péricardites chyleuses","Insuffisance cardiaque avec épanchement","Pneumopathie et pleurésie","Bruits de galop et souffles face au frottement"],"ABCDE","Tous sont cités dans le cours."]
+];
+const quiz=document.getElementById('quiz'),L='ABCDE',res=Q.map(()=>null);
+function score(){document.getElementById('score').textContent='Score : '+res.filter(x=>x).length+' / '+Q.length+' ('+res.filter(x=>x!==null).length+' corrigées)'}
+function render(){
+quiz.innerHTML=Q.map((q,i)=>(S[i]?'<h2>'+S[i]+'</h2>':'')+'<div class="q"><small>Diapositive(s) '+q[0]+'</small><p>'+(i+1)+'. '+q[1]+'</p>'+q[2].map((o,j)=>'<label><input type="checkbox" value="'+L[j]+'"><span><b>'+L[j]+'.</b> '+o+'</span></label>').join('')+'<button data-i="'+i+'">Valider</button></div>').join('');
+res.fill(null);score()}
+function fix(i){
+if(res[i]!==null)return;
+const d=quiz.querySelectorAll('.q')[i],good=Q[i][3];let mine='';
+d.querySelectorAll('input').forEach(c=>{if(c.checked)mine+=c.value;if(good.includes(c.value))c.parentNode.className='ok';else if(c.checked)c.parentNode.className='ko';c.disabled=true});
+res[i]=mine===good;
+d.querySelector('button').remove();
+d.insertAdjacentHTML('beforeend','<div class="fb"><b>'+(res[i]?'Exact. ':'Incorrect. ')+'Réponses : '+good.split('').join(', ')+'</b><br>'+Q[i][4]+'</div>');
+score()}
+quiz.onclick=e=>{if(e.target.dataset.i)fix(+e.target.dataset.i)};
+document.getElementById('all').onclick=()=>Q.forEach((q,i)=>fix(i));
+document.getElementById('reset').onclick=()=>{render();scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>
