@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QROC – Cardiologie</title>
+<style>
+:root{
+  --bg0:#07060c; --bg1:#120a14; --bg2:#1d0c12;
+  --surface:#16121d; --solid:#1a1522; --ink:#f6efe6; --muted:#b3a7a0; --line:#3a2a30;
+  --ember:#ff5a1f; --gold:#ffc65a;
+  --g_sympt:#4fd1c5; --g_sympt-bg:#12302f;
+  --g_exam:#62b6ff; --g_exam-bg:#12263f;
+  --g_vasc:#ff5468; --g_vasc-bg:#3b121b;
+  --g_ecg:#b794ff; --g_ecg-bg:#271b45;
+  --g_mitr:#ffc247; --g_mitr-bg:#3a2a0e;
+  --g_aort:#62e08a; --g_aort-bg:#12341f;
+  --g_coro:#ff6a2b; --g_coro-bg:#3d1a0c;
+  --accent:var(--g_sympt); --accent-bg:var(--g_sympt-bg);
+  --on-accent:#1a0d08;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg0)}
+body{
+  color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP","Segoe UI",system-ui,-apple-system,sans-serif;
+  line-height:1.55;min-height:100vh;position:relative;overflow-x:hidden;
+  background:
+    radial-gradient(70vmax 40vmax at 50% 118%,rgba(255,90,31,.38),transparent 65%),
+    radial-gradient(40vmax 30vmax at 100% 0,rgba(255,198,90,.10),transparent 60%),
+    radial-gradient(2px 2px at 14% 20%,#fff,transparent 60%),
+    radial-gradient(1.5px 1.5px at 72% 9%,#fff,transparent 60%),
+    radial-gradient(1.5px 1.5px at 33% 55%,#ffe2a8,transparent 60%),
+    radial-gradient(2px 2px at 88% 48%,#fff,transparent 60%),
+    radial-gradient(1.5px 1.5px at 52% 28%,#fff,transparent 60%),
+    linear-gradient(180deg,var(--bg0),var(--bg1) 55%,var(--bg2));
+  background-attachment:fixed;
+}
+/* lune */
+.moon{position:fixed;top:26px;right:22px;width:64px;height:64px;border-radius:50%;pointer-events:none;z-index:0;
+  box-shadow:16px 6px 0 0 #ffd98a;transform:rotate(-18deg);
+  filter:drop-shadow(0 0 14px rgba(255,200,110,.55));opacity:.9}
+/* flammes */
+.fire{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0;opacity:.55}
+.fire svg{width:100%;height:100%;display:block;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
+.fire svg.b{position:absolute;inset:0;animation-duration:3.4s;animation-delay:-1s;opacity:.7}
+@keyframes flick{0%,100%{transform:scaleY(1) skewX(0)}35%{transform:scaleY(1.12) skewX(1.2deg)}70%{transform:scaleY(.94) skewX(-1deg)}}
+/* braises */
+#embers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ember{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fff2b8,#ff8a2a 60%,transparent 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:0}
+  10%{opacity:.95}
+  100%{transform:translate3d(var(--dx,30px),-95vh,0) scale(.3);opacity:0}
+}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 170px;position:relative;z-index:1}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;font-size:1.65rem;margin:0 0 4px;font-weight:800;letter-spacing:.6px;
+  background:linear-gradient(90deg,#ffd98a,#ff7a2e 55%,#ff3b2e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,90,31,.35))}
+h1::before{content:"✦ ";-webkit-text-fill-color:#ffd98a}
+h1::after{content:" ☾";-webkit-text-fill-color:#ffd98a}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--ember),transparent) 1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:7px 13px;border-radius:6px;font-weight:700;font-size:.88rem;letter-spacing:.2px;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-left:18px;padding-right:18px;
+  transition:transform .15s ease,background .15s ease,color .15s}
+button:hover{background:#2a1a1f;color:var(--gold);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed="true"]{background:linear-gradient(135deg,#ff3b2e,#ff8a2a);color:#1a0d08;border-color:transparent}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.tag{font-weight:800;color:var(--accent);border-left:4px solid var(--accent);background:var(--accent-bg);padding:3px 14px 3px 10px;letter-spacing:.4px}
+#count{font-weight:700;color:var(--gold)}
+.scene{perspective:1400px}
+.card{display:grid;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,1.2,.5,1);min-height:320px;outline:none;border-radius:10px}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),
+    var(--solid);
+  border:2px solid var(--accent);border-radius:10px;padding:34px 22px 22px;
+  box-shadow:0 0 0 1px #000,0 10px 34px rgba(255,90,31,.20),inset 0 0 40px var(--accent-bg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* bandeau en damier */
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
+  background:conic-gradient(var(--accent) 25%,#0d0a10 0 50%,var(--accent) 0 75%,#0d0a10 0) 0 0/14px 14px;opacity:.95}
+/* trait de sabre */
+.face::after{content:"";position:absolute;right:-30px;bottom:34px;width:240px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:rotate(-28deg);opacity:.35}
+.front{display:flex;flex-direction:column;justify-content:center}
+.front .q{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;font-size:1.42rem;line-height:1.4;margin:0;font-weight:800}
+.front .hint{margin-top:22px;color:var(--muted);font-size:.85rem}
+.front .hint::before{content:"☾ ";color:var(--gold)}
+.back{transform:rotateY(180deg)}
+.back h3{margin:16px 0 5px;font-size:.98rem;color:var(--accent);border-left:4px solid var(--accent);padding-left:9px;letter-spacing:.3px}
+.back h3:first-child{margin-top:2px}
+.back ul{margin:4px 0 6px;padding-left:20px}
+.back li{margin:4px 0}
+.back li::marker{color:var(--accent)}
+.back p{margin:6px 0}
+.chip{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:4px;padding:1px 9px;font-size:.82rem;font-weight:700}
+.src{margin-top:16px;padding-top:10px;border-top:1px dashed var(--accent);font-size:.82rem;color:var(--muted)}
+.src::before{content:"✦ ";color:var(--gold)}
+.note{font-size:.84rem;color:var(--muted);background:rgba(255,255,255,.04);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:6px 12px;font-style:normal}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;padding:12px;font-size:1rem}
+.nav .flip{flex:2;background:linear-gradient(135deg,#ff3b2e,#ff9d2e);border-color:transparent;color:#1a0d08;font-weight:800;letter-spacing:.4px}
+.mark{border-color:var(--accent);color:var(--accent)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.ember{display:none}.fire svg{animation:none}button{transition:none}}
+@media (max-width:480px){.front .q{font-size:1.22rem}h1{font-size:1.35rem}.moon{width:46px;height:46px;box-shadow:12px 4px 0 0 #ffd98a}}
+</style>
+</head>
+<body>
+<div class="moon" aria-hidden="true"></div>
+<div class="fire" aria-hidden="true">
+  <svg viewBox="0 0 800 150" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2d1a"/><stop offset=".6" stop-color="#ff7a1f"/><stop offset="1" stop-color="#ffd05a" stop-opacity=".2"/></linearGradient></defs><path d="M0 150 L0 96 C20 70 26 100 44 62 C54 82 62 92 76 54 C90 84 98 98 112 70 C128 40 130 88 150 100 C166 60 176 84 190 44 C206 84 214 96 230 66 C244 94 252 100 270 58 C284 90 296 96 310 72 C322 50 330 86 350 96 C364 62 376 84 392 48 C404 86 414 96 430 74 C446 52 452 90 470 98 C486 70 494 92 510 60 C524 92 536 96 550 76 C566 50 572 90 590 98 C606 66 614 88 630 56 C644 88 652 98 670 70 C686 46 694 90 712 100 C728 72 738 92 752 64 C770 90 780 96 800 84 L800 150 Z" fill="url(#ga)"/></svg>
+  <svg class="b" viewBox="0 0 800 150" preserveAspectRatio="none"><defs><linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffc65a" stop-opacity=".1"/></linearGradient></defs><g transform="translate(400 0) scale(-1 1) translate(-400 0)"><path d="M0 150 L0 96 C20 70 26 100 44 62 C54 82 62 92 76 54 C90 84 98 98 112 70 C128 40 130 88 150 100 C166 60 176 84 190 44 C206 84 214 96 230 66 C244 94 252 100 270 58 C284 90 296 96 310 72 C322 50 330 86 350 96 C364 62 376 84 392 48 C404 86 414 96 430 74 C446 52 452 90 470 98 C486 70 494 92 510 60 C524 92 536 96 550 76 C566 50 572 90 590 98 C606 66 614 88 630 56 C644 88 652 98 670 70 C686 46 694 90 712 100 C728 72 738 92 752 64 C770 90 780 96 800 84 L800 150 Z" fill="url(#gb)"/></g></svg>
+</div>
+<div id="embers" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>QROC – Cardiologie</h1>
+  <p class="sub">Réponses tirées uniquement de tes cours de cardiologie et de sémiologie.</p>
+
+  <div class="bar" id="bar" role="group" aria-label="Options"></div>
+
+  <div class="status"><span id="tag" class="tag"></span><span id="count"></span></div>
+
+  <div class="scene">
+    <div id="card" class="card" tabindex="0" role="button" aria-label="Retourner la carte">
+      <div class="face front"><p class="q" id="q"></p><div class="hint">Touche la carte pour voir la réponse</div></div>
+      <div class="face back" id="a"></div>
+    </div>
+  </div>
+  <div id="empty" class="empty" hidden>Aucune carte marquée « À revoir ».</div>
+
+  <div class="nav">
+    <button id="prev" aria-label="Carte précédente">Précédente</button>
+    <button id="flip" class="flip">Retourner</button>
+    <button id="next" aria-label="Carte suivante">Suivante</button>
+  </div>
+  <div class="nav"><button id="mark">Marquer à revoir</button></div>
+</div>
+
+<script>
+const CARDS = [
+{
+  id:"c1", group:"sympt",
+  q:"Citer les facteurs de risque cardiovasculaires.",
+  a:`<h3>Facteurs de risque modifiables</h3>
+  <ul><li>HTA</li><li>Cholestérol (dyslipidémie)</li><li>Tabac</li><li>Sédentarité</li><li>Stress</li><li>Diabète</li></ul>
+  <h3>Facteurs de risque non modifiables</h3>
+  <ul><li>Âge</li><li>Sexe</li><li>Hérédité</li><li>Autres</li></ul>
+  <p class="note">Le risque est plus élevé si le patient cumule plusieurs facteurs de risque : c'est le risque global.</p>`,
+  src:"Insuffisance coronaire, diapositives 6, 7, 19"
+},
+{
+  id:"c2", group:"sympt",
+  q:"Citer cinq facteurs de risque cardiovasculaires modifiables.",
+  a:`<ol style="margin:0;padding-left:22px">
+   <li><b>HTA</b></li>
+   <li><b>Tabac</b></li>
+   <li><b>Diabète</b></li>
+   <li><b>Cholestérol</b> (dyslipidémie)</li>
+   <li><b>Sédentarité</b></li>
+  </ol>
+  <p class="note">Sixième facteur modifiable cité dans le cours : le stress.</p>`,
+  src:"Insuffisance coronaire, diapositive 6"
+},
+{
+  id:"c3", group:"sympt",
+  q:"Décrire la classification de NYHA.",
+  a:`<p class="note">Classification qui quantifie la dyspnée d'effort. Gravité croissante de la classe I à la classe IV.</p>
+  <ul>
+   <li><b>Classe I</b> : aucune dyspnée au repos ; gêne aux efforts physiques importants, compatible avec l'âge.</li>
+   <li><b>Classe II</b> : aucune dyspnée au repos ; dyspnée aux efforts modérés de la vie courante (marche rapide, bain…).</li>
+   <li><b>Classe III</b> : aucune dyspnée au repos ; dyspnée au moindre effort (déplacement, parole, repas).</li>
+   <li><b>Classe IV</b> : dyspnée au repos, dyspnée de décubitus.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 28, 29"
+},
+{
+  id:"c4", group:"sympt",
+  q:"Citer quatre causes cardiovasculaires de la douleur thoracique.",
+  a:`<ol style="margin:0;padding-left:22px">
+   <li><b>Insuffisance coronaire</b> (angor / syndrome coronaire aigu)</li>
+   <li><b>Péricardite</b></li>
+   <li><b>Embolie pulmonaire</b></li>
+   <li><b>Dissection aortique</b></li>
+  </ol>
+  <p class="note">Le cours cite aussi parmi les diagnostics différentiels : CMH, rétrécissement aortique (RAo).</p>`,
+  src:"Insuffisance coronaire, diapositives 45, 48, 68, 69, 70"
+},
+{
+  id:"c5", group:"sympt",
+  q:"Citer cinq étiologies cardiovasculaires et non coronariennes de la douleur thoracique.",
+  a:`<p class="note">Tirées du tableau « Diagnostic différentiel : causes de la douleur non liées à un SCA » (catégories cardiaques, vasculaires, pulmonaires).</p>
+  <ol style="margin:0;padding-left:22px">
+   <li><b>Myopéricardite / péricardite</b></li>
+   <li><b>Dissection aortique</b> (ou anévrisme aortique symptomatique)</li>
+   <li><b>Embolie pulmonaire</b></li>
+   <li><b>Cardiomyopathies</b> (dilatées, hypertrophiques, restrictives)</li>
+   <li><b>Sténose valvulaire aortique</b></li>
+  </ol>
+  <p class="note">Autres causes cardiaques listées : tachyarythmies, insuffisance cardiaque aiguë, urgences hypertensives, cardiomyopathie de Tako-Tsubo, traumatisme cardiaque.</p>`,
+  src:"Insuffisance coronaire, diapositives 45, 48, 50"
+},
+{
+  id:"c6", group:"sympt",
+  q:"Caractéristiques sémiologiques de la douleur thoracique dans l'angine de poitrine.",
+  a:`<p class="note">Diagnostic d'interrogatoire reposant sur les caractères de la douleur (douleur typique).</p>
+  <ul>
+   <li><b>Siège</b> : médian, rétrosternal, profond, large, désigné du plat de la main posée sur la poitrine.</li>
+   <li><b>Irradiation</b> : classiquement au membre supérieur gauche (épaule, bord interne du bras, poignet), ou aux 2 membres ; parfois mâchoire, nuque ou dos.</li>
+   <li><b>Type</b> : constrictive, souvent intense et angoissante.</li>
+   <li><b>Facteurs déclenchants</b> : marche surtout rapide, démarrage matinal, ascension d'un escalier, temps froid, émotion.</li>
+   <li><b>Cède à la trinitrine</b>, correctement administrée, en moins d'une minute (test diagnostic).</li>
+   <li><b>Évolution</b> : impose l'arrêt de l'effort et disparaît en 5 à 10 min.</li>
+  </ul>`,
+  src:"Insuffisance coronaire, diapositive 21"
+},
+{
+  id:"c6b", group:"sympt",
+  q:"Caractéristiques sémiologiques de la douleur thoracique dans : la dissection aortique, l'embolie pulmonaire, la péricardite aiguë.",
+  a:`<ul>
+   <li><b>Dissection aortique</b> : douleur brutale, déchirante, migratrice, dorsale.</li>
+   <li><b>Embolie pulmonaire</b> : douleur associée à une dyspnée, dans un contexte de MTEV (maladie thrombo-embolique veineuse).</li>
+   <li><b>Péricardite aiguë</b> : douleur majorée en décubitus et à l'inspiration, soulagée en position penchée en avant.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 34"
+},
+{
+  id:"c7", group:"sympt",
+  q:"Citer les sept attributs des symptômes.",
+  a:`<p class="note">Histoire de la maladie : 7 attributs de la plainte principale.</p>
+  <ol style="margin:0;padding-left:22px">
+   <li><b>Siège</b> : fixe ? irradiations ? oriente vers l'organe</li>
+   <li><b>Qualité</b> : à quoi ressemble-t-il ?</li>
+   <li><b>Intensité</b> : douleur de 1 à 10 ; dyspnée NYHA I-IV</li>
+   <li><b>Chronologie</b> : début, durée, récurrence</li>
+   <li><b>Circonstances</b> : froid, effort, après les repas…</li>
+   <li><b>Facteurs</b> de rémission ou d'aggravation</li>
+   <li><b>Signes associés</b> : manifestations accompagnant la plainte</li>
+  </ol>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 9"
+},
+{
+  id:"c8", group:"sympt",
+  q:"Citer 3 causes non cardiovasculaires de la douleur thoracique.",
+  a:`<p class="note">Tirées du tableau « Les causes de la douleur non liées à un SCA ».</p>
+  <ol style="margin:0;padding-left:22px">
+   <li><b>Gastro-intestinales</b> : œsophagite, reflux ou spasme œsophagien ; ulcère peptique, gastrite ; pancréatite ; cholécystite.</li>
+   <li><b>Orthopédiques</b> : troubles musculo-squelettiques, traumatisme thoracique, costochondrite, maladies de la colonne cervicale.</li>
+   <li><b>Pulmonaires</b> : pneumothorax, bronchite, pneumonie, pleurésie.</li>
+  </ol>
+  <p class="note">Autres : herpès, désordres anxieux, anémie.</p>`,
+  src:"Insuffisance coronaire, diapositive 50"
+},
+{
+  id:"c9", group:"sympt",
+  q:"Définir la syncope et décrire brièvement son mécanisme.",
+  a:`<h3>Définition</h3>
+  <p>Perte de connaissance transitoire due à une <b>hypoperfusion cérébrale globale</b> : début rapide, durée brève (quelques secondes), récupération spontanée et complète. Chute avec relâchement du tonus.</p>
+  <h3>Mécanisme (orientation)</h3>
+  <ul>
+   <li><b>Réflexe</b> : vasovagale (émotion, station debout prolongée, chaleur), situationnelle (toux, miction), sinus carotidien.</li>
+   <li><b>Hypotension orthostatique</b> : au passage en position debout ; médicaments, déshydratation, dysautonomie (diabète, Parkinson).</li>
+   <li><b>Cardiaque</b> : troubles du rythme (BAV, tachycardie ventriculaire) ou obstacle (rétrécissement aortique, CMH).</li>
+  </ul>
+  <p class="note">À ne pas confondre avec la lipothymie : malaise progressif, perte de conscience incomplète, dont le malade garde le souvenir.</p>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 37, 38"
+},
+{
+  id:"x1", group:"exam",
+  q:"Examen physique du cœur.",
+  a:`<p class="note">Le cours ne détaille pas la technique propre à l'examen du cœur (foyers, bruits). Voici ce qu'il donne.</p>
+  <h3>Examen général et signes vitaux</h3>
+  <ul><li>Pression artérielle aux 2 bras</li><li>Fréquence cardiaque (régularité)</li><li>Fréquence respiratoire, SpO₂, température</li><li>Poids, taille, IMC</li></ul>
+  <h3>Les quatre temps, toujours dans cet ordre</h3>
+  <p>Inspection, palpation, percussion, auscultation. À l'auscultation du cœur : valves et flux.</p>
+  <h3>Signes physiques cités</h3>
+  <ul><li>Souffle cardiaque</li><li>Turgescence jugulaire, reflux hépato-jugulaire</li><li>Œdèmes des membres inférieurs prenant le godet</li></ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 11, 13, 14, 17, 49, 52"
+},
+{
+  id:"x2", group:"exam",
+  q:"Citer les principaux temps d'un examen clinique cardiovasculaire.",
+  a:`<ol style="margin:0;padding-left:22px">
+   <li><b>Examen général et signes vitaux</b> : état général, PA aux 2 bras, FC, FR, SpO₂, température, poids, taille, IMC.</li>
+   <li><b>Examen de l'appareil cardiovasculaire</b> par les quatre temps : inspection, palpation, percussion, auscultation.</li>
+   <li><b>Examen artériel</b> : aorte abdominale, artères périphériques (bilatéral et comparatif), IPS.</li>
+   <li><b>Examen veineux et jugulaire</b> : membres inférieurs, veine jugulaire interne, reflux hépato-jugulaire.</li>
+  </ol>
+  <p class="note">Ordre général : examen général, puis appareil de la plainte, puis les autres appareils.</p>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 7, 11, 13, 16, 43, 44, 49"
+},
+{
+  id:"x3", group:"exam",
+  q:"Apport de la palpation au cours de l'examen cardiovasculaire.",
+  a:`<p class="note">Le cours ne décrit pas la palpation précordiale (choc de pointe, thrill). Voici l'apport de la palpation qu'il donne.</p>
+  <h3>Palpation (sensibilité des doigts)</h3>
+  <p>Anomalies morphologiques palpables (abdomen, membres) et pouls périphériques.</p>
+  <h3>Examen artériel clinique</h3>
+  <ul>
+   <li><b>Aorte abdominale</b> : palpation et auscultation épigastriques, estimation du diamètre (difficile chez l'obèse).</li>
+   <li><b>Artères périphériques</b> : toujours bilatérales et comparatives.</li>
+   <li><b>Présence du pouls</b> : abolition = ischémie, artériopathie.</li>
+   <li><b>Régularité</b> : irrégulier = fibrillation atriale.</li>
+   <li><b>Amplitude</b> : reflet du volume d'éjection systolique.</li>
+   <li><b>Trajet et souplesse</b> : anévrysme ; artère rigide de l'athérome.</li>
+   <li><b>Temps de recoloration cutanée</b> : normal &lt; 3 s.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 13, 43"
+},
+{
+  id:"x6", group:"exam",
+  q:"Les quatre techniques de l'examen clinique.",
+  a:`<ul>
+   <li><b>Inspection</b> : observation directe : forme (tuméfaction, atrophie), couleur (éruption, ictère, pâleur), attitude et comportement. Patient allongé, torse nu, bonne lumière.</li>
+   <li><b>Palpation</b> : sensibilité des doigts : anomalies morphologiques palpables (abdomen, membres), pouls périphériques.</li>
+   <li><b>Percussion</b> : anomalies audibles : matité, sonorité, tympanisme (thorax, abdomen). Majeur et annulaire de la main dominante frappant les doigts de l'autre main.</li>
+   <li><b>Auscultation</b> : au stéthoscope : poumons (air), cœur (valves, flux), abdomen (bruits hydro-aériques), artères (souffles de sténose).</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 13"
+},
+{
+  id:"v1", group:"vasc",
+  q:"Citer les quatre stades de la classification de Leriche et Fontaine.",
+  a:`<ul>
+   <li><b>Stade I</b> : asymptomatique ; pouls absent, atteinte infraclinique, pas de limitation du périmètre de marche.</li>
+   <li><b>Stade II</b> : ischémie d'effort ; claudication intermittente, périmètre de marche limité.</li>
+   <li><b>Stade III</b> : ischémie de repos ; douleurs de décubitus, troubles trophiques fréquents (peau sèche, ongles déformés, amyotrophie).</li>
+   <li><b>Stade IV</b> : troubles trophiques ; membre froid, ulcères, nécrose, gangrène.</li>
+  </ul>
+  <p class="note">Stades III et IV : ischémie chronique menaçant le membre (CLTI).</p>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 46"
+},
+{
+  id:"v2", group:"vasc",
+  q:"Définir la claudication d'origine vasculaire.",
+  a:`<p class="note">Le cours ne donne pas de définition formelle. Voici ce qu'il dit.</p>
+  <ul>
+   <li>Douleur à type de <b>crampe</b>, <b>claudication intermittente à la marche</b>.</li>
+   <li>Correspond au <b>stade II</b> de Leriche et Fontaine (ischémie d'effort) : le <b>périmètre de marche est limité</b>.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 46"
+},
+{
+  id:"v3", group:"vasc",
+  q:"Citer et décrire les circonstances thrombogènes.",
+  a:`<h3>Triade de Virchow</h3>
+  <ul><li><b>Stase</b> (variations hémodynamiques)</li><li><b>Lésion endothéliale</b></li><li><b>Hypercoagulabilité</b></li></ul>
+  <h3>Circonstances</h3>
+  <ul>
+   <li><b>Majeurs transitoires</b> : plâtre, alitement &gt; 3 jours, chirurgie récente.</li>
+   <li><b>Mineurs</b> : voyage &gt; 6 h, post-partum &lt; 6 semaines, contraception hormonale.</li>
+   <li><b>Terrain</b> : cancer, antécédent de MTEV, paralysie, thrombophilie, obésité.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositive 50"
+},
+{
+  id:"v4", group:"vasc",
+  q:"Citer 3 signes cliniques d'une thrombophlébite du membre inférieur.",
+  a:`<p class="note">Signes de TVP : unilatéraux.</p>
+  <ol style="margin:0;padding-left:22px">
+   <li><b>Douleur</b></li>
+   <li><b>Œdème</b></li>
+   <li><b>Diminution du ballottement du mollet</b></li>
+  </ol>
+  <p class="note">Autres éléments cités : signe de Homans (douleur du mollet à la dorsiflexion du pied, peu fiable) ; score de Wells : mollet augmenté &gt; 3 cm par rapport au côté opposé, œdème prenant le godet, veines superficielles collatérales.</p>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 49, 50"
+},
+{
+  id:"v6", group:"vasc",
+  q:"Décrire les symptômes de l'œdème aigu du poumon (OAP).",
+  a:`<p class="note">Le cours n'a pas de diapositive dédiée à l'OAP. Voici ce qu'il dit à son sujet.</p>
+  <ul>
+   <li><b>Dyspnée aiguë</b> : l'OAP fait partie des causes cardiaques des dyspnées aiguës.</li>
+   <li><b>Toux cardiaque</b> (insuffisance ventriculaire gauche ou rétrécissement mitral) : sèche, irritative, spasmodique, nocturne.</li>
+   <li><b>Expectoration mousseuse, rosée</b> : œdème aigu du poumon. Une expectoration rouillée est aussi citée pour l'OAP.</li>
+   <li><b>Hémoptysie</b> : surtout dans l'OAP et le rétrécissement mitral ; abondance habituellement modérée, ne dépassant pas un demi-verre.</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 31, 40, 41"
+},
+{
+  id:"v8", group:"vasc",
+  q:"Décrire et interpréter les résultats normaux et pathologiques de l'index de pression systolique (IPS).",
+  a:`<h3>Définition et technique</h3>
+  <ul>
+   <li><b>IPS = PAS cheville / PAS bras</b></li>
+   <li>Brassard à la cheville ; pouls pédieux ou tibial postérieur au doppler de poche.</li>
+   <li>Pour chaque côté : PAS cheville la plus haute / PAS humérale la plus haute.</li>
+   <li>Meilleur test de dépistage de l'AOMI ; simple, non invasif, au lit du malade.</li>
+  </ul>
+  <h3>Interprétation</h3>
+  <ul>
+   <li><b>&gt; 1,40</b> : artères incompressibles (médiacalcose)</li>
+   <li><b>1,00 – 1,40</b> : normal</li>
+   <li><b>0,91 – 0,99</b> : limite</li>
+   <li><b>0,75 – 0,90</b> : AOMI compensée</li>
+   <li><b>0,50 – 0,75</b> : AOMI mal compensée</li>
+   <li><b>&lt; 0,50</b> : AOMI sévère (ischémie critique)</li>
+  </ul>`,
+  src:"Sémiologie médicale (Pr Elwelaty), diapositives 44, 52"
+},
+{
+  id:"ecg1", group:"ecg",
+  q:"Définition de l’ECG.",
+  a:`<p>L’électrocardiogramme standard est un <b>enregistrement de surface de l’activité électrique du cœur</b> par des électrodes reliées à un électrocardiographe.</p>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositive 6"
+},
+{
+  id:"ecg2", group:"ecg",
+  q:"Citer les critères de validité d’un électrocardiogramme standard.",
+  a:`<ul><li>Identité du patient</li><li>Date et heure d’enregistrement</li><li>Au moins 12 dérivations</li><li>Données cliniques</li><li>Traitement suivi</li><li>Étalonnage : 1 mV = 10 mm (1/10 mV = 1 mm)</li><li>Vitesse de déroulement du papier : 25 mm/s (1 mm = 4/100 s)</li></ul>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositive 15"
+},
+{
+  id:"ecg3", group:"ecg",
+  q:"Citer les 12 dérivations de l’ECG standard et préciser le foyer des différentes dérivations.",
+  a:`<h3>Standards bipolaires</h3><ul><li><b>DI</b> : bras droit – bras gauche</li><li><b>DII</b> : bras droit – jambe gauche</li><li><b>DIII</b> : bras gauche – jambe gauche</li></ul><h3>Unipolaires des membres</h3><ul><li><b>aVR</b> : bras droit – borne centrale</li><li><b>aVL</b> : bras gauche – borne centrale</li><li><b>aVF</b> : jambe gauche – borne centrale</li></ul><h3>Précordiales</h3><ul><li><b>V1</b> : 4e EIC droit, bord droit du sternum</li><li><b>V2</b> : 4e EIC gauche, bord gauche du sternum</li><li><b>V3</b> : entre V2 et V4</li><li><b>V4</b> : 5e EIC gauche, ligne médioclaviculaire</li><li><b>V5</b> : ligne axillaire antérieure</li><li><b>V6</b> : ligne axillaire moyenne</li></ul><p class="note">EIC : espace intercostal.</p>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositives 10, 11, 12"
+},
+{
+  id:"ecg4", group:"ecg",
+  q:"Quelles sont les conditions d’un bon enregistrement de l’ECG (5 conditions) ?",
+  a:`<p class="note">Non mentionné tel quel dans le cours. Éléments techniques les plus proches, tirés des critères de validité (ce n’est pas une liste officielle des 5 conditions).</p><ul><li>Étalonnage : 1 mV = 10 mm</li><li>Vitesse du papier : 25 mm/s</li><li>Au moins 12 dérivations</li><li>Identité du patient</li><li>Date et heure d’enregistrement</li></ul>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositive 15"
+},
+{
+  id:"ecg5", group:"ecg",
+  q:"Citer les principales dérivations utilisées lors de l’enregistrement d’un ECG standard.",
+  a:`<ul><li><b>6 périphériques</b> : DI, DII, DIII, aVR, aVL, aVF</li><li><b>6 précordiales</b> : V1, V2, V3, V4, V5, V6</li></ul><p class="note">Dérivations extrêmes, en plus des 12 : V7, V8, V9 (gauches) ; V3R, V4R (droites) ; VE (xiphoïdienne).</p>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositives 10 à 14"
+},
+{
+  id:"ecg6", group:"ecg",
+  q:"Définir le rythme sinusal, la tachycardie sinusale et la bradycardie sinusale.",
+  a:`<h3>Rythme sinusal : 3 critères</h3><ul><li>Onde P positive en DII, DIII, aVF et négative en aVR</li><li>PR normal</li><li>Une onde P précède chaque complexe QRS</li></ul><h3>Tachycardie et bradycardie sinusales</h3><p class="note">Aucune définition ni seuil de fréquence dans le texte du cours. La diapositive 27 montre seulement un exemple de bradycardie sinusale en image.</p><h3>Calcul de la fréquence</h3><ul><li>1500 / RR (en petits carreaux)</li><li>300 / nombre de grands carreaux</li></ul>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositives 23, 27"
+},
+{
+  id:"ecg7", group:"ecg",
+  q:"Décrire les ondes et segments d’un ECG normal.",
+  a:`<h3>Onde P (dépolarisation auriculaire)</h3><ul><li>Amplitude 0,5 à 2,5/10 mV, plus grande en DII ; durée 6 à 10/100 s ; axe +60° ; arrondie</li></ul><h3>Complexe QRS (dépolarisation ventriculaire)</h3><ul><li>Amplitude 1,5 à 2 mV ; durée 6 à 10/100 s ; axe +60° ; triangulaire à sommet supérieur ; détermine l’axe du cœur</li></ul><h3>Onde T (repolarisation ventriculaire)</h3><ul><li>Amplitude : 25 % du QRS précédent (5 à 20/100 mV) ; durée 20/100 s ; axe +30° ; pente douce, sommet arrondi, puis pente raide</li></ul><h3>Onde U</h3><ul><li>Repolarisation ventriculaire tardive, le plus souvent 4/100 s après T</li></ul><h3>Intervalle PR</h3><ul><li>Du début de P au début de QRS : conduction auriculo-ventriculaire</li><li>Normal : 12 à 21/100 s ; &lt; 12 : pré-excitation ; &gt; 21 : BAV du 1er degré</li></ul><h3>Intervalle QT</h3><ul><li>Du début de Q à la fin de T : systole électrique</li><li>Varie selon le sexe et la FC ; QTc normal : 350 à 440 ms</li></ul><h3>Segment PQ</h3><ul><li>De la fin de P au début de Q</li><li>Sous-décalage : signe précoce de péricardite avec épanchement</li></ul><h3>Segment ST</h3><ul><li>De la fin de S au début de T ; isoélectrique</li><li>Sous-décalage : lésion sous-endocardique ; sus-décalage : lésion sous-épicardique</li></ul>`,
+  src:"ECG normal (Pr Sirakhé Camara), diapositives 16 à 22"
+},
+{
+  id:"m1", group:"mitr",
+  q:"Décrire les signes cliniques (SF et SP) du rétrécissement mitral.",
+  a:`<h3>Signes fonctionnels</h3><ul><li><b>Dyspnée d’effort</b> (maître symptôme), progressive ; orthopnée, dyspnée paroxystique nocturne</li><li><b>OAP</b>, souvent déclenché par une tachycardie (effort, FA, grossesse)</li><li><b>Hémoptysies</b> : crachats striés, mousseux rosés (OAP), rupture de varices bronchiques, infarctus pulmonaire</li><li><b>Palpitations</b> (FA)</li><li><b>Accidents emboliques</b> : AVC, ischémie aiguë de membre</li><li><b>Compression par l’OG</b> : dysphonie (syndrome d’Ortner), dysphagie, toux</li><li>Grossesse : circonstance révélatrice (2e–3e trimestre)</li><li>Stade évolué : hépatalgie, prise de poids, œdèmes, asthénie</li></ul><h3>Inspection</h3><ul><li>Faciès mitral : pommettes érythrocyanosiques, cyanose des lèvres</li><li>Turgescence jugulaire si IC droite ; pouls irrégulier si FA</li></ul><h3>Palpation (DLG, expiration)</h3><ul><li>Choc de pointe normal, peu ou pas déplacé</li><li>Frémissement diastolique apexien (« cataire »)</li><li>Éclat de B1 parfois palpable</li></ul><h3>Auscultation (systole libre)</h3><ul><li><b>Éclat de B1</b> à l’apex</li><li><b>Claquement d’ouverture mitral (COM)</b> : sec, aigu, 60 à 120 ms après B2 ; apex et endapex</li><li><b>Roulement diastolique</b> : grave, sourd, decrescendo, débute après le COM</li><li><b>Renforcement présystolique</b> (disparaît en FA)</li></ul><h3>HTAP / cœur droit</h3><ul><li>Signe de Harzer, soulèvement parasternal gauche, B2 palpable au foyer pulmonaire</li><li>Hépatomégalie, RHJ, OMI</li></ul>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositives 23, 24, 25"
+},
+{
+  id:"m2", group:"mitr",
+  q:"Décrire les signes cliniques (SF + SP) du rétrécissement mitral serré.",
+  a:`<p class="note">RM serré : surface ≤ 1,5 cm² ; très serré : &lt; 1 cm².</p><h3>Arguments de sévérité</h3><ul><li>Intervalle B2–COM court</li><li>Roulement long, holodiastolique</li><li>Signes d’HTAP et d’IC droite</li><li>Mauvaise tolérance de la tachycardie</li></ul><h3>Signes d’HTAP</h3><ul><li>Éclat et dédoublement de B2 au foyer pulmonaire</li><li>Souffle de Graham Steell (IP fonctionnelle)</li><li>Souffle d’IT fonctionnelle (Carvallo +)</li></ul><h3>Signes fonctionnels</h3><ul><li><b>Dyspnée d’effort</b> (maître symptôme), progressive ; orthopnée, dyspnée paroxystique nocturne</li><li><b>OAP</b>, souvent déclenché par une tachycardie (effort, FA, grossesse)</li><li><b>Hémoptysies</b> : crachats striés, mousseux rosés (OAP), rupture de varices bronchiques, infarctus pulmonaire</li><li><b>Palpitations</b> (FA)</li><li><b>Accidents emboliques</b> : AVC, ischémie aiguë de membre</li><li><b>Compression par l’OG</b> : dysphonie (syndrome d’Ortner), dysphagie, toux</li><li>Grossesse : circonstance révélatrice (2e–3e trimestre)</li><li>Stade évolué : hépatalgie, prise de poids, œdèmes, asthénie</li></ul><h3>Inspection</h3><ul><li>Faciès mitral : pommettes érythrocyanosiques, cyanose des lèvres</li><li>Turgescence jugulaire si IC droite ; pouls irrégulier si FA</li></ul><h3>Palpation (DLG, expiration)</h3><ul><li>Choc de pointe normal, peu ou pas déplacé</li><li>Frémissement diastolique apexien (« cataire »)</li><li>Éclat de B1 parfois palpable</li></ul><h3>Auscultation (systole libre)</h3><ul><li><b>Éclat de B1</b> à l’apex</li><li><b>Claquement d’ouverture mitral (COM)</b> : sec, aigu, 60 à 120 ms après B2 ; apex et endapex</li><li><b>Roulement diastolique</b> : grave, sourd, decrescendo, débute après le COM</li><li><b>Renforcement présystolique</b> (disparaît en FA)</li></ul><h3>HTAP / cœur droit</h3><ul><li>Signe de Harzer, soulèvement parasternal gauche, B2 palpable au foyer pulmonaire</li><li>Hépatomégalie, RHJ, OMI</li></ul><p class="note">Piège du RM « muet » : bas débit, RM très serré, obésité, emphysème, FA rapide, valves calcifiées.</p>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositives 21, 23, 24, 25, 27"
+},
+{
+  id:"m3", group:"mitr",
+  q:"Signes fonctionnels et physiques du rétrécissement mitral rhumatismal. (2 pts)",
+  a:`<p class="note">RAA : cause de loin la plus fréquente ; femme jeune ; fusion des commissures ; souvent associé à une IM ou à une atteinte aortique.</p><h3>Signes fonctionnels</h3><ul><li><b>Dyspnée d’effort</b> (maître symptôme), progressive ; orthopnée, dyspnée paroxystique nocturne</li><li><b>OAP</b>, souvent déclenché par une tachycardie (effort, FA, grossesse)</li><li><b>Hémoptysies</b> : crachats striés, mousseux rosés (OAP), rupture de varices bronchiques, infarctus pulmonaire</li><li><b>Palpitations</b> (FA)</li><li><b>Accidents emboliques</b> : AVC, ischémie aiguë de membre</li><li><b>Compression par l’OG</b> : dysphonie (syndrome d’Ortner), dysphagie, toux</li><li>Grossesse : circonstance révélatrice (2e–3e trimestre)</li><li>Stade évolué : hépatalgie, prise de poids, œdèmes, asthénie</li></ul><h3>Inspection</h3><ul><li>Faciès mitral : pommettes érythrocyanosiques, cyanose des lèvres</li><li>Turgescence jugulaire si IC droite ; pouls irrégulier si FA</li></ul><h3>Palpation (DLG, expiration)</h3><ul><li>Choc de pointe normal, peu ou pas déplacé</li><li>Frémissement diastolique apexien (« cataire »)</li><li>Éclat de B1 parfois palpable</li></ul><h3>Auscultation (systole libre)</h3><ul><li><b>Éclat de B1</b> à l’apex</li><li><b>Claquement d’ouverture mitral (COM)</b> : sec, aigu, 60 à 120 ms après B2 ; apex et endapex</li><li><b>Roulement diastolique</b> : grave, sourd, decrescendo, débute après le COM</li><li><b>Renforcement présystolique</b> (disparaît en FA)</li></ul><h3>HTAP / cœur droit</h3><ul><li>Signe de Harzer, soulèvement parasternal gauche, B2 palpable au foyer pulmonaire</li><li>Hépatomégalie, RHJ, OMI</li></ul>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositives 22 à 25"
+},
+{
+  id:"m4", group:"mitr",
+  q:"Décrire la triade de Duroziez.",
+  a:`<p class="note">Le cours parle de « rythme de Duroziez » : trois éléments, ± renforcement présystolique.</p><ul><li><b>Éclat de B1</b> à l’apex</li><li><b>Claquement d’ouverture mitral (COM)</b> : sec, aigu, 60 à 120 ms après B2 ; apex et endapex</li><li><b>Roulement diastolique</b> : grave, sourd, decrescendo, débute après le COM</li><li><b>Renforcement présystolique</b> (disparaît en FA)</li></ul><p class="note">« ffout – ta – ta – rrou ». À l’apex, en DLG, en expiration, avec la cloche, après un petit effort. La systole est libre.</p>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositive 25 et messages clés"
+},
+{
+  id:"m5", group:"mitr",
+  q:"Citer les éléments auscultatoires de la triade de Duroziez dans le rétrécissement mitral.",
+  a:`<ul><li><b>Éclat de B1</b></li><li><b>Claquement d’ouverture mitral</b></li><li><b>Roulement diastolique</b> (± renforcement présystolique)</li></ul><p class="note">« ffout – ta – ta – rrou ». À l’apex, en DLG, en expiration, avec la cloche, après un petit effort. La systole est libre.</p>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositive 25 et messages clés"
+},
+{
+  id:"m6", group:"mitr",
+  q:"Insuffisance mitrale : définition.",
+  a:`<p><b>Reflux systolique de sang du VG vers l’OG</b>, secondaire à un défaut d’étanchéité de l’appareil valvulaire mitral.</p>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositive 9"
+},
+{
+  id:"m7", group:"mitr",
+  q:"Décrire les signes fonctionnels et physiques d’une insuffisance mitrale. (2 pts)",
+  a:`<h3>Signes fonctionnels</h3><ul><li>Longtemps asymptomatique</li><li><b>Dyspnée d’effort</b>, puis orthopnée, dyspnée paroxystique nocturne, OAP</li><li>Palpitations (FA, extrasystoles)</li><li>Asthénie, fatigabilité</li><li>Signes droits tardifs : hépatalgie d’effort, OMI</li><li>Complication : OAP brutal (IM aiguë), endocardite, embolie</li></ul><h3>Inspection</h3><ul><li>Polypnée, cyanose si IC ; choc de pointe parfois visible, étalé ; turgescence jugulaire si IC droite</li></ul><h3>Palpation (DLG)</h3><ul><li><b>Choc de pointe dévié en bas et en dehors</b> (6e EIC), étalé, hyperdynamique</li><li><b>Frémissement systolique apexien</b></li><li>Soulèvement parasternal gauche</li></ul><h3>Auscultation</h3><ul><li><b>Souffle holosystolique apexien irradiant à l’aisselle</b>, en plateau, doux</li><li>B1 diminué ; pas de renforcement post-pause</li><li>± B3 ; roulement mésodiastolique si IM sévère</li><li>HTAP : éclat de B2 pulmonaire ; IT fonctionnelle</li></ul><h3>Examen général</h3><ul><li>Pouls régulier ou irrégulier (FA)</li><li>Crépitants (IC gauche)</li><li>Hépatomégalie, RHJ, OMI (IC droite)</li></ul><p class="note">L’intensité du souffle ne reflète pas la sévérité.</p>`,
+  src:"Sémiologie des valvulopathies mitrales, diapositives 11, 12, 15, 16, 32 et messages clés"
+},
+{
+  id:"a1", group:"aort",
+  q:"Définir l’insuffisance aortique et citer deux complications.",
+  a:`<h3>Définition</h3><p>Reflux du <b>sang de l’aorte vers le ventricule gauche (VG) pendant la diastole ventriculaire</b>, du fait d’une <b>perte de l’étanchéité des sigmoïdes aortiques</b>.</p><h3>Complications (retentissement)</h3><ul><li><b>Insuffisance VG</b> (stade tardif)</li><li><b>IA aiguë</b> : OAP, EDC</li></ul><p class="note">Autre conséquence citée dans le cours : angor fonctionnel (diminution du débit coronaire par chute de la PA diastolique).</p><p class="note">Le cours n’a pas de diapositive intitulée « complications » : ces éléments sont ceux cités comme retentissement et évolution de l’IA.</p>`,
+  src:"Sémiologie des valvulopathies aortiques, diapositives 16, 21, 32, 36"
+},
+{
+  id:"a2", group:"aort",
+  q:"Insuffisance aortique importante : tableau clinique, décrire les SF + SP.",
+  a:`<p class="note">Plus la fuite est sévère, plus les signes périphériques sont marqués ; un choc en dôme de Bard ou un choc en masse traduit une cardiomégalie importante.</p><h3>Signes fonctionnels</h3><ul><li>Le malade peut rester <b>longtemps asymptomatique</b></li><li>IA chronique : <b>asthénie, fatigabilité à l’effort</b></li><li>Plus tard : <b>douleurs angineuses, dyspnée</b></li></ul><h3>Signes physiques cardiaques</h3><ul><li><b>Inspection / palpation</b> : déviation de la pointe en bas et en dehors ; choc en dôme de Bard ou choc en masse quand la cardiomégalie est importante</li><li><b>Auscultation</b> : souffle <b>protodiastolique</b>, decrescendo, se termine avant B1</li><li>Maximum au foyer aortique ou le long du bord gauche du sternum ; irradie le long du bord gauche du sternum vers la pointe ou la xyphoïde</li><li><b>Doux, humé, aspiratif</b> ; augmenté chez le malade penché en avant et en expiration profonde</li></ul><h3>Signes d’accompagnement</h3><ul><li><b>Souffle systolique aortique</b> (éjection d’un volume augmenté)</li><li><b>Pistol-shot mésosystolique</b> : claquement du jet systolique vigoureux sur la paroi aortique rigide</li><li>Au niveau mitral : <b>roulement diastolique de Flint</b> (fermeture partielle de la valve mitrale par le flux d’IA, RM fonctionnel)</li></ul><h3>Signes périphériques (hyperpulsatilité artérielle)</h3><ul><li><b>Pouls ample bondissant de Corrigan</b></li><li><b>Signe de Musset</b> : secousses rythmiques synchrones des battements artériels au niveau du cou</li><li><b>Danse des artères</b> : battements visibles des artères périphériques</li><li><b>Ictus pupillaire</b> : myosis systolique et mydriase diastolique</li><li><b>Pouls capillaire</b> : alternance de pâleur et de rougeur de la peau au niveau des ongles</li><li>Artères fémorales : <b>double ton de Traube</b> ou <b>double souffle fémoral de Duroziez</b></li></ul><h3>Pression artérielle</h3><ul><li><b>Élargissement de la différentielle</b> (PAS − PAD)</li><li>Parfois <b>phénomène de Hill et Flack</b> (PAS fémorale &gt; PAS humérale, &gt; 20 mmHg)</li></ul><h3>Examen physique complet</h3><ul><li>Autre valvulopathie ; signes d’IC ; signes en faveur d’une étiologie (fièvre, RAA, morphotype…)</li></ul><p class="note">Les signes périphériques sont d’autant plus importants que la fuite est sévère, mais ils tendent à disparaître à un stade ultérieur, lors de l’installation d’une insuffisance VG.</p>`,
+  src:"Sémiologie des valvulopathies aortiques, diapositives 21, 23 à 27, 31 à 35, 37"
+},
+{
+  id:"a3", group:"aort",
+  q:"Décrire les signes fonctionnels et physiques de l’insuffisance aortique.",
+  a:`<h3>Signes fonctionnels</h3><ul><li>Le malade peut rester <b>longtemps asymptomatique</b></li><li>IA chronique : <b>asthénie, fatigabilité à l’effort</b></li><li>Plus tard : <b>douleurs angineuses, dyspnée</b></li></ul><h3>Signes physiques cardiaques</h3><ul><li><b>Inspection / palpation</b> : déviation de la pointe en bas et en dehors ; choc en dôme de Bard ou choc en masse quand la cardiomégalie est importante</li><li><b>Auscultation</b> : souffle <b>protodiastolique</b>, decrescendo, se termine avant B1</li><li>Maximum au foyer aortique ou le long du bord gauche du sternum ; irradie le long du bord gauche du sternum vers la pointe ou la xyphoïde</li><li><b>Doux, humé, aspiratif</b> ; augmenté chez le malade penché en avant et en expiration profonde</li></ul><h3>Signes d’accompagnement</h3><ul><li><b>Souffle systolique aortique</b> (éjection d’un volume augmenté)</li><li><b>Pistol-shot mésosystolique</b> : claquement du jet systolique vigoureux sur la paroi aortique rigide</li><li>Au niveau mitral : <b>roulement diastolique de Flint</b> (fermeture partielle de la valve mitrale par le flux d’IA, RM fonctionnel)</li></ul><h3>Signes périphériques (hyperpulsatilité artérielle)</h3><ul><li><b>Pouls ample bondissant de Corrigan</b></li><li><b>Signe de Musset</b> : secousses rythmiques synchrones des battements artériels au niveau du cou</li><li><b>Danse des artères</b> : battements visibles des artères périphériques</li><li><b>Ictus pupillaire</b> : myosis systolique et mydriase diastolique</li><li><b>Pouls capillaire</b> : alternance de pâleur et de rougeur de la peau au niveau des ongles</li><li>Artères fémorales : <b>double ton de Traube</b> ou <b>double souffle fémoral de Duroziez</b></li></ul><h3>Pression artérielle</h3><ul><li><b>Élargissement de la différentielle</b> (PAS − PAD)</li><li>Parfois <b>phénomène de Hill et Flack</b> (PAS fémorale &gt; PAS humérale, &gt; 20 mmHg)</li></ul><h3>Examen physique complet</h3><ul><li>Autre valvulopathie ; signes d’IC ; signes en faveur d’une étiologie (fièvre, RAA, morphotype…)</li></ul><p class="note">Les signes périphériques sont d’autant plus importants que la fuite est sévère, mais ils tendent à disparaître à un stade ultérieur, lors de l’installation d’une insuffisance VG.</p>`,
+  src:"Sémiologie des valvulopathies aortiques, diapositives 23 à 27, 31 à 35, 37"
+},
+{
+  id:"a4", group:"aort",
+  q:"Décrire les signes cliniques (SF et SP) d’une insuffisance aortique rhumatismale importante.",
+  a:`<p class="note">IA rhumatismale : rétraction du tissu valvulaire et fusion des commissures (RAA). Tableau clinique d’une IA importante :</p><h3>Signes fonctionnels</h3><ul><li>Le malade peut rester <b>longtemps asymptomatique</b></li><li>IA chronique : <b>asthénie, fatigabilité à l’effort</b></li><li>Plus tard : <b>douleurs angineuses, dyspnée</b></li></ul><h3>Signes physiques cardiaques</h3><ul><li><b>Inspection / palpation</b> : déviation de la pointe en bas et en dehors ; choc en dôme de Bard ou choc en masse quand la cardiomégalie est importante</li><li><b>Auscultation</b> : souffle <b>protodiastolique</b>, decrescendo, se termine avant B1</li><li>Maximum au foyer aortique ou le long du bord gauche du sternum ; irradie le long du bord gauche du sternum vers la pointe ou la xyphoïde</li><li><b>Doux, humé, aspiratif</b> ; augmenté chez le malade penché en avant et en expiration profonde</li></ul><h3>Signes d’accompagnement</h3><ul><li><b>Souffle systolique aortique</b> (éjection d’un volume augmenté)</li><li><b>Pistol-shot mésosystolique</b> : claquement du jet systolique vigoureux sur la paroi aortique rigide</li><li>Au niveau mitral : <b>roulement diastolique de Flint</b> (fermeture partielle de la valve mitrale par le flux d’IA, RM fonctionnel)</li></ul><h3>Signes périphériques (hyperpulsatilité artérielle)</h3><ul><li><b>Pouls ample bondissant de Corrigan</b></li><li><b>Signe de Musset</b> : secousses rythmiques synchrones des battements artériels au niveau du cou</li><li><b>Danse des artères</b> : battements visibles des artères périphériques</li><li><b>Ictus pupillaire</b> : myosis systolique et mydriase diastolique</li><li><b>Pouls capillaire</b> : alternance de pâleur et de rougeur de la peau au niveau des ongles</li><li>Artères fémorales : <b>double ton de Traube</b> ou <b>double souffle fémoral de Duroziez</b></li></ul><h3>Pression artérielle</h3><ul><li><b>Élargissement de la différentielle</b> (PAS − PAD)</li><li>Parfois <b>phénomène de Hill et Flack</b> (PAS fémorale &gt; PAS humérale, &gt; 20 mmHg)</li></ul><h3>Examen physique complet</h3><ul><li>Autre valvulopathie ; signes d’IC ; signes en faveur d’une étiologie (fièvre, RAA, morphotype…)</li></ul><p class="note">Les signes périphériques sont d’autant plus importants que la fuite est sévère, mais ils tendent à disparaître à un stade ultérieur, lors de l’installation d’une insuffisance VG.</p>`,
+  src:"Sémiologie des valvulopathies aortiques, diapositives 18, 23 à 27, 31 à 35, 37, 43"
+},
+{
+  id:"a5", group:"aort",
+  q:"Citer les éléments de la triade symptomatique à l’effort qui conduit à la suspicion du diagnostic du rétrécissement aortique.",
+  a:`<ol style="margin:0;padding-left:22px"><li><b>Angor d’effort</b></li><li><b>Syncope d’effort</b> ou lipothymie</li><li><b>Dyspnée d’effort</b>, puis de repos (signe d’insuffisance cardiaque)</li></ol><p class="note">Ces 3 symptômes majeurs surviennent à l’effort et traduisent la sévérité du RAo. Le RAo peut rester longtemps asymptomatique, même sévère.</p>`,
+  src:"Sémiologie des valvulopathies aortiques, diapositive 52"
+},
+{
+  id:"coro1", group:"coro",
+  q:"Décrire la forme typique de l’angine de poitrine.",
+  a:`<p class="note">Diagnostic d’interrogatoire reposant sur les caractères de la douleur.</p>
+  <ul>
+   <li><b>Siège</b> : médian, rétrosternal, profond, large, désigné du plat de la main posée sur la poitrine.</li>
+   <li><b>Irradiation</b> : classiquement au membre supérieur gauche (épaule, bord interne du bras, poignet) ; ou aux 2 membres ; parfois mâchoire, nuque ou dos.</li>
+   <li><b>Type</b> : constrictive, souvent intense et angoissante.</li>
+   <li><b>Facteurs déclenchants</b> : marche surtout rapide, démarrage matinal, ascension d’un escalier, temps froid, émotion.</li>
+   <li><b>Cède à la trinitrine</b>, correctement administrée, en moins d’une minute (test diagnostic).</li>
+   <li><b>Évolution</b> : impose l’arrêt de l’effort et disparaît en 5 à 10 min.</li>
+  </ul>
+  <h3>Critères de l’angor typique (ESC 2019)</h3>
+  <ul>
+   <li>Gêne constrictive thoracique antérieure, ou au cou, à la mâchoire, à l’épaule, au bras</li>
+   <li>Déclenchée par l’effort physique</li>
+   <li>Soulagée par le repos ou les dérivés nitrés en moins de 5 min</li>
+  </ul>
+  <p class="note">Angor typique : 3 critères ; atypique : 2 critères ; douleur non angineuse : 1 critère ou aucun. Si le patient décrit sa douleur avec l’un des 3 gestes illustrés (main à plat, poing serré, mains sur le thorax), la probabilité d’origine cardiaque est de 77 %.</p>`,
+  src:"Insuffisance coronaire, diapositives 21, 22, 25"
+},
+{
+  id:"coro2", group:"coro",
+  q:"Décrire les signes cliniques d’un angor d’effort typique.",
+  a:`<p class="note">Angor stable : modalités d’expression inchangées depuis au moins 3 mois. Ischémie par augmentation des besoins en O₂ à l’effort.</p>
+  <h3>Douleur (interrogatoire)</h3>
+  <ul>
+   <li><b>Siège</b> : médian, rétrosternal, profond, large, en « plat de la main ».</li>
+   <li><b>Irradiation</b> : membre supérieur gauche (épaule, bord interne du bras, poignet), ou 2 membres ; parfois mâchoire, nuque, dos.</li>
+   <li><b>Type</b> : constrictive, souvent intense et angoissante.</li>
+   <li><b>Déclenchée par l’effort</b> : marche surtout rapide, démarrage matinal, escalier, temps froid, émotion.</li>
+   <li><b>Cède à l’arrêt de l’effort</b> en 5 à 10 min, et à la trinitrine en moins d’une minute.</li>
+  </ul>
+  <h3>Classification de la CCS (gravité)</h3>
+  <ul>
+   <li><b>Stade I</b> : douleur pour des efforts importants ou inhabituels, pas de gêne dans la vie quotidienne.</li>
+   <li><b>Stade II</b> : douleur à la marche en côte ou à la marche rapide.</li>
+   <li><b>Stade III</b> : douleur pour des efforts peu importants de la vie quotidienne (marche lente).</li>
+   <li><b>Stade IV</b> : douleur de repos.</li>
+  </ul>
+  <h3>Examen clinique</h3>
+  <ul>
+   <li><b>Souvent normal</b></li>
+   <li>Recherche : niveau de PA, autres diagnostics différentiels, autres localisations de l’athérosclérose (palpation et auscultation des trajets artériels)</li>
+   <li>Peut découvrir des signes cutanés de dyslipidémie : xanthome, xanthélasma</li>
+  </ul>`,
+  src:"Insuffisance coronaire, diapositives 17, 21, 23, 24"
+},
+{
+  id:"coro3", group:"coro",
+  q:"Décrire les particularités de la douleur thoracique du syndrome coronarien aigu.",
+  a:`<p class="note">Douleur thoracique = maître symptôme du SCA.</p>
+  <h3>Caractères de la douleur</h3>
+  <ul>
+   <li>Survient <b>au repos</b></li>
+   <li><b>Rétrosternale</b>, constrictive, <b>en barre</b></li>
+   <li><b>Irradiation</b> cervicale et/ou brachiale gauche</li>
+   <li><b>Angoissante</b> (sensation de mort imminente)</li>
+   <li><b>Prolongée</b></li>
+   <li><b>Résistante aux dérivés nitrés</b> sublinguaux</li>
+  </ul>
+  <h3>Présentations cliniques</h3>
+  <ul>
+   <li><b>Douleur thoracique de repos &gt; 20 min</b></li>
+   <li><b>Angor de novo</b> (≥ classe III CCS)</li>
+   <li><b>Angor crescendo</b> (≥ classe III CCS)</li>
+   <li><b>Angor post-IDM</b></li>
+  </ul>
+  <h3>Formes atypiques</h3>
+  <ul><li>Douleurs thoraciques atypiques</li><li>Douleurs épigastriques</li><li>Dyspnée</li><li>Indigestion</li></ul>
+  <h3>Examen clinique</h3>
+  <ul>
+   <li>Rapide, le plus souvent normal</li>
+   <li>Rechercher les facteurs de risque cardiovasculaires</li>
+   <li>Signes de mauvaise tolérance : baisse de la TA, OAP…</li>
+   <li>Éliminer les autres causes de douleur thoracique : dissection aortique, péricardite, pneumothorax, embolie pulmonaire…</li>
+  </ul>`,
+  src:"Insuffisance coronaire, diapositives 43, 44, 45"
+},
+{
+  id:"coro4", group:"coro",
+  q:"Décrire les caractères sémiologiques d’une douleur thoracique au cours d’un infarctus du myocarde dans sa forme typique.",
+  a:`<p class="note">Le cours ne décrit pas l’IDM séparément : il décrit la douleur du syndrome coronaire aigu. L’IDM classique correspond au SCA avec sus-décalage de ST (STEMI). Voici les caractères donnés.</p>
+  <ul>
+   <li><b>Siège</b> : rétrosternal, en barre</li>
+   <li><b>Type</b> : constrictive</li>
+   <li><b>Irradiation</b> : cervicale et/ou brachiale gauche</li>
+   <li><b>Circonstance</b> : survient au repos</li>
+   <li><b>Durée</b> : prolongée (douleur de repos &gt; 20 min)</li>
+   <li><b>Retentissement</b> : angoissante, sensation de mort imminente</li>
+   <li><b>Réponse au traitement</b> : résistante aux dérivés nitrés sublinguaux</li>
+  </ul>`,
+  src:"Insuffisance coronaire, diapositives 5, 43"
+},
+{
+  id:"coro5", group:"coro",
+  q:"Décrire les signes cliniques d’une insuffisance cardiaque droite.",
+  a:`<p class="note">Non mentionné dans ce cours. Le PDF « Insuffisance coronaire » ne décrit pas les signes cliniques de l’insuffisance cardiaque droite. Seuls éléments proches :</p>
+  <ul>
+   <li><b>IDM ventriculaire droit</b> : cité parmi les complications mécaniques précoces du SCA (extension d’un IDM inférieur).</li>
+   <li><b>Signes de mauvaise tolérance</b> d’un SCA : baisse de la TA, OAP… (insuffisance cardiaque gauche).</li>
+  </ul>
+  <p class="note">Pour compléter cette carte, envoie le cours qui traite de l’insuffisance cardiaque.</p>`,
+  src:"Insuffisance coronaire, diapositives 45, 54"
+}
+
+];
+
+const $ = id => document.getElementById(id);
+const GROUPS = {"sympt": ["Symptômes CV", "--g_sympt"], "exam": ["Examen CV", "--g_exam"], "vasc": ["Sémiologie vasculaire", "--g_vasc"], "ecg": ["ECG", "--g_ecg"], "mitr": ["Valvulopathies mitrales", "--g_mitr"], "aort": ["Valvulopathies aortiques", "--g_aort"], "coro": ["Insuffisance coronaire", "--g_coro"]};
+const card=$("card"), qEl=$("q"), aEl=$("a");
+let filter="all", order=CARDS.map((_,i)=>i), pos=0, review=new Set();
+const KEY="cardio_review";
+try{ review=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")); }catch(e){}
+function saveReview(){ try{ localStorage.setItem(KEY,JSON.stringify([...review])); }catch(e){} }
+
+// Boutons de filtre
+const bar=$("bar");
+function addBtn(key,label){
+  const b=document.createElement("button");
+  b.textContent=label; b.dataset.key=key; b.setAttribute("aria-pressed",String(key==="all"));
+  b.onclick=()=>setFilter(key); bar.appendChild(b);
+}
+addBtn("all","Toutes");
+Object.keys(GROUPS).forEach(k=>addBtn(k,GROUPS[k][0]));
+addBtn("review","À revoir");
+const sh=document.createElement("button"); sh.textContent="Mélanger";
+sh.onclick=()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  pos=0; render();
+};
+bar.appendChild(sh);
+
+function visible(){
+  return order.filter(i=>{
+    const c=CARDS[i];
+    if(GROUPS[filter]) return c.group===filter;
+    if(filter==="review") return review.has(c.id);
+    return true;
+  });
+}
+function render(){
+  const list=visible();
+  const has=list.length>0;
+  $("empty").hidden=has; card.parentElement.hidden=!has;
+  $("count").textContent=has?`${Math.min(pos,list.length-1)+1} / ${list.length}`:"0 / 0";
+  if(!has){$("tag").textContent="";return;}
+  if(pos>=list.length) pos=list.length-1;
+  const c=CARDS[list[pos]];
+  const G=GROUPS[c.group];
+  document.documentElement.style.setProperty("--accent","var("+G[1]+")");
+  document.documentElement.style.setProperty("--accent-bg","var("+G[1]+"-bg)");
+  $("tag").textContent=G[0];
+  qEl.textContent=c.q;
+  aEl.innerHTML=c.a+`<div class="src">Source : ${c.src}</div>`;
+  card.classList.remove("flipped");
+  $("mark").textContent=review.has(c.id)?"Retirer de « À revoir »":"Marquer à revoir";
+  $("mark").classList.toggle("mark",review.has(c.id));
+}
+function current(){ const l=visible(); return l.length?CARDS[l[pos]]:null; }
+function flip(){ card.classList.toggle("flipped"); }
+function move(d){ const n=visible().length; if(!n) return; pos=(pos+d+n)%n; render(); }
+function setFilter(f){
+  filter=f; pos=0;
+  bar.querySelectorAll("button[data-key]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===f)));
+  render();
+}
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("flip").onclick=flip;
+card.onclick=flip;
+$("mark").onclick=()=>{
+  const c=current(); if(!c) return;
+  review.has(c.id)?review.delete(c.id):review.add(c.id);
+  saveReview(); render();
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") move(1);
+  else if(e.key==="ArrowLeft") move(-1);
+  else if((e.key===" "||e.key==="Enter") && document.activeElement===card){ e.preventDefault(); flip(); }
+});
+render();
+
+</script>
+<script>
+(function(){
+  var box=document.getElementById("embers");
+  if(!box||window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for(var i=0;i<26;i++){
+    var e=document.createElement("span"); e.className="ember";
+    e.style.left=(Math.random()*100)+"%";
+    e.style.animationDuration=(5+Math.random()*7)+"s";
+    e.style.animationDelay=(-Math.random()*10)+"s";
+    e.style.setProperty("--dx",((Math.random()-.5)*120)+"px");
+    var sz=3+Math.random()*5; e.style.width=sz+"px"; e.style.height=sz+"px";
+    box.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>
