@@ -1,159 +1,64 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SémioMed - Exam myco isolé</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam myco isolé - SémioMed QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+body{background:#3a0b09 radial-gradient(120% 70% at 50% 22%,#b53025 0%,#751d16 48%,#360a08 100%);color:#fff;font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+header{text-align:center;position:relative;padding:22px 0 24px}
+.back{display:inline-block;color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;border:1px solid #ffffff55;border-radius:14px;padding:8px 14px;background:#0002;position:relative;z-index:1}
+.brand{font-weight:600;font-size:.95rem;opacity:.85;margin-top:22px}
+h1{font-weight:800;font-size:clamp(3rem,16vw,11rem);line-height:1.15;letter-spacing:-.02em;background:linear-gradient(95deg,#fff 15%,#ffffff40 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-weight:600;font-size:clamp(1.2rem,4.8vw,2rem);line-height:1.3;text-shadow:0 4px 14px #0006}
+.star{position:absolute;width:56px;height:74px;background:linear-gradient(135deg,#fff,#f0574c 70%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);right:16px;top:12px;transform:rotate(-12deg)}
+main{padding-bottom:48px}
+h2{font-size:1.2rem;font-weight:600;margin:28px 0 14px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:12px}
+li{aspect-ratio:1;display:flex}
+li.wide{grid-column:span 2;aspect-ratio:2/1}
+main a{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#751d16;text-decoration:none;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fff 45%,#f6e3e1 100%);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 #e9c6c2,0 10px 22px #1c030266;transition:transform .15s}
+main a::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+main a:hover::after,main a:active::after,main a:focus-visible::after{left:130%}
+main a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h3{font-weight:600;font-size:clamp(.82rem,3.8vw,1.3rem);line-height:1.3;overflow-wrap:anywhere}
+li p{display:none;font-size:.75rem;margin-top:6px;color:#8a4a45}
+footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:20px 0;opacity:.8}
+@media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}li p{display:block}h3{font-size:1.05rem}li.wide{aspect-ratio:auto}}
+@media (prefers-reduced-motion:reduce){main a,main a::after{transition:none}}
+</style>
 </head>
-<body class="bg-white text-slate-900 antialiased min-h-screen flex flex-col">
+<body>
 
-    <!-- Header -->
-    <header class="border-b border-slate-100 bg-white sticky top-0 z-10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="isole-parasito.html" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>Retour à isole-parasito</span>
-            </a>
-            <div class="font-bold text-lg tracking-tight text-slate-900">
-                Sémio<span class="text-emerald-600">Med</span>
-            </div>
-        </div>
-    </header>
+<header>
+  <div class="wrap">
+    <span class="star" aria-hidden="true"></span>
+    <a class="back" href="isole-parasito.html">← Retour à la parasitologie</a>
+    <p class="brand">SémioMed QCM, promotion P18</p>
+    <h1>MYCO</h1>
+    <p class="lead">Exam myco isolé<br>Choisissez un chapitre.</p>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-12 w-full">
-        <div class="mb-10">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 mb-3">
-                <i class="fa-solid fa-disease"></i> Mycologie médicale
-            </span>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Exam myco isolé</h1>
-            <p class="text-slate-500 mt-2 text-sm">Sélectionnez un chapitre pour commencer l'entraînement.</p>
-        </div>
+<main class="wrap">
+  <section>
+    <h2>Chapitres</h2>
+    <ul>
+      <li><a href="myco-candidose.html"><div><h3>Candidose</h3><p>Candidoses muqueuses, cutanées et systémiques, diagnostic et antifongiques.</p></div></a></li>
+      <li><a href="myco-dermatophytes.html"><div><h3>Dermato&shy;phytes</h3><p>Trichophyton, Microsporum, Epidermophyton : teignes et onychomycoses.</p></div></a></li>
+      <li><a href="myco-aspergillose.html"><div><h3>Asper&shy;gillose</h3><p>Aspergillome, ABPA, forme invasive et galactomannane.</p></div></a></li>
+      <li><a href="myco-malassezia-furfur.html"><div><h3>Malassezia furfur</h3><p>Pityriasis versicolor et dermite séborrhéique.</p></div></a></li>
+      <li class="wide"><a href="myco-mycetomes.html"><div><h3>Mycétomes</h3><p>Eumycétomes et actinomycétomes : grains, fistules, imagerie et suivi.</p></div></a></li>
+      <li class="wide"><a href="myco-cryptococcose.html"><div><h3>Crypto&shy;coccose</h3><p>Cryptococcus neoformans : méningo-encéphalite, encre de Chine et antigène.</p></div></a></li>
+    </ul>
+  </section>
+</main>
 
-        <!-- Chapters Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <!-- 1 : Candidose -->
-            <a href="myco-candidose.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-bacteria"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Candidose
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Candida spp. : candidoses muqueuses, cutanées, systémiques, diagnostic et antifongiques.
-                </p>
-            </a>
-
-            <!-- 2 : Dermatophytes -->
-            <a href="myco-dermatophytes.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-hand-dots"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Dermatophytes
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Trichophyton, Microsporum et Epidermophyton : teignes, onychomycoses, prélèvements et traitement.
-                </p>
-            </a>
-
-            <!-- 3 : Aspergillose -->
-            <a href="myco-aspergillose.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-lungs"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Aspergillose
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Aspergillus fumigatus : aspergillome, ABPA, aspergillose invasive, galactomannane et prise en charge.
-                </p>
-            </a>
-
-            <!-- 4 : Malassezia furfur -->
-            <a href="myco-malassezia-furfur.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-circle-dot"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Malassezia furfur
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Pityriasis versicolor, aspect en « spaghetti et boulettes », dermite séborrhéique et traitement.
-                </p>
-            </a>
-
-            <!-- 5 : Mycétomes -->
-            <a href="myco-mycetomes.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-viruses"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Mycétomes
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Mycétomes fongiques (eumycétomes) et actinomycosiques : grains, fistules, imagerie et suivi.
-                </p>
-            </a>
-
-            <!-- 6 : Cryptococcose -->
-            <a href="myco-cryptococcose.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Cryptococcose
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Cryptococcus neoformans : méningo-encéphalite, encre de Chine, antigène cryptococcique et traitement.
-                </p>
-            </a>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-100 py-6 text-center text-xs text-slate-400">
-        SémioMed — Plateforme d'entraînement en sémiologie médicale
-    </footer>
-
+<footer><div class="wrap">SémioMed Portal © 2026. Tous droits réservés, ahmedwedad.</div></footer>
 </body>
 </html>
