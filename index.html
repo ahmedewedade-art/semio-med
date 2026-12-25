@@ -1,308 +1,107 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sémiologie Médicale - QCM Portal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
-
-    <!-- Header -->
-    <header class="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="h-10 w-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
-                    <i class="fa-solid fa-stethoscope text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg text-slate-900 tracking-tight">SémioMed QCM</h1>
-                    <p class="text-xs text-slate-500">Plateforme d'évaluation médicale p18</p>
-                </div>
-            </div>
-            <div class="text-xs bg-emerald-50 text-emerald-700 font-medium px-3.5 py-1.5 rounded-full border border-emerald-200 flex items-center">
-                <span class="h-2 w-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                Modules de Sémiologie
-            </div>
-        </div>
-    </header>
-<!-- Bandeau alerte examen - SémioMed -->
-<section id="exam-alert-banner" dir="rtl" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 mb-4">
-    <div class="overflow-hidden rounded-lg border border-red-600 bg-red-600 text-white py-2 px-3 shadow-sm">
-        <div id="exam-marquee-text" class="exam-marquee font-extrabold text-xs sm:text-sm whitespace-nowrap">
-            تنبيه: متبقي -- يوم على امتحان كلية الطب والصيدلة وطب الأسنان — الموعد: الاثنين 01/02/2027 الساعة 08:30
-        </div>
-    </div>
-</section>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SémioMed QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-    .exam-marquee {
-        display: inline-block;
-        animation: examSlidePingPong 12s linear infinite alternate;
-        will-change: transform;
-    }
-    @keyframes examSlidePingPong {
-        0% {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-        8% {
-            opacity: 1;
-        }
-        92% {
-            opacity: 1;
-        }
-        100% {
-            transform: translateX(-100%);
-            opacity: 0;
-        }
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+body{background:#3a0b09 radial-gradient(120% 70% at 50% 22%,#b53025 0%,#751d16 48%,#360a08 100%);color:#fff;font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+header{text-align:center;position:relative;padding:22px 0 36px}
+.brand{font-weight:600;font-size:.95rem;opacity:.85}
+h1{font-weight:800;font-size:clamp(5rem,27vw,15rem);line-height:1.15;letter-spacing:-.02em;background:linear-gradient(95deg,#fff 15%,#ffffff40 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-weight:600;font-size:clamp(1.4rem,5.5vw,2.4rem);line-height:1.3;text-shadow:0 4px 14px #0006}
+.star{position:absolute;width:56px;height:74px;background:linear-gradient(135deg,#fff,#f0574c 70%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);right:16px;top:12px;transform:rotate(-12deg)}
+.exam{font-family:"Noto Kufi Arabic",sans-serif;display:inline-block;margin-top:28px;padding:12px 22px;border:1px solid #ffffff55;border-radius:14px;background:#0002}
+.exam b{display:block;font-size:3rem;line-height:1.2}
+.exam p{font-size:.9rem}
+.exam small{display:block;opacity:.8;font-size:.8rem;margin-top:4px}
+main{padding-bottom:48px}
+h2{font-size:1.2rem;font-weight:600;margin:28px 0 14px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+li{aspect-ratio:1;display:flex}
+a{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#751d16;text-decoration:none;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fff 45%,#f6e3e1 100%);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 #e9c6c2,0 10px 22px #1c030266;transition:transform .15s}
+a::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+a:hover::after,a:active::after,a:focus-visible::after{left:130%}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h3{font-weight:600;font-size:clamp(.9rem,4.1vw,1.3rem);line-height:1.3}
+li p{display:none;font-size:.82rem;margin-top:8px;color:#8a4a45}
+footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:20px 0;opacity:.8}
+@media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}li p{display:block}h3{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){a,a::after{transition:none}}
 </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="star" aria-hidden="true"></span>
+    <p class="brand">SémioMed QCM, promotion P18</p>
+    <h1>SÉMIO</h1>
+    <p class="lead">La sémio est difficile&nbsp;?<br>Entraînez-vous.</p>
+    <div class="exam" dir="rtl" lang="ar">
+      <b id="days" hidden></b>
+      <p id="label">امتحان كلية الطب والصيدلة وطب الأسنان</p>
+      <small>الاثنين 01/02/2027 الساعة 08:30</small>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Sémiologie par appareil</h2>
+    <ul>
+      <li><a href="cardio.html"><div><h3>Cardiologie</h3><p>Auscultation, ECG, souffles et sémiologie vasculaire.</p></div></a></li>
+      <li><a href="pneumo.html"><div><h3>Pneumologie</h3><p>Sémiologie respiratoire, auscultation pulmonaire et syndromes.</p></div></a></li>
+      <li><a href="gastro.html"><div><h3>Gastro-entérologie</h3><p>Sémiologie digestive, hépatique et syndromes abdominaux.</p></div></a></li>
+      <li><a href="neuro.html"><div><h3>Neurologie</h3><p>Examen neurologique et syndromes topographiques.</p></div></a></li>
+      <li><a href="nephro.html"><div><h3>Néphrologie</h3><p>Pathologies rénales et troubles hydro-électrolytiques.</p></div></a></li>
+      <li><a href="endo.html"><div><h3>Endocrinologie</h3><p>Troubles hormonaux, axes endocriniens et métabolisme.</p></div></a></li>
+      <li><a href="pedia.html"><div><h3>Pédiatrie</h3><p>Développement de l’enfant et sémiologie néonatale.</p></div></a></li>
+      <li><a href="radiology.html"><div><h3>Radiologie</h3><p>Sémiologie radiologique et lecture des images.</p></div></a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Autres matières</h2>
+    <ul>
+      <li><a href="hemato.html"><div><h3>Hématologie</h3><p>Sémiologie sanguine, anémies et syndromes lymphoprolifératifs.</p></div></a></li>
+      <li><a href="pharmaco.html"><div><h3>Pharmacologie</h3><p>Classes médicamenteuses, pharmacocinétique et posologies clés.</p></div></a></li>
+      <li><a href="isole-immuno.html"><div><h3>Immunologie (isolé)</h3><p>Immunologie fondamentale et clinique, révision ciblée et QCM.</p></div></a></li>
+      <li><a href="isole-parasito.html"><div><h3>Parasitologie et mycologie (isolé)</h3><p>Révision ciblée, examens isolés, QCM et QROC.</p></div></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">SémioMed Portal © 2026. Tous droits réservés, ahmedwedad.</div></footer>
 
 <script>
 (function () {
-    const targetDate = new Date(2027, 1, 1, 8, 30, 0);
-    const bannerText = document.getElementById('exam-marquee-text');
-    if (!bannerText) return;
-
-    function renderExamBanner() {
-        const now = new Date();
-        const diffMs = targetDate - now;
-
-        if (diffMs <= 0) {
-            bannerText.textContent = 'تنبيه: حان موعد امتحان كلية الطب والصيدلة وطب الأسنان — الاثنين 01/02/2027 الساعة 08:30';
-            return;
-        }
-
-        const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const dayWord = daysLeft === 1 ? 'يوم واحد' : (daysLeft <= 10 ? `${daysLeft} أيام` : `${daysLeft} يوماً`);
-        bannerText.textContent = `تنبيه: متبقي ${dayWord} على امتحان كلية الطب والصيدلة وطب الأسنان — الموعد: الاثنين 01/02/2027 الساعة 08:30`;
+  // La Mauritanie est à UTC+0
+  const exam = Date.UTC(2027, 1, 1, 8, 30);
+  const days = document.getElementById('days');
+  const label = document.getElementById('label');
+  function render() {
+    const now = Date.now();
+    const n = Math.floor(exam / 864e5) - Math.floor(now / 864e5);
+    days.hidden = true;
+    if (now >= exam) {
+      label.textContent = 'حان موعد امتحان كلية الطب والصيدلة وطب الأسنان';
+    } else if (n === 0) {
+      label.textContent = 'اليوم امتحان كلية الطب والصيدلة وطب الأسنان';
+    } else {
+      days.hidden = false;
+      days.textContent = n;
+      const word = n === 1 ? 'يوم' : n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يوماً';
+      label.textContent = word + ' على امتحان كلية الطب والصيدلة وطب الأسنان';
     }
-
-    renderExamBanner();
-    setInterval(renderExamBanner, 60000);
+  }
+  render();
+  setInterval(render, 60000);
 })();
 </script>
-
-
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow w-full">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100 mb-3 inline-block">Sémiologie Médicale</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2 mb-4">
-                Sélectionnez une Spécialité
-            </h2>
-            <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
-                Choisissez un module ci-dessous pour accéder aux quiz thématiques et cas cliniques correspondants.
-            </p>
-        </div>
-
-        <!-- Grid of Modules (7 Specialities) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- 1. Endocrinologie -->
-            <a href="endo.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-dna"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-700 transition-colors">endo.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-2">Endocrinologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Troubles hormonaux, axes endocriniens et métabolisme.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-emerald-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 2. Gastro-entérologie -->
-            <a href="gastro.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-utensils"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-700 transition-colors">gastro.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition-colors mb-2">Gastro-entérologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Sémiologie digestive, hépatique et syndromes abdominaux.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-orange-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 3. Neurologie -->
-            <a href="neuro.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-purple-100 group-hover:text-purple-700 transition-colors">neuro.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors mb-2">Neurologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Examen neurologique et syndromes topographiques.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-purple-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 4. Pédiatrie -->
-            <a href="pedia.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-child"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-amber-100 group-hover:text-amber-700 transition-colors">pedia.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-2">Pédiatrie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Développement de l'enfant et sémiologie néonatale.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-amber-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 5. Néphrologie -->
-            <a href="nephro.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-droplet"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-sky-100 group-hover:text-sky-700 transition-colors">nephro.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors mb-2">Néphrologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Pathologies rénales et troubles hydro-électrolytiques.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-sky-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 6. Cardiologie -->
-            <a href="cardio.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl group-hover:bg-rose-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-rose-100 group-hover:text-rose-700 transition-colors">cardio.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-rose-700 transition-colors mb-2">Cardiologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Auscultation, ECG, souffles et sémiologie vasculaire.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-rose-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-
-            <!-- 7. Pneumologie -->
-            <a href="pneumo.html" class="group bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-300 rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="h-12 w-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300">
-                            <i class="fa-solid fa-lungs"></i>
-                        </div>
-                        <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 group-hover:bg-teal-100 group-hover:text-teal-700 transition-colors">pneumo.html</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">Pneumologie</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">Sémiologie respiratoire, auscultation pulmonaire et syndromes.</p>
-                </div>
-                <div class="mt-6 flex items-center text-xs font-semibold text-teal-600 group-hover:translate-x-1.5 transition-transform">
-                    <span>Accéder au module</span>
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
-                </div>
-            </a>
-        </div>
-<!-- Topic Card: Hématologie -->
-            <a href="hemato.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-pink-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-base shadow-sm border border-pink-100/50 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-droplet"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-pink-600 transition-colors">Hématologie</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Sémiologie sanguine, anémies, et syndromes lymphoprolifératifs</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-pink-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>
-
-            <!-- Topic Card: Pharmacologie -->
-            <a href="pharmaco.html" class="group bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all duration-200 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-base shadow-sm border border-indigo-100/50 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-pills"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-800 group-hover:text-indigo-600 transition-colors">Pharmacologie</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Classes médicamenteuses, pharmacocinétique et posologies clés</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </div>
-            </a>       
-<!-- Module : isole.immuno -->
-            <a href="isole-immuno.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-shield-virus"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Ouvrir <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    isole.immuno
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Immunologie fondamentale et clinique : révision ciblée et entraînement aux QCM.
-                </p>
-            </a>
-            <!-- Module : isole-parasito -->
-            <a href="isole-parasito.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-bug"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Ouvrir <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    isole-parasito
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Parasitologie et mycologie : révision ciblée, examens isolés, QCM et QROC.
-                </p>
-            </a>
- </div>
-    </main>
-            
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-400">
-        <p>SémioMed Portal &copy; 2026 - Tous droits réservés ahmedwedad</p>
-    </footer>
-
 </body>
 </html>
