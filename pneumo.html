@@ -1,245 +1,63 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pneumologie - SémioMed QCM</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --text: #0f172a;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-    }
-
-    .pneumo-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 20px;
-    }
-    @media (min-width: 768px) {
-      .pneumo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .pneumo-span-2 {
-        grid-column: span 2 / span 2;
-      }
-    }
-
-    .pneumo-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(150deg, var(--tint, #f0f9ff) 0%, #ffffff 45%, #ffffff 100%);
-      border: 1px solid var(--line, #bae6fd);
-      border-radius: 20px;
-      padding: 22px;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .pneumo-card::before {
-      content: "";
-      position: absolute;
-      inset-inline: 0;
-      top: 0;
-      height: 4px;
-      background: var(--accent, #0284c7);
-    }
-
-    .pneumo-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent, #0284c7);
-      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.16);
-    }
-
-    .pneumo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .pneumo-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      background: var(--badge-bg, #e0f2fe);
-      color: var(--accent, #0284c7);
-      flex-shrink: 0;
-    }
-
-    .pneumo-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--badge-bg, #e0f2fe);
-      color: var(--pill-text, #0369a1);
-      white-space: nowrap;
-    }
-
-    .pneumo-title {
-      margin: 18px 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .pneumo-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
-      color: #475569;
-    }
-
-    .pneumo-footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(15, 23, 42, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent, #0284c7);
-    }
-
-    .pneumo-footer i {
-      transition: transform 0.2s ease;
-    }
-    .pneumo-card:hover .pneumo-footer i {
-      transform: translateX(4px);
-    }
-
-    @keyframes pneumoBreath {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.13); }
-    }
-    @keyframes pneumoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes pneumoAlert {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
-      50% { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
-    }
-
-    .pneumo-card:hover .anim-breath { animation: pneumoBreath 1.6s ease-in-out infinite; }
-    .pneumo-card:hover .anim-float  { animation: pneumoFloat 1.5s ease-in-out infinite; }
-    .anim-alert { animation: pneumoAlert 2.2s ease-in-out infinite; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pneumo-card, .pneumo-footer i, .pneumo-card:hover .anim-breath,
-      .pneumo-card:hover .anim-float, .anim-alert {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneumologie - SémioMed QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+body{background:#3a0b09 radial-gradient(120% 70% at 50% 22%,#b53025 0%,#751d16 48%,#360a08 100%);color:#fff;font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+header{text-align:center;position:relative;padding:22px 0 36px}
+.brand{font-weight:600;font-size:.95rem;opacity:.85}
+h1{font-weight:800;font-size:clamp(5rem,27vw,15rem);line-height:1.15;letter-spacing:-.02em;background:linear-gradient(95deg,#fff 15%,#ffffff40 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-weight:600;font-size:clamp(1.4rem,5.5vw,2.4rem);line-height:1.3;text-shadow:0 4px 14px #0006}
+.star{position:absolute;width:56px;height:74px;background:linear-gradient(135deg,#fff,#f0574c 70%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);right:16px;top:12px;transform:rotate(-12deg)}
+.exam{font-family:"Noto Kufi Arabic",sans-serif;display:inline-block;margin-top:28px;padding:12px 22px;border:1px solid #ffffff55;border-radius:14px;background:#0002}
+.exam b{display:block;font-size:3rem;line-height:1.2}
+.exam p{font-size:.9rem}
+.exam small{display:block;opacity:.8;font-size:.8rem;margin-top:4px}
+main{padding-bottom:48px}
+h2{font-size:1.2rem;font-weight:600;margin:28px 0 14px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+li{aspect-ratio:1;display:flex}
+a{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#751d16;text-decoration:none;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fff 45%,#f6e3e1 100%);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 #e9c6c2,0 10px 22px #1c030266;transition:transform .15s}
+a::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+a:hover::after,a:active::after,a:focus-visible::after{left:130%}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h3{font-weight:600;font-size:clamp(.9rem,4.1vw,1.3rem);line-height:1.3}
+li p{display:none;font-size:.82rem;margin-top:8px;color:#8a4a45}
+footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:20px 0;opacity:.8}
+@media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}li p{display:block}h3{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){a,a::after{transition:none}}
+</style>
+<style>
+header{padding-bottom:24px}
+h1{font-size:clamp(2.4rem,11vw,5.5rem)}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 18px;border:1px solid #ffffff55;border-radius:99px;margin-bottom:22px}
+main{padding-top:12px}
+@media (min-width:720px){ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-sky-700 no-underline">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>Retour à l'accueil</span>
-      </a>
-      <div class="flex items-center gap-2 text-xs font-bold tracking-wide text-sky-700 bg-sky-50 px-3 py-1.5 rounded-full">
-        <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-        <span>PNEUMOLOGIE</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-    <div class="mb-8 text-center sm:text-left">
-      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 text-xl mb-3 anim-breath">
-        <i class="fa-solid fa-lungs"></i>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pneumologie</h1>
-      <p class="text-sm text-slate-500 mt-1">Sélectionnez le sujet de sémiologie pour lancer vos séries de QCM d'entraînement.</p>
-    </div>
-
-    <div class="pneumo-grid">
-
-      <!-- 1. Épanchement pleural -->
-      <a href="pneumo-epanchement-pleural.html" class="pneumo-card"
-         style="--accent:#0284c7; --tint:#f0f9ff; --line:#bae6fd; --badge-bg:#e0f2fe; --pill-text:#0369a1;">
-        <div>
-          <div class="pneumo-top">
-            <div class="pneumo-icon anim-breath"><i class="fa-solid fa-lungs"></i></div>
-            <span class="pneumo-pill">Plèvre</span>
-          </div>
-          <h2 class="pneumo-title">Épanchement pleural</h2>
-          <p class="pneumo-desc">Sémiologie physique, syndrome d'épanchement liquidien et aérien.</p>
-        </div>
-        <div class="pneumo-footer">
-          <span>Commencer</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <!-- 2. Hémoptysie -->
-      <a href="pneumo-hemoptysie.html" class="pneumo-card"
-         style="--accent:#e11d48; --tint:#fff1f2; --line:#fecdd3; --badge-bg:#ffe4e6; --pill-text:#be123c;">
-        <div>
-          <div class="pneumo-top">
-            <div class="pneumo-icon anim-alert"><i class="fa-solid fa-droplet"></i></div>
-            <span class="pneumo-pill">Urgence</span>
-          </div>
-          <h2 class="pneumo-title">Hémoptysie</h2>
-          <p class="pneumo-desc">Définition, diagnostic positif, différentiel et gravité.</p>
-        </div>
-        <div class="pneumo-footer">
-          <span>Commencer</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <!-- 3. isole-pneumo -->
-      <a href="pneumo-isole-pneumo.html" class="pneumo-card pneumo-span-2"
-         style="--accent:#059669; --tint:#ecfdf5; --line:#a7f3d0; --badge-bg:#d1fae5; --pill-text:#047857;">
-        <div>
-          <div class="pneumo-top">
-            <div class="pneumo-icon anim-float"><i class="fa-solid fa-layer-group"></i></div>
-            <span class="pneumo-pill">Focus isolé</span>
-          </div>
-          <h2 class="pneumo-title">isole-pneumo</h2>
-          <p class="pneumo-desc">Chapitre ciblé de pneumologie : révision sémiologique et entraînement aux QCM.</p>
-        </div>
-        <div class="pneumo-footer">
-          <span>Commencer</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-    </div>
-  </main>
-
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
-    SémioMed Portal © 2026 • Conçu pour l'excellence médicale
-  </footer>
-
+<header>
+  <div class="wrap">
+    <span class="star" aria-hidden="true"></span>
+    <p class="brand">SémioMed QCM</p>
+    <h1>Pneumologie</h1>
+    <a class="back" href="index.html">Retour à l’accueil</a>
+  </div>
+</header>
+<main class="wrap">
+  <ul>
+    <li><a href="pneumo-epanchement-pleural.html"><div><h3>Épanchement pleural</h3><p>Sémiologie physique, syndrome d’épanchement liquidien et aérien.</p></div></a></li>
+    <li><a href="pneumo-hemoptysie.html"><div><h3>Hémoptysie</h3><p>Définition, diagnostic positif, différentiel et gravité.</p></div></a></li>
+    <li><a href="pneumo-isole-pneumo.html"><div><h3>Pneumologie (isolé)</h3><p>Révision sémiologique ciblée et entraînement aux QCM.</p></div></a></li>
+  </ul>
+</main>
+<footer><div class="wrap">SémioMed Portal © 2026. Tous droits réservés, ahmedwedad.</div></footer>
 </body>
 </html>

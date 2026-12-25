@@ -1,177 +1,68 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SémioMed - Neurologie</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurologie - SémioMed QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+body{background:#3a0b09 radial-gradient(120% 70% at 50% 22%,#b53025 0%,#751d16 48%,#360a08 100%);color:#fff;font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+header{text-align:center;position:relative;padding:22px 0 36px}
+.brand{font-weight:600;font-size:.95rem;opacity:.85}
+h1{font-weight:800;font-size:clamp(5rem,27vw,15rem);line-height:1.15;letter-spacing:-.02em;background:linear-gradient(95deg,#fff 15%,#ffffff40 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-weight:600;font-size:clamp(1.4rem,5.5vw,2.4rem);line-height:1.3;text-shadow:0 4px 14px #0006}
+.star{position:absolute;width:56px;height:74px;background:linear-gradient(135deg,#fff,#f0574c 70%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);right:16px;top:12px;transform:rotate(-12deg)}
+.exam{font-family:"Noto Kufi Arabic",sans-serif;display:inline-block;margin-top:28px;padding:12px 22px;border:1px solid #ffffff55;border-radius:14px;background:#0002}
+.exam b{display:block;font-size:3rem;line-height:1.2}
+.exam p{font-size:.9rem}
+.exam small{display:block;opacity:.8;font-size:.8rem;margin-top:4px}
+main{padding-bottom:48px}
+h2{font-size:1.2rem;font-weight:600;margin:28px 0 14px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+li{aspect-ratio:1;display:flex}
+a{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#751d16;text-decoration:none;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fff 45%,#f6e3e1 100%);border:1px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 #e9c6c2,0 10px 22px #1c030266;transition:transform .15s}
+a::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+a:hover::after,a:active::after,a:focus-visible::after{left:130%}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h3{font-weight:600;font-size:clamp(.9rem,4.1vw,1.3rem);line-height:1.3}
+li p{display:none;font-size:.82rem;margin-top:8px;color:#8a4a45}
+footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:20px 0;opacity:.8}
+@media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}li p{display:block}h3{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){a,a::after{transition:none}}
+</style>
+<style>
+header{padding-bottom:24px}
+h1{font-size:clamp(2.4rem,11vw,5.5rem)}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 18px;border:1px solid #ffffff55;border-radius:99px;margin-bottom:22px}
+main{padding-top:12px}
+@media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style>h3{hyphens:auto;overflow-wrap:break-word;min-width:0;max-width:100%}a>div{max-width:100%}</style>
 </head>
-<body class="bg-white text-slate-900 antialiased min-h-screen flex flex-col">
-
-    <!-- Header -->
-    <header class="border-b border-slate-100 bg-white sticky top-0 z-10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>Retour aux modules</span>
-            </a>
-            <div class="font-bold text-lg tracking-tight text-slate-900">
-                Sémio<span class="text-emerald-600">Med</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-12 w-full">
-        <div class="mb-10">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 mb-3">
-                <i class="fa-solid fa-brain"></i> Neurologie
-            </span>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Sémiologie Neurologique</h1>
-            <p class="text-slate-500 mt-2 text-sm">Sélectionnez un syndrome pour commencer l'entraînement aux QCM.</p>
-        </div>
-
-        <!-- Chapters Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- 1. Syndrome Neurogène Périphérique -->
-            <a href="neuro-syndrome-neurogene-peripherique.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-network-wired"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Neurogène Périphérique
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Déficit moteur flasque, abolition des réflexes ostéo-tendineux, hypotonie et troubles sensitifs.
-                </p>
-            </a>
-
-            <!-- 2. Syndrome Myogène -->
-            <a href="neuro-syndrome-myogene.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-child-reaching"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Myogène
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Atteinte musculaire primitive, déficit proximal, respect des réflexes et absence de troubles sensitifs.
-                </p>
-            </a>
-
-            <!-- 3. Syndrome Méningé -->
-            <a href="neuro-syndrome-meninge.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-head-side-virus"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Méningé
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Céphalées en casque, vomissements en jet, raideur de la nuque et signes de Kernig/Brudzinski.
-                </p>
-            </a>
-
-            <!-- 4. Syndrome Déficitaire -->
-            <a href="neuro-syndrome-deficitaire.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-user-slash"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Déficitaire
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Évaluation de la force musculaire (cotation du MRC), monoplégie, hémiplégie et paraplégie.
-                </p>
-            </a>
-
-            <!-- 5. Syndrome HIC (Hypertension Intracrânienne) -->
-            <a href="neuro-syndrome-hic.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome d'Hypertension Intracrânienne (HIC)
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Triade classique : céphalées rebelles, vomissements en jet, œdème papillaire au fond d'œil.
-                </p>
-            </a>
-
-            <!-- 6. Syndrome Pyramidal -->
-            <a href="neuro-syndrome-pyramidal.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Pyramidal
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Spasticité, hyperréflexie ostéo-tendineuse, signe de Babinski et abolition des réflexes cutanés abdominaux.
-                </p>
-            </a>
-
-            <!-- 7. Syndrome Extrapyramidal -->
-            <a href="neuro-syndrome-extrapyramidal.html" class="group block p-6 bg-white border border-slate-200 rounded-2xl hover:border-emerald-500 hover:shadow-sm transition-all">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-circle-nodes"></i>
-                    </div>
-                    <span class="text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
-                        Commencer <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
-                </div>
-                <h2 class="text-lg font-semibold text-slate-900 mt-4 group-hover:text-emerald-600 transition-colors">
-                    Syndrome Extrapyramidal
-                </h2>
-                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                    Akinésie, hypertonie plastique (en roue dentée), tremblement de repos et troubles posturaux.
-                </p>
-            </a>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-100 py-6 text-center text-xs text-slate-400">
-        SémioMed — Plateforme d'entraînement en sémiologie médicale
-    </footer>
-
+<body>
+<header>
+  <div class="wrap">
+    <span class="star" aria-hidden="true"></span>
+    <p class="brand">SémioMed QCM</p>
+    <h1>Neurologie</h1>
+    <a class="back" href="index.html">Retour à l’accueil</a>
+  </div>
+</header>
+<main class="wrap">
+  <ul>
+    <li><a href="neuro-syndrome-peripherique.html"><div><h3>Syndrome neurogène périphérique</h3><p>Déficit moteur flasque, abolition des réflexes et troubles sensitifs.</p></div></a></li>
+    <li><a href="neuro-syndrome-myogene.html"><div><h3>Syndrome myogène</h3><p>Déficit proximal, réflexes respectés, pas de troubles sensitifs.</p></div></a></li>
+    <li><a href="neuro-syndrome-meninge.html"><div><h3>Syndrome méningé</h3><p>Céphalées, vomissements, raideur de la nuque, Kernig et Brudzinski.</p></div></a></li>
+    <li><a href="neuro-syndrome-deficitaire.html"><div><h3>Syndrome déficitaire</h3><p>Force musculaire (MRC), monoplégie, hémiplégie, paraplégie.</p></div></a></li>
+    <li><a href="neuro-syndrome-hic.html"><div><h3>Hypertension intracrânienne (HIC)</h3><p>Céphalées, vomissements en jet, œdème papillaire.</p></div></a></li>
+    <li><a href="neuro-syndrome-pyramidal.html"><div><h3>Syndrome pyramidal</h3><p>Spasticité, réflexes vifs, signe de Babinski.</p></div></a></li>
+    <li><a href="neuro-syndrome-extrapyramidal.html"><div><h3>Syndrome extrapyramidal</h3><p>Akinésie, hypertonie en roue dentée, tremblement de repos.</p></div></a></li>
+  </ul>
+</main>
+<footer><div class="wrap">SémioMed Portal © 2026. Tous droits réservés, ahmedwedad.</div></footer>
 </body>
 </html>
