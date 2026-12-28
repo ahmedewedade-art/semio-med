@@ -31,6 +31,9 @@ li p{display:none;font-size:.75rem;margin-top:6px;color:#8a4a45}
 footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:20px 0;opacity:.8}
 @media (min-width:720px){ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}li p{display:block}h3{font-size:1.05rem}li.wide{aspect-ratio:auto}}
 @media (prefers-reduced-motion:reduce){main a,main a::after{transition:none}}
+.video{max-width:360px;margin:0 auto;padding:10px;background:#fff;border-radius:20px;box-shadow:inset 0 -5px 0 #e9c6c2,0 10px 22px #1c030266;color:#751d16;text-align:center}
+.video video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
+.video h3{padding:10px 0 6px}
 </style>
 </head>
 <body>
@@ -46,6 +49,16 @@ footer{border-top:1px solid #ffffff30;font-size:.8rem;text-align:center;padding:
 </header>
 
 <main class="wrap">
+  <section>
+    <h2>Vidéo</h2>
+    <div class="video">
+      <video controls playsinline preload="metadata">
+        <source src="videos/immuno_3D_v2.mp4" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo.
+      </video>
+      <h3>Phagocytose et opsonisation</h3>
+    </div>
+  </section>
   <section>
     <h2>Chapitres</h2>
     <ul>
